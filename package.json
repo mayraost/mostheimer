@@ -86,6 +86,7 @@
     "npm": "^11"
   },
   "overrides": {
-    "dompurify": "3.4.17"
+    "dompurify": "3.4.17",
+    "ws": "8.23.0"
   }
 }
