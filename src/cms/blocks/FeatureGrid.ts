@@ -1,5 +1,6 @@
 import type { Block } from 'payload';
-import { icons } from 'lucide-react';
+
+import { FEATURE_GRID_ICON_NAMES } from './featureGridIconNames';
 
 export const FeatureGrid: Block = {
   slug: 'featureGrid',
@@ -24,7 +25,7 @@ export const FeatureGrid: Block = {
         {
           name: 'iconName',
           type: 'select',
-          options: Object.keys(icons).map((name) => ({
+          options: FEATURE_GRID_ICON_NAMES.map((name) => ({
             label: name,
             value: name,
           })),
