@@ -252,7 +252,7 @@ import type { Page } from '@payload-config'; // Payload-Config-Alias
 - `StatusBlock` – Status-Karte (badgeLabel/title/description) mit `networkTopics`-Array als Tag-Pillen
 - `TechSectionBlock` – Deep-Dive-Sektion (sectionLabel/heading/body, Absätze via `\n\n`) mit `keyFacts`-dl (label/value)
 - `CtaBlock` – Call-to-Action; Button-Pill nur rendern wenn `buttonLabel && buttonLink` gesetzt (kein leerer Pill)
-- `FeatureGridBlock` – Feature-Raster
+- `FeatureGridBlock` – Feature-Raster. Die `iconName`-Optionen kommen aus der statischen Liste `src/cms/blocks/featureGridIconNames.ts` (= Werte der beiden Postgres-Enums), **nicht** aus `lucide-react`: ein lucide-Bump ändert so weder Schema noch gespeicherte Inhalte. Liste nur ergänzen, nie kürzen, und nur zusammen mit einer Migration (Test `tests/int/feature-grid-icons.int.spec.ts`)
 - `ImageTextBlock` – Bild + Text
 
 ### Typen generieren
@@ -1295,7 +1295,7 @@ kommt `SOURCE_COMMIT` im Build **leer** an. Folge: jeder Build = „neues Releas
 
 - **Exakt gepinnt, keine Ranges:** `package.json` enthält 0 Verstöße gegen die
   Regel (kein `^`/`~`/`latest`/`*` in `dependencies`/`devDependencies`), Dockerfile
-  nutzt durchgängig `node:26.13.0-alpine3.24` (volle Version mit Patch), die
+  nutzt durchgängig `node:26.15.0-alpine3.24` (volle Version mit Patch), die
   Compose-Datei hat **kein** `image:` (baut lokal).
 - **Transitive CVE-Fixes via `overrides`:** `"dompurify": "3.4.17"` (via
   `monaco-editor`/`@payloadcms/ui`). `npm audit fix --package-lock-only` hebt
