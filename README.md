@@ -153,7 +153,7 @@ Deployment runs via **Docker Compose on [Coolify](https://coolify.io)** — not 
 
 Highlights:
 
-- Multi-stage Dockerfile based on `node:26.15.0-alpine3.24` with BuildKit npm cache mounts; the runner copies only the standalone output, static assets, and `public` (uploads persist in the `media-data` volume across re-deploys).
+- Multi-stage Dockerfile based on `node:26.15.0-alpine3.25` with BuildKit npm cache mounts; the runner copies only the standalone output, static assets, and `public` (uploads persist in the `media-data` volume across re-deploys).
 - Docker `HEALTHCHECK` polls `/api/health`; the container runs as a non-root user via `node server.js`.
 - Host port published as `${APP_PORT:-3300}:3000`; assign the domain to the `app` service (`docker_compose_domains`) in Coolify — the Coolify proxy (Traefik) routes via the published host port, not the compose network.
 - Do **not** add additional `networks:` declarations: the only external network entry is `coolify-postgres-net`; everything else stays on the implicit project default network (avoids DNS alias collisions with other stacks).

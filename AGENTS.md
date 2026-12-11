@@ -1295,7 +1295,7 @@ kommt `SOURCE_COMMIT` im Build **leer** an. Folge: jeder Build = „neues Releas
 
 - **Exakt gepinnt, keine Ranges:** `package.json` enthält 0 Verstöße gegen die
   Regel (kein `^`/`~`/`latest`/`*` in `dependencies`/`devDependencies`), Dockerfile
-  nutzt durchgängig `node:26.15.0-alpine3.24` (volle Version mit Patch), die
+  nutzt durchgängig `node:26.15.0-alpine3.25` (volle Version mit Patch), die
   Compose-Datei hat **kein** `image:` (baut lokal).
 - **Transitive CVE-Fixes via `overrides`:** `"dompurify": "3.4.17"` (via
   `monaco-editor`/`@payloadcms/ui`). `npm audit fix --package-lock-only` hebt
