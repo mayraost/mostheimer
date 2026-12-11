@@ -139,16 +139,16 @@ export type SupportedTimezones =
   | 'Pacific/Fiji';
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LexicalNodes_8BF8C994".
+ * via the `definition` "LexicalNodes_A61051A9".
  */
-export type LexicalNodes_8BF8C994 =
+export type LexicalNodes_A61051A9 =
   | SerializedTextNode
   | SerializedTabNode
   | SerializedLineBreakNode
-  | SerializedParagraphNode<LexicalNodes_8BF8C994>
+  | SerializedParagraphNode<LexicalNodes_A61051A9>
   | SerializedHorizontalRuleNode
   | SerializedUploadNode<'media'>
-  | SerializedQuoteNode<LexicalNodes_8BF8C994>
+  | SerializedQuoteNode<LexicalNodes_A61051A9>
   | SerializedRelationshipNode<
       | 'users'
       | 'pages'
@@ -159,11 +159,11 @@ export type LexicalNodes_8BF8C994 =
       | 'payload-preferences'
       | 'payload-migrations'
     >
-  | SerializedAutoLinkNode<LexicalNodes_8BF8C994, LexicalLinkFields>
-  | SerializedLinkNode<LexicalNodes_8BF8C994, LexicalLinkFields>
-  | SerializedListNode<LexicalNodes_8BF8C994>
-  | SerializedListItemNode<LexicalNodes_8BF8C994>
-  | SerializedHeadingNode<LexicalNodes_8BF8C994>;
+  | SerializedAutoLinkNode<LexicalNodes_A61051A9, LexicalLinkFields>
+  | SerializedLinkNode<LexicalNodes_A61051A9, LexicalLinkFields>
+  | SerializedListNode<LexicalNodes_A61051A9>
+  | SerializedListItemNode<LexicalNodes_A61051A9>
+  | SerializedHeadingNode<LexicalNodes_A61051A9>;
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "LexicalNodes_3DE324E4".
@@ -292,15 +292,9 @@ export interface User {
         refreshedAt?: string | null;
         label?: string | null;
         type?: string | null;
-        metadata?:
-          | {
-              [k: string]: unknown;
-            }
-          | unknown[]
-          | string
-          | number
-          | boolean
-          | null;
+        metadata?: {
+          [k: string]: unknown;
+        } | null;
       }[]
     | null;
   password?: string | null;
@@ -2947,7 +2941,7 @@ export interface FeatureGrid {
  */
 export interface ImageText {
   heading?: string | null;
-  text?: LexicalRichText<LexicalNodes_8BF8C994> | null;
+  text?: LexicalRichText<LexicalNodes_A61051A9> | null;
   image: number | Media;
   imagePosition?: ('left' | 'right') | null;
   id?: string | null;
@@ -2959,7 +2953,7 @@ export interface ImageText {
  * via the `definition` "RichText".
  */
 export interface RichText {
-  content: LexicalRichText<LexicalNodes_8BF8C994>;
+  content: LexicalRichText<LexicalNodes_A61051A9>;
   id?: string | null;
   blockName?: string | null;
   blockType: 'richText';
@@ -3091,7 +3085,7 @@ export interface Project {
   /**
    * Wie gebaut / AI-assisted: Schleifen, Prompts, Werkzeuge
    */
-  approach?: LexicalRichText<LexicalNodes_8BF8C994> | null;
+  approach?: LexicalRichText<LexicalNodes_A61051A9> | null;
   /**
    * Was lief schief, was würde ich anders machen
    */

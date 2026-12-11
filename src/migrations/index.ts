@@ -30,6 +30,7 @@ import * as migration_20261109_190000_rename_vibe_to_project from './20261109_19
 import * as migration_20261113_192301_add_project_storybook_url from './20261113_192301_add_project_storybook_url';
 import * as migration_20261123_161222_beta11_schema_and_icon_enum from './20261123_161222_beta11_schema_and_icon_enum';
 import * as migration_20261210_212439_add_feature_grid_icon_values from './20261210_212439_add_feature_grid_icon_values';
+import * as migration_20261211_235026_payload_beta13_api_key_indexes from './20261211_235026_payload_beta13_api_key_indexes';
 
 export const migrations = [
   {
@@ -191,5 +192,10 @@ export const migrations = [
     up: migration_20261210_212439_add_feature_grid_icon_values.up,
     down: migration_20261210_212439_add_feature_grid_icon_values.down,
     name: '20261210_212439_add_feature_grid_icon_values',
+  },
+  {
+    up: migration_20261211_235026_payload_beta13_api_key_indexes.up,
+    down: migration_20261211_235026_payload_beta13_api_key_indexes.down,
+    name: '20261211_235026_payload_beta13_api_key_indexes',
   },
 ];
