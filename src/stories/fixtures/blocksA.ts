@@ -1,4 +1,4 @@
-import type { LexicalNodes_8BF8C994, LexicalRichText, Media, Page } from '@/payload-types';
+import type { LexicalNodes_A61051A9, LexicalRichText, Media, Page } from '@/payload-types';
 
 /**
  * Block-Fixtures für Storybook (Satz A: Hero, Bento, Status, CTA, FeatureGrid,
@@ -44,7 +44,7 @@ export const placeholderMedia = {
 /* ── Lexical-Bausteine ─────────────────────────────────────────────────── */
 
 /** Textknoten; `format: 1` ist Lexicals Bit für fett. */
-function text(value: string, bold = false): LexicalNodes_8BF8C994 {
+function text(value: string, bold = false): LexicalNodes_A61051A9 {
   return {
     type: 'text',
     detail: 0,
@@ -56,7 +56,7 @@ function text(value: string, bold = false): LexicalNodes_8BF8C994 {
   };
 }
 
-function paragraph(...children: LexicalNodes_8BF8C994[]): LexicalNodes_8BF8C994 {
+function paragraph(...children: LexicalNodes_A61051A9[]): LexicalNodes_A61051A9 {
   return {
     type: 'paragraph',
     children,
@@ -69,7 +69,7 @@ function paragraph(...children: LexicalNodes_8BF8C994[]): LexicalNodes_8BF8C994 
   };
 }
 
-function heading(tag: 'h2' | 'h3', value: string): LexicalNodes_8BF8C994 {
+function heading(tag: 'h2' | 'h3', value: string): LexicalNodes_A61051A9 {
   return {
     type: 'heading',
     tag,
@@ -83,7 +83,7 @@ function heading(tag: 'h2' | 'h3', value: string): LexicalNodes_8BF8C994 {
   };
 }
 
-function bulletList(items: string[]): LexicalNodes_8BF8C994 {
+function bulletList(items: string[]): LexicalNodes_A61051A9 {
   return {
     type: 'list',
     listType: 'bullet',
@@ -123,7 +123,7 @@ export const richTextBasic = {
     type: 'root',
     version: 1,
   },
-} satisfies LexicalRichText<LexicalNodes_8BF8C994>;
+} satisfies LexicalRichText<LexicalNodes_A61051A9>;
 
 /** Struktur-Variante: Heading, Absatz, Liste. */
 export const richTextStructured = {
@@ -146,7 +146,7 @@ export const richTextStructured = {
     type: 'root',
     version: 1,
   },
-} satisfies LexicalRichText<LexicalNodes_8BF8C994>;
+} satisfies LexicalRichText<LexicalNodes_A61051A9>;
 
 /** Leeres Root — Payload liefert das, wenn ein Editor nie gefüllt wurde. */
 export const richTextEmpty = {
@@ -158,7 +158,7 @@ export const richTextEmpty = {
     type: 'root',
     version: 1,
   },
-} satisfies LexicalRichText<LexicalNodes_8BF8C994>;
+} satisfies LexicalRichText<LexicalNodes_A61051A9>;
 
 /* ── Hero ──────────────────────────────────────────────────────────────── */
 
