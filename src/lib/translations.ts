@@ -102,6 +102,45 @@ export const COPY_KEYS = {
   'blocks.timeline.stationSingular': 'station',
   'blocks.timeline.stationPlural': 'stations',
   'blocks.timeline.emptyPeriod': '—',
+  'blocks.timeline.referencesLabel': 'References',
+  'blocks.timeline.layerMarkerLabel': 'Layers touched',
+
+  // -- Layers (shared by plan hero, system map, markers) ---------------------
+  'layers.edge.name': 'Edge',
+  'layers.app.name': 'App / BFF',
+  'layers.core.name': 'Core / CMS',
+  'layers.data.name': 'Data / State',
+
+  // -- Plan hero -------------------------------------------------------------
+  'blocks.planHero.layerIndexLabel': 'Layers',
+  'blocks.planHero.layerIndexHint': 'Four layers, one request. Each one links to its evidence.',
+  'blocks.planHero.planHeaderLabel': 'Plan header',
+  'blocks.planHero.requestLineLabel': 'One request, top to bottom',
+
+  // -- System map ------------------------------------------------------------
+  'blocks.systemMap.layerLabel': 'Layer',
+  'blocks.systemMap.evidenceLabel': 'Evidence from this site',
+  'blocks.systemMap.keyboardHint': 'Arrow keys switch layers.',
+  'blocks.systemMap.listLabel': 'All layers',
+
+  // -- Trade-offs ------------------------------------------------------------
+  'blocks.tradeOffs.levelGroupLabel': 'Perspective',
+  'blocks.tradeOffs.levelCode': 'In code',
+  'blocks.tradeOffs.levelTeam': 'In the team',
+  'blocks.tradeOffs.stanceLabel': 'Position',
+  'blocks.tradeOffs.changeMindLabel': 'What would change my mind',
+  'blocks.tradeOffs.pairLabel': 'Trade-off',
+
+  // -- Beyond work (trigger → condition → action, with fallback) -------------
+  'blocks.beyondWork.triggerLabel': 'Trigger',
+  'blocks.beyondWork.conditionLabel': 'Condition',
+  'blocks.beyondWork.actionLabel': 'Action',
+  'blocks.beyondWork.fallbackLabel': 'Fallback',
+  'blocks.beyondWork.flowLabel': 'Flow, left to right, with a fallback path',
+
+  // -- Topic matrix ----------------------------------------------------------
+  'blocks.topicMatrix.offeredLabel': 'Happy to talk about',
+  'blocks.topicMatrix.notOfferedLabel': 'Not on offer',
 
   // -- Tech radar ------------------------------------------------------------
   'blocks.techRadar.tierCore': 'core',
