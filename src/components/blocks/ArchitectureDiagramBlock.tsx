@@ -24,8 +24,7 @@ type ArchPrinciple = NonNullable<ArchLayer['principles']>[number];
  *   Home/End jump to the ends; Enter/Space activates.
  * - The detail panel is a `tabpanel` labelled by the active tab and has
  *   `tabIndex={0}` so it can be scrolled by keyboard.
- * - Flow pulses animate transform/opacity only and stop under
- *   prefers-reduced-motion and body.no-animations.
+ * - The flow connector between layers is a static line; no pulse animation.
  */
 export type ArchitectureCopy = {
   defaultSectionLabel: string;

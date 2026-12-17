@@ -45,7 +45,7 @@ export const Default: Story = {
   },
 };
 
-/** Ohne `badgeLabel`: die Zeile mit Puls-Punkt entfällt. */
+/** Ohne `badgeLabel`: die Zeile mit Status-Punkt entfällt. */
 export const WithoutBadge: Story = {
   name: 'Ohne Badge',
   args: {

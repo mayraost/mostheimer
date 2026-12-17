@@ -12,13 +12,10 @@ const meta = {
   },
   parameters: {
     appShell: { maxWidth: '2xl' },
-    // Endlos-Puls: der Screenshot wird am letzten Frame eingefroren, sonst
-    // unterscheidet sich jeder Lauf.
-    chromatic: { pauseAnimationAtEnd: true },
     docs: {
       description: {
         component:
-          'Telemetrie-Punkt: der Kern bleibt stehen, ein zweiter Ring skaliert 1 → 2.2 und blendet 0.5 → 0 im 3.5-s-Zyklus. Nur `transform`/`opacity`, also nie Layoutkosten. Rein dekorativ (`aria-hidden`), ohne Text. Bei `no-animations`/reduce-motion bleibt der Ring statisch, der Kern ist weiter sichtbar.',
+          'Statischer Status-Punkt (6 px). Seit dem Plankopf-Redesign ohne Puls und ohne Ring — nur der Kern. Rein dekorativ (`aria-hidden`), ohne Text.',
       },
     },
   },

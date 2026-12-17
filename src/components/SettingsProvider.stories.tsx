@@ -115,7 +115,7 @@ function SettingsPanel({ showValues }: { showValues: boolean }) {
       </div>
 
       {/* Sichtbarer Beweis: die Fläche nimmt die Token des aufgelösten Themes an,
-          und der Puls steht still, sobald `animations: off` greift. */}
+          und der Animationen-Wert wird angezeigt. */}
       <div className={`${currentTheme} bg-surface border-border rounded-card border p-4`}>
         <div className="flex items-center gap-3">
           <span className="bg-primary inline-block h-2.5 w-2.5 rounded-full" />
@@ -123,8 +123,8 @@ function SettingsPanel({ showValues }: { showValues: boolean }) {
           <span className="mono-label text-muted-foreground">Animationen: {currentAnimations}</span>
         </div>
         <p className="mt-2 text-sm text-muted-foreground">
-          Fläche folgt <code className="text-primary">.{currentTheme}</code>; die Status-Pille
-          pulsiert nur bei <code className="text-primary">currentAnimations: on</code>.
+          Fläche folgt <code className="text-primary">.{currentTheme}</code>; die Status-Pille ist
+          statisch und zeigt keinen Puls.
         </p>
       </div>
     </div>
