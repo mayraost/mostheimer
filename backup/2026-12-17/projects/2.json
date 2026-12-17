@@ -1,0 +1,251 @@
+{
+  "id": 2,
+  "title": {
+    "en": "Audit scanner: a nightly run over my own repositories",
+    "de": "Audit-Scanner: Nachtlauf über meine eigenen Repos"
+  },
+  "slug": "audit-scanner",
+  "teaser": {
+    "en": "Every night a container checks my own repositories for CVEs, floating pins and stale images, and opens the fix pull requests itself.",
+    "de": "Jede Nacht prüft ein Container meine eigenen Repositories auf CVEs, floatende Pins und veraltete Images – und legt die Fix-PRs gleich selbst an."
+  },
+  "kind": "tool",
+  "coverImage": 1,
+  "gallery": [],
+  "stack": {
+    "en": [
+      "TypeScript",
+      "Node 26",
+      "Trivy",
+      "GitHub REST",
+      "Docker"
+    ],
+    "de": [
+      "TypeScript",
+      "Node 26",
+      "Trivy",
+      "GitHub REST",
+      "Docker"
+    ]
+  },
+  "liveUrl": null,
+  "githubUrl": "https://github.com/mayraost/audit-scanner",
+  "storybookUrl": null,
+  "tags": [
+    1,
+    2,
+    5
+  ],
+  "featured": true,
+  "order": 10,
+  "context": {
+    "en": "The update obligation lived in my own rulebook, but the execution stayed manual: check every container tag, watch every range, read every advisory. It only held as long as I remembered to do it.\n\nSo a batch job took it over. Overnight, unattended, with a Telegram message in the morning.",
+    "de": "Die Update-Pflicht stand in meinem eigenen Regelwerk, die Umsetzung blieb aber Handarbeit: jeden Container-Tag prüfen, jeden Range im Blick behalten, jede Advisory einzeln nachlesen. Das hielt nur so lange, wie ich daran dachte.\n\nAlso ein Batch-Job, der genau das übernimmt – nachts, unbeaufsichtigt, mit einer Telegram-Nachricht am Morgen."
+  },
+  "approach": {
+    "en": {
+      "root": {
+        "type": "root",
+        "format": "",
+        "indent": 0,
+        "version": 1,
+        "children": [
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The inventory comes from the GitHub API: every repository of the account, public and private, forks excluded, archived ones never counted. Each repo is pulled as a tarball so the scan needs no cache and no working copy.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Trivy runs twice: `trivy fs` against the dependencies, `trivy image` against every FROM reference in Dockerfiles and every image reference in Compose. Findings are matched against the GitHub advisory database, including a semver comparison and first_patched_version - without a patched version there is no fix PR, only a note.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Renovate runs as analysis only (--dry-run=lookup), because it judges floating or outdated tags differently than a CVE scan. Found ranges are pinned to exact versions, image tags to version plus digest.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Fix PRs are created over the REST API without a git clone, on separate branches per kind, and persistent state prevents duplicates across days. Everything goes through the same gates as any other change: lint, typecheck, tests, build.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          }
+        ],
+        "direction": "ltr"
+      }
+    },
+    "de": {
+      "root": {
+        "type": "root",
+        "format": "",
+        "indent": 0,
+        "version": 1,
+        "children": [
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Das Inventar kommt von der GitHub-API: alle Repositories des Accounts, öffentliche und private, Forks ausgenommen, archivierte gar nicht erst mitgezählt. Jedes Repo wird als Tarball gezogen, damit der Scan keinen Cache und keine Arbeitskopie braucht.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Trivy läuft in zwei Durchgängen: `trivy fs` gegen die Abhängigkeiten, `trivy image` gegen jeden FROM-Ref in Dockerfiles und jede image-Referenz im Compose. Die gefundenen CVEs werden gegen die GitHub-Advisories gematcht, inklusive semver-Vergleich und first_patched_version – ohne eine gepatchte Version gibt es keinen Fix-PR, sondern nur einen Hinweis.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Renovate läuft zusätzlich als reine Analyse (--dry-run=lookup), weil es floatende oder veraltete Tags anders bewertet als ein CVE-Scan. Gefundene Ranges werden auf exakte Versionen gezogen, Image-Tags auf Version plus Digest gepinnt.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Fix-PRs entstehen über die REST-API ohne git clone, auf getrennten Branches je Art, ein persistenter State verhindert Duplikate über Tage. Geprüft wird vor dem Merge genauso wie bei jeder anderen Änderung: Lint, Typecheck, Tests, Build.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          }
+        ],
+        "direction": "ltr"
+      }
+    }
+  },
+  "learnings": {
+    "en": "A failure before the report is a silent outage: a root-owned digests.json made the run abort with EACCES for two nights, with no report and no message - from the outside it looked like 'nothing found'. Since then there is a daily receipt and an exit trap that reports the abort.",
+    "de": "Ein Fehler vor dem Report ist ein stiller Ausfall: eine root-eigene digests.json ließ den Lauf zwei Nächte mit EACCES abbrechen, ohne Report und ohne Telegram-Nachricht – von außen sah das aus wie 'nichts gefunden'. Seitdem gibt es einen täglichen Beleg und einen Exit-Trap, der den Abbruch meldet."
+  },
+  "outcome": {
+    "en": "36 merged fix pull requests across eight repositories, cleaned up without a single manual scan. A run takes about two minutes for twelve repositories.",
+    "de": "36 gemergte Fix-PRs über acht Repositories, aufgeräumt ohne einen einzigen manuellen Scan-Aufruf. Der Lauf braucht rund zwei Minuten für zwölf Repositories."
+  },
+  "createdBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedAt": "2026-12-17T19:42:29.895Z",
+  "createdAt": "2026-11-09T21:45:51.158Z",
+  "_status": {
+    "en": "published",
+    "de": "published"
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "id": 3,
+  "title": {
+    "en": "My own site: Next.js with a written-down caching contract",
+    "de": "Meine eigene Seite: Next.js mit einem geschriebenen Cache-Vertrag"
+  },
+  "slug": "eigene-website",
+  "teaser": {
+    "en": "The page you are reading. Next.js on top of Payload, a caching contract that is written down, and a 404 that works without a database.",
+    "de": "Die Seite, die du gerade liest. Next.js mit Payload im Rücken, einem durchgeschriebenen Cache-Vertrag und einer 404, die auch ohne Datenbank funktioniert."
+  },
+  "kind": "product",
+  "coverImage": 4,
+  "gallery": [],
+  "stack": {
+    "en": [
+      "Next.js 16",
+      "Payload 4",
+      "TypeScript",
+      "Tailwind 4",
+      "Docker",
+      "Storybook 11"
+    ],
+    "de": [
+      "Next.js 16",
+      "Payload 4",
+      "TypeScript",
+      "Tailwind 4",
+      "Docker",
+      "Storybook 11"
+    ]
+  },
+  "liveUrl": "https://mostheimer.de",
+  "githubUrl": "https://github.com/mayraost/mostheimer",
+  "storybookUrl": "https://mostheimer.de/storybook",
+  "tags": [
+    5,
+    1
+  ],
+  "featured": false,
+  "order": 20,
+  "context": {
+    "en": "I wanted a site that shows my work without me typing it into HTML every time. So a CMS that stays out of the way, and a frontend that stays fast even when nobody looks at it.",
+    "de": "Ich wollte eine Seite, die meine Arbeit zeigt, ohne dass ich sie jedes Mal in HTML tippe. Also ein CMS, das mir nicht im Weg steht, und ein Frontend, das schnell bleibt, auch wenn niemand mehr hinschaut."
+  },
+  "approach": {
+    "en": {
+      "root": {
+        "type": "root",
+        "format": "",
+        "indent": 0,
+        "version": 1,
+        "children": [
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Content lives in the CMS and is rendered through a cached data layer. Every public read goes through its own cache function with tags; a publish triggers the affected routes and purges exactly the affected edge objects.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "I wrote the cache rules down instead of guessing them: how long a page stays fresh, how long it is still served during an origin outage, which paths are never cached. After every change I measure the status on the real host.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The 404 decision happens in the proxy before the first byte streams. Next would otherwise pin the status to 200 as soon as the shell streams - that was measurable, and today it is a test.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Before every merge, lint, a typecheck in two TypeScript versions, tests and a build run; afterwards a smoke test against the standalone server. That lives in a file in the repo, not only in my head.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          }
+        ],
+        "direction": "ltr"
+      }
+    },
+    "de": {
+      "root": {
+        "type": "root",
+        "format": "",
+        "indent": 0,
+        "version": 1,
+        "children": [
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Inhalte liegen im CMS, gerendert wird über eine gecachte Datenschicht. Jeder öffentliche Read läuft durch eine eigene Cache-Funktion mit Tags, ein Publish stößt die betroffenen Routen an und purgt genau die betroffenen Edge-Objekte.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Die Cache-Regeln habe ich aufgeschrieben, statt sie zu erraten: wie lange eine Seite fresh bleibt, wie lange sie bei einem Origin-Ausfall noch ausgeliefert wird, welche Pfade nie gecacht werden. Nach jeder Änderung messe ich den Status am echten Host nach.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Die 404-Entscheidung fällt im Proxy, bevor der erste Byte streamt. Next hätte den Status sonst auf 200 festgenagelt, sobald die Shell streamt – das war messbar und ist heute ein Test.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Vor jedem Merge laufen Lint, Typecheck in zwei TypeScript-Versionen, Tests und ein Build; danach ein Smoke-Test gegen den Standalone-Server. Das steht nicht nur in meinem Kopf, sondern in einer Datei im Repo.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          }
+        ],
+        "direction": "ltr"
+      }
+    }
+  },
+  "learnings": {
+    "en": "The most expensive bug was a silent one: a 404 that was cached at the edge for thirty days and survived an outage. Since then every error response is no-store, and the rule is in the rulebook so it cannot quietly disappear again.",
+    "de": "Der teuerste Fehler war ein stummer: ein 404, der am Edge dreißig Tage gecacht wurde und damit einen Ausfall überlebte. Seitdem sind alle Fehlerantworten auf no-store, und die Regel steht im Regelwerk, damit sie nicht wieder verschwindet."
+  },
+  "outcome": {
+    "en": "118 integration tests green, 14 blocks, and an edge cache that measurably refills after a publish.",
+    "de": "118 Integrationstests grün, 14 Blöcke, ein Edge-Cache, der nach einem Publish messbar neu befüllt wird."
+  },
+  "createdBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedAt": "2026-11-13T20:11:28.570Z",
+  "createdAt": "2026-11-09T21:47:16.871Z",
+  "_status": {
+    "en": "published",
+    "de": "published"
+  }
+}

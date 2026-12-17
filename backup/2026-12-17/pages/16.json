@@ -1,0 +1,78 @@
+{
+  "id": 16,
+  "title": {
+    "en": "Projects",
+    "de": "Projekte"
+  },
+  "slug": "projects",
+  "layout": {
+    "en": [
+      {
+        "id": "6af242bb4953d70001714d2e",
+        "heading": "Projects I build for myself",
+        "subheading": "Side projects, not client work. Still held to the same gates: a rulebook in the repo, checks before every merge, an audit over the produced code. That is the point.",
+        "backgroundImage": null,
+        "showStackBadge": true,
+        "ctaLabel": null,
+        "ctaLink": null,
+        "ctaLabel2": null,
+        "ctaLink2": null,
+        "blockName": null,
+        "blockType": "hero"
+      },
+      {
+        "id": "6af242bb4953d70001714d2f",
+        "eyebrow": "Projects",
+        "heading": "What came out of it",
+        "intro": null,
+        "emptyState": null,
+        "pageSize": 6,
+        "showFilter": true,
+        "featureFirst": true,
+        "blockName": null,
+        "blockType": "projectShowcase"
+      }
+    ],
+    "de": [
+      {
+        "id": "6af242ac4953d70001714d2c",
+        "heading": "Projekte, die ich für mich baue",
+        "subheading": "Freizeitprojekte, keine Kundenarbeit. Trotzdem mit denselben Prüfschritten: Regelwerk im Repo, Gates vor jedem Merge, ein Audit über den erzeugten Code. Das ist der Punkt.",
+        "backgroundImage": null,
+        "showStackBadge": true,
+        "ctaLabel": null,
+        "ctaLink": null,
+        "ctaLabel2": null,
+        "ctaLink2": null,
+        "blockName": null,
+        "blockType": "hero"
+      },
+      {
+        "id": "6af242ac4953d70001714d2d",
+        "eyebrow": "Projekte",
+        "heading": "Was hier entstanden ist",
+        "intro": null,
+        "emptyState": null,
+        "pageSize": 6,
+        "showFilter": true,
+        "featureFirst": true,
+        "blockName": null,
+        "blockType": "projectShowcase"
+      }
+    ]
+  },
+  "createdBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedAt": "2026-11-09T22:01:31.166Z",
+  "createdAt": "2026-11-09T22:01:16.864Z",
+  "_status": {
+    "en": "published",
+    "de": "published"
+  }
+}

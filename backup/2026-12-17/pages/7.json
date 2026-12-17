@@ -1,0 +1,86 @@
+{
+  "id": 7,
+  "title": {
+    "en": "Imprint",
+    "de": "Impressum"
+  },
+  "slug": "imprint",
+  "layout": {
+    "en": [
+      {
+        "id": "6aebb91855cc0a00013b4f7a",
+        "heading": "Legal notice",
+        "subheading": "Information pursuant to § 5 DDG (formerly § 5 TMG). The German version of this notice is the legally binding one; this page is an English rendering for information only.",
+        "backgroundImage": null,
+        "showStackBadge": false,
+        "ctaLabel": null,
+        "ctaLink": null,
+        "ctaLabel2": null,
+        "ctaLink2": null,
+        "blockName": null,
+        "blockType": "hero"
+      },
+      {
+        "id": "6aebb91855cc0a00013b4f7b",
+        "sectionLabel": "Provider identification",
+        "heading": "Provider identification pursuant to § 5 DDG",
+        "body": "Mayra Ostheimer\nRingstraße 60\n25368 Kiebitzreihe\nGermany\n\nEmail: mayraostheimer@gmail.com\n\nResponsible for the content pursuant to § 18 (2) MStV: Mayra Ostheimer, address as above.\n\nA telephone number is provided on request and can be found on the contact page.",
+        "blockName": null,
+        "keyFacts": [],
+        "blockType": "techSection"
+      },
+      {
+        "id": "6aebb91855cc0a00013b4f7c",
+        "sectionLabel": "Liability & dispute resolution",
+        "heading": "Disclaimer and consumer dispute resolution",
+        "body": "The contents of these pages were created with care. However, no guarantee can be given for the accuracy, completeness or topicality of the contents. The operators of external links are solely responsible for their contents.\n\nI am neither obliged nor willing to participate in dispute resolution proceedings before a consumer arbitration board.",
+        "blockName": null,
+        "keyFacts": [],
+        "blockType": "techSection"
+      }
+    ],
+    "de": [
+      {
+        "id": "6aebae38d0bf6e0001e17cb8",
+        "heading": "Impressum",
+        "subheading": "Angaben gemäß § 5 DDG (ehemals § 5 TMG).",
+        "backgroundImage": null,
+        "showStackBadge": false,
+        "ctaLabel": null,
+        "ctaLink": null,
+        "ctaLabel2": null,
+        "ctaLink2": null,
+        "blockName": null,
+        "blockType": "hero"
+      },
+      {
+        "id": "6aebae38d0bf6e0001e17cb9",
+        "sectionLabel": "Anbieterkennzeichnung",
+        "heading": "Anbieterkennzeichnung nach § 5 DDG",
+        "body": "Mayra Ostheimer\nRingstraße 60\n25368 Kiebitzreihe\nDeutschland\n\nE-Mail: mayraostheimer@gmail.com\n\nInhaltlich verantwortlich gemäß § 18 Abs. 2 MStV: Mayra Ostheimer, Anschrift wie oben.\n\nEine Telefonnummer wird auf Anfrage mitgeteilt und ist auf der Kontaktseite zu finden.",
+        "blockName": null,
+        "keyFacts": [],
+        "blockType": "techSection"
+      },
+      {
+        "id": "6aebae38d0bf6e0001e17cba",
+        "sectionLabel": "Haftung & Streitbeilegung",
+        "heading": "Haftungsausschluss und Verbraucherstreitbeilegung",
+        "body": "Die Inhalte dieser Seiten wurden mit Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte kann jedoch keine Gewähr übernommen werden. Für Inhalte externer Links sind ausschließlich deren Betreiber verantwortlich.\n\nZur Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle bin ich nicht verpflichtet und nicht bereit.",
+        "blockName": null,
+        "keyFacts": [],
+        "blockType": "techSection"
+      }
+    ]
+  },
+  "updatedBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedAt": "2026-11-06T13:49:06.336Z",
+  "createdAt": "2026-02-28T22:54:51.504Z",
+  "_status": {
+    "en": "published",
+    "de": "published"
+  }
+}

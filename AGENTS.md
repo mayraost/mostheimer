@@ -2539,3 +2539,10 @@ Vier parallele Reviews (Security, UI/UX, Prod-Content, Code) — hier nur, was C
 - **Weiterhin offen:** `/og`-Rate-Limit (Cloudflare-Regel), Compose-Härtung (`cap_drop`, `no-new-privileges`;
   braucht Startfähigkeitsbeweis mit dem Docker-Sidecar), Purge-Queue wird erst beim nächsten Layout-Render geleert
   (Design-Frage), Case-Study-/Page-Block-Texte (Rollenformel, Zeugnis-Zitat, Cloudflare im Datenschutz) per MCP.
+
+## Content-Backups (`backup/`)
+
+- Ablage: `backup/<YYYY-MM-DD>/<type>/<id>.json` — `type` = Collection-Slug (`pages`, `projects`, `projectTags`, `media`) bzw. `globals` (Dateiname = Global-Slug). Inhalt: `locale: 'all'`, Drafts inkl., `depth: 0`, direkt aus dem Prod-MCP (`payload-prod`).
+- **`users` fehlt bewusst** (MCP-Zugriff dort deaktiviert, Credentials/API-Keys gehören nicht ins Repo). Media-Dateien (Binärdaten) sind nicht enthalten, nur die Dokumente.
+- Backups enthalten die öffentlichen Kontaktdaten aus dem Content (Mail/Telefon/Adresse), aber keine Secrets. Nie `apiKey`/`hash`/`salt` ablegen.
+- Erstellung per Skript gegen `https://mostheimer.de/api/mcp` (JSON-RPC `tools/call`, Header `Authorization: users API-Key <Key aus ~/.secrets>`; Key nie ausgeben). `findGlobal` kennt kein `draft`.

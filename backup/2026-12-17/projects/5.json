@@ -1,0 +1,250 @@
+{
+  "id": 5,
+  "title": {
+    "en": "Home Assistant: my home as a production system",
+    "de": "Home Assistant: mein Zuhause als Produktivsystem"
+  },
+  "slug": "home-assistant",
+  "teaser": {
+    "en": "Heating, lighting, presence and the robot vacuum in one installation. Runs as a VM on the same host as this site.",
+    "de": "Heizung, Licht, Anwesenheit und der Staubsaugerroboter in einer Installation. Läuft als VM auf demselben Host wie diese Seite."
+  },
+  "kind": "experiment",
+  "coverImage": 3,
+  "gallery": [],
+  "stack": {
+    "en": [
+      "Home Assistant",
+      "Proxmox",
+      "Docker",
+      "MQTT",
+      "Jinja"
+    ],
+    "de": [
+      "Home Assistant",
+      "Proxmox",
+      "Docker",
+      "MQTT",
+      "Jinja"
+    ]
+  },
+  "liveUrl": null,
+  "githubUrl": null,
+  "storybookUrl": null,
+  "tags": [
+    4,
+    2
+  ],
+  "featured": false,
+  "order": 40,
+  "context": {
+    "en": "Heating, lighting, presence and the robot gradually converged on one installation, bringing the usual question: still a toy, or infrastructure already?\n\nThis site runs in a container on the same Proxmox host that carries Home Assistant as a VM. Two systems, one host, no staging layer in between.",
+    "de": "Heizung, Licht, Anwesenheit und der Roboter liefen nach und nach an derselben Installation zusammen, und damit die übliche Frage: Ist das noch ein Spielzeug oder schon Infrastruktur?\n\nDiese Seite läuft im Container auf demselben Proxmox-Host, auf dem Home Assistant als VM liegt. Zwei Systeme, ein Host, keine Testumgebung dazwischen."
+  },
+  "approach": {
+    "en": {
+      "root": {
+        "type": "root",
+        "format": "",
+        "indent": 0,
+        "version": 1,
+        "children": [
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Whatever repeats is built declaratively: a self-authored blueprint drives seven rooms through three modes (custom, off, auto) plus a global master switch and an optional absence offset. After 30 minutes without a setpoint change the room falls back to auto.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Where standard conditions were not enough, conditions use area targets instead of entity IDs. The absence automation turns off thirteen indoor areas with a five-second fade, while outdoor areas are deliberately left alone.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The outdoor light hangs on a lux threshold with two-minute debounce, a night window and a re-sync after a restart, because raw lux values flicker and Home Assistant restarts.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The cleaning routine runs at night, checks for lights off and no occupancy, starts the room and waits up to two hours to return to the dock instead of assuming the robot is done.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          }
+        ],
+        "direction": "ltr"
+      }
+    },
+    "de": {
+      "root": {
+        "type": "root",
+        "format": "",
+        "indent": 0,
+        "version": 1,
+        "children": [
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Was sich wiederholt, ist deklarativ gebaut: ein selbst geschriebener Blueprint steuert sieben Räume über drei Modi (custom, off, auto) plus einen globalen Hauptschalter und einen optionalen Abwesenheits-Offset. Nach 30 Minuten ohne Sollwert-Änderung fällt der Raum auf auto zurück.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Wo Standardbedingungen nicht reichten, arbeiten Bedingungen mit Area-Zielen statt Entity-IDs. Die Abwesenheits-Automation schaltet dreizehn Innenbereiche mit fünf Sekunden Fade, während Außenbereiche absichtlich außen vor bleiben.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Das Außenlicht hängt an einer Lux-Schwelle mit zwei Minuten Entprellung, einem Nachtfenster und einem Re-Sync nach einem Neustart, weil rohe Lux-Werte flackern und Home Assistant neu startet.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Die Reinigungsroutine läuft nachts, prüft vorher Licht aus und keine Anwesenheit, startet den Raum und wartet mit Zwei-Stunden-Timeout auf die Rückkehr zur Station, statt zu unterstellen, dass der Roboter fertig ist.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          }
+        ],
+        "direction": "ltr"
+      }
+    }
+  },
+  "learnings": {
+    "en": "The interesting part is not the heating but the addressing: querying the lights of an area instead of listing them picks up new bulbs for free. And a smart home can only be inspected by an agent if the installation exposes its own state cleanly.",
+    "de": "Der spannendste Teil ist nicht das Heizen, sondern die Adressierung: wer Lichter einer Zone abfragt statt sie aufzuzählen, bekommt neue Leuchtmittel gratis dazu. Und ein Smart Home lässt sich nur dann von einem Agenten prüfen, wenn die Installation ihren Zustand sauber ausliefert."
+  },
+  "outcome": {
+    "en": "1,357 entities across 18 areas, driven by 22 automations and two self-authored blueprints - and whoever reads this just got those numbers through exactly that path.",
+    "de": "1.357 Entitäten über 18 Bereiche, getragen von 22 Automatisierungen und zwei eigenen Blueprints – und wer das hier liest, hat die Zahlen gerade über genau diesen Weg gelesen."
+  },
+  "createdBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedAt": "2026-12-17T19:42:25.679Z",
+  "createdAt": "2026-11-09T21:47:33.710Z",
+  "_status": {
+    "en": "published",
+    "de": "published"
+  }
+}

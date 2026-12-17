@@ -1,0 +1,22 @@
+{
+  "id": 5,
+  "label": {
+    "en": "Portfolio",
+    "de": "Portfolio"
+  },
+  "slug": "portfolio",
+  "description": {
+    "en": null,
+    "de": null
+  },
+  "createdBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedAt": "2026-11-09T19:16:49.809Z",
+  "createdAt": "2026-11-09T19:16:43.359Z"
+}

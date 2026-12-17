@@ -1,0 +1,22 @@
+{
+  "id": 3,
+  "label": {
+    "en": "Party app",
+    "de": "Party-App"
+  },
+  "slug": "party-app",
+  "description": {
+    "en": null,
+    "de": null
+  },
+  "createdBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedAt": "2026-11-09T19:16:49.649Z",
+  "createdAt": "2026-11-09T19:16:43.338Z"
+}

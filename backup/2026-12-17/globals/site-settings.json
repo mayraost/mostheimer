@@ -1,0 +1,54 @@
+{
+  "id": 1,
+  "siteName": {
+    "en": "Mayra Ostheimer",
+    "de": "Mayra Ostheimer"
+  },
+  "siteDescription": {
+    "en": "Senior Fullstack Developer & Web/Application Architect · 100% Remote (Hamburg metropolitan area)",
+    "de": "Senior Fullstack Developer & Web/Application Architect · 100 % Remote (Metropolregion Hamburg)"
+  },
+  "defaultOgImage": null,
+  "identity": {
+    "personName": {
+      "en": null,
+      "de": "Mayra Ostheimer"
+    },
+    "email": "mayraostheimer@gmail.com",
+    "telephone": "+49 176 63787951",
+    "streetAddress": "Ringstraße 60",
+    "postalCode": "25368",
+    "addressLocality": {
+      "en": null,
+      "de": "Kiebitzreihe"
+    },
+    "addressCountry": "DE",
+    "sameAs": [
+      {
+        "id": "6af1f225bd8f050001913501",
+        "url": "https://github.com/mayraost"
+      },
+      {
+        "id": "6af1f225bd8f050001913502",
+        "url": "https://de.linkedin.com/in/mayra-ostheimer-207355438"
+      }
+    ],
+    "knowsLanguage": [
+      {
+        "id": "6af1f225bd8f050001913503",
+        "code": "de"
+      },
+      {
+        "id": "6af1f225bd8f050001913504",
+        "code": "en"
+      }
+    ]
+  },
+  "updatedBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedAt": "2026-12-17T19:42:36.301Z",
+  "createdAt": "2026-11-01T19:45:12.952Z",
+  "globalType": "site-settings"
+}

@@ -1,0 +1,93 @@
+{
+  "id": 4,
+  "alt": "mostheimer.de homepage in the dark industrial design",
+  "createdBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedAt": "2026-11-09T19:19:18.027Z",
+  "createdAt": "2026-11-09T19:19:10.914Z",
+  "url": "https://mostheimer.de/api/media/file/mostheimer.webp",
+  "thumbnailURL": "https://mostheimer.de/api/media/file/mostheimer-400x300.png",
+  "filename": "mostheimer.webp",
+  "mimeType": "image/webp",
+  "filesize": 67094,
+  "width": 1600,
+  "height": 900,
+  "_stored": null,
+  "_transforms": null,
+  "original": {
+    "filename": "mostheimer.png",
+    "url": "https://mostheimer.de/api/media/file/mostheimer.png",
+    "mimeType": "image/png",
+    "filesize": 166135,
+    "width": 1600,
+    "height": 900,
+    "prefix": null,
+    "_objectKey": null,
+    "_stored": null
+  },
+  "focalX": 50,
+  "focalY": 50,
+  "variants": {
+    "thumbnail": {
+      "url": "https://mostheimer.de/api/media/file/mostheimer-400x300.png",
+      "width": 400,
+      "height": 300,
+      "mimeType": "image/png",
+      "filesize": 70141,
+      "filename": "mostheimer-400x300.png",
+      "prefix": null,
+      "_objectKey": null,
+      "_stored": null
+    },
+    "card": {
+      "url": "https://mostheimer.de/api/media/file/mostheimer-768x1024.png",
+      "width": 768,
+      "height": 1024,
+      "mimeType": "image/png",
+      "filesize": 324437,
+      "filename": "mostheimer-768x1024.png",
+      "prefix": null,
+      "_objectKey": null,
+      "_stored": null
+    },
+    "tile": {
+      "url": "https://mostheimer.de/api/media/file/mostheimer-768x432.png",
+      "width": 768,
+      "height": 432,
+      "mimeType": "image/png",
+      "filesize": 156420,
+      "filename": "mostheimer-768x432.png",
+      "prefix": null,
+      "_objectKey": null,
+      "_stored": null
+    },
+    "tileWide": {
+      "url": "https://mostheimer.de/api/media/file/mostheimer-1280x720.png",
+      "width": 1280,
+      "height": 720,
+      "mimeType": "image/png",
+      "filesize": 341203,
+      "filename": "mostheimer-1280x720.png",
+      "prefix": null,
+      "_objectKey": null,
+      "_stored": null
+    },
+    "hero": {
+      "url": "https://mostheimer.de/api/media/file/mostheimer-1920x800.png",
+      "width": 1920,
+      "height": 800,
+      "mimeType": "image/png",
+      "filesize": 498217,
+      "filename": "mostheimer-1920x800.png",
+      "prefix": null,
+      "_objectKey": null,
+      "_stored": null
+    }
+  }
+}

@@ -1,0 +1,512 @@
+{
+  "id": 13,
+  "title": {
+    "en": "Tech Radar & Capabilities",
+    "de": "Tech-Radar & Capabilities"
+  },
+  "slug": "tech-radar",
+  "layout": {
+    "en": [
+      {
+        "id": "6aebb8f455cc0a00013b4f51",
+        "heading": "Tech radar: a skill taxonomy by architecture quadrant",
+        "blockName": null,
+        "quadrants": [
+          {
+            "id": "6aebb8f455cc0a00013b4f34",
+            "title": "Languages, frontend & mobile architecture",
+            "items": [
+              {
+                "id": "6aebb8f455cc0a00013b4f2a",
+                "name": "TypeScript",
+                "tier": "core",
+                "description": "ES6+ through ES2024+, complex generics, end-to-end type safety"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f2b",
+                "name": "JavaScript",
+                "tier": "core",
+                "description": "Browser internals, memory management, web workers, list virtualisation"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f2c",
+                "name": "React",
+                "tier": "core",
+                "description": "Server and client components, context boundaries, hooks"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f2d",
+                "name": "Next.js",
+                "tier": "core",
+                "description": "App Router, server components, server actions, SSR/ISR"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f2e",
+                "name": "CSS3 & styling",
+                "tier": "proven",
+                "description": "Utility-first and CSS-in-JS architectures, design systems"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f2f",
+                "name": "Accessibility",
+                "tier": "proven",
+                "description": "WCAG 2.0/2.1, BITV, screen-reader optimisation"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f30",
+                "name": "Progressive Web Apps",
+                "tier": "proven",
+                "description": "Service workers, push notifications, offline-first"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f31",
+                "name": "Ionic & Capacitor",
+                "tier": "proven",
+                "description": "Hybrid apps including custom native plugins"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f32",
+                "name": "Angular & Vue.js",
+                "tier": "proven",
+                "description": "Production experience with both frameworks"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f33",
+                "name": "Templating engines",
+                "tier": "proven",
+                "description": "Twig, Mustache, Smarty"
+              }
+            ]
+          },
+          {
+            "id": "6aebb8f455cc0a00013b4f3e",
+            "title": "Backend, APIs, CMS & data ecosystems",
+            "items": [
+              {
+                "id": "6aebb8f455cc0a00013b4f35",
+                "name": "Node.js & Express",
+                "tier": "core",
+                "description": "Server-side services, microapp architectures, BFF layers"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f36",
+                "name": "API design",
+                "tier": "core",
+                "description": "REST, GraphQL, OpenAPI/Swagger, strict schema validation and end-to-end type safety"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f37",
+                "name": "Relational databases & SQL",
+                "tier": "core",
+                "description": "PostgreSQL, MySQL, ORMs such as Prisma, Drizzle or Doctrine"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f38",
+                "name": "Payload CMS",
+                "tier": "focus",
+                "description": "Strategic focus for modern TypeScript platforms: code-first, TypeScript-native headless CMS"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f39",
+                "name": "Pimcore",
+                "tier": "proven",
+                "description": "Enterprise PIM/MDM/DAM on a Symfony basis"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f3a",
+                "name": "Cotype",
+                "tier": "proven",
+                "description": "In-house headless CMS, primary architectural responsibility"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f3b",
+                "name": "PHP",
+                "tier": "proven",
+                "description": "Symfony and Composer"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f3c",
+                "name": "NoSQL",
+                "tier": "proven",
+                "description": "MongoDB as a document store"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f3d",
+                "name": "Redis",
+                "tier": "proven",
+                "description": "In-memory data store for session state, pub/sub and caching"
+              }
+            ]
+          },
+          {
+            "id": "6aebb8f455cc0a00013b4f47",
+            "title": "Cloud, edge, caching & infrastructure",
+            "items": [
+              {
+                "id": "6aebb8f455cc0a00013b4f3f",
+                "name": "Varnish",
+                "tier": "core",
+                "description": "Dedicated caching layer in front of enterprise applications"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f40",
+                "name": "Cloudflare",
+                "tier": "core",
+                "description": "CDN, WAF, cache tagging, tunnels, origin protection"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f41",
+                "name": "HTTP protocols",
+                "tier": "core",
+                "description": "HTTP/2, HTTP/3, caching headers, TLS termination"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f42",
+                "name": "Docker",
+                "tier": "proven",
+                "description": "Containerisation"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f43",
+                "name": "Kubernetes",
+                "tier": "proven",
+                "description": "Container orchestration"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f44",
+                "name": "Infrastructure as Code",
+                "tier": "proven",
+                "description": "Server configuration versioned in code"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f45",
+                "name": "Cloud hosting & Vercel",
+                "tier": "proven",
+                "description": "Deployments and preview environments"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f46",
+                "name": "Linux server administration",
+                "tier": "proven",
+                "description": "Apache, Nginx, classic administration"
+              }
+            ]
+          },
+          {
+            "id": "6aebb8f455cc0a00013b4f50",
+            "title": "Quality engineering, tooling & product process",
+            "items": [
+              {
+                "id": "6aebb8f455cc0a00013b4f48",
+                "name": "Playwright & Cypress",
+                "tier": "core",
+                "description": "End-to-end testing"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f49",
+                "name": "Jest",
+                "tier": "core",
+                "description": "Unit and integration testing"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f4a",
+                "name": "GitHub Actions, GitLab CI & Jenkins",
+                "tier": "core",
+                "description": "CI/CD and DevOps pipelines"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f4b",
+                "name": "Visual regression testing",
+                "tier": "proven",
+                "description": "Detecting unintended UI shifts"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f4c",
+                "name": "Quality gates for AI development",
+                "tier": "focus",
+                "description": "Automated verification layers for AI-assisted development processes"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f4d",
+                "name": "ESLint, Prettier & bundlers",
+                "tier": "proven",
+                "description": "Project tooling and build automation"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f4e",
+                "name": "Figma, Zeplin & UX prototyping",
+                "tier": "proven",
+                "description": "The interface to design and concept"
+              },
+              {
+                "id": "6aebb8f455cc0a00013b4f4f",
+                "name": "Scrum & agile workflows",
+                "tier": "proven",
+                "description": "Jira, Confluence, Redmine, Trello, Git; technical project leadership"
+              }
+            ]
+          }
+        ],
+        "blockType": "techRadar"
+      }
+    ],
+    "de": [
+      {
+        "id": "6aebad30d0bf6e0001e17bf0",
+        "heading": "Tech-Radar: Skill-Taxonomie nach Architektur-Quadranten",
+        "blockName": null,
+        "quadrants": [
+          {
+            "id": "6aebad30d0bf6e0001e17bd3",
+            "title": "Languages, Frontend & Mobile Architecture",
+            "items": [
+              {
+                "id": "6aebad30d0bf6e0001e17bc9",
+                "name": "TypeScript",
+                "tier": "core",
+                "description": "ES6+ bis ES2024+, komplexe Generics, End-to-End Type Safety"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17bca",
+                "name": "JavaScript",
+                "tier": "core",
+                "description": "Browser-Internals, Memory Management, Web Worker, Listen-Virtualisierung"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17bcb",
+                "name": "React",
+                "tier": "core",
+                "description": "Server & Client Components, Kontext-Grenzen, Hooks"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17bcc",
+                "name": "Next.js",
+                "tier": "core",
+                "description": "App Router, Server Components, Server Actions, SSR/ISR"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17bcd",
+                "name": "CSS3 & Styling",
+                "tier": "proven",
+                "description": "Utility-First und CSS-in-JS-Architekturen, Design Systems"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17bce",
+                "name": "Accessibility",
+                "tier": "proven",
+                "description": "WCAG 2.0/2.1, BITV, Screen-Reader-Optimierung"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17bcf",
+                "name": "Progressive Web Apps",
+                "tier": "proven",
+                "description": "Service Worker, Push Notifications, Offline-First"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17bd0",
+                "name": "Ionic & Capacitor",
+                "tier": "proven",
+                "description": "Hybrid-Apps inklusive eigener nativer Plugins"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17bd1",
+                "name": "Angular & Vue.js",
+                "tier": "proven",
+                "description": "Produktionserfahrung mit beiden Frameworks"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17bd2",
+                "name": "Templating-Engines",
+                "tier": "proven",
+                "description": "Twig, Mustache, Smarty"
+              }
+            ]
+          },
+          {
+            "id": "6aebad30d0bf6e0001e17bdd",
+            "title": "Backend, APIs, CMS & Data Ecosystems",
+            "items": [
+              {
+                "id": "6aebad30d0bf6e0001e17bd4",
+                "name": "Node.js & Express",
+                "tier": "core",
+                "description": "Serverseitige Services, Microapps-Architekturen, BFF-Layer"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17bd5",
+                "name": "API-Design",
+                "tier": "core",
+                "description": "REST, GraphQL, OpenAPI/Swagger, strikte Schema-Validierung und End-to-End Type Safety"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17bd6",
+                "name": "Relationale Datenbanken & SQL",
+                "tier": "core",
+                "description": "PostgreSQL, MySQL, ORMs wie Prisma, Drizzle oder Doctrine"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17bd7",
+                "name": "Payload CMS",
+                "tier": "focus",
+                "description": "Strategischer Fokus für moderne TypeScript-Plattformen: code-first, TypeScript-native Headless-CMS"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17bd8",
+                "name": "Pimcore",
+                "tier": "proven",
+                "description": "Enterprise PIM/MDM/DAM auf Symfony-Basis"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17bd9",
+                "name": "Cotype",
+                "tier": "proven",
+                "description": "Eigenentwickeltes internes Headless-CMS, maßgebliche Architekturverantwortung"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17bda",
+                "name": "PHP",
+                "tier": "proven",
+                "description": "Symfony und Composer"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17bdb",
+                "name": "NoSQL",
+                "tier": "proven",
+                "description": "MongoDB als Document Store"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17bdc",
+                "name": "Redis",
+                "tier": "proven",
+                "description": "In-Memory Data Store für Session-State, Pub/Sub und Caching"
+              }
+            ]
+          },
+          {
+            "id": "6aebad30d0bf6e0001e17be6",
+            "title": "Cloud, Edge, Caching & Infrastructure",
+            "items": [
+              {
+                "id": "6aebad30d0bf6e0001e17bde",
+                "name": "Varnish",
+                "tier": "core",
+                "description": "Dedizierter Caching-Layer vor Enterprise-Applikationen"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17bdf",
+                "name": "Cloudflare",
+                "tier": "core",
+                "description": "CDN, WAF, Cache-Tagging, Tunnels, Origin Protection"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17be0",
+                "name": "HTTP-Protokolle",
+                "tier": "core",
+                "description": "HTTP/2, HTTP/3, Caching-Header, TLS-Terminierung"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17be1",
+                "name": "Docker",
+                "tier": "proven",
+                "description": "Containerisierung"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17be2",
+                "name": "Kubernetes",
+                "tier": "proven",
+                "description": "Container-Orchestrierung"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17be3",
+                "name": "Infrastructure as Code",
+                "tier": "proven",
+                "description": "Server-Konfiguration versioniert im Code"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17be4",
+                "name": "Cloud Hosting & Vercel",
+                "tier": "proven",
+                "description": "Deployments und Preview-Umgebungen"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17be5",
+                "name": "Linux-Serveradministration",
+                "tier": "proven",
+                "description": "Apache, Nginx, klassische Administration"
+              }
+            ]
+          },
+          {
+            "id": "6aebad30d0bf6e0001e17bef",
+            "title": "Quality Engineering, Tooling & Produkt-Prozess",
+            "items": [
+              {
+                "id": "6aebad30d0bf6e0001e17be7",
+                "name": "Playwright & Cypress",
+                "tier": "core",
+                "description": "End-to-End-Testing"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17be8",
+                "name": "Jest",
+                "tier": "core",
+                "description": "Unit- und Integrationstests"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17be9",
+                "name": "GitHub Actions, GitLab CI & Jenkins",
+                "tier": "core",
+                "description": "CI/CD- und DevOps-Pipelines"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17bea",
+                "name": "Visual Regression Testing",
+                "tier": "proven",
+                "description": "Erkennung unbeabsichtigter UI-Verschiebungen"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17beb",
+                "name": "Quality Gates für KI-Entwicklung",
+                "tier": "focus",
+                "description": "Automatisierte Prüfschichten für KI-gestützte Entwicklungsprozesse"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17bec",
+                "name": "ESLint, Prettier & Bundler",
+                "tier": "proven",
+                "description": "Projekt-Tooling und Build-Automatisierung"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17bed",
+                "name": "Figma, Zeplin & UX-Prototyping",
+                "tier": "proven",
+                "description": "Schnittstelle zu Design und Konzeption"
+              },
+              {
+                "id": "6aebad30d0bf6e0001e17bee",
+                "name": "Scrum & agile Workflows",
+                "tier": "proven",
+                "description": "Jira, Confluence, Redmine, Trello, Git; technische Projektleitung"
+              }
+            ]
+          }
+        ],
+        "blockType": "techRadar"
+      }
+    ]
+  },
+  "createdBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedAt": "2026-11-05T21:18:54.431Z",
+  "createdAt": "2026-11-04T19:43:00.768Z",
+  "_status": {
+    "en": "published",
+    "de": "published"
+  }
+}

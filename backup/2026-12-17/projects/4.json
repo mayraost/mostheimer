@@ -1,0 +1,250 @@
+{
+  "id": 4,
+  "title": {
+    "en": "Halloween counter: one night, one counter",
+    "de": "Halloween-Counter: eine Nacht, ein Zähler"
+  },
+  "slug": "halloween-counter",
+  "teaser": {
+    "en": "A phone counter for the door on Halloween night. Two people, sweets in one hand, one free thumb.",
+    "de": "Ein Handy-Zähler für die Tür in der Halloween-Nacht. Zwei Leute, Süßes in der Hand, ein Daumen frei."
+  },
+  "kind": "experiment",
+  "coverImage": 2,
+  "gallery": [],
+  "stack": {
+    "en": [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind 4",
+      "Docker"
+    ],
+    "de": [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind 4",
+      "Docker"
+    ]
+  },
+  "liveUrl": "https://halloween.mosthi.de",
+  "githubUrl": null,
+  "storybookUrl": null,
+  "tags": [
+    3,
+    5
+  ],
+  "featured": false,
+  "order": 30,
+  "context": {
+    "en": "On Halloween two people work the same door, and one of them has their hands full of candy. A counter has to be thumb-operated, stay readable under harsh string lights, and never ask anyone to aim.\n\nAnd afterwards the night should end with something that still works months later.",
+    "de": "An Halloween stehen zwei Leute an derselben Tür, einer davon mit Süßigkeiten in der Hand. Ein Zähler muss sich mit dem Daumen bedienen lassen, bei grellem Lichterkettenlicht lesbar sein und niemanden zum Zielen zwingen.\n\nUnd danach sollte die Nacht einen Abschluss haben, der auch Monate später noch funktioniert."
+  },
+  "approach": {
+    "en": {
+      "root": {
+        "type": "root",
+        "format": "",
+        "indent": 0,
+        "version": 1,
+        "children": [
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "One Next app with exactly two surfaces: a counting page with a thumb zone at the bottom, and a read-only display page for the second screen near the window that follows the count without interaction.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Every tenth kid triggers a full-screen scare, pure CSS with pointer-events: none so counting never stops; prefers-reduced-motion switches to a calm text variant.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "After the night the result was frozen: Redis and the write endpoint came out, and every route renders statically from the year files. The nights of 2024, 2025 and 2026 stay reachable as their own pages.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "The counter is built in a container with a pinned image and the same gate chain as the other projects: lint, typecheck, build, smoke test.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          }
+        ],
+        "direction": "ltr"
+      }
+    },
+    "de": {
+      "root": {
+        "type": "root",
+        "format": "",
+        "indent": 0,
+        "version": 1,
+        "children": [
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Eine Next-App mit genau zwei Flächen: eine Zählseite mit Daumenzone am unteren Rand und eine reine Anzeigeseite für den zweiten Bildschirm im Fenster, die den Stand ohne Interaktion mitliest.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Jedes zehnte Kind löst einen Vollbild-Schocker aus, reines CSS mit pointer-events: none, damit das Zählen weitergeht; prefers-reduced-motion schaltet auf eine ruhige Textvariante.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Nach der Nacht wurde das Ergebnis eingefroren: Redis und der Schreib-Endpunkt kamen raus, jede Route rendert seither statisch aus den Jahr-Dateien. Die Nächte 2024, 2025 und 2026 sind als eigene Seiten abrufbar.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          },
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Der Zähler ist im Container gebaut, mit gepinntem Image und derselben Prüfkette wie die anderen Projekte: Lint, Typecheck, Build, Smoke-Test.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": "ltr",
+            "textStyle": "",
+            "textFormat": 0
+          }
+        ],
+        "direction": "ltr"
+      }
+    }
+  },
+  "learnings": {
+    "en": "The bug sat in the effect, not the design: a modulo check swallowed the trigger right at the ten boundary, and a fixed decoration element does not survive a screen shake on a shared ancestor. Both landed as their own fix commits.",
+    "de": "Der Fehler steckte im Effekt, nicht im Design: eine Modulo-Prüfung verschluckte den Auslöser genau an der Zehnergrenze, und ein fixiertes Deko-Element verträgt keinen Screenshake auf einem gemeinsamen Vorfahren. Beides steht als eigener Fix-Commit im Verlauf."
+  },
+  "outcome": {
+    "en": "191 counted kids and 6 lost souls on 2026-10-31, served as static pages with a response time under a second.",
+    "de": "191 gezählte Kinder und 6 verlorene Seelen am 31.10.2026, ausgeliefert als statische Seiten mit unter einer Sekunde Antwortzeit."
+  },
+  "createdBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedAt": "2026-12-17T19:42:29.238Z",
+  "createdAt": "2026-11-09T21:47:25.785Z",
+  "_status": {
+    "en": "published",
+    "de": "published"
+  }
+}

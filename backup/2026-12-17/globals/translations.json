@@ -1,0 +1,1898 @@
+{
+  "id": 1,
+  "settings": {
+    "en": {
+      "title": "Settings",
+      "themeHeading": "Theme",
+      "themeDescription": "Choose your preferred color scheme.",
+      "fontSizeHeading": "Font Size",
+      "fontSizeDescription": "Adjust the base text size.",
+      "animationsHeading": "Animations",
+      "animationsDescription": "Enable or disable smooth transitions."
+    },
+    "de": {
+      "title": "Einstellungen",
+      "themeHeading": "Design",
+      "themeDescription": "Wähle dein bevorzugtes Farbschema.",
+      "fontSizeHeading": "Schriftgröße",
+      "fontSizeDescription": "Passe die Grundtextgröße an.",
+      "animationsHeading": "Animationen",
+      "animationsDescription": "Schalte fließende Übergänge ein oder aus."
+    }
+  },
+  "common": {
+    "en": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark",
+      "normal": "Normal",
+      "large": "Large",
+      "on": "Enabled",
+      "off": "Disabled",
+      "theme": "Theme",
+      "settingsButtonAria": "Personalize your experience",
+      "menu": "Menu"
+    },
+    "de": {
+      "system": "System",
+      "light": "Hell",
+      "dark": "Dunkel",
+      "normal": "Normal",
+      "large": "Groß",
+      "on": "Aktiviert",
+      "off": "Deaktiviert",
+      "theme": "Design",
+      "settingsButtonAria": "Deine Einstellungen anpassen",
+      "menu": "Menü"
+    }
+  },
+  "commandPalette": {
+    "en": {
+      "triggerLabel": "Search — open command palette",
+      "triggerText": "Search",
+      "title": "Command palette",
+      "placeholder": "Search pages, sections or technologies …",
+      "searchLabel": "Search",
+      "resultsLabel": "Results",
+      "emptyLabel": "no matches",
+      "hintNavigate": "↑↓ navigate",
+      "hintOpen": "↵ open",
+      "resultCount": "result",
+      "resultCountPlural": "s",
+      "groupPages": "Pages",
+      "groupSections": "Sections"
+    },
+    "de": {
+      "triggerLabel": "Suche — Befehlspalette öffnen",
+      "triggerText": "Suche",
+      "title": "Befehlspalette",
+      "placeholder": "Seiten, Abschnitte oder Technologien durchsuchen …",
+      "searchLabel": "Suche",
+      "resultsLabel": "Ergebnisse",
+      "emptyLabel": "Keine Treffer",
+      "hintNavigate": "↑↓ navigieren",
+      "hintOpen": "↵ öffnen",
+      "resultCount": "Treffer",
+      "resultCountPlural": " ",
+      "groupPages": "Seiten",
+      "groupSections": "Abschnitte"
+    }
+  },
+  "footer": {
+    "en": {
+      "rightsReserved": "All rights reserved",
+      "eyebrow": "site"
+    },
+    "de": {
+      "rightsReserved": "Alle Rechte vorbehalten",
+      "eyebrow": "site"
+    }
+  },
+  "cookies": {
+    "en": {
+      "eyebrow": "Consent",
+      "title": "Cookie settings",
+      "description": "This site uses technically necessary storage only. Analytics and marketing are optional and stay disabled until you allow them.",
+      "privacyLabel": "Privacy policy",
+      "privacyLink": "/en/privacy",
+      "necessaryLabel": "Necessary",
+      "necessaryDescription": "Theme, font size, animations and your consent decision. Required for the site to work; cannot be disabled.",
+      "necessaryBadge": "Always on",
+      "analyticsLabel": "Analytics",
+      "analyticsDescription": "Google Tag Manager and Analytics: pseudonymised usage statistics that help improve the site.",
+      "marketingLabel": "Marketing",
+      "marketingDescription": "Advertising and remarketing tags. Currently unused, but reserved for future campaigns.",
+      "rejectAll": "Only necessary",
+      "saveSelection": "Save selection",
+      "acceptAll": "Accept all",
+      "settingsLink": "Cookie settings"
+    },
+    "de": {
+      "eyebrow": "Einwilligung",
+      "title": "Cookie-Einstellungen",
+      "description": "Diese Seite setzt ausschließlich technisch notwendige Speicher. Analyse und Marketing sind optional und bleiben deaktiviert, bis du zustimmst.",
+      "privacyLabel": "Datenschutzerklärung",
+      "privacyLink": "/de/privacy",
+      "necessaryLabel": "Notwendig",
+      "necessaryDescription": "Design, Schriftgröße, Animationen und deine Einwilligung. Für den Betrieb der Seite erforderlich, nicht abwählbar.",
+      "necessaryBadge": "Immer aktiv",
+      "analyticsLabel": "Analyse",
+      "analyticsDescription": "Google Tag Manager und Analytics: pseudonymisierte Nutzungsstatistiken, mit denen ich die Seite verbessere.",
+      "marketingLabel": "Marketing",
+      "marketingDescription": "Werbe- und Remarketing-Tags. Derzeit ungenutzt, für künftige Kampagnen reserviert.",
+      "rejectAll": "Nur notwendige",
+      "saveSelection": "Auswahl speichern",
+      "acceptAll": "Alle akzeptieren",
+      "settingsLink": "Cookie-Einstellungen"
+    }
+  },
+  "clipboard": {
+    "en": {
+      "copyLabel": "Copy e-mail",
+      "copiedMessage": "E-mail address copied to the clipboard",
+      "failedMessage": "Copying failed — please select the address manually",
+      "copiedInline": "[ COPIED // 200 OK ]"
+    },
+    "de": {
+      "copyLabel": "Kopieren",
+      "copiedMessage": "E-Mail-Adresse kopiert",
+      "failedMessage": "Kopieren nicht möglich",
+      "copiedInline": "[ KOPIERT // 200 OK ]"
+    }
+  },
+  "contactActions": {
+    "en": {
+      "callLabel": "Call",
+      "githubLabel": "GitHub",
+      "linkedinLabel": "LinkedIn",
+      "newTabHint": "(opens in a new tab)"
+    },
+    "de": {
+      "callLabel": "Anrufen",
+      "githubLabel": "GitHub",
+      "linkedinLabel": "LinkedIn",
+      "newTabHint": "(öffnet in einem neuen Tab)"
+    }
+  },
+  "copy": {
+    "de": [
+      {
+        "key": "blocks.projectShowcase.eyebrow",
+        "text": "Projekte",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0252b"
+      },
+      {
+        "key": "blocks.projectShowcase.filterAll",
+        "text": "Alle",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0252c"
+      },
+      {
+        "key": "blocks.projectShowcase.filterLabel",
+        "text": "Nach Tag filtern",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0252d"
+      },
+      {
+        "key": "blocks.projectShowcase.filterEmpty",
+        "text": "Mit diesem Tag gibt es noch nichts.",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0252e"
+      },
+      {
+        "key": "blocks.projectShowcase.paginationAria",
+        "text": "Projekt-Seiten",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0252f"
+      },
+      {
+        "key": "blocks.projectShowcase.prevLabel",
+        "text": "Zurück",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02530"
+      },
+      {
+        "key": "blocks.projectShowcase.nextLabel",
+        "text": "Weiter",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02531"
+      },
+      {
+        "key": "blocks.projectShowcase.detailLabel",
+        "text": "Zur Case Study",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02532"
+      },
+      {
+        "key": "routes.project.eyebrow",
+        "text": "Case Study",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02533"
+      },
+      {
+        "key": "routes.project.contextLabel",
+        "text": "Ausgangslage",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02534"
+      },
+      {
+        "key": "routes.project.approachLabel",
+        "text": "Wie es gebaut ist",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02535"
+      },
+      {
+        "key": "routes.project.learningsLabel",
+        "text": "Was ich gelernt habe",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02536"
+      },
+      {
+        "key": "routes.project.outcomeLabel",
+        "text": "Ergebnis",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02537"
+      },
+      {
+        "key": "routes.project.backToList",
+        "text": "Alle Projekte",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02538"
+      },
+      {
+        "key": "routes.project.githubCta",
+        "text": "Quellcode ansehen",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02539"
+      },
+      {
+        "key": "routes.project.liveCta",
+        "text": "Live ansehen",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0253a"
+      },
+      {
+        "key": "blocks.projectShowcase.countSingular",
+        "text": "Projekt",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0253b"
+      },
+      {
+        "key": "blocks.projectShowcase.countPlural",
+        "text": "Projekte",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0253c"
+      },
+      {
+        "key": "blocks.projectShowcase.featuredLabel",
+        "text": "Empfohlen",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0253d"
+      },
+      {
+        "key": "blocks.projectShowcase.githubLabel",
+        "text": "Quellcode",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0253e"
+      },
+      {
+        "key": "blocks.projectShowcase.liveLabel",
+        "text": "Live",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0253f"
+      },
+      {
+        "key": "blocks.projectShowcase.stackLabel",
+        "text": "Stack",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02540"
+      },
+      {
+        "key": "blocks.projectShowcase.tagLabel",
+        "text": "Tags",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02541"
+      },
+      {
+        "key": "blocks.projectShowcase.newTabHint",
+        "text": "(öffnet in neuem Tab)",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02542"
+      },
+      {
+        "key": "blocks.projectShowcase.emptyLabel",
+        "text": "Noch keine Projekte veröffentlicht.",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02543"
+      },
+      {
+        "key": "blocks.projectShowcase.ofLabel",
+        "text": "von",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02544"
+      },
+      {
+        "key": "blocks.projectShowcase.pageLabel",
+        "text": "Seite",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02545"
+      },
+      {
+        "key": "blocks.projectShowcase.kindExperiment",
+        "text": "Experiment",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02546"
+      },
+      {
+        "key": "blocks.projectShowcase.kindTool",
+        "text": "Werkzeug",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02547"
+      },
+      {
+        "key": "blocks.projectShowcase.kindProduct",
+        "text": "Projekt",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02548"
+      },
+      {
+        "key": "blocks.projectShowcase.filterResultCount",
+        "text": "{count} Projekt",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02549"
+      },
+      {
+        "key": "blocks.projectShowcase.filterResultCountPlural",
+        "text": "{count} Projekte",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0254a"
+      },
+      {
+        "key": "routes.project.stackLabel",
+        "text": "Stack",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0254b"
+      },
+      {
+        "key": "routes.project.tagsLabel",
+        "text": "Tags",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0254c"
+      },
+      {
+        "key": "routes.project.noCover",
+        "text": "[ Screenshot ]",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0254d"
+      },
+      {
+        "key": "routes.project.empty",
+        "text": "Dieses Projekt wird gerade dokumentiert.",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0254e"
+      },
+      {
+        "key": "routes.project.metaSuffix",
+        "text": "Projekt",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0254f"
+      },
+      {
+        "key": "blocks.hero.stackItems",
+        "text": null,
+        "values": "Node 26\nNext.js 16\nTailwind 4\nPayloadCMS 4\nStorybook 11",
+        "id": "6b243bb0511b897f2ad02550"
+      },
+      {
+        "key": "chrome.footerCredits",
+        "text": "Next.js 16 / Payload 4 / Postgres / Storybook 11",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02551"
+      },
+      {
+        "key": "routes.project.storybookCta",
+        "text": "Komponenten-Doku",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02552"
+      },
+      {
+        "key": "chrome.brandClaim",
+        "text": "Web & Application Architect",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02553"
+      },
+      {
+        "key": "chrome.skipToContent",
+        "text": "Zum Inhalt springen",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02554"
+      },
+      {
+        "key": "chrome.homeAria",
+        "text": "Startseite",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02555"
+      },
+      {
+        "key": "chrome.languageSwitchAria",
+        "text": "Sprache wechseln zu {language}",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02556"
+      },
+      {
+        "key": "chrome.languageName",
+        "text": "Deutsch",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02557"
+      },
+      {
+        "key": "chrome.closeMenu",
+        "text": "Menü schließen",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02558"
+      },
+      {
+        "key": "chrome.currentPage",
+        "text": "Aktuelle Seite",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02559"
+      },
+      {
+        "key": "chrome.drawerStatus",
+        "text": "Kiebitzreihe · DE",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0255a"
+      },
+      {
+        "key": "chrome.footerNavAria",
+        "text": "Footer",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0255b"
+      },
+      {
+        "key": "chrome.roleBadge",
+        "text": "web & application architect",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0255c"
+      },
+      {
+        "key": "chrome.levelBadge",
+        "text": "Senior Fullstack",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0255d"
+      },
+      {
+        "key": "chrome.modeBadge",
+        "text": "remote · DE",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0255e"
+      },
+      {
+        "key": "chrome.locationBadge",
+        "text": "Kiebitzreihe · Metropolregion Hamburg",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0255f"
+      },
+      {
+        "key": "chrome.portraitMonogram",
+        "text": "MO",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02560"
+      },
+      {
+        "key": "chrome.breadcrumbHome",
+        "text": "Start",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02561"
+      },
+      {
+        "key": "chrome.notFoundCode",
+        "text": "HTTP 404 · Nicht gefunden",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02562"
+      },
+      {
+        "key": "settings.eyebrow",
+        "text": "einstellungen",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02563"
+      },
+      {
+        "key": "blocks.hero.stackLabel",
+        "text": "stack",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02564"
+      },
+      {
+        "key": "blocks.caseStudy.eyebrow",
+        "text": "fallstudie",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02565"
+      },
+      {
+        "key": "blocks.caseStudy.periodLabel",
+        "text": "Zeitraum",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02566"
+      },
+      {
+        "key": "blocks.caseStudy.roleLabel",
+        "text": "Rolle",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02567"
+      },
+      {
+        "key": "blocks.caseStudy.contextLabel",
+        "text": "Kontext",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02568"
+      },
+      {
+        "key": "blocks.caseStudy.solutionLabel",
+        "text": "Architektur",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02569"
+      },
+      {
+        "key": "blocks.caseStudy.impactLabel",
+        "text": "Wirkung",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0256a"
+      },
+      {
+        "key": "blocks.caseStudy.tagsLabel",
+        "text": "Stack",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0256b"
+      },
+      {
+        "key": "blocks.caseStudy.linkSrLabel",
+        "text": "Referenz-Link",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0256c"
+      },
+      {
+        "key": "blocks.caseStudy.linkFallbackLabel",
+        "text": "Link",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0256d"
+      },
+      {
+        "key": "blocks.caseStudy.impactEyebrow",
+        "text": "Wirkung",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0256e"
+      },
+      {
+        "key": "blocks.timeline.stationSingular",
+        "text": "Station",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0256f"
+      },
+      {
+        "key": "blocks.timeline.stationPlural",
+        "text": "Stationen",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02570"
+      },
+      {
+        "key": "blocks.timeline.emptyPeriod",
+        "text": "—",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02571"
+      },
+      {
+        "key": "blocks.techRadar.tierCore",
+        "text": "Kern",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02572"
+      },
+      {
+        "key": "blocks.techRadar.tierProven",
+        "text": "bewährt",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02573"
+      },
+      {
+        "key": "blocks.techRadar.tierFocus",
+        "text": "Fokus",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02574"
+      },
+      {
+        "key": "blocks.techRadar.entriesSingular",
+        "text": "Eintrag",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02575"
+      },
+      {
+        "key": "blocks.techRadar.entriesPlural",
+        "text": "Einträge",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02576"
+      },
+      {
+        "key": "blocks.techRadar.quadrantPrefix",
+        "text": "Q",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02577"
+      },
+      {
+        "key": "blocks.callToAction.eyebrowPrimary",
+        "text": "Kontakt aufnehmen",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02578"
+      },
+      {
+        "key": "blocks.callToAction.eyebrowSecondary",
+        "text": "nächster Schritt",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02579"
+      },
+      {
+        "key": "blocks.callToAction.responseNote",
+        "text": "Antwort in der Regel innerhalb eines Werktages",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0257a"
+      },
+      {
+        "key": "blocks.architecture.defaultSectionLabel",
+        "text": "Architektur",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0257b"
+      },
+      {
+        "key": "blocks.architecture.layerSingular",
+        "text": "Ebene",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0257c"
+      },
+      {
+        "key": "blocks.architecture.layerPlural",
+        "text": "Ebenen",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0257d"
+      },
+      {
+        "key": "blocks.architecture.tablistAria",
+        "text": "Architektur-Ebenen",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0257e"
+      },
+      {
+        "key": "blocks.architecture.stackLabel",
+        "text": "stack",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0257f"
+      },
+      {
+        "key": "blocks.status.gaugeLabel",
+        "text": "Signal",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02580"
+      },
+      {
+        "key": "blocks.bento.pillarPrefix",
+        "text": "Säule",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02581"
+      },
+      {
+        "key": "blocks.bento.featuredLabel",
+        "text": "Featured",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02582"
+      },
+      {
+        "key": "blocks.bento.eyebrow",
+        "text": "Architektur-Ansatz",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02583"
+      },
+      {
+        "key": "blocks.bento.pillarSingular",
+        "text": "Säule",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02584"
+      },
+      {
+        "key": "blocks.bento.pillarPlural",
+        "text": "Säulen",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02585"
+      },
+      {
+        "key": "blocks.bento.architectureChip",
+        "text": "Systemarchitektur",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02586"
+      },
+      {
+        "key": "blocks.bento.composableChip",
+        "text": "composable",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02587"
+      },
+      {
+        "key": "blocks.skillset.eyebrow",
+        "text": "Skillset",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02588"
+      },
+      {
+        "key": "blocks.skillset.itemPrefix",
+        "text": "Skill",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02589"
+      },
+      {
+        "key": "blocks.imageText.eyebrow",
+        "text": "Inhalt",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0258a"
+      },
+      {
+        "key": "blocks.imageText.imagePlaceholder",
+        "text": "[ Bild ]",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0258b"
+      },
+      {
+        "key": "routes.imprint.title",
+        "text": "Impressum",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0258c"
+      },
+      {
+        "key": "routes.imprint.eyebrow",
+        "text": "Start // Impressum",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0258d"
+      },
+      {
+        "key": "routes.imprint.empty",
+        "text": "Der Impressumstext wird gerade gepflegt. Anfragen richten Sie bitte direkt an mayraostheimer@gmail.com.",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0258e"
+      },
+      {
+        "key": "routes.imprint.metaDescription",
+        "text": "Impressum und rechtliche Angaben gemäß § 5 DDG: Anbieter, Kontakt, E-Mail und Telefonnummer von Mayra Ostheimer.",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0258f"
+      },
+      {
+        "key": "routes.error.code",
+        "text": "HTTP 500 · Fehler",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02590"
+      },
+      {
+        "key": "routes.error.title",
+        "text": "Etwas ist schiefgelaufen",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02591"
+      },
+      {
+        "key": "routes.error.message",
+        "text": "Diese Seite konnte gerade nicht geladen werden. Bitte versuche es erneut — die Startseite ist immer erreichbar.",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02592"
+      },
+      {
+        "key": "routes.error.home",
+        "text": "Zur Startseite",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02593"
+      },
+      {
+        "key": "routes.error.retry",
+        "text": "Erneut versuchen",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02594"
+      },
+      {
+        "key": "blocks.hero.metrics",
+        "text": null,
+        "values": "Erfahrung|~10 J.\nFokus|composable\nModus|remote (DE)\nAntwort|1 Werktag",
+        "id": "6b243bb0511b897f2ad02595"
+      },
+      {
+        "key": "seo.title",
+        "text": "Mayra Ostheimer — Web & Application Architect",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02596"
+      },
+      {
+        "key": "seo.description",
+        "text": "Mayra Ostheimer — Web & Application Architect und Senior Fullstack Developer. Composable Architekturen, Next.js/Payload, Team- & Projektleitung für produktionsreife Systeme.",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02597"
+      },
+      {
+        "key": "seo.ogSubtitle",
+        "text": "Web & Application Architect",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02598"
+      },
+      {
+        "key": "seo.manifestName",
+        "text": "Mayra Ostheimer — Web & Application Architect",
+        "values": null,
+        "id": "6b243bb0511b897f2ad02599"
+      },
+      {
+        "key": "seo.manifestShortName",
+        "text": "Mayra Ostheimer",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0259a"
+      },
+      {
+        "key": "seo.manifestDescription",
+        "text": "Senior Fullstack Developer und Web-Application-Architekt. Composable Architekturen, TypeScript, React und Next.js.",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0259b"
+      },
+      {
+        "key": "seo.personJobTitle",
+        "text": "Senior Fullstack Developer",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0259c"
+      },
+      {
+        "key": "seo.personDescription",
+        "text": "Senior Fullstack Developer für resiliente Web- und Anwendungsarchitekturen: Next.js, React, TypeScript, Payload CMS und Pimcore im Enterprise-Umfeld.",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0259d"
+      },
+      {
+        "key": "seo.worksFor",
+        "text": "valantic DXA",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0259e"
+      },
+      {
+        "key": "seo.contactType",
+        "text": "personal",
+        "values": null,
+        "id": "6b243bb0511b897f2ad0259f"
+      },
+      {
+        "key": "routes.globalError.code",
+        "text": "HTTP 500 · Kritischer Fehler",
+        "values": null,
+        "id": "6b243bb0511b897f2ad025a0"
+      },
+      {
+        "key": "routes.globalError.title",
+        "text": "Die Seite konnte nicht geladen werden",
+        "values": null,
+        "id": "6b243bb0511b897f2ad025a1"
+      },
+      {
+        "key": "routes.globalError.message",
+        "text": "Beim Rendern dieser Seite ist ein schwerwiegender Fehler aufgetreten. Bitte lade die Seite neu oder kehre zur Startseite zurück.",
+        "values": null,
+        "id": "6b243bb0511b897f2ad025a2"
+      },
+      {
+        "key": "routes.globalError.home",
+        "text": "Zur Startseite",
+        "values": null,
+        "id": "6b243bb0511b897f2ad025a3"
+      },
+      {
+        "key": "routes.globalError.retry",
+        "text": "Erneut versuchen",
+        "values": null,
+        "id": "6b243bb0511b897f2ad025a4"
+      },
+      {
+        "key": "commandItems.home.label",
+        "text": "Home / Profil",
+        "values": null,
+        "id": "6b243bb0511b897f2ad025a5"
+      },
+      {
+        "key": "commandItems.home.keywords",
+        "text": "start, profil, about, über",
+        "values": null,
+        "id": "6b243bb0511b897f2ad025a6"
+      },
+      {
+        "key": "commandItems.architektur.label",
+        "text": "Architektur-Philosophie",
+        "values": null,
+        "id": "6b243bb0511b897f2ad025a7"
+      },
+      {
+        "key": "commandItems.architektur.keywords",
+        "text": "säulen, systemarchitektur, principles, architektur, philosophie",
+        "values": null,
+        "id": "6b243bb0511b897f2ad025a8"
+      },
+      {
+        "key": "commandItems.schaubild.label",
+        "text": "Interaktives Architektur-Schaubild",
+        "values": null,
+        "id": "6b243bb0511b897f2ad025a9"
+      },
+      {
+        "key": "commandItems.schaubild.keywords",
+        "text": "edge, bff, cms, data, diagramm, layer, schaubild",
+        "values": null,
+        "id": "6b243bb0511b897f2ad025aa"
+      },
+      {
+        "key": "commandItems.case-studies.label",
+        "text": "Fallstudien",
+        "values": null,
+        "id": "6b243bb0511b897f2ad025ab"
+      },
+      {
+        "key": "commandItems.case-studies.keywords",
+        "text": "projekte, enterprise, impact, referenzen, hoerzu, bora, allianz",
+        "values": null,
+        "id": "6b243bb0511b897f2ad025ac"
+      },
+      {
+        "key": "commandItems.projects.label",
+        "text": "Projekte",
+        "values": null,
+        "id": "6b243bb0511b897f2ad025ad"
+      },
+      {
+        "key": "commandItems.projects.keywords",
+        "text": "projekte, case study, showcase, github, side projects",
+        "values": null,
+        "id": "6b243bb0511b897f2ad025ae"
+      },
+      {
+        "key": "commandItems.tech-radar.label",
+        "text": "Tech-Radar",
+        "values": null,
+        "id": "6b243bb0511b897f2ad025af"
+      },
+      {
+        "key": "commandItems.tech-radar.keywords",
+        "text": "skills, technologien, stack, capabilities, quadranten",
+        "values": null,
+        "id": "6b243bb0511b897f2ad025b0"
+      },
+      {
+        "key": "commandItems.leadership.label",
+        "text": "Leadership & Enablement",
+        "values": null,
+        "id": "6b243bb0511b897f2ad025b1"
+      },
+      {
+        "key": "commandItems.leadership.keywords",
+        "text": "führung, team, mentoring, enablement",
+        "values": null,
+        "id": "6b243bb0511b897f2ad025b2"
+      },
+      {
+        "key": "commandItems.career.label",
+        "text": "Werdegang",
+        "values": null,
+        "id": "6b243bb0511b897f2ad025b3"
+      },
+      {
+        "key": "commandItems.career.keywords",
+        "text": "lebenslauf, cv, stationen, referenzen, stimmen",
+        "values": null,
+        "id": "6b243bb0511b897f2ad025b4"
+      },
+      {
+        "key": "commandItems.contact.label",
+        "text": "Kontakt",
+        "values": null,
+        "id": "6b243bb0511b897f2ad025b5"
+      },
+      {
+        "key": "commandItems.contact.keywords",
+        "text": "email, mail, schreiben, anfrage, hire",
+        "values": null,
+        "id": "6b243bb0511b897f2ad025b6"
+      },
+      {
+        "key": "commandItems.impressum.label",
+        "text": "Impressum",
+        "values": null,
+        "id": "6b243bb0511b897f2ad025b7"
+      },
+      {
+        "key": "commandItems.impressum.keywords",
+        "text": "impressum, imprint, legal, rechtliches, anbieter, § 5 ddg",
+        "values": null,
+        "id": "6b243bb0511b897f2ad025b8"
+      },
+      {
+        "key": "commandItems.settings.label",
+        "text": "Einstellungen",
+        "values": null,
+        "id": "6b243bb0511b897f2ad025b9"
+      },
+      {
+        "key": "commandItems.settings.keywords",
+        "text": "theme, dark, light, schriftgröße, animationen",
+        "values": null,
+        "id": "6b243bb0511b897f2ad025ba"
+      }
+    ],
+    "en": [
+      {
+        "key": "blocks.projectShowcase.eyebrow",
+        "text": "Projects",
+        "values": null,
+        "id": "6b243a4a511b897f2ad0249b"
+      },
+      {
+        "key": "blocks.projectShowcase.filterAll",
+        "text": "All",
+        "values": null,
+        "id": "6b243a4a511b897f2ad0249c"
+      },
+      {
+        "key": "blocks.projectShowcase.filterLabel",
+        "text": "Filter by tag",
+        "values": null,
+        "id": "6b243a4a511b897f2ad0249d"
+      },
+      {
+        "key": "blocks.projectShowcase.filterEmpty",
+        "text": "Nothing tagged with this yet.",
+        "values": null,
+        "id": "6b243a4a511b897f2ad0249e"
+      },
+      {
+        "key": "blocks.projectShowcase.paginationAria",
+        "text": "Project pages",
+        "values": null,
+        "id": "6b243a4a511b897f2ad0249f"
+      },
+      {
+        "key": "blocks.projectShowcase.prevLabel",
+        "text": "Previous",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024a0"
+      },
+      {
+        "key": "blocks.projectShowcase.nextLabel",
+        "text": "Next",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024a1"
+      },
+      {
+        "key": "blocks.projectShowcase.detailLabel",
+        "text": "Read the case study",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024a2"
+      },
+      {
+        "key": "routes.project.eyebrow",
+        "text": "Case study",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024a3"
+      },
+      {
+        "key": "routes.project.contextLabel",
+        "text": "Context",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024a4"
+      },
+      {
+        "key": "routes.project.approachLabel",
+        "text": "How it was built",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024a5"
+      },
+      {
+        "key": "routes.project.learningsLabel",
+        "text": "What I learned",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024a6"
+      },
+      {
+        "key": "routes.project.outcomeLabel",
+        "text": "Outcome",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024a7"
+      },
+      {
+        "key": "routes.project.backToList",
+        "text": "All projects",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024a8"
+      },
+      {
+        "key": "routes.project.githubCta",
+        "text": "View the source",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024a9"
+      },
+      {
+        "key": "routes.project.liveCta",
+        "text": "Open live",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024aa"
+      },
+      {
+        "key": "blocks.projectShowcase.countSingular",
+        "text": "project",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024ab"
+      },
+      {
+        "key": "blocks.projectShowcase.countPlural",
+        "text": "projects",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024ac"
+      },
+      {
+        "key": "blocks.projectShowcase.featuredLabel",
+        "text": "Featured",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024ad"
+      },
+      {
+        "key": "blocks.projectShowcase.githubLabel",
+        "text": "Source",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024ae"
+      },
+      {
+        "key": "blocks.projectShowcase.liveLabel",
+        "text": "Live",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024af"
+      },
+      {
+        "key": "blocks.projectShowcase.stackLabel",
+        "text": "Stack",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024b0"
+      },
+      {
+        "key": "blocks.projectShowcase.tagLabel",
+        "text": "Tags",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024b1"
+      },
+      {
+        "key": "blocks.projectShowcase.newTabHint",
+        "text": "(opens in a new tab)",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024b2"
+      },
+      {
+        "key": "blocks.projectShowcase.emptyLabel",
+        "text": "No projects published yet.",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024b3"
+      },
+      {
+        "key": "blocks.projectShowcase.ofLabel",
+        "text": "of",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024b4"
+      },
+      {
+        "key": "blocks.projectShowcase.pageLabel",
+        "text": "Page",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024b5"
+      },
+      {
+        "key": "blocks.projectShowcase.kindExperiment",
+        "text": "Experiment",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024b6"
+      },
+      {
+        "key": "blocks.projectShowcase.kindTool",
+        "text": "Tool",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024b7"
+      },
+      {
+        "key": "blocks.projectShowcase.kindProduct",
+        "text": "Product",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024b8"
+      },
+      {
+        "key": "blocks.projectShowcase.filterResultCount",
+        "text": "{count} project",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024b9"
+      },
+      {
+        "key": "blocks.projectShowcase.filterResultCountPlural",
+        "text": "{count} projects",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024ba"
+      },
+      {
+        "key": "routes.project.stackLabel",
+        "text": "Stack",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024bb"
+      },
+      {
+        "key": "routes.project.tagsLabel",
+        "text": "Tags",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024bc"
+      },
+      {
+        "key": "routes.project.noCover",
+        "text": "[ screenshot ]",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024bd"
+      },
+      {
+        "key": "routes.project.empty",
+        "text": "This project is being documented.",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024be"
+      },
+      {
+        "key": "routes.project.metaSuffix",
+        "text": "Project",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024bf"
+      },
+      {
+        "key": "chrome.brandClaim",
+        "text": "Web & Application Architect",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024c0"
+      },
+      {
+        "key": "chrome.skipToContent",
+        "text": "Skip to content",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024c1"
+      },
+      {
+        "key": "chrome.homeAria",
+        "text": "home",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024c2"
+      },
+      {
+        "key": "chrome.languageSwitchAria",
+        "text": "Switch language to {language}",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024c3"
+      },
+      {
+        "key": "chrome.languageName",
+        "text": "English (EN)",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024c4"
+      },
+      {
+        "key": "chrome.closeMenu",
+        "text": "Close menu",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024c5"
+      },
+      {
+        "key": "chrome.currentPage",
+        "text": "Current page",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024c6"
+      },
+      {
+        "key": "chrome.drawerStatus",
+        "text": "Kiebitzreihe · DE",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024c7"
+      },
+      {
+        "key": "chrome.footerNavAria",
+        "text": "Footer",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024c8"
+      },
+      {
+        "key": "chrome.footerCredits",
+        "text": "Next.js 16 / Payload 4 / Postgres / Storybook 11",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024c9"
+      },
+      {
+        "key": "chrome.roleBadge",
+        "text": "web & application architect",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024ca"
+      },
+      {
+        "key": "chrome.levelBadge",
+        "text": "Senior Fullstack",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024cb"
+      },
+      {
+        "key": "chrome.modeBadge",
+        "text": "remote · DE",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024cc"
+      },
+      {
+        "key": "chrome.locationBadge",
+        "text": "Kiebitzreihe · Hamburg metropolitan area",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024cd"
+      },
+      {
+        "key": "chrome.portraitMonogram",
+        "text": "MO",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024ce"
+      },
+      {
+        "key": "chrome.breadcrumbHome",
+        "text": "Home",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024cf"
+      },
+      {
+        "key": "chrome.notFoundCode",
+        "text": "HTTP 404 · Not Found",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024d0"
+      },
+      {
+        "key": "settings.eyebrow",
+        "text": "settings",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024d1"
+      },
+      {
+        "key": "blocks.hero.stackLabel",
+        "text": "stack",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024d2"
+      },
+      {
+        "key": "blocks.caseStudy.eyebrow",
+        "text": "case study",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024d3"
+      },
+      {
+        "key": "blocks.caseStudy.periodLabel",
+        "text": "period",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024d4"
+      },
+      {
+        "key": "blocks.caseStudy.roleLabel",
+        "text": "role",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024d5"
+      },
+      {
+        "key": "blocks.caseStudy.contextLabel",
+        "text": "Context",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024d6"
+      },
+      {
+        "key": "blocks.caseStudy.solutionLabel",
+        "text": "Architecture",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024d7"
+      },
+      {
+        "key": "blocks.caseStudy.impactLabel",
+        "text": "Impact",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024d8"
+      },
+      {
+        "key": "blocks.caseStudy.tagsLabel",
+        "text": "stack",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024d9"
+      },
+      {
+        "key": "blocks.caseStudy.linkSrLabel",
+        "text": "Reference link",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024da"
+      },
+      {
+        "key": "blocks.caseStudy.linkFallbackLabel",
+        "text": "Link",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024db"
+      },
+      {
+        "key": "blocks.caseStudy.impactEyebrow",
+        "text": "impact",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024dc"
+      },
+      {
+        "key": "blocks.timeline.stationSingular",
+        "text": "station",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024dd"
+      },
+      {
+        "key": "blocks.timeline.stationPlural",
+        "text": "stations",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024de"
+      },
+      {
+        "key": "blocks.timeline.emptyPeriod",
+        "text": "—",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024df"
+      },
+      {
+        "key": "blocks.techRadar.tierCore",
+        "text": "core",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024e0"
+      },
+      {
+        "key": "blocks.techRadar.tierProven",
+        "text": "proven",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024e1"
+      },
+      {
+        "key": "blocks.techRadar.tierFocus",
+        "text": "focus",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024e2"
+      },
+      {
+        "key": "blocks.techRadar.entriesSingular",
+        "text": "entry",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024e3"
+      },
+      {
+        "key": "blocks.techRadar.entriesPlural",
+        "text": "entries",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024e4"
+      },
+      {
+        "key": "blocks.techRadar.quadrantPrefix",
+        "text": "q",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024e5"
+      },
+      {
+        "key": "blocks.callToAction.eyebrowPrimary",
+        "text": "call to action",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024e6"
+      },
+      {
+        "key": "blocks.callToAction.eyebrowSecondary",
+        "text": "next step",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024e7"
+      },
+      {
+        "key": "blocks.callToAction.responseNote",
+        "text": "Usually answered within one business day",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024e8"
+      },
+      {
+        "key": "blocks.architecture.defaultSectionLabel",
+        "text": "Architecture",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024e9"
+      },
+      {
+        "key": "blocks.architecture.layerSingular",
+        "text": "layer",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024ea"
+      },
+      {
+        "key": "blocks.architecture.layerPlural",
+        "text": "layers",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024eb"
+      },
+      {
+        "key": "blocks.architecture.tablistAria",
+        "text": "Architecture layers",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024ec"
+      },
+      {
+        "key": "blocks.architecture.stackLabel",
+        "text": "stack",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024ed"
+      },
+      {
+        "key": "blocks.status.gaugeLabel",
+        "text": "signal",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024ee"
+      },
+      {
+        "key": "blocks.bento.pillarPrefix",
+        "text": "Pillar",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024ef"
+      },
+      {
+        "key": "blocks.bento.featuredLabel",
+        "text": "Featured",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024f0"
+      },
+      {
+        "key": "blocks.bento.eyebrow",
+        "text": "Architecture approach",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024f1"
+      },
+      {
+        "key": "blocks.bento.pillarSingular",
+        "text": "pillar",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024f2"
+      },
+      {
+        "key": "blocks.bento.pillarPlural",
+        "text": "pillars",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024f3"
+      },
+      {
+        "key": "blocks.bento.architectureChip",
+        "text": "System architecture",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024f4"
+      },
+      {
+        "key": "blocks.bento.composableChip",
+        "text": "composable",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024f5"
+      },
+      {
+        "key": "blocks.skillset.eyebrow",
+        "text": "skillset",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024f6"
+      },
+      {
+        "key": "blocks.skillset.itemPrefix",
+        "text": "skill",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024f7"
+      },
+      {
+        "key": "blocks.imageText.eyebrow",
+        "text": "content",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024f8"
+      },
+      {
+        "key": "blocks.imageText.imagePlaceholder",
+        "text": "[ image ]",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024f9"
+      },
+      {
+        "key": "routes.imprint.title",
+        "text": "Imprint",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024fa"
+      },
+      {
+        "key": "routes.imprint.eyebrow",
+        "text": "Home // Imprint",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024fb"
+      },
+      {
+        "key": "routes.imprint.empty",
+        "text": "The imprint content is being updated. Please direct any enquiry to mayraostheimer@gmail.com.",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024fc"
+      },
+      {
+        "key": "routes.imprint.metaDescription",
+        "text": "Legal notice under § 5 DDG (German law): provider, contact, email and phone number of Mayra Ostheimer.",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024fd"
+      },
+      {
+        "key": "routes.error.code",
+        "text": "HTTP 500 · Error",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024fe"
+      },
+      {
+        "key": "routes.error.title",
+        "text": "Something went wrong",
+        "values": null,
+        "id": "6b243a4a511b897f2ad024ff"
+      },
+      {
+        "key": "routes.error.message",
+        "text": "This page could not be loaded right now. Please try again — the home page is always reachable.",
+        "values": null,
+        "id": "6b243a4a511b897f2ad02500"
+      },
+      {
+        "key": "routes.error.home",
+        "text": "Back to home",
+        "values": null,
+        "id": "6b243a4a511b897f2ad02501"
+      },
+      {
+        "key": "routes.error.retry",
+        "text": "Try again",
+        "values": null,
+        "id": "6b243a4a511b897f2ad02502"
+      },
+      {
+        "key": "blocks.hero.stackItems",
+        "text": null,
+        "values": "Node 26\nNext.js 16\nTailwind 4\nPayloadCMS 4\nStorybook 11",
+        "id": "6b243a4a511b897f2ad02503"
+      },
+      {
+        "key": "blocks.hero.metrics",
+        "text": null,
+        "values": "Experience|~10 yrs\nFocus|composable\nMode|remote (DE)\nResponse|1 business day",
+        "id": "6b243a4a511b897f2ad02504"
+      },
+      {
+        "key": "commandItems.home.label",
+        "text": "Home / Profile",
+        "values": null,
+        "id": "6b243a4a511b897f2ad02505"
+      },
+      {
+        "key": "commandItems.home.keywords",
+        "text": "start, about, profile",
+        "values": null,
+        "id": "6b243a4a511b897f2ad02506"
+      },
+      {
+        "key": "commandItems.architektur.label",
+        "text": "Architecture philosophy",
+        "values": null,
+        "id": "6b243a4a511b897f2ad02507"
+      },
+      {
+        "key": "commandItems.architektur.keywords",
+        "text": "pillars, system architecture, principles, approach, architektur",
+        "values": null,
+        "id": "6b243a4a511b897f2ad02508"
+      },
+      {
+        "key": "commandItems.schaubild.label",
+        "text": "Interactive architecture diagram",
+        "values": null,
+        "id": "6b243a4a511b897f2ad02509"
+      },
+      {
+        "key": "commandItems.schaubild.keywords",
+        "text": "edge, bff, cms, data, layers, diagram",
+        "values": null,
+        "id": "6b243a4a511b897f2ad0250a"
+      },
+      {
+        "key": "commandItems.case-studies.label",
+        "text": "Case Studies",
+        "values": null,
+        "id": "6b243a4a511b897f2ad0250b"
+      },
+      {
+        "key": "commandItems.case-studies.keywords",
+        "text": "projects, enterprise, impact",
+        "values": null,
+        "id": "6b243a4a511b897f2ad0250c"
+      },
+      {
+        "key": "commandItems.projects.label",
+        "text": "Projects",
+        "values": null,
+        "id": "6b243a4a511b897f2ad0250d"
+      },
+      {
+        "key": "commandItems.projects.keywords",
+        "text": "projects, case study, showcase, github, side projects",
+        "values": null,
+        "id": "6b243a4a511b897f2ad0250e"
+      },
+      {
+        "key": "commandItems.tech-radar.label",
+        "text": "Tech Radar",
+        "values": null,
+        "id": "6b243a4a511b897f2ad0250f"
+      },
+      {
+        "key": "commandItems.tech-radar.keywords",
+        "text": "skills, technologies, stack",
+        "values": null,
+        "id": "6b243a4a511b897f2ad02510"
+      },
+      {
+        "key": "commandItems.leadership.label",
+        "text": "Leadership & Enablement",
+        "values": null,
+        "id": "6b243a4a511b897f2ad02511"
+      },
+      {
+        "key": "commandItems.leadership.keywords",
+        "text": "team, mentoring",
+        "values": null,
+        "id": "6b243a4a511b897f2ad02512"
+      },
+      {
+        "key": "commandItems.career.label",
+        "text": "Career",
+        "values": null,
+        "id": "6b243a4a511b897f2ad02513"
+      },
+      {
+        "key": "commandItems.career.keywords",
+        "text": "cv, resume, stations, testimonials",
+        "values": null,
+        "id": "6b243a4a511b897f2ad02514"
+      },
+      {
+        "key": "commandItems.contact.label",
+        "text": "Contact",
+        "values": null,
+        "id": "6b243a4a511b897f2ad02515"
+      },
+      {
+        "key": "commandItems.contact.keywords",
+        "text": "email, mail, enquiry, hire",
+        "values": null,
+        "id": "6b243a4a511b897f2ad02516"
+      },
+      {
+        "key": "commandItems.impressum.label",
+        "text": "Imprint",
+        "values": null,
+        "id": "6b243a4a511b897f2ad02517"
+      },
+      {
+        "key": "commandItems.impressum.keywords",
+        "text": "imprint, legal notice, provider, ddg",
+        "values": null,
+        "id": "6b243a4a511b897f2ad02518"
+      },
+      {
+        "key": "commandItems.settings.label",
+        "text": "Settings",
+        "values": null,
+        "id": "6b243a4a511b897f2ad02519"
+      },
+      {
+        "key": "commandItems.settings.keywords",
+        "text": "theme, dark, light, font size",
+        "values": null,
+        "id": "6b243a4a511b897f2ad0251a"
+      },
+      {
+        "key": "seo.title",
+        "text": "Mayra Ostheimer — Web & Application Architect",
+        "values": null,
+        "id": "6b243a4a511b897f2ad0251b"
+      },
+      {
+        "key": "seo.description",
+        "text": "Mayra Ostheimer — Web & Application Architect and Senior Fullstack Developer. Composable architectures, Next.js/Payload, team and project leadership for production-ready systems.",
+        "values": null,
+        "id": "6b243a4a511b897f2ad0251c"
+      },
+      {
+        "key": "seo.ogSubtitle",
+        "text": "Web & Application Architect",
+        "values": null,
+        "id": "6b243a4a511b897f2ad0251d"
+      },
+      {
+        "key": "seo.manifestName",
+        "text": "Mayra Ostheimer — Web & Application Architect",
+        "values": null,
+        "id": "6b243a4a511b897f2ad0251e"
+      },
+      {
+        "key": "seo.manifestShortName",
+        "text": "Mayra Ostheimer",
+        "values": null,
+        "id": "6b243a4a511b897f2ad0251f"
+      },
+      {
+        "key": "seo.manifestDescription",
+        "text": "Senior Fullstack Developer and web application architect. Composable architectures, TypeScript, React and Next.js.",
+        "values": null,
+        "id": "6b243a4a511b897f2ad02520"
+      },
+      {
+        "key": "seo.personJobTitle",
+        "text": "Senior Fullstack Developer",
+        "values": null,
+        "id": "6b243a4a511b897f2ad02521"
+      },
+      {
+        "key": "seo.personDescription",
+        "text": "Senior Fullstack Developer for resilient web and application architectures: Next.js, React, TypeScript, Payload CMS and Pimcore in enterprise environments.",
+        "values": null,
+        "id": "6b243a4a511b897f2ad02522"
+      },
+      {
+        "key": "seo.worksFor",
+        "text": "valantic DXA",
+        "values": null,
+        "id": "6b243a4a511b897f2ad02523"
+      },
+      {
+        "key": "seo.contactType",
+        "text": "personal",
+        "values": null,
+        "id": "6b243a4a511b897f2ad02524"
+      },
+      {
+        "key": "routes.globalError.code",
+        "text": "HTTP 500 · Critical error",
+        "values": null,
+        "id": "6b243a4a511b897f2ad02525"
+      },
+      {
+        "key": "routes.globalError.title",
+        "text": "The site could not be loaded",
+        "values": null,
+        "id": "6b243a4a511b897f2ad02526"
+      },
+      {
+        "key": "routes.globalError.message",
+        "text": "A fatal error occurred while rendering this page. Please try again or return to the home page.",
+        "values": null,
+        "id": "6b243a4a511b897f2ad02527"
+      },
+      {
+        "key": "routes.globalError.home",
+        "text": "Back to home",
+        "values": null,
+        "id": "6b243a4a511b897f2ad02528"
+      },
+      {
+        "key": "routes.globalError.retry",
+        "text": "Try again",
+        "values": null,
+        "id": "6b243a4a511b897f2ad02529"
+      },
+      {
+        "key": "routes.project.storybookCta",
+        "text": "Component documentation",
+        "values": null,
+        "id": "6b243a4a511b897f2ad0252a"
+      }
+    ]
+  },
+  "updatedBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedAt": "2026-12-17T19:44:48.523Z",
+  "createdAt": "2026-02-28T22:54:59.816Z",
+  "globalType": "translations"
+}

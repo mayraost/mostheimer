@@ -1,0 +1,272 @@
+{
+  "id": 2,
+  "title": {
+    "en": "Data Privacy",
+    "de": "Datenschutz"
+  },
+  "slug": "privacy",
+  "layout": {
+    "en": [
+      {
+        "id": "6aec42a75092e30001cb8d0e",
+        "heading": "Privacy Policy",
+        "subheading": "Information on the processing of personal data under Art. 13 and 14 GDPR. The German version is legally binding; this English version is provided for information only.",
+        "backgroundImage": null,
+        "showStackBadge": false,
+        "ctaLabel": null,
+        "ctaLink": null,
+        "ctaLabel2": null,
+        "ctaLink2": null,
+        "blockName": null,
+        "blockType": "hero"
+      },
+      {
+        "id": "6aec42a75092e30001cb8d0f",
+        "sectionLabel": "§ 5 DDG / LEGAL NOTICE",
+        "heading": "Who is responsible",
+        "body": "The controller for the processing of personal data on this website within the meaning of Art. 4(7) GDPR is:\n\nMayra Ostheimer\nRingstraße 60\n25368 Kiebitzreihe\nGermany\n\nEmail: mayraostheimer@gmail.com\nPhone: +49 176 63787951\n\nNo data protection officer has been appointed; the legal requirements for a mandatory appointment (Art. 37 GDPR, § 38 BDSG) are not met. Please direct any privacy questions to the address above.\n\nThe provider identification pursuant to § 5 DDG is available in the imprint.",
+        "blockName": null,
+        "keyFacts": [],
+        "blockType": "techSection"
+      },
+      {
+        "id": "6aec42a75092e30001cb8d10",
+        "sectionLabel": "LEGAL NOTICE",
+        "heading": "Scope of this policy and principles",
+        "body": "This website is a purely informational portfolio site. There is no user account, no registration, no login for visitors, no newsletter and no contact form. No data is therefore collected that you actively enter into a form. Contact is only possible via the channels named in the imprint (email or phone).\n\nPersonal data is processed only to the extent necessary to provide a functional website and to handle the consent you have expressly given for analytics and marketing services. Data is shared with third parties only with the service providers named in this policy and only to the extent described there.\n\nThere is no profiling and no automated decision-making within the meaning of Art. 22 GDPR.",
+        "blockName": null,
+        "keyFacts": [],
+        "blockType": "techSection"
+      },
+      {
+        "id": "6aec42a75092e30001cb8d11",
+        "sectionLabel": "HOSTING & OPERATION",
+        "heading": "Hosting and technical operation (Cloudflare Tunnel)",
+        "body": "The website runs on a dedicated server and is reachable through a Cloudflare Tunnel operated by Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA (for Europe: Cloudflare Germany GmbH, Rosental 7, 80331 Munich). The tunnel connects the internet to the server, so all traffic to this website passes through Cloudflare's network. Cloudflare acts as a processor under Art. 28 GDPR on the basis of a corresponding data processing agreement.\n\nWhen you access the website, the server processes technically necessary connection data, in particular the requested URL, date and time of access, amount of data transferred, HTTP status code, the referrer and information about browser and operating system (user agent). IP addresses are shortened or stored only as long as technically required to establish the connection and to defend against attacks. This data is not combined with other data sources or evaluated for advertising purposes.\n\nThe legal basis is Art. 6(1)(f) GDPR. The legitimate interest lies in the secure and stable operation of the website and in defending against attacks (DDoS protection).",
+        "blockName": null,
+        "keyFacts": [],
+        "blockType": "techSection"
+      },
+      {
+        "id": "6aec42a75092e30001cb8d12",
+        "sectionLabel": "COOKIES & STORAGE",
+        "heading": "Cookies, localStorage and your consent",
+        "body": "This website does not set classic cookies, i.e. text files that are sent to the server with every request. Instead, the browser uses local storage (localStorage) for purely functional settings and for your consent decision.\n\nThe following entries are stored in your browser's localStorage:\n\ntheme — your design choice (dark, light or system default).\nfontSize — your chosen font size (normal or large).\nanimations — your animation setting (on, off or system default).\nmayraostheimer.consent.v1 — your consent decision with the fields analytics, marketing, decidedAt (ISO timestamp) and version.\n\nThe theme, fontSize and animations entries are technically required to preserve the display options you have chosen. Your consent decision is stored exclusively in your browser; it is not transmitted to the server and remains valid until you change it or clear your browser storage. The storage key was renamed in a later version of this website. A consent decision saved under the previous key (mosthi.consent.v1) is not carried over; it is deleted on the next visit and the consent notice is shown again so that you can decide anew. No migration of the earlier decision takes place.\n\nThe legal basis for storing and reading this information is § 25(1) TDDDG in conjunction with Art. 6(1)(a) GDPR (your consent), insofar as analytics and marketing functions are concerned. For the purely functional display settings, storage is permitted without consent under § 25(2) no. 2 TDDDG because it is strictly necessary to provide the service you have expressly requested.\n\nYou can change or withdraw your consent at any time via the \"Cookie settings\" link in the footer of every page. Withdrawal applies for the future; the lawfulness of the processing carried out up to that point remains unaffected.",
+        "blockName": null,
+        "keyFacts": [],
+        "blockType": "techSection"
+      },
+      {
+        "id": "6aec42a75092e30001cb8d17",
+        "sectionLabel": "ANALYTICS & MARKETING",
+        "heading": "Google Tag Manager with Consent Mode v2",
+        "body": "To analyse the use of this website, Google Tag Manager is used, a service provided by Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. For requests outside the EU, Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA, may be involved.\n\nThe tag manager itself is a configuration and management layer and does not set any cookies on its own in this configuration. Through it, tags for Google Analytics (analytics) and, where applicable, advertising and remarketing tags (marketing) are, or will in future be, delivered.\n\nThe tag manager operates exclusively in \"Consent Mode v2\". On page load, all optional signals are set to \"denied\": ad_storage, ad_user_data, ad_personalization and analytics_storage are disabled before the container is loaded. Only when you consent in the banner are the corresponding signals updated to \"granted\". Without your consent, no analytics or marketing data is processed and no corresponding cookies are set.\n\nWhere data is transferred to the USA, this is based on the EU-US Data Privacy Framework (EU Commission adequacy decision of 10 July 2023) and additionally on the Standard Contractual Clauses pursuant to Art. 46(2)(c) GDPR.\n\nThe legal basis for processing is your consent under Art. 6(1)(a) GDPR in conjunction with § 25(1) TDDDG. Without your consent, no analytics or marketing processing takes place.",
+        "blockName": null,
+        "keyFacts": [
+          {
+            "id": "6aec42a75092e30001cb8d13",
+            "label": "Provider (EU)",
+            "value": "Google Ireland Limited, Dublin"
+          },
+          {
+            "id": "6aec42a75092e30001cb8d14",
+            "label": "Provider (USA)",
+            "value": "Google LLC, Mountain View"
+          },
+          {
+            "id": "6aec42a75092e30001cb8d15",
+            "label": "Transfer",
+            "value": "EU-US DPF + Standard Contractual Clauses"
+          },
+          {
+            "id": "6aec42a75092e30001cb8d16",
+            "label": "Control",
+            "value": "Consent Mode v2, default denied"
+          }
+        ],
+        "blockType": "techSection"
+      },
+      {
+        "id": "6aec42a75092e30001cb8d18",
+        "sectionLabel": "EXTERNAL CONTENT",
+        "heading": "Fonts, images and embedded content",
+        "body": "The fonts used are shipped with the website build and served from the website's own server (self-hosting). No connection is made to Google Fonts or other font CDNs.\n\nThis website does not embed social media plugins, external maps, third-party videos, or any analytics or advertising scripts other than the Google Tag Manager described above.\n\nLinks to external websites (for example GitHub or LinkedIn) are only opened when you click them. Only then is data transmitted to the respective provider; I have no influence over their processing.",
+        "blockName": null,
+        "keyFacts": [],
+        "blockType": "techSection"
+      },
+      {
+        "id": "6aec42a75092e30001cb8d19",
+        "sectionLabel": "RETENTION",
+        "heading": "Duration of processing",
+        "body": "The following principles apply: your consent decision remains stored in your browser until you change it, withdraw it or clear your browser storage. Technical server logs are retained only as long as necessary for secure operation and attack detection, and are deleted afterwards.\n\nAt Google, the retention period is governed by the settings and deletion periods configured there within the scope of the data processing agreement. A single fixed retention period across all processing operations therefore cannot be stated.",
+        "blockName": null,
+        "keyFacts": [],
+        "blockType": "techSection"
+      },
+      {
+        "id": "6aec42a75092e30001cb8d1a",
+        "sectionLabel": "DATA SUBJECT RIGHTS",
+        "heading": "Rights of data subjects",
+        "body": "You have the following rights towards the controller with regard to your personal data:\n\nright of access (Art. 15 GDPR), right to rectification (Art. 16 GDPR), right to erasure (Art. 17 GDPR), right to restriction of processing (Art. 18 GDPR), right to data portability (Art. 20 GDPR) and the right to object to processing (Art. 21 GDPR).\n\nInsofar as processing is based on your consent, you may withdraw it at any time (Art. 7(3) GDPR) via the \"Cookie settings\" link in the footer or by email to mayraostheimer@gmail.com. Withdrawal does not affect the lawfulness of processing carried out before the withdrawal.\n\nTo exercise your rights, a message to mayraostheimer@gmail.com is sufficient.",
+        "blockName": null,
+        "keyFacts": [],
+        "blockType": "techSection"
+      },
+      {
+        "id": "6aec42a75092e30001cb8d1b",
+        "sectionLabel": "SUPERVISORY AUTHORITY",
+        "heading": "Right to lodge a complaint",
+        "body": "Without prejudice to any other legal remedy, you have the right to lodge a complaint with a data protection supervisory authority (Art. 77 GDPR), in particular in the Member State of your habitual residence, place of work or place of the alleged infringement.\n\nThe competent authority for the controller is:\n\nUnabhängiges Landeszentrum für Datenschutz Schleswig-Holstein (ULD)\nHolsteinischer Kamp 4\n24103 Kiel\nGermany\n\nPhone: +49 431 988-0\nWeb: www.datenschutzzentrum.de",
+        "blockName": null,
+        "keyFacts": [],
+        "blockType": "techSection"
+      },
+      {
+        "id": "6aec42a75092e30001cb8d1c",
+        "sectionLabel": "CURRENCY & CHANGES",
+        "heading": "Status and changes to this policy",
+        "body": "This privacy policy is dated November 2026. It will be updated if the services used, the legal framework or the actual data processing changes.\n\nInformation about the provider and editorial responsibility can be found in the imprint.",
+        "blockName": null,
+        "keyFacts": [],
+        "blockType": "techSection"
+      }
+    ],
+    "de": [
+      {
+        "id": "6aec42875092e30001cb8cff",
+        "heading": "Datenschutzerklärung",
+        "subheading": "Informationen zur Verarbeitung personenbezogener Daten gemäß Art. 13 und 14 DSGVO. Die deutsche Fassung ist rechtlich verbindlich; die englische Fassung dient der Information.",
+        "backgroundImage": null,
+        "showStackBadge": false,
+        "ctaLabel": null,
+        "ctaLink": null,
+        "ctaLabel2": null,
+        "ctaLink2": null,
+        "blockName": null,
+        "blockType": "hero"
+      },
+      {
+        "id": "6aec42875092e30001cb8d00",
+        "sectionLabel": "§ 5 DDG / LEGAL NOTICE",
+        "heading": "Wer verantwortlich ist",
+        "body": "Verantwortlicher für die Verarbeitung personenbezogener Daten auf dieser Website im Sinne von Art. 4 Nr. 7 DSGVO ist:\n\nMayra Ostheimer\nRingstraße 60\n25368 Kiebitzreihe\nDeutschland\n\nE-Mail: mayraostheimer@gmail.com\nTelefon: +49 176 63787951\n\nEin Datenschutzbeauftragter ist nicht bestellt; die gesetzlichen Voraussetzungen für eine Benennungspflicht (Art. 37 DSGVO, § 38 BDSG) liegen nicht vor. Anfragen zum Datenschutz richten Sie bitte direkt an die oben genannte Adresse.\n\nDie Anbieterkennzeichnung nach § 5 DDG finden Sie im Impressum.",
+        "blockName": null,
+        "keyFacts": [],
+        "blockType": "techSection"
+      },
+      {
+        "id": "6aec42875092e30001cb8d01",
+        "sectionLabel": "LEGAL NOTICE",
+        "heading": "Umfang dieser Erklärung und Grundsätze",
+        "body": "Diese Website ist eine rein informative Portfolio-Seite. Es gibt kein Nutzerkonto, keine Registrierung, keinen Login für Besucherinnen und Besucher, keinen Newsletter und kein Kontaktformular. Es werden daher keine Daten erhoben, die Sie aktiv in ein Formular eingeben — Kontakt erfolgt ausschließlich über die im Impressum genannten Wege (E-Mail oder Telefon).\n\nPersonenbezogene Daten werden nur verarbeitet, soweit dies für die Bereitstellung einer funktionsfähigen Website sowie für die von Ihnen ausdrücklich erteilte Einwilligung in Analyse- und Marketingdienste erforderlich ist. Eine Weitergabe an Dritte erfolgt nur an die in dieser Erklärung genannten Dienstleister und nur im dort beschriebenen Umfang.\n\nEs gibt kein Profiling und keine automatisierte Entscheidungsfindung im Sinne von Art. 22 DSGVO.",
+        "blockName": null,
+        "keyFacts": [],
+        "blockType": "techSection"
+      },
+      {
+        "id": "6aec42875092e30001cb8d02",
+        "sectionLabel": "HOSTING & OPERATION",
+        "heading": "Hosting und technischer Betrieb (Cloudflare Tunnel)",
+        "body": "Die Website wird auf einem eigenen Server betrieben und ist über einen Cloudflare Tunnel des Anbieters Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA (für den europäischen Raum: Cloudflare Germany GmbH, Rosental 7, 80331 München) erreichbar. Der Tunnel stellt die Verbindung zwischen dem Internet und dem Server her; der gesamte Datenverkehr zu dieser Website läuft dabei über das Netzwerk von Cloudflare. Cloudflare handelt als Auftragsverarbeiter nach Art. 28 DSGVO auf Grundlage eines entsprechenden Auftragsverarbeitungsvertrags.\n\nBeim Aufruf der Website verarbeitet der Server technisch notwendige Verbindungsdaten, insbesondere die angeforderte URL, Datum und Uhrzeit des Zugriffs, übertragene Datenmenge, den HTTP-Statuscode, den Referrer sowie Angaben zu Browser und Betriebssystem (User-Agent). IP-Adressen werden dabei gekürzt bzw. nur so lange gespeichert, wie es für die Verbindungsherstellung und die Abwehr von Angriffen technisch erforderlich ist. Eine Zusammenführung dieser Daten mit anderen Datenquellen oder eine Auswertung zu Werbezwecken findet nicht statt.\n\nRechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse liegt im sicheren und stabilen Betrieb der Website sowie in der Abwehr von Angriffen (DDoS-Schutz).",
+        "blockName": null,
+        "keyFacts": [],
+        "blockType": "techSection"
+      },
+      {
+        "id": "6aec42875092e30001cb8d03",
+        "sectionLabel": "COOKIES & STORAGE",
+        "heading": "Cookies, localStorage und Ihre Einwilligung",
+        "body": "Diese Website setzt keine klassischen Cookies im Sinne von Textdateien, die bei jedem Request an den Server gesendet werden. Stattdessen nutzt der Browser den lokalen Speicher (localStorage) für rein funktionale Einstellungen und für Ihre Einwilligungsentscheidung.\n\nFolgende Einträge werden im localStorage Ihres Browsers gespeichert:\n\ntheme — Ihre Design-Wahl (dunkel, hell oder Systemvorgabe).\nfontSize — Ihre gewählte Schriftgröße (normal oder groß).\nanimations — Ihre Einstellung zu Animationen (an, aus oder Systemvorgabe).\nmayraostheimer.consent.v1 — Ihre Einwilligungsentscheidung mit den Feldern analytics, marketing, decidedAt (Zeitstempel im ISO-Format) und version.\n\nDie Einträge theme, fontSize und animations sind technisch erforderlich, um Ihre gewählten Darstellungsoptionen zu erhalten. Ihre Einwilligungsentscheidung wird ausschließlich in Ihrem Browser gespeichert, es findet insoweit keine Übermittlung an den Server statt; sie bleibt so lange gültig, bis Sie sie ändern oder Ihren Browser-Speicher löschen. Der Name des Speichereintrags wurde in einer späteren Version dieser Website geändert. Eine unter dem bisherigen Namen (mosthi.consent.v1) gespeicherte Einwilligungsentscheidung wird nicht übernommen; sie wird beim nächsten Besuch gelöscht und der Einwilligungshinweis wird erneut angezeigt, damit Sie neu entscheiden können. Eine Migration der früheren Entscheidung findet nicht statt.\n\nRechtsgrundlage für das Speichern und Auslesen dieser Informationen ist § 25 Abs. 1 TDDDG in Verbindung mit Art. 6 Abs. 1 lit. a DSGVO (Ihre Einwilligung), soweit es um die Analyse- und Marketingfunktionen geht. Für die rein funktionalen Darstellungseinstellungen ist die Speicherung nach § 25 Abs. 2 Nr. 2 TDDDG einwilligungsfrei zulässig, weil sie unbedingt erforderlich ist, um den von Ihnen ausdrücklich gewünschten Dienst bereitzustellen.\n\nSie können Ihre Einwilligung jederzeit über den Link „Cookie-Einstellungen“ im Fußbereich jeder Seite ändern oder widerrufen. Der Widerruf wirkt für die Zukunft; die Rechtmäßigkeit der bis dahin erfolgten Verarbeitung bleibt unberührt.",
+        "blockName": null,
+        "keyFacts": [],
+        "blockType": "techSection"
+      },
+      {
+        "id": "6aec42875092e30001cb8d08",
+        "sectionLabel": "ANALYTICS & MARKETING",
+        "heading": "Google Tag Manager mit Consent Mode v2",
+        "body": "Zur Auswertung der Nutzung dieser Website wird Google Tag Manager eingesetzt, ein Dienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Für Anfragen außerhalb der EU kann Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA, beteiligt sein.\n\nDer Tag-Manager selbst ist eine Konfigurations- und Verwaltungsschicht und setzt in dieser Konfiguration eigenständig keine Cookies. Über ihn werden bzw. werden künftig Tags für Google Analytics (Analyse) und gegebenenfalls Werbe- und Remarketing-Tags (Marketing) ausgeliefert.\n\nDer Tag-Manager arbeitet ausschließlich im Modus „Consent Mode v2“. Beim Seitenaufruf werden alle optionalen Signale auf „denied“ gesetzt: ad_storage, ad_user_data, ad_personalization und analytics_storage sind deaktiviert, bevor der Container geladen wird. Erst wenn Sie im Banner zustimmen, werden die entsprechenden Signale per Update auf „granted“ gesetzt. Ohne Ihre Einwilligung werden keine Analyse- oder Marketingdaten verarbeitet und keine entsprechenden Cookies gesetzt.\n\nSoweit eine Übermittlung in die USA stattfindet, erfolgt diese auf Grundlage des EU-US Data Privacy Framework (Angemessenheitsbeschluss der EU-Kommission vom 10. Juli 2023) sowie ergänzend auf Grundlage der Standardvertragsklauseln nach Art. 46 Abs. 2 lit. c DSGVO.\n\nRechtsgrundlage der Verarbeitung ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO in Verbindung mit § 25 Abs. 1 TDDDG. Ohne Ihre Einwilligung findet keine Analyse- oder Marketingverarbeitung statt.",
+        "blockName": null,
+        "keyFacts": [
+          {
+            "id": "6aec42875092e30001cb8d04",
+            "label": "Anbieter (EU)",
+            "value": "Google Ireland Limited, Dublin"
+          },
+          {
+            "id": "6aec42875092e30001cb8d05",
+            "label": "Anbieter (USA)",
+            "value": "Google LLC, Mountain View"
+          },
+          {
+            "id": "6aec42875092e30001cb8d06",
+            "label": "Übermittlung",
+            "value": "EU-US DPF + Standardvertragsklauseln"
+          },
+          {
+            "id": "6aec42875092e30001cb8d07",
+            "label": "Kontrolle",
+            "value": "Consent Mode v2, Default denied"
+          }
+        ],
+        "blockType": "techSection"
+      },
+      {
+        "id": "6aec42875092e30001cb8d09",
+        "sectionLabel": "EXTERNAL CONTENT",
+        "heading": "Schriften, Bilder und eingebettete Inhalte",
+        "body": "Die verwendeten Schriftarten werden beim Erstellen der Website mitgeliefert und über den eigenen Server ausgeliefert (Self-Hosting). Es findet keine Verbindung zu Google Fonts oder anderen Schrift-CDNs statt.\n\nDiese Website bindet keine Social-Media-Plugins, keine externen Karten, keine Videos von Drittanbietern und keine Analyse- oder Werbeskripte außerhalb des oben beschriebenen Google Tag Managers ein.\n\nLinks zu externen Websites (etwa zu GitHub oder LinkedIn) werden erst durch Ihren Klick aufgerufen. Erst dann werden Daten an den jeweiligen Anbieter übertragen; auf deren Verarbeitung habe ich keinen Einfluss.",
+        "blockName": null,
+        "keyFacts": [],
+        "blockType": "techSection"
+      },
+      {
+        "id": "6aec42875092e30001cb8d0a",
+        "sectionLabel": "RETENTION",
+        "heading": "Dauer der Verarbeitung",
+        "body": "Für die Verarbeitung gelten die folgenden Grundsätze: Ihre Einwilligungsentscheidung bleibt in Ihrem Browser gespeichert, bis Sie sie ändern, widerrufen oder den Speicher Ihres Browsers löschen. Technische Server-Logs werden nur so lange aufbewahrt, wie es für den sicheren Betrieb und die Angriffserkennung erforderlich ist, und danach gelöscht.\n\nBeim Dienstleister Google richtet sich die Speicherdauer nach den dortigen Einstellungen und Löschfristen, die ich im Rahmen der Auftragsverarbeitung konfiguriert habe. Eine feste pauschale Löschfrist über alle Verarbeitungen hinweg kann daher nicht angegeben werden.",
+        "blockName": null,
+        "keyFacts": [],
+        "blockType": "techSection"
+      },
+      {
+        "id": "6aec42875092e30001cb8d0b",
+        "sectionLabel": "DATA SUBJECT RIGHTS",
+        "heading": "Rechte der betroffenen Personen",
+        "body": "Sie haben gegenüber dem Verantwortlichen folgende Rechte hinsichtlich der Sie betreffenden personenbezogenen Daten:\n\nRecht auf Auskunft (Art. 15 DSGVO), Recht auf Berichtigung (Art. 16 DSGVO), Recht auf Löschung (Art. 17 DSGVO), Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO), Recht auf Datenübertragbarkeit (Art. 20 DSGVO) sowie ein Widerspruchsrecht gegen die Verarbeitung (Art. 21 DSGVO).\n\nSoweit eine Verarbeitung auf Ihrer Einwilligung beruht, können Sie diese jederzeit widerrufen (Art. 7 Abs. 3 DSGVO) — über den Link „Cookie-Einstellungen“ im Fußbereich oder per E-Mail an mayraostheimer@gmail.com. Der Widerruf berührt nicht die Rechtmäßigkeit der bis zum Widerruf erfolgten Verarbeitung.\n\nZur Ausübung Ihrer Rechte genügt eine Nachricht an mayraostheimer@gmail.com.",
+        "blockName": null,
+        "keyFacts": [],
+        "blockType": "techSection"
+      },
+      {
+        "id": "6aec42875092e30001cb8d0c",
+        "sectionLabel": "SUPERVISORY AUTHORITY",
+        "heading": "Beschwerderecht",
+        "body": "Unabhängig von anderen Rechtsbehelfen steht Ihnen das Recht zu, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO), insbesondere in dem Mitgliedstaat Ihres Aufenthaltsorts, Ihres Arbeitsplatzes oder des Orts des mutmaßlichen Verstoßes.\n\nZuständig für den Verantwortlichen ist:\n\nUnabhängiges Landeszentrum für Datenschutz Schleswig-Holstein (ULD)\nHolsteinischer Kamp 4\n24103 Kiel\nDeutschland\n\nTelefon: +49 431 988-0\nWeb: www.datenschutzzentrum.de",
+        "blockName": null,
+        "keyFacts": [],
+        "blockType": "techSection"
+      },
+      {
+        "id": "6aec42875092e30001cb8d0d",
+        "sectionLabel": "CURRENCY & CHANGES",
+        "heading": "Stand und Änderungen dieser Erklärung",
+        "body": "Diese Datenschutzerklärung hat den Stand November 2026. Sie wird angepasst, sofern sich die eingesetzten Dienste, die rechtlichen Rahmenbedingungen oder die tatsächliche Datenverarbeitung ändern.\n\nAngaben zum Anbieter und zur inhaltlichen Verantwortung finden Sie im Impressum.",
+        "blockName": null,
+        "keyFacts": [],
+        "blockType": "techSection"
+      }
+    ]
+  },
+  "updatedBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedAt": "2026-11-06T10:01:21.467Z",
+  "createdAt": "2026-02-28T22:54:51.485Z",
+  "_status": {
+    "en": "published",
+    "de": "published"
+  }
+}

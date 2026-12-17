@@ -1,0 +1,170 @@
+{
+  "id": 1,
+  "title": {
+    "en": "Leadership & Enablement",
+    "de": "Leadership & Enablement"
+  },
+  "slug": "leadership",
+  "layout": {
+    "en": [
+      {
+        "id": "6aebb8cc55cc0a00013b4f1d",
+        "heading": "Leadership through enablement, not ivory-tower decrees.",
+        "subheading": "Leadership in modern tech organisations does not come from hierarchy. It comes from competence, communication and the ability to make other people capable of delivering.",
+        "backgroundImage": null,
+        "showStackBadge": false,
+        "ctaLabel": null,
+        "ctaLink": null,
+        "ctaLabel2": null,
+        "ctaLink2": null,
+        "blockName": null,
+        "blockType": "hero"
+      },
+      {
+        "id": "6aebb8cc55cc0a00013b4f20",
+        "sectionLabel": "ENGINEERING LEADERSHIP 01",
+        "heading": "From single point of failure to standards that are lived",
+        "body": "Knowledge must not stay locked inside the heads of individual hero developers — otherwise the system fails together with the person. I establish architecture decision records, architecture inceptions before a project starts, and reusable project blueprints. Every decision is therefore readable, justified and revisable when needed, and every team member can deliver independently and safely.",
+        "blockName": null,
+        "keyFacts": [
+          {
+            "id": "6aebb8cc55cc0a00013b4f1e",
+            "label": "Methods",
+            "value": "ADRs · inceptions · blueprints"
+          },
+          {
+            "id": "6aebb8cc55cc0a00013b4f1f",
+            "label": "Effect",
+            "value": "Decisions documented instead of tied to a person"
+          }
+        ],
+        "blockType": "techSection"
+      },
+      {
+        "id": "6aebb8cc55cc0a00013b4f23",
+        "sectionLabel": "ENGINEERING LEADERSHIP 02",
+        "heading": "Pragmatic facilitation & decisiveness",
+        "body": "I listen, discuss on equal footing and pull the perspectives of design, product and engineering together. But when a project is at risk of sliding into consensus paralysis, I decide — traceably and on the basis of openly stated trade-offs: time-to-market against scalability against maintenance cost. A justified decision on direction is still better than an open question that becomes more expensive three sprints later.",
+        "blockName": null,
+        "keyFacts": [
+          {
+            "id": "6aebb8cc55cc0a00013b4f21",
+            "label": "Trade-offs",
+            "value": "Time-to-market vs. scalability vs. maintenance"
+          },
+          {
+            "id": "6aebb8cc55cc0a00013b4f22",
+            "label": "Principle",
+            "value": "Guided decision instead of consensus paralysis"
+          }
+        ],
+        "blockType": "techSection"
+      },
+      {
+        "id": "6aebb8cc55cc0a00013b4f26",
+        "sectionLabel": "ENABLEMENT & ADRs",
+        "heading": "The shift to systemic fullstack engineering",
+        "body": "In the era of AI assistants, the line between “I only write CSS” and “I only build database queries” dissolves. I coach developers to reason about data flows end to end — from the schema through the cache into the DOM tree. Anyone who understands the whole can evaluate generated code instead of simply accepting it.",
+        "blockName": null,
+        "keyFacts": [
+          {
+            "id": "6aebb8cc55cc0a00013b4f24",
+            "label": "Focus",
+            "value": "From the schema through the cache into the DOM"
+          },
+          {
+            "id": "6aebb8cc55cc0a00013b4f25",
+            "label": "Goal",
+            "value": "Evaluate code, not just generate it"
+          }
+        ],
+        "blockType": "techSection"
+      }
+    ],
+    "de": [
+      {
+        "id": "6aebad46d0bf6e0001e17bf1",
+        "heading": "Leadership durch Enablement, nicht durch Elfenbeinturm-Diktate.",
+        "subheading": "Führung in modernen Tech-Organisationen entsteht nicht über Hierarchie, sondern über Kompetenz, Kommunikation und die Fähigkeit, andere lieferfähig zu machen.",
+        "backgroundImage": null,
+        "showStackBadge": false,
+        "ctaLabel": null,
+        "ctaLink": null,
+        "ctaLabel2": null,
+        "ctaLink2": null,
+        "blockName": null,
+        "blockType": "hero"
+      },
+      {
+        "id": "6aebad46d0bf6e0001e17bf4",
+        "sectionLabel": "ENGINEERING LEADERSHIP 01",
+        "heading": "Vom Single-Point-of-Failure zu gelebten Standards",
+        "body": "Wissen darf nicht in den Köpfen einzelner Held-Entwickler eingeschlossen bleiben — sonst fällt das System mit der Person aus. Ich etabliere Architecture Decision Records, Architecture Inceptions vor Projektstart und wiederverwendbare Projekt-Blueprints. Getroffene Entscheidungen sind damit nachlesbar, begründet und im Zweifel revidierbar, und jedes Teammitglied kann selbstständig und sicher liefern.",
+        "blockName": null,
+        "keyFacts": [
+          {
+            "id": "6aebad46d0bf6e0001e17bf2",
+            "label": "Methoden",
+            "value": "ADRs · Inceptions · Blueprints"
+          },
+          {
+            "id": "6aebad46d0bf6e0001e17bf3",
+            "label": "Wirkung",
+            "value": "Entscheidungen nachlesbar statt personengebunden"
+          }
+        ],
+        "blockType": "techSection"
+      },
+      {
+        "id": "6aebad46d0bf6e0001e17bf7",
+        "sectionLabel": "ENGINEERING LEADERSHIP 02",
+        "heading": "Pragmatische Moderation & Entscheidungsstärke",
+        "body": "Ich höre zu, diskutiere auf Augenhöhe und hole die Perspektiven aus Design, Produkt und Engineering zusammen. Wenn ein Projekt aber droht, in Konsens-Lähmung zu geraten, entscheide ich — nachvollziehbar und auf Basis offengelegter Trade-offs: Time-to-Market gegen Skalierbarkeit gegen Wartungsaufwand. Eine begründete Richtungsentscheidung ist immer noch besser als eine offene Frage, die drei Sprints später teurer wird.",
+        "blockName": null,
+        "keyFacts": [
+          {
+            "id": "6aebad46d0bf6e0001e17bf5",
+            "label": "Trade-offs",
+            "value": "Time-to-Market vs. Skalierbarkeit vs. Wartung"
+          },
+          {
+            "id": "6aebad46d0bf6e0001e17bf6",
+            "label": "Prinzip",
+            "value": "Geführter Entscheid statt Konsens-Lähmung"
+          }
+        ],
+        "blockType": "techSection"
+      },
+      {
+        "id": "6aebad46d0bf6e0001e17bfa",
+        "sectionLabel": "ENABLEMENT & ADRs",
+        "heading": "Der Shift zum systemischen Fullstack-Engineering",
+        "body": "Im Zeitalter der KI-Assistenten löst sich die Grenze zwischen „ich schreibe nur CSS“ und „ich baue nur Datenbank-Queries“ auf. Ich coache Entwickler:innen darin, Datenflüsse ganzheitlich zu durchdringen — vom Schema über den Cache bis in den DOM-Baum. Wer das Ganze versteht, kann generierten Code bewerten statt ihn zu übernehmen.",
+        "blockName": null,
+        "keyFacts": [
+          {
+            "id": "6aebad46d0bf6e0001e17bf8",
+            "label": "Fokus",
+            "value": "Vom Schema über den Cache bis in den DOM"
+          },
+          {
+            "id": "6aebad46d0bf6e0001e17bf9",
+            "label": "Ziel",
+            "value": "Code bewerten, nicht nur erzeugen"
+          }
+        ],
+        "blockType": "techSection"
+      }
+    ]
+  },
+  "updatedBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedAt": "2026-11-06T10:01:21.843Z",
+  "createdAt": "2026-02-28T22:54:51.481Z",
+  "_status": {
+    "en": "published",
+    "de": "published"
+  }
+}
