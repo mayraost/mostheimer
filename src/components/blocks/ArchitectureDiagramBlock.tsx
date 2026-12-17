@@ -200,11 +200,7 @@ export function ArchitectureDiagramBlock({
                       className="pointer-events-none absolute left-8 top-full z-10 h-2 w-px -translate-x-1/2 overflow-hidden bg-border"
                     >
                       <span
-                        className={`block h-2 w-px ${
-                          selected
-                            ? 'bg-primary motion-safe:animate-[flow-pulse_1.8s_ease-in-out_infinite]'
-                            : 'bg-transparent'
-                        }`}
+                        className={`block h-2 w-px ${selected ? 'bg-primary' : 'bg-transparent'}`}
                       />
                     </span>
                   )}

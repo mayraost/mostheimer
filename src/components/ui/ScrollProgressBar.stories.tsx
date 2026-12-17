@@ -15,7 +15,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Lese-Fortschritt als 1.5-px-Balken an der Oberkante des Headers. Skaliert nur auf der X-Achse (`transform`, nie `width`). Zwei Wege: native `animation-timeline: scroll(root)` (compositor, kein JS) und als Fallback ein einzelner passive `scroll`-Listener, der `--scroll-progress` schreibt. Bei `no-animations`/reduce-motion wird der Balken auf volle Breite eingefroren (ein stehendes Meter liest sich als Deko, nicht als hängende Seite).',
+          'Stillgelegt (Plankopf Gate 1): die Komponente rendert nichts mehr — keine dekorative Scroll-Telemetrie, kein Scroll-Listener. Export bleibt bis Gate 4 bestehen.',
       },
     },
   },
