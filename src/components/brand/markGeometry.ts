@@ -10,10 +10,13 @@
  * The monogram is authored in a 440 x 300 box (see `MARK`); consumers place it
  * via `MARK_TRANSFORM`, so the artwork is never re-traced.
  *
- * Palette comes from the design tokens (`--color-primary` emerald,
- * `--color-secondary` cyan) rather than a bespoke gradient. Two palettes exist
- * — `MARK_PALETTE_DARK` (neon, matches `.dark`) and `MARK_PALETTE_LIGHT` (the
- * darker `.light` token pair) — that is the whole light/dark story.
+ * Palette is the Plankopf pair "Tinte und Nordsee": the M is ink, the O and the
+ * reticle's top-left pair are sea. The ribbons are flat (all gradient stops
+ * identical) — the faceting comes from the ribbon geometry, not from colour.
+ * Two palettes exist — `MARK_PALETTE_LIGHT` (on paper `#EEEFEA`) and
+ * `MARK_PALETTE_DARK` (the night edition, on paper `#10161A`) — that is the
+ * whole light/dark story. Every colour is >= 4.5:1 against its own paper
+ * (`tests/int/brand.int.spec.ts`).
  */
 
 /** Monogram content box inside the source artwork. */
@@ -35,7 +38,7 @@ export const PATHS = {
   /** O — lower ribbon segment, separated by the 6px precision seam. */
   oBottom:
     'M 373,83 L 386,96 L 386,212 L 346,252 L 270,252 L 253,235 L 277,211 L 284,218 L 332,218 L 352,198 L 352,110 L 349,107 Z',
-  /** Bridge M↔O — dark gap underlay. */
+  /** Bridge M↔O — gap underlay (paper colour). */
   bridgeGap: '204,146 244,146 238,162 198,162',
   /** Bridge M↔O — gradient link on top of the gap. */
   bridgeLink: '206,149 242,149 238,159 202,159',
@@ -74,7 +77,7 @@ export type MarkPalette = {
   codeLeft: string;
   codeSlash: string;
   codeRight: string;
-  /** Reticle: top-left pair (emerald) and bottom-right pair (cyan). */
+  /** Reticle: top-left pair (sea) and bottom-right pair (ink). */
   reticleA: string;
   reticleB: string;
   fold: string;
@@ -85,45 +88,44 @@ export type MarkPalette = {
 };
 
 /**
- * Dark — the artwork's original neon pair, identical to the `.dark` design
- * tokens: `#10B981` (emerald) → `#06B6D4` (cyan).
+ * Dark — the night edition: ink `#E7EAE5` and sea `#8DB8AD` on paper
+ * `#10161A`. Static icons and the OG card always use this palette.
  */
 export const MARK_PALETTE_DARK: MarkPalette = {
-  mLeft: ['#34D399', '#10B981', '#0D9488'],
-  mRight: ['#10B981', '#0EA5E9', '#06B6D4'],
-  oTop: ['#10B981', '#06B6D4', '#22D3EE'],
-  oBottom: ['#22D3EE', '#06B6D4', '#0284C7'],
-  codeLeft: '#10B981',
-  codeSlash: '#22D3EE',
-  codeRight: '#06B6D4',
-  reticleA: '#10B981',
-  reticleB: '#06B6D4',
-  fold: '#071F29',
-  bridgeGap: '#090A0D',
-  tileFill: '#0B0D12',
-  tileStroke: '#1E293B',
+  mLeft: ['#E7EAE5', '#E7EAE5', '#E7EAE5'],
+  mRight: ['#E7EAE5', '#E7EAE5', '#E7EAE5'],
+  oTop: ['#8DB8AD', '#8DB8AD', '#8DB8AD'],
+  oBottom: ['#8DB8AD', '#8DB8AD', '#8DB8AD'],
+  codeLeft: '#E7EAE5',
+  codeSlash: '#E7EAE5',
+  codeRight: '#E7EAE5',
+  reticleA: '#8DB8AD',
+  reticleB: '#E7EAE5',
+  /** Slate: the fold reads as a crease in the ribbon (slate token, night). */
+  fold: '#A7B2AE',
+  bridgeGap: '#10161A',
+  tileFill: '#10161A',
+  tileStroke: '#2B353A',
 };
 
 /**
- * Light — the `.light` token pair (`#059669` / `#0891b2`), with the neon end
- * stops pulled toward the mid tone. The neon set measures ~1.9:1 against
- * `#f8fafc`, which is a smear rather than a logo; these stay near 3.4:1 and
- * keep the ribbon seam readable on white.
+ * Light — the day edition: ink `#121C22` and sea `#29534C` on paper `#EEEFEA`.
  */
 export const MARK_PALETTE_LIGHT: MarkPalette = {
-  mLeft: ['#34D399', '#059669', '#047857'],
-  mRight: ['#0891b2', '#0e7490', '#0369a1'],
-  oTop: ['#059669', '#0891b2', '#22a3b8'],
-  oBottom: ['#22a3b8', '#0e7490', '#0369a1'],
-  codeLeft: '#059669',
-  codeSlash: '#0e7490',
-  codeRight: '#0891b2',
-  reticleA: '#059669',
-  reticleB: '#0891b2',
-  fold: '#062B24',
-  bridgeGap: '#F8FAFC',
-  tileFill: '#F8FAFC',
-  tileStroke: '#E2E8F0',
+  mLeft: ['#121C22', '#121C22', '#121C22'],
+  mRight: ['#121C22', '#121C22', '#121C22'],
+  oTop: ['#29534C', '#29534C', '#29534C'],
+  oBottom: ['#29534C', '#29534C', '#29534C'],
+  codeLeft: '#121C22',
+  codeSlash: '#121C22',
+  codeRight: '#121C22',
+  reticleA: '#29534C',
+  reticleB: '#121C22',
+  /** Slate: the fold reads as a crease in the ribbon (slate token, day). */
+  fold: '#3F4C54',
+  bridgeGap: '#EEEFEA',
+  tileFill: '#EEEFEA',
+  tileStroke: '#C5CBC6',
 };
 
 /**

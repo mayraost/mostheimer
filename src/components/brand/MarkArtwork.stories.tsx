@@ -83,7 +83,7 @@ export const Sizes: StoryObj = {
   ),
 };
 
-/** Eingebrannte Dark-Palette (`MARK_CSS_VARS.dark`) — der Neon-Satz der `.dark`-Tokens. */
+/** Eingebrannte Dark-Palette (`MARK_CSS_VARS.dark`) — die Nachtausgabe (Tinte `#E7EAE5`, Nordsee `#8DB8AD` auf `#10161A`). */
 export const Dark: StoryObj = {
   globals: { theme: 'dark' },
   render: () => (
@@ -94,7 +94,7 @@ export const Dark: StoryObj = {
         label="MO-Monogramm (Dark-Palette)"
       />
       <span className="mono-label text-muted-foreground">
-        palette: MARK_CSS_VARS.dark · bridgeGap #090A0D
+        palette: MARK_CSS_VARS.dark · bridgeGap #10161A
       </span>
     </div>
   ),
@@ -103,8 +103,8 @@ export const Dark: StoryObj = {
 /**
  * Eingebrannte Light-Palette (`MARK_CSS_VARS.light`).
  *
- * Die Neon-Werte der Dark-Palette messen auf `#f8fafc` nur ~2.4:1 und wirken
- * wie ein Schmier; der Light-Satz liegt bei ~3.4:1 und hält die Ribbon-Naht.
+ * Tagesausgabe: Tinte `#121C22` und Nordsee `#29534C` auf Papier `#EEEFEA`
+ * (beide ≥ 7:1).
  */
 export const Light: StoryObj = {
   globals: { theme: 'light' },
@@ -116,7 +116,7 @@ export const Light: StoryObj = {
         label="MO-Monogramm (Light-Palette)"
       />
       <span className="mono-label text-muted-foreground">
-        palette: MARK_CSS_VARS.light · bridgeGap #F8FAFC
+        palette: MARK_CSS_VARS.light · bridgeGap #EEEFEA
       </span>
     </div>
   ),

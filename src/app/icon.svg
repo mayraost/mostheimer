@@ -1,20 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" preserveAspectRatio="xMidYMid meet">
-    
+    <rect x="0" y="0" width="512" height="512" rx="0" fill="#10161A"/>
+       <g stroke="#2B353A" stroke-width="2" opacity="0.6">
+        <line x1="128" y1="0" x2="128" y2="512"/><line x1="0" y1="128" x2="512" y2="128"/><line x1="256" y1="0" x2="256" y2="512"/><line x1="0" y1="256" x2="512" y2="256"/><line x1="384" y1="0" x2="384" y2="512"/><line x1="0" y1="384" x2="512" y2="384"/>
+      </g>
     <g transform="translate(30.72, 102.4) scale(1.024)">
     <g fill="none" stroke-width="2">
-      <polyline points="12,52 12,20 44,20" stroke="#10B981" stroke-opacity="0.55"/><polyline points="12,256 12,288 44,288" stroke="#10B981" stroke-opacity="0.55"/><polyline points="376,20 408,20 408,52" stroke="#06B6D4" stroke-opacity="0.55"/><polyline points="376,288 408,288 408,256" stroke="#06B6D4" stroke-opacity="0.55"/>
+      <polyline points="12,52 12,20 44,20" stroke="#8DB8AD" stroke-opacity="0.55"/><polyline points="12,256 12,288 44,288" stroke="#8DB8AD" stroke-opacity="0.55"/><polyline points="376,20 408,20 408,52" stroke="#E7EAE5" stroke-opacity="0.55"/><polyline points="376,288 408,288 408,256" stroke="#E7EAE5" stroke-opacity="0.55"/>
     </g>
-    <rect x="9" y="17" width="6" height="6" fill="#10B981"/><rect x="9" y="285" width="6" height="6" fill="#10B981"/><rect x="405" y="17" width="6" height="6" fill="#06B6D4"/><rect x="405" y="285" width="6" height="6" fill="#06B6D4"/>
-    <path d="M 34,232 L 54,252 L 68,252 L 68,120 L 126,184 L 126,134 L 56,56 L 34,56 Z" fill="#10B981"/>
-    <path d="M 126,134 L 126,184 L 184,120 L 184,232 L 204,252 L 218,252 L 218,56 L 196,56 Z" fill="#10B981"/>
-    <polygon points="126,134 126,184 154,153" fill="#071F29" fill-opacity="0.45"/>
+    <rect x="9" y="17" width="6" height="6" fill="#8DB8AD"/><rect x="9" y="285" width="6" height="6" fill="#8DB8AD"/><rect x="405" y="17" width="6" height="6" fill="#E7EAE5"/><rect x="405" y="285" width="6" height="6" fill="#E7EAE5"/>
+    <path d="M 34,232 L 54,252 L 68,252 L 68,120 L 126,184 L 126,134 L 56,56 L 34,56 Z" fill="#E7EAE5"/>
+    <path d="M 126,134 L 126,184 L 184,120 L 184,232 L 204,252 L 218,252 L 218,56 L 196,56 Z" fill="#E7EAE5"/>
+    <polygon points="126,134 126,184 154,153" fill="#A7B2AE" fill-opacity="0.45"/>
     <g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="105,48 93,60 105,72" stroke="#10B981"/>
-      <line x1="131" y1="45" x2="121" y2="75" stroke="#22D3EE"/>
-      <polyline points="147,48 159,60 147,72" stroke="#06B6D4"/>
+      <polyline points="105,48 93,60 105,72" stroke="#E7EAE5"/>
+      <line x1="131" y1="45" x2="121" y2="75" stroke="#E7EAE5"/>
+      <polyline points="147,48 159,60 147,72" stroke="#E7EAE5"/>
     </g>
-    <path d="M 248,230 L 230,212 L 230,96 L 270,56 L 346,56 L 368,78 L 344,102 L 332,90 L 284,90 L 264,110 L 264,198 L 272,206 Z" fill="#10B981"/>
-    <path d="M 373,83 L 386,96 L 386,212 L 346,252 L 270,252 L 253,235 L 277,211 L 284,218 L 332,218 L 352,198 L 352,110 L 349,107 Z" fill="#06B6D4"/>
-    <polygon points="204,146 244,146 238,162 198,162" fill="#00000000"/>
-    <polygon points="206,149 242,149 238,159 202,159" fill="#10B981"/></g>
+    <path d="M 248,230 L 230,212 L 230,96 L 270,56 L 346,56 L 368,78 L 344,102 L 332,90 L 284,90 L 264,110 L 264,198 L 272,206 Z" fill="#8DB8AD"/>
+    <path d="M 373,83 L 386,96 L 386,212 L 346,252 L 270,252 L 253,235 L 277,211 L 284,218 L 332,218 L 352,198 L 352,110 L 349,107 Z" fill="#8DB8AD"/>
+    <polygon points="204,146 244,146 238,162 198,162" fill="#10161A"/>
+    <polygon points="206,149 242,149 238,159 202,159" fill="#8DB8AD"/></g>
   </svg>

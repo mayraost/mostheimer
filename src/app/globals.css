@@ -270,33 +270,60 @@ body {
   --color-text-muted: var(--color-muted-foreground);
   --border-subtle: var(--color-border);
 
-  /* ─── Brand mark palette (Platzhalter bis Task 4) ───────────────────────
-   * Das MO-Monogramm ist Inline-SVG; `MarkArtwork.tsx` referenziert
-   * `var(--mark-*)`. Bis das Plankopf-Zeichen (Task 4) kommt, hängen alle
-   * Slots an der Palette — kein Emerald/Cyan/Neon mehr, in beiden Modi
-   * lesbar (sea/slate/ink liegen gegen paper bei ≥ 7:1). Die TS-Paletten in
-   * `markGeometry.ts` (statische Icons) zieht Task 4 nach.
-   */
-  --mark-m-left-0: var(--color-sea);
-  --mark-m-left-1: var(--color-sea);
-  --mark-m-left-2: var(--color-slate);
-  --mark-m-right-0: var(--color-sea);
-  --mark-m-right-1: var(--color-slate);
-  --mark-m-right-2: var(--color-slate);
-  --mark-o-top-0: var(--color-sea);
-  --mark-o-top-1: var(--color-sea);
-  --mark-o-top-2: var(--color-slate);
-  --mark-o-bottom-0: var(--color-slate);
-  --mark-o-bottom-1: var(--color-slate);
-  --mark-o-bottom-2: var(--color-ink);
-  --mark-code-left: var(--color-sea);
-  --mark-code-slash: var(--color-slate);
-  --mark-code-right: var(--color-ink);
-  --mark-reticle-a: var(--color-sea);
-  --mark-reticle-b: var(--color-slate);
-  --mark-fold: var(--color-ink);
-  --mark-bridge-gap: var(--color-paper);
+  /* Trennlinie des Lockups: Haarlinie, folgt dem Modus-Scope. */
   --mark-divider: var(--color-line);
+}
+
+/* ─── Brand mark palette (MO-Monogramm: Tinte und Nordsee) ───────────────
+ * `MarkArtwork.tsx` referenziert `var(--mark-*)`. `:root` = Tag, `.dark` =
+ * Nachtausgabe. Literale Hex-Werte (kein var()), weil sie die TS-Paletten
+ * `MARK_PALETTE_LIGHT`/`MARK_PALETTE_DARK` (`markGeometry.ts`) spiegeln;
+ * `tests/int/brand.int.spec.ts` prüft Slot für Slot. `.dark` steht nach
+ * `:root` (gleiche Spezifität) und gewinnt.
+ */
+:root,
+.light {
+  --mark-m-left-0: #121c22;
+  --mark-m-left-1: #121c22;
+  --mark-m-left-2: #121c22;
+  --mark-m-right-0: #121c22;
+  --mark-m-right-1: #121c22;
+  --mark-m-right-2: #121c22;
+  --mark-o-top-0: #29534c;
+  --mark-o-top-1: #29534c;
+  --mark-o-top-2: #29534c;
+  --mark-o-bottom-0: #29534c;
+  --mark-o-bottom-1: #29534c;
+  --mark-o-bottom-2: #29534c;
+  --mark-code-left: #121c22;
+  --mark-code-slash: #121c22;
+  --mark-code-right: #121c22;
+  --mark-reticle-a: #29534c;
+  --mark-reticle-b: #121c22;
+  --mark-fold: #3f4c54;
+  --mark-bridge-gap: #eeefea;
+}
+
+.dark {
+  --mark-m-left-0: #e7eae5;
+  --mark-m-left-1: #e7eae5;
+  --mark-m-left-2: #e7eae5;
+  --mark-m-right-0: #e7eae5;
+  --mark-m-right-1: #e7eae5;
+  --mark-m-right-2: #e7eae5;
+  --mark-o-top-0: #8db8ad;
+  --mark-o-top-1: #8db8ad;
+  --mark-o-top-2: #8db8ad;
+  --mark-o-bottom-0: #8db8ad;
+  --mark-o-bottom-1: #8db8ad;
+  --mark-o-bottom-2: #8db8ad;
+  --mark-code-left: #e7eae5;
+  --mark-code-slash: #e7eae5;
+  --mark-code-right: #e7eae5;
+  --mark-reticle-a: #8db8ad;
+  --mark-reticle-b: #e7eae5;
+  --mark-fold: #a7b2ae;
+  --mark-bridge-gap: #10161a;
 }
 
 @layer base {
