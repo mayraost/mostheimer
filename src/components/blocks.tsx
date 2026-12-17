@@ -153,6 +153,13 @@ export async function BlockRenderer({
     case 'techSection':
       return <TechSectionBlock block={block} />;
 
+    case 'planHero':
+    case 'systemMap':
+    case 'tradeOffs':
+    case 'beyondWork':
+    case 'topicMatrix':
+      return null; // UI folgt in Gate 2
+
     default:
       return assertNever(block);
   }

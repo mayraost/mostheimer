@@ -142,6 +142,12 @@ export function PreviewBlockRenderer({
           copy={copy.projectShowcase}
         />
       ) : null;
+    case 'planHero':
+    case 'systemMap':
+    case 'tradeOffs':
+    case 'beyondWork':
+    case 'topicMatrix':
+      return null; // UI folgt in Gate 2
     default:
       return null;
   }

@@ -21,6 +21,10 @@ export type TimelineCopy = {
   stationSingular: string;
   stationPlural: string;
   emptyPeriod: string;
+  /** Label of the references list (`blocks.timeline.referencesLabel`). */
+  referencesLabel: string;
+  /** Label of the layer markers (`blocks.timeline.layerMarkerLabel`). */
+  layerMarkerLabel: string;
 };
 
 export function TimelineBlock({

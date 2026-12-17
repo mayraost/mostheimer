@@ -254,17 +254,8 @@ export async function loadCaseStudyCopy(locale: FrontendLocale): Promise<CaseStu
   };
 }
 
-/**
- * Timeline shell copy (`blocks.timeline.*`): the original station labels plus
- * the reference/layer-marker labels. Extends `TimelineCopy` instead of editing
- * it, so existing consumers (preview, stories) keep compiling unchanged.
- */
-export type TimelineShellCopy = TimelineCopy & {
-  referencesLabel: string;
-  layerMarkerLabel: string;
-};
-
-export async function loadTimelineCopy(locale: FrontendLocale): Promise<TimelineShellCopy> {
+/** Timeline shell copy (`blocks.timeline.*`). */
+export async function loadTimelineCopy(locale: FrontendLocale): Promise<TimelineCopy> {
   const [stationSingular, stationPlural, emptyPeriod, referencesLabel, layerMarkerLabel] =
     await Promise.all([
       getCachedTranslation(locale, 'blocks.timeline.stationSingular'),
