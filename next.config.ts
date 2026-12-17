@@ -306,7 +306,7 @@ const nextConfig: NextConfig = {
     {
       // Public content pages of each locale: `/de/<slug>`. Live preview
       // (`/de/preview`) and the per-visitor settings page stay out.
-      source: '/:locale(de|en)/:slug((?!preview$|settings$).*)',
+      source: '/:locale(de|en)/:slug((?!preview(?:/|$)|settings(?:/|$)).*)',
       headers: [
         { key: 'Cache-Control', value: PUBLIC_CACHE_CONTROL },
         // Markdown negotiation: the same URL serves HTML and text/markdown.

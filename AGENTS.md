@@ -2546,3 +2546,9 @@ Vier parallele Reviews (Security, UI/UX, Prod-Content, Code) — hier nur, was C
 - **`users` fehlt bewusst** (MCP-Zugriff dort deaktiviert, Credentials/API-Keys gehören nicht ins Repo). Media-Dateien (Binärdaten) sind nicht enthalten, nur die Dokumente.
 - Backups enthalten die öffentlichen Kontaktdaten aus dem Content (Mail/Telefon/Adresse), aber keine Secrets. Nie `apiKey`/`hash`/`salt` ablegen.
 - Erstellung per Skript gegen `https://mostheimer.de/api/mcp` (JSON-RPC `tools/call`, Header `Authorization: users API-Key <Key aus ~/.secrets>`; Key nie ausgeben). `findGlobal` kennt kein `draft`.
+
+## Projekt-Live-Preview + Compose-Härtung (17.12.2026)
+
+- **Projekt-Live-Preview:** Route `/[locale]/preview/project?slug=…` (Server: Auth-Gate + Draft-Fetch, Client-Insel `PreviewProjectLive` mit `useLivePreview`, rendert `ProjectDetail` aus gemergten Daten). `Projects.admin.livePreview` zeigt dorthin. Proxy lässt `preview/project` durch (`forward`), `next.config.ts` hält sie aus dem Public-Cache (`(?!preview…)`-Lookahead). Kein `router.refresh()`.
+- **Compose-Härtung:** `app` läuft mit `cap_drop: ALL`, `no-new-privileges`, `pids_limit: 256`, `read_only: true`, tmpfs `/tmp` + `/app/.next/cache`. Schreibbar bleiben nur Volumes `media-data` und `cf-state`. Vor Merge im Sidecar bewiesen (gleiches Image/User `nextjs`): Start, Restart, `/api/health`, `/de`, `/admin` = 200, Schreibtest media/cf-state ok, `/app` read-only. Rückweg: Keys entfernen, Volumes unberührt. Neue Schreibpfade im Image (z. B. weitere Caches) → tmpfs/Volume ergänzen, sonst `EROFS`.
+- **Sidecar-Test-Falle:** Container mit `--network host` kollidiert mit lokal laufenden Ports (EADDRINUSE → der Test misst dann den ALTEN Prozess). Freien Port wählen, `docker logs` auf `EADDRINUSE` prüfen.

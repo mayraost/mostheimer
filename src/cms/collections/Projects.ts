@@ -40,6 +40,17 @@ export const Projects: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', 'kind', 'order', 'featured', 'updatedAt'],
     group: 'Content',
+    livePreview: {
+      // Relative URL on purpose: Payload injects the admin origin itself, which
+      // keeps the preview working behind the tunnel. `locale.code` is the locale
+      // currently being edited. Route: `[locale]/preview/project` (useLivePreview).
+      url: ({ data, locale }) =>
+        `/${locale?.code ?? 'en'}/preview/project?slug=${toUrlSlug(data?.slug ?? '')}`,
+      breakpoints: [
+        { label: 'Mobile', name: 'mobile', width: 375, height: 667 },
+        { label: 'Desktop', name: 'desktop', width: 1280, height: 720 },
+      ],
+    },
   },
   access: {
     // Anonymous readers only see published projects; authenticated users (live
