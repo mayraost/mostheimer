@@ -6,14 +6,14 @@ export { BODY_FONT_CLASS };
 
 /**
  * Pre-hydration theme bootstrap: sets the theme class before the first paint so
- * default-dark (also on light-preferring OS) and a stored user theme apply
+ * default-light (also on dark-preferring OS) and a stored user theme apply
  * without a flash. SettingsProvider reads the same 'theme' localStorage key on
  * mount.
  *
  * Exported so the bootstrap can be reused (stories, tests) without copying
  * the string; the layout is the only runtime caller.
  */
-export const THEME_BOOTSTRAP = `(function(){try{var s=localStorage.getItem('theme');var t=(s==='light'||s==='dark'||s==='system')?s:'dark';var c=t==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t;var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(c);}catch(e){document.documentElement.classList.add('dark');}})();`;
+export const THEME_BOOTSTRAP = `(function(){try{var s=localStorage.getItem('theme');var t=(s==='light'||s==='dark'||s==='system')?s:'light';var c=t==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t;var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(c);}catch(e){document.documentElement.classList.add('light');}})();`;
 
 /**
  * Pre-hydration motion bootstrap (dual guardrail, spec §1.1).
@@ -65,7 +65,7 @@ export function DocumentShell({
   children: ReactNode;
 }) {
   return (
-    <html lang={locale} className="dark">
+    <html lang={locale} className="light">
       {/* App-Router-Dokument: die Bootstrap-Scripts müssen vor jedem von Next
           injizierten Script im <head> stehen (Consent Mode: Reihenfolge ist
           sicherheitsrelevant). Kein next/head (Pages-Router-API). */}

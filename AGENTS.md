@@ -504,6 +504,13 @@ bzw. lokaler Standalone), weil der Edge-Cache alte API-Antworten nicht kennt —
 
 ## Theming & UI
 
+### Plankopf-Tokens (Redesign Gate 1, Task 1) — ersetzt die Farbtabellen unten
+
+- **Light-first:** `:root`/`.light` = Tag, `.dark` = Nachtausgabe (Umkehrung der alten Orientierung). `DEFAULT_THEME='light'`, `THEME_BOOTSTRAP` fällt auf `light` zurück, SSR-`<html className="light">`.
+- **Palette** (Tailwind-Utilities `bg-paper`, `text-ink`, …): `paper`, `sheet`, `ink`, `slate`, `sea`, `sea-wash`, `signal`, `line`, `line-2` — Werte exakt in `tests/int/theme-tokens.int.spec.ts` (Quelle: `globals.css`). Radien 0; Fokus-Ring global 2 px `sea`, `outline-offset: 3px`.
+- **Legacy-Namen** (`primary`, `surface`, `border`, …) bleiben und zeigen per `var()` auf die Palette; das Mapping steht in JEDEM Modus-Scope (`:root, .light, .dark`), weil `var()` am eigenen Element auflöst (Storybook-`.dark`-Wrapper). Die Farbtabellen weiter unten sind veraltet (Rose/Violet/Amber, Dark-first).
+- `--mark-*` (Logo) hängt vorläufig an der Palette; die TS-Paletten in `markGeometry.ts` zieht Task 4 nach.
+
 ### Theme-System
 
 - Light / Dark / System-Theme via CSS Custom Properties (`globals.css`)

@@ -20,15 +20,15 @@ interface SettingsContextType {
 const SettingsContext = createContext<SettingsContextType | undefined>(undefined);
 
 /**
- * Dark is the app default even on light-preferring OS; the pre-hydration
+ * Light („Tag“) is the app default even on dark-preferring OS; the pre-hydration
  * THEME_BOOTSTRAP in the layout applies the same baseline, so there is no
- * flash. The manual 'light'/'system' toggle still works.
+ * flash. The manual 'dark' („Nachtausgabe“) / 'system' toggle still works.
  */
-const DEFAULT_THEME: Theme = 'dark';
+const DEFAULT_THEME: Theme = 'light';
 
 export function SettingsProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>(DEFAULT_THEME);
-  const [currentTheme, setCurrentTheme] = useState<SettingsContextType['currentTheme']>('dark');
+  const [currentTheme, setCurrentTheme] = useState<SettingsContextType['currentTheme']>('light');
   const [fontSize, setFontSize] = useState<FontSize>('normal');
   const [animations, setAnimations] = useState<Animations>('system');
   const [currentAnimations, setCurrentAnimations] =

@@ -16,17 +16,18 @@ const preview: Preview = {
   // Theme außen (Tokens + SettingsProvider), Layout innen.
   decorators: [withTheme, withTranslations, withAppShell],
 
-  initialGlobals: { theme: 'dark' },
+  initialGlobals: { theme: 'light' },
 
   globalTypes: {
     theme: {
-      description: 'Design-Tokens: .dark (Default) oder .light auf <html>',
+      description:
+        'Design-Tokens: Tag (:root/.light, Default) oder Nachtausgabe (.dark) auf <html>',
       toolbar: {
         title: 'Theme',
         icon: 'circlehollow',
         items: [
-          { value: 'dark', title: 'Dark', icon: 'moon' },
-          { value: 'light', title: 'Light', icon: 'sun' },
+          { value: 'light', title: 'Tag', icon: 'sun' },
+          { value: 'dark', title: 'Nachtausgabe', icon: 'moon' },
         ],
         dynamicTitle: true,
       },
@@ -37,10 +38,10 @@ const preview: Preview = {
     // Der Decorator padded selbst — Storybook soll keinen zweiten Rahmen legen.
     layout: 'fullscreen',
     backgrounds: {
-      default: 'dark',
+      default: 'light',
       options: {
-        dark: { name: 'Dark (App-Default)', value: '#121212' },
-        light: { name: 'Light', value: '#ffffff' },
+        light: { name: 'Tag (App-Default)', value: '#eeefea' },
+        dark: { name: 'Nachtausgabe', value: '#10161a' },
       },
     },
     controls: { expanded: true },

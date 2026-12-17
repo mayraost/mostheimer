@@ -47,10 +47,10 @@ function ThemeFrame({ theme, children }: { theme: StoryTheme; children: React.Re
   );
 }
 
-/** Toolbar-Umschalter (`globals.theme`) → Design-Tokens. Default: dark. */
+/** Toolbar-Umschalter (`globals.theme`) → Design-Tokens. Default: light (Tag). */
 export const withTheme: Decorator = (Story, context) => {
   const globals = context.globals as { theme?: string };
-  const theme: StoryTheme = globals.theme === 'light' ? 'light' : 'dark';
+  const theme: StoryTheme = globals.theme === 'dark' ? 'dark' : 'light';
 
   return (
     <ThemeFrame theme={theme}>
