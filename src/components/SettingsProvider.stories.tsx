@@ -118,7 +118,7 @@ function SettingsPanel({ showValues }: { showValues: boolean }) {
           und der Puls steht still, sobald `animations: off` greift. */}
       <div className={`${currentTheme} bg-surface border-border rounded-card border p-4`}>
         <div className="flex items-center gap-3">
-          <span className="bg-primary animate-status-pulse inline-block h-2.5 w-2.5 rounded-full" />
+          <span className="bg-primary inline-block h-2.5 w-2.5 rounded-full" />
           <span className="mono-label text-foreground">currentTheme: {currentTheme}</span>
           <span className="mono-label text-muted-foreground">Animationen: {currentAnimations}</span>
         </div>

@@ -238,7 +238,7 @@ export function ArchitectureDiagramBlock({
                     <span className="min-w-0">
                       <span className="flex items-center gap-2 font-heading text-base font-semibold tracking-tight text-foreground">
                         {layer.title}
-                        {selected && <StatusDot className="animate-status-pulse" />}
+                        {selected && <StatusDot />}
                       </span>
                       {layer.subtitle && (
                         <span className="mono-label mt-1 block text-muted-foreground">

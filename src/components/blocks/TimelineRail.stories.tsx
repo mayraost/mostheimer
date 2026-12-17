@@ -5,9 +5,10 @@ import { TimelineRail } from './TimelineRail';
  * Client-Island der Timeline-Rail.
  *
  * Die Komponente besitzt nur das `<ol>` und die beiden dekorativen Overlays
- * (Basislinie + Emerald→Cyan-Beam); die Stationen kommen als `children` aus dem
- * Server-Renderer. Der Beam wächst über `transform: scaleY(var(--rail-progress))`
- * — kein `height`, also kein Layout beim Scrollen.
+ * (Basislinie + Beam); die Stationen kommen als `children` aus dem
+ * Server-Renderer. Der Beam skaliert per Inline-Style `scaleY(var(--rail-progress))`
+ * — kein `height`, also kein Layout beim Scrollen. Reveal-/Staffel-CSS gibt es seit
+ * dem Plankopf-Redesign nicht mehr; die Rail entfällt mit dem Timeline-Block in Gate 4.
  *
  * Die Stories zeigen die Rail mit neutralen Stationen, damit der Rahmen ohne die
  * Timeline-Copy beurteilbar ist.
@@ -44,7 +45,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Island um die Stationsliste: `<ol>` plus Basislinie und Fortschritts-Beam. Der Hook schreibt `--rail-progress` (0 → 1) und `data-active` an die Station in der oberen Lesedrittel-Linie. Unter `prefers-reduced-motion` / `no-animations` bleibt alles im Ruhezustand — der Beam steht dann auf 0.',
+          'Island um die Stationsliste: `<ol>` plus Basislinie und Fortschritts-Beam. Der Hook schreibt `--rail-progress` (0 → 1) und `data-active` an die Station in der oberen Lesedrittel-Linie. Unter `prefers-reduced-motion` / `no-animations` schreibt der Hook nichts — der Beam steht dann auf 0. Reveal-Animationen gibt es nicht mehr.',
       },
     },
   },

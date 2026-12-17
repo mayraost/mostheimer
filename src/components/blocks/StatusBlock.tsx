@@ -38,7 +38,7 @@ export function StatusBlock({
               <div className="min-w-0">
                 {block.badgeLabel && (
                   <p className="mono-label flex items-center gap-2 text-primary">
-                    <StatusDot className="animate-status-pulse" />
+                    <StatusDot />
                     {block.badgeLabel}
                   </p>
                 )}

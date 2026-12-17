@@ -95,7 +95,6 @@ export function TypingHeading({ text }: { text: string }) {
   const fontReady = useHeadingFontReady(overlay);
 
   const animationsOn = currentAnimations !== 'off';
-  const isTyping = progress < text.length;
 
   // Lock the box to the height the server-rendered text occupied BEFORE the
   // overlay replaces it, so swapping in the animation is geometry-neutral.
@@ -167,9 +166,7 @@ export function TypingHeading({ text }: { text: string }) {
             {text.slice(0, progress)}
             <span
               aria-hidden="true"
-              className={`ml-1 inline-block h-[0.8em] w-[0.5ch] bg-primary align-baseline ${
-                isTyping ? '' : 'animate-blink'
-              }`}
+              className="ml-1 inline-block h-[0.8em] w-[0.5ch] bg-primary align-baseline"
             />
           </span>
         </span>
