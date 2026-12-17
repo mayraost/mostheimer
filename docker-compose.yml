@@ -23,6 +23,18 @@ services:
     build: .
     restart: unless-stopped
     mem_limit: 512m
+    # Härtung (17.12.2026): im Sidecar mit demselben Image/User bewiesen
+    # (Start, Restart, /api/health, /de, /admin; Schreibpfade media + cf-state ok).
+    # Rueckweg: diese vier Keys + tmpfs entfernen, Volumes bleiben unberuehrt.
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+      - /app/.next/cache:rw,nosuid,mode=1777,size=256m
     environment:
       PORT: 3000
       HOSTNAME: 0.0.0.0

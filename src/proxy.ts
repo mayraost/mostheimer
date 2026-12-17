@@ -161,6 +161,10 @@ async function handleLocalizedRequest(request: NextRequest, locale: FrontendLoca
     return forward(request, pathname, locale, status === 'missing' ? 404 : undefined);
   }
 
+  // The project live preview (`/<locale>/preview/project`) is the one real child
+  // of a static route; it renders its own auth gate.
+  if (slug === 'preview/project') return forward(request, pathname, locale);
+
   if (STATIC_CHILD_ROUTES.has(head ?? '')) {
     // The static route itself (`/de/impressum`) renders; a CHILD of it has no
     // route at all and is a 404 — never "publishable content".
