@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload';
 import { protectedAuthorshipFields } from '../security/authorship';
-import { sessionOnly, usersRead } from '../security/apiKeyGuard';
+import { adminOnly, isAdminSession, usersRead, usersUpdate } from '../security/apiKeyGuard';
 
 export const Users: CollectionConfig = {
   slug: 'users',
@@ -35,9 +35,9 @@ export const Users: CollectionConfig = {
     // Identity management is session-only: an API key (MCP) must not create,
     // change or delete users, nor reveal other users' keys (the reveal
     // endpoint is gated by `update`). See `security/apiKeyGuard.ts`.
-    create: sessionOnly,
-    update: sessionOnly,
-    delete: sessionOnly,
+    create: adminOnly,
+    update: usersUpdate,
+    delete: adminOnly,
   },
   // Relation populates of users only ever carry the display name. Even an
   // access-allowed read can therefore not leak email, sessions, api_key or
@@ -53,6 +53,25 @@ export const Users: CollectionConfig = {
       name: 'name',
       type: 'text',
       required: true,
+    },
+    // Roles (review 17.12.2026): before this field every logged-in user was a
+    // full admin. Existing users were backfilled to `admin` by the migration;
+    // new users default to `editor`. Only admins can read or change roles.
+    {
+      name: 'roles',
+      type: 'select',
+      hasMany: true,
+      required: true,
+      defaultValue: ['editor'],
+      saveToJWT: true,
+      options: [
+        { label: 'Admin', value: 'admin' },
+        { label: 'Editor', value: 'editor' },
+      ],
+      access: {
+        create: ({ req: { user } }) => isAdminSession(user),
+        update: ({ req: { user } }) => isAdminSession(user),
+      },
     },
     // Authorship is admin-only metadata; public reads must not carry it.
     ...protectedAuthorshipFields(),

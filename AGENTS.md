@@ -2516,8 +2516,26 @@ Vier parallele Reviews (Security, UI/UX, Prod-Content, Code) — hier nur, was C
   nur Text, kein `<a>`. Alle drei `LexicalRichText`-Stellen nutzen es; **neue Stelle = Converter mitgeben.**
 - **Media:** `upload.pasteURL: false` (kein serverseitiger Fetch einer Fremd-URL).
 - **`scripts/tmp/` entfernt** (Seed-/Probe-Skripte, widersprachen „Content nur per MCP", landeten im Image).
-- **Offen/unbestätigt (nicht gefixt):** `locale=all` anonym bei Teil-Draft (M7, braucht Test mit
-  `de=published`/`en=draft`), `/og` ohne Rate-Limit (Cloudflare-Regel), Projekt-Live-Preview zeigt auf
-  nicht existierende Route `/preview/project`, Compose-Härtung (`cap_drop`, `no-new-privileges`,
-  Port-Bindung) braucht einen Startfähigkeitsbeweis, `importMap.js` doppelt (`(payload)/` leer vs.
-  `(payload)/admin/` generiert — im Admin prüfen), Proxy-Slug-Cache ohne `locale`.
+- **Rollen (Migration `20261217_194656_users_roles`):** `users.roles` (`admin`/`editor`, `saveToJWT`,
+  Default `editor`; die Migration backfillt alle Bestands-User auf `admin`). `adminOnly` (create/delete
+  users, `media.delete`), `usersRead` (Admin alle, alle anderen nur den eigenen Datensatz), `usersUpdate`.
+  API-Keys sind nie Admin. **Neuer User = Editor**, Admin-Rechte nur über das Roles-Feld (nur Admins änderbar).
+- **`locale=all` nur mit Login:** `rejectAnonymousAllLocales` (`beforeOperation` in `pages`/`projects`) → anonym 400.
+- **Proxy-Slug-Cache ist pro Locale** (`pages:de`, `pages:en`, …): `_status` gilt pro Locale, `/en/x` kann 404
+  sein, obwohl `/de/x` published ist.
+- **Imprint:** CMS-Slug `imprint`, öffentliche URL `/impressum`. `slugToPath('imprint')` → `/impressum`
+  (Sitemap + Purge); `/de|en/imprint` → 308 → `/impressum`.
+- **Admin-ImportMap:** nur `(payload)/admin/importMap.js` (generiert, per `payload generate:importmap`).
+  Die frühere leere `(payload)/importMap.js` war die tatsächlich importierte → entfernt, Imports zeigen auf die generierte.
+- **Projekte:** `liveUrl`/`githubUrl`/`storybookUrl` mit `validateExternalUrl` (nur `http(s)`); die Projekt-Live-Preview
+  (zeigte auf nicht existierende Route `/preview/project`) ist entfernt — erst mit echter Preview-Route wieder einbauen.
+- **A11y-Fixes:** Consent-Fokus triggert auf `visible` (nicht `open`) + `max-h`/`overflow-y-auto`; Burger-Drawer setzt
+  Hintergrund `inert` und fokussiert per `requestAnimationFrame`; Light-Theme-Tokens abgedunkelt
+  (primary `#047857`, secondary `#0e7490`, ≥ 4.5:1 auf `#f8fafc`); Footer-Links `min-h-11`; Logo im Header
+  skaliert (`max-w-[46vw]`) → kein Burger-Abschnitt bei `large-font`; `/docs` + `/mcp` tragen `lang="en"` + hreflang.
+- **DE-Palette war leer:** die `commandItems.*`-Zeilen lagen in `values` statt `text` (Reader liest `text`). Nur
+  die Listen-Keys `blocks.hero.stackItems`/`metrics` nutzen `values`.
+- **CI:** `.github/workflows/ci.yml` (lint, tsc, migrate auf Wegwerf-Postgres, vitest).
+- **Weiterhin offen:** `/og`-Rate-Limit (Cloudflare-Regel), Compose-Härtung (`cap_drop`, `no-new-privileges`;
+  braucht Startfähigkeitsbeweis mit dem Docker-Sidecar), Purge-Queue wird erst beim nächsten Layout-Render geleert
+  (Design-Frage), Case-Study-/Page-Block-Texte (Rollenformel, Zeugnis-Zitat, Cloudflare im Datenschutz) per MCP.

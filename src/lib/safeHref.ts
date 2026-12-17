@@ -100,3 +100,12 @@ export const validateHref: TextFieldValidation = (value) => {
   if (value === null || value === undefined || value === '') return true;
   return isSafeHref(value) || ERROR_MESSAGE;
 };
+
+const EXTERNAL_ERROR_MESSAGE = 'Use an absolute http(s):// URL.';
+
+/** Payload `validate` for external-only URL fields (repo, demo, Storybook). */
+export const validateExternalUrl: TextFieldValidation = (value) => {
+  if (value === null || value === undefined || value === '') return true;
+  if (typeof value !== 'string' || !/^https?:\/\//i.test(value)) return EXTERNAL_ERROR_MESSAGE;
+  return isSafeHref(value) || EXTERNAL_ERROR_MESSAGE;
+};

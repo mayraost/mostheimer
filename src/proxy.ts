@@ -143,13 +143,21 @@ async function handleLocalizedRequest(request: NextRequest, locale: FrontendLoca
 
   if (slug === '') return forward(request, pathname, locale);
 
+  // `imprint` is a CMS slug, but its public URL is `/impressum`. The duplicate
+  // would be indexable content under two URLs: permanent redirect, query kept.
+  if (slug === 'imprint') {
+    const target = request.nextUrl.clone();
+    target.pathname = `/${locale}/impressum`;
+    return NextResponse.redirect(target, 308);
+  }
+
   // `/[locale]/projects` (the listing page) also matches, so the first
   // segment must go through the page-slug snapshot — only the one-segment child
   // is a project. Two or more children are not a route at all.
   const [head, child, ...rest] = slug.split('/');
   if (head === PROJECT_SHOWCASE_SLUG && child !== undefined) {
     if (rest.length > 0) return forward(request, pathname, locale, 404);
-    const status = await publishedProjectStatus(child);
+    const status = await publishedProjectStatus(child, locale);
     return forward(request, pathname, locale, status === 'missing' ? 404 : undefined);
   }
 
@@ -159,7 +167,7 @@ async function handleLocalizedRequest(request: NextRequest, locale: FrontendLoca
     return forward(request, pathname, locale, isUnknownStaticChildRoute(slug) ? 404 : undefined);
   }
 
-  const status = await publishedSlugStatus(slug);
+  const status = await publishedSlugStatus(slug, locale);
 
   // `unknown` = no reliable answer (DB down, cache disabled): fail OPEN and
   // render normally. A DB outage must never turn existing pages into 404s.

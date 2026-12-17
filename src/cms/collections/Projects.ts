@@ -1,12 +1,14 @@
 import type { CollectionConfig, FieldHook } from 'payload';
 import { lexicalEditor } from '@payloadcms/richtext-lexical';
 
+import { rejectAnonymousAllLocales } from '../security/anonymousLocaleGuard';
 import { protectedAuthorshipFields } from '../security/authorship';
 import {
   revalidatePreviousProjectCache,
   revalidateProjectCache,
 } from '../cache/frontend/frontendCache';
 import { toUrlSlug } from '../slugField';
+import { validateExternalUrl } from '@/lib/safeHref';
 
 /**
  * Project-Showcase projects — one document per detail route
@@ -38,17 +40,6 @@ export const Projects: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', 'kind', 'order', 'featured', 'updatedAt'],
     group: 'Content',
-    livePreview: {
-      // Relative URL on purpose: Payload injects the admin origin itself, which
-      // keeps the preview working behind the tunnel. locale.code is the locale
-      // currently being edited.
-      url: ({ data, locale }) =>
-        `/${locale?.code ?? 'en'}/preview/project?slug=${toUrlSlug(data?.slug ?? '')}`,
-      breakpoints: [
-        { label: 'Mobile', name: 'mobile', width: 375, height: 667 },
-        { label: 'Desktop', name: 'desktop', width: 1280, height: 720 },
-      ],
-    },
   },
   access: {
     // Anonymous readers only see published projects; authenticated users (live
@@ -61,6 +52,7 @@ export const Projects: CollectionConfig = {
   // still passes `draft: false` and stays published-only.
   versions: { drafts: true },
   hooks: {
+    beforeOperation: [rejectAnonymousAllLocales],
     // OSR: a publish/update invalidates the project's detail tag, the collection
     // domain tag, the sitemap AND the listing (a publish moves the project
     // between pages). A slug rename additionally flushes the OLD detail URL so
@@ -133,11 +125,22 @@ export const Projects: CollectionConfig = {
       localized: true,
       admin: { description: 'Chips, z. B. "Next.js 16" (Reihenfolge = Anzeige)' },
     },
-    { name: 'liveUrl', type: 'text', admin: { description: 'Externe Demo (https://…)' } },
-    { name: 'githubUrl', type: 'text', admin: { description: 'Repo (https://github.com/…)' } },
+    {
+      name: 'liveUrl',
+      type: 'text',
+      validate: validateExternalUrl,
+      admin: { description: 'Externe Demo (https://…)' },
+    },
+    {
+      name: 'githubUrl',
+      type: 'text',
+      validate: validateExternalUrl,
+      admin: { description: 'Repo (https://github.com/…)' },
+    },
     {
       name: 'storybookUrl',
       type: 'text',
+      validate: validateExternalUrl,
       admin: {
         description:
           'Komponenten-Dokumentation (Storybook, https://…). Optional — nur Projekte mit eigenem Storybook.',

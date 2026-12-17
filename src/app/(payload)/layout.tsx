@@ -2,7 +2,7 @@ import '@payloadcms/next/css';
 import { RootLayout, handleServerFunctions } from '@payloadcms/next/layouts';
 import configPromise from '@payload-config';
 import React from 'react';
-import { importMap } from './importMap.js';
+import { importMap } from './admin/importMap.js';
 import type { ServerFunctionClient } from 'payload';
 
 const serverFunction: ServerFunctionClient = async function (args) {

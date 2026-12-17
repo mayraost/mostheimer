@@ -1,7 +1,7 @@
 import type { CollectionConfig } from 'payload';
 import { revalidateAllFrontendCmsCaches } from '../cache/frontend/frontendCache';
 import { protectedAuthorshipFields } from '../security/authorship';
-import { sessionOnly } from '../security/apiKeyGuard';
+import { adminOnly } from '../security/apiKeyGuard';
 
 export const Media: CollectionConfig = {
   slug: 'media',
@@ -20,7 +20,7 @@ export const Media: CollectionConfig = {
     read: () => true,
     // The MCP plugin already disables delete@media; this closes the same door
     // for the REST API (an API key is a full admin there).
-    delete: sessionOnly,
+    delete: adminOnly,
   },
   hooks: {
     // Media is referenced from blocks and globals (OG images), so the affected

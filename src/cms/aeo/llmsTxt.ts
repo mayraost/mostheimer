@@ -25,7 +25,7 @@ const BASE = 'https://mostheimer.de';
 
 export const LLMS_TXT = `# Mayra Ostheimer
 
-> Personal website of Mayra Ostheimer — Senior Fullstack Developer — published in
+> Personal website of Mayra Ostheimer — Senior Fullstack Developer & Web/Application Architect — published in
 > German (\`/de\`) and English (\`/en\`). Seven content pages plus the legal pages,
 > mirrored per locale with per-page canonicals and hreflang alternates.
 
@@ -75,8 +75,8 @@ Payload user API key sent as \`Authorization: users API-Key <key>\`.
 - [Home (EN)](${BASE}/en): English start page — same content, English locale.
 - [Career / Werdegang (DE)](${BASE}/de/career): Employment timeline, roles, employers, testimonials.
 - [Career (EN)](${BASE}/en/career): English version of the career timeline.
-- [About (EN)](${BASE}/en/about): Stable alias for the career/about page (permanent redirect to \`/en/career\`).
-- [Case Studies (DE)](${BASE}/de/case-studies): Enterprise projects — valantic DXA, Lehnert & Wieners, FFW/Cellular.
+- [About (EN)](${BASE}/en/about): Stable alias that serves the same content as \`/en/career\` (200, no redirect; \`/en/career\` is canonical).
+- [Case Studies (DE)](${BASE}/de/case-studies): Enterprise projects — valantic DXA (BORA, Allianz, hoerzu.de), Lehnert & Wieners, FFW/Cellular (ZDF, TV Spielfilm, Budni).
 - [Case Studies (EN)](${BASE}/en/case-studies): English version of the case studies.
 - [Tech Radar (DE)](${BASE}/de/tech-radar): Technology radar and capability overview.
 - [Tech Radar (EN)](${BASE}/en/tech-radar): English version of the tech radar.
@@ -84,7 +84,7 @@ Payload user API key sent as \`Authorization: users API-Key <key>\`.
 - [Leadership (EN)](${BASE}/en/leadership): English version of the leadership page.
 - [Contact (DE)](${BASE}/de/contact): Contact details and availability of communication channels.
 - [Contact (EN)](${BASE}/en/contact): English version of the contact page.
-- [Impressum (DE)](${BASE}/de/impressum): Rechtliches — Angaben gemäß § 5 DDG, Kontakt, Adresse.
+- [Impressum (DE)](${BASE}/de/impressum): Rechtliches — Angaben gemäß § 5 DDG, Kontakt, Adresse (einzige Impressum-URL; \`/imprint\` existiert nicht).
 - [Imprint (EN)](${BASE}/en/impressum): Legal notice in English.
 - [Datenschutz / Privacy (DE)](${BASE}/de/privacy): Datenschutzerklärung (German).
 - [Privacy (EN)](${BASE}/en/privacy): Privacy policy (English).
