@@ -39,9 +39,9 @@
 
 /* ─── Font-Stack ──────────────────────────────────────────────────────────
  * KRITISCH (Fix 04.11.2026): `next/font` injiziert die Variablen
- * (`--font-space-grotesk`, `--font-jetbrains-mono`) als Klassen auf dem
- * <body>, NICHT auf <html>. Ein Token in `:root`, das `var(--font-space-
- * grotesk)` referenziert, ist dort *invalid at computed-value time* — der
+ * (`--font-schibsted`, `--font-atkinson`, `--font-atkinson-mono`) als Klassen auf dem
+ * <body>, NICHT auf <html>. Ein Token in `:root`, das `var(--font-schibsted)`
+ * referenziert, ist dort *invalid at computed-value time* — der
  * Wert wird leer vererbt und die GESAMTE Site fällt auf Systemfonts zurück
  * (gemessen live: `getComputedStyle(h1).fontFamily` = -apple-system,
  * `document.fonts.check` false, kein einziger Font 'loaded').
@@ -49,18 +49,19 @@
  * next/font gesetzten Variablen).
  */
 body {
-  --font-space-grotesk-stack: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-jetbrains-mono-stack:
-    var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-schibsted-stack: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --font-atkinson-stack: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+  --font-atkinson-mono-stack:
+    var(--font-atkinson-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --font-sans: var(--font-space-grotesk-stack);
-  --font-heading: var(--font-space-grotesk-stack);
-  --font-body: var(--font-space-grotesk-stack);
-  --font-mono: var(--font-jetbrains-mono-stack);
+  --font-sans: var(--font-atkinson-stack);
+  --font-heading: var(--font-schibsted-stack);
+  --font-body: var(--font-atkinson-stack);
+  --font-mono: var(--font-atkinson-mono-stack);
   /* Legacy-Aliase (Migration): ältere Klassenreferenzen zeigen auf dieselben
      Stacks, damit kein Browser-Serif-Fallback greift. */
-  --font-averia: var(--font-space-grotesk-stack);
-  --font-geist-mono: var(--font-jetbrains-mono-stack);
+  --font-averia: var(--font-schibsted-stack);
+  --font-geist-mono: var(--font-atkinson-mono-stack);
 
   /* Preflight-Defaults aus demselben Stack speisen: html/body erben
      --default-font-family, code/kbd/pre --default-mono-font-family. */
@@ -288,7 +289,7 @@ body {
     background-color: var(--color-background);
     color: var(--color-text);
     font-family: var(--font-body);
-    font-size: 1rem; /* ~16px einzige Body-Größe (Spec: 16px / 1.6) */
+    font-size: 1.125rem; /* 18px Body-Basis (Atkinson Hyperlegible, Plankopf) */
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;

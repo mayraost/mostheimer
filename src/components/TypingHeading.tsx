@@ -22,7 +22,7 @@ const subscribeNoop = () => () => undefined;
  *
  * - hydration itself cannot shift anything (same text, same box);
  * - the animation cannot shift anything (the box height never changes);
- * - the Space Grotesk swap cannot shift anything that is below the heading
+ * - the Schibsted Grotesk swap cannot shift anything that is below the heading
  *   (the box is measured from the same text it animates, and the overlay is
  *   clipped to it).
  *
@@ -47,7 +47,7 @@ function useHeadingFontReady(element: HTMLElement | null): boolean {
       if (cancelled || !document.fonts) return;
       const weight = getComputedStyle(element).fontWeight;
       const numeric = weight && weight !== 'normal' && weight !== 'bold' ? weight : '700';
-      if (document.fonts.check(`${numeric} 1em "Space Grotesk"`)) {
+      if (document.fonts.check(`${numeric} 1em "Schibsted Grotesk"`)) {
         clearTimeout(timer);
         setReady(true);
       }

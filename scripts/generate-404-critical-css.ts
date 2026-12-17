@@ -44,7 +44,7 @@ const CRITICAL_404_SOURCE = [
 
 /**
  * next/font emits ONE hashed class per font family on <body>
- * (`._variable { --font-space-grotesk: ... }`). The names are BUILD-GENERATED,
+ * (`._variable { --font-schibsted: ... }`). The names are BUILD-GENERATED,
  * so they cannot be listed as Tailwind candidates (measured: `_variable` is
  * never emitted by `@source inline`, whatever the notation).
  *
@@ -52,7 +52,7 @@ const CRITICAL_404_SOURCE = [
  *  1. The global 404 keeps the real document shell (`<body class="<hash>_variable">`),
  *     so those declarations must be part of the critical stylesheet — otherwise
  *     the font tokens stay undefined and the page falls back to system fonts
- *     (measured: "Space Grotesk" missing, `document.fonts.check` false).
+ *     (measured: the web font missing, `document.fonts.check` false).
  *  2. `prebuild` runs BEFORE the build that creates the hashes, so the emitted
  *     CSS is not available yet (fresh checkout / `rm -rf .next`).
  *
@@ -66,21 +66,23 @@ export const CRITICAL_FONT_CLASS = 'critical-fonts';
 /**
  * Declares the font tokens AND the derived stacks on the element itself. The
  * globals.css body rule sets `--font-heading/--font-body/--font-mono` from
- * `--font-space-grotesk-stack`; in the error document there is no matching
+ * `--font-schibsted-stack` / `--font-atkinson-stack`; in the error document there is no matching
  * <body> class, so the stacks have to be repeated here — otherwise `font-heading`
  * resolves to the empty fallback (measured: h1 fell back to ui-sans-serif while
  * the raw next/font token was present).
  */
 const CRITICAL_FONT_RULES =
   '.critical-fonts{' +
-  '--font-space-grotesk:"Space Grotesk","Space Grotesk Fallback",ui-sans-serif;' +
-  '--font-jetbrains-mono:"JetBrains Mono","JetBrains Mono Fallback",ui-monospace;' +
-  '--font-space-grotesk-stack:var(--font-space-grotesk),ui-sans-serif,system-ui,sans-serif;' +
-  '--font-jetbrains-mono-stack:var(--font-jetbrains-mono),ui-monospace,SFMono-Regular,Menlo,monospace;' +
-  '--font-sans:var(--font-space-grotesk-stack);' +
-  '--font-heading:var(--font-space-grotesk-stack);' +
-  '--font-body:var(--font-space-grotesk-stack);' +
-  '--font-mono:var(--font-jetbrains-mono-stack);' +
+  '--font-schibsted:"Schibsted Grotesk","Schibsted Grotesk Fallback",ui-sans-serif;' +
+  '--font-atkinson:"Atkinson Hyperlegible Next","Atkinson Hyperlegible Next Fallback",ui-sans-serif;' +
+  '--font-atkinson-mono:"Atkinson Hyperlegible Mono","Atkinson Hyperlegible Mono Fallback",ui-monospace;' +
+  '--font-schibsted-stack:var(--font-schibsted),ui-sans-serif,system-ui,sans-serif;' +
+  '--font-atkinson-stack:var(--font-atkinson),ui-sans-serif,system-ui,sans-serif;' +
+  '--font-atkinson-mono-stack:var(--font-atkinson-mono),ui-monospace,SFMono-Regular,Menlo,monospace;' +
+  '--font-sans:var(--font-atkinson-stack);' +
+  '--font-heading:var(--font-schibsted-stack);' +
+  '--font-body:var(--font-atkinson-stack);' +
+  '--font-mono:var(--font-atkinson-mono-stack);' +
   '--default-font-family:var(--font-body);' +
   '--default-mono-font-family:var(--font-mono);' +
   'font-family:var(--font-body);' +
@@ -105,7 +107,7 @@ function extractFontVariableRules(projectRoot: string): string {
       if (!entry.endsWith('.css')) continue;
       const content = readFileSync(full, 'utf8');
       for (const match of content.matchAll(
-        /(\.[A-Za-z0-9_-]+_variable\{[^}]*--font-(?:space-grotesk|jetbrains-mono)[^}]*\})/g,
+        /(\.[A-Za-z0-9_-]+_variable\{[^}]*--font-(?:schibsted|atkinson(?:-mono)?)[^}]*\})/g,
       )) {
         rules.set(match[1], match[1]);
       }
@@ -137,7 +139,7 @@ export async function buildCritical404Css(
     .filter(Boolean)
     .join('\n');
   // Font tokens without a fallback invalidate the whole declaration (Times).
-  // MEASURED: next/font only defines --font-space-grotesk after its own CSS is
+  // MEASURED: next/font only defines --font-schibsted after its own CSS is
   // applied; the global body rule otherwise wins with `--font-sans`. Hence the
   // fallback is appended here.
   const withFallbacks = css.replace(

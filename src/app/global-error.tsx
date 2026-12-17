@@ -11,7 +11,7 @@ import { COPY_KEYS } from '@/lib/translations';
  * - Next replaces the whole document, so no `globals.css` link, no next/font,
  *   no Tailwind and no CMS/token module can be guaranteed.
  * - Therefore: one self-contained <style> block, system-font stack with
- *   Space Grotesk first (cached webfont wins when present), Plankopf paper surface,
+ *   Schibsted Grotesk first (cached webfont wins when present), Plankopf paper surface,
  *   sea accent, hairlines — the same card/label/button family as the
  *   404/error screens, styled like the standalone placeholder-404 page.
  * - Zero data access, zero external requests, English only.
@@ -22,7 +22,7 @@ const CSS = `
 :root{color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#eeefea;color:#121c22;font-family:"Space Grotesk","SF Pro Display",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;text-align:center;padding:24px}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#eeefea;color:#121c22;font-family:"Atkinson Hyperlegible Next","Schibsted Grotesk","SF Pro Display",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;text-align:center;padding:24px}
 main{width:100%;max-width:32rem}
 .label{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#c8261c}
 .label::before{content:"";width:6px;height:6px;border-radius:0;background:#c8261c}

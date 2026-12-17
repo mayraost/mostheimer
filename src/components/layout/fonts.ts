@@ -1,27 +1,37 @@
-import { Space_Grotesk, JetBrains_Mono } from 'next/font/google';
+import {
+  Atkinson_Hyperlegible_Mono,
+  Atkinson_Hyperlegible_Next,
+  Schibsted_Grotesk,
+} from 'next/font/google';
 
 /**
  * Font setup shared by every rendered document: the [locale] layout and the
  * route-group 404 (src/app/(frontend)/not-found.tsx).
  *
- * Display + body text: Space Grotesk (tight tracking lives in the utility
- * layer). Code/metadata: JetBrains Mono.
+ * Display: Schibsted Grotesk. Body text: Atkinson Hyperlegible Next.
+ * Data/metadata: Atkinson Hyperlegible Mono. All three are variable fonts
+ * (no weight list), self-hosted by next/font at build time.
  *
  * Both shells use the SAME font instances, so each document references the
  * same files and next/font de-duplicates them.
  */
-const spaceGrotesk = Space_Grotesk({
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-space-grotesk',
+const schibstedGrotesk = Schibsted_Grotesk({
+  variable: '--font-schibsted',
   subsets: ['latin'],
   display: 'swap',
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: '--font-jetbrains-mono',
+const atkinsonNext = Atkinson_Hyperlegible_Next({
+  variable: '--font-atkinson',
+  subsets: ['latin'],
+  display: 'swap',
+});
+
+const atkinsonMono = Atkinson_Hyperlegible_Mono({
+  variable: '--font-atkinson-mono',
   subsets: ['latin'],
   display: 'swap',
 });
 
 /** <body> classes: font variables, font-family token, smoothing. */
-export const BODY_FONT_CLASS = `${spaceGrotesk.variable} ${jetbrainsMono.variable} font-body antialiased`;
+export const BODY_FONT_CLASS = `${schibstedGrotesk.variable} ${atkinsonNext.variable} ${atkinsonMono.variable} font-body antialiased`;
