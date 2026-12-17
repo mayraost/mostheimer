@@ -15,6 +15,9 @@ export const LAYER_KEYS = ['edge', 'app', 'core', 'data'] as const;
 
 export type LayerKey = (typeof LAYER_KEYS)[number];
 
+/** Public layer names, resolved from `layers.<key>.name` copy. */
+export type LayerNames = Record<LayerKey, string>;
+
 export function isLayerKey(value: unknown): value is LayerKey {
   return typeof value === 'string' && (LAYER_KEYS as readonly string[]).includes(value);
 }

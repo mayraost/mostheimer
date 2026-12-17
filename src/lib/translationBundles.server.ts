@@ -4,7 +4,7 @@ import {
   getCachedTranslation,
   getCachedTranslationList,
 } from './translations.server';
-import type { LayerKey } from './layers';
+import type { LayerNames } from './layers';
 import type { HeroCopy } from '@/components/blocks/HeroBlock';
 import type { BentoCopy } from '@/components/blocks/BentoGridBlock';
 import type { SkillsetCopy } from '@/components/blocks/SkillsetBlock';
@@ -275,9 +275,6 @@ export async function loadTimelineCopy(locale: FrontendLocale): Promise<Timeline
     ]);
   return { stationSingular, stationPlural, emptyPeriod, referencesLabel, layerMarkerLabel };
 }
-
-/** Public layer names (`layers.<key>.name`), shared by plan hero and system map. */
-export type LayerNames = Record<LayerKey, string>;
 
 async function loadLayerNames(locale: FrontendLocale): Promise<LayerNames> {
   const [edge, app, core, data] = await Promise.all([
