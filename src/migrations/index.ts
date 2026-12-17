@@ -33,6 +33,7 @@ import * as migration_20261210_212439_add_feature_grid_icon_values from './20261
 import * as migration_20261211_235026_payload_beta13_api_key_indexes from './20261211_235026_payload_beta13_api_key_indexes';
 import * as migration_20261217_164927_beta14_row_ids from './20261217_164927_beta14_row_ids';
 import * as migration_20261217_194656_users_roles from './20261217_194656_users_roles';
+import * as migration_20261217_232651_add_plankopf_blocks from './20261217_232651_add_plankopf_blocks';
 
 export const migrations = [
   {
@@ -209,5 +210,10 @@ export const migrations = [
     up: migration_20261217_194656_users_roles.up,
     down: migration_20261217_194656_users_roles.down,
     name: '20261217_194656_users_roles',
+  },
+  {
+    up: migration_20261217_232651_add_plankopf_blocks.up,
+    down: migration_20261217_232651_add_plankopf_blocks.down,
+    name: '20261217_232651_add_plankopf_blocks',
   },
 ];
