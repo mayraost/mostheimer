@@ -31,6 +31,7 @@ import * as migration_20261113_192301_add_project_storybook_url from './20261113
 import * as migration_20261123_161222_beta11_schema_and_icon_enum from './20261123_161222_beta11_schema_and_icon_enum';
 import * as migration_20261210_212439_add_feature_grid_icon_values from './20261210_212439_add_feature_grid_icon_values';
 import * as migration_20261211_235026_payload_beta13_api_key_indexes from './20261211_235026_payload_beta13_api_key_indexes';
+import * as migration_20261217_164927_beta14_row_ids from './20261217_164927_beta14_row_ids';
 
 export const migrations = [
   {
@@ -197,5 +198,10 @@ export const migrations = [
     up: migration_20261211_235026_payload_beta13_api_key_indexes.up,
     down: migration_20261211_235026_payload_beta13_api_key_indexes.down,
     name: '20261211_235026_payload_beta13_api_key_indexes',
+  },
+  {
+    up: migration_20261217_164927_beta14_row_ids.up,
+    down: migration_20261217_164927_beta14_row_ids.down,
+    name: '20261217_164927_beta14_row_ids'
   },
 ];
