@@ -16,10 +16,15 @@ export const FRONTEND_LOCALES: readonly FrontendLocale[] = ['en', 'de'];
 /** Route segment of a CMS page slug: `home` -> '' (bare locale route). */
 export function slugToPath(slug: string): string {
   const cleaned = slug.replace(/^\/+|\/+$/g, '');
-  return cleaned === '' || cleaned === 'home' ? '' : `/${cleaned}`;
+  if (cleaned === '' || cleaned === 'home') return '';
+  // The `imprint` CMS page is served at its legal URL `/impressum` (static
+  // route) — `/imprint` itself 308-redirects there. Sitemap, purge targets and
+  // canonicals must therefore use `/impressum`, not the slug.
+  if (cleaned === 'imprint') return '/impressum';
+  return `/${cleaned}`;
 }
 
-/** Origin path of one page in one locale, e.g. `slug: 'imprint'` -> `/de/imprint`. */
+/** Origin path of one page in one locale, e.g. `slug: 'imprint'` -> `/de/impressum`. */
 export function pagePath(locale: FrontendLocale, slug: string): string {
   return `/${locale}${slugToPath(slug)}`;
 }

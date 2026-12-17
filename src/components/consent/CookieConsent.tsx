@@ -150,19 +150,31 @@ export function CookieConsent({ gtmId = '' }: CookieConsentProps) {
     trackPageView(pathname);
   }, [pathname]);
 
+  // Visibility: open automatically after hydration while no decision exists —
+  // otherwise only on explicit open (footer link). `useSyncExternalStore`
+  // returns `false` during SSR and `true` after hydration (own snapshot, no
+  // effect-setState → no CLS: the dialog is `position: fixed`).
+  const mounted = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false,
+  );
+  const visible = mounted && (open || undecided);
   // Focus the dialog (not an action — that would suggest a choice). Remember
   // the previous focus and restore it on close. Focus only on the TRANSITION
   // to open: otherwise every toggle press would pull focus out of the toggle.
-  const wasOpen = useRef(false);
+  // Trigger on `visible` (auto-open on first visit AND explicit reopen), not on
+  // `open` alone: the first-visit banner opens via `undecided`.
+  const wasVisible = useRef(false);
   useEffect(() => {
-    if (open && !wasOpen.current) {
+    if (visible && !wasVisible.current) {
       previouslyFocused.current = document.activeElement as HTMLElement | null;
       dialogRef.current?.focus();
-    } else if (!open && wasOpen.current) {
+    } else if (!visible && wasVisible.current) {
       previouslyFocused.current?.focus?.();
     }
-    wasOpen.current = open;
-  }, [open]);
+    wasVisible.current = visible;
+  }, [visible]);
 
   const decide = useCallback((choice: ConsentChoice) => {
     applyConsent(choice);
@@ -214,16 +226,6 @@ export function CookieConsent({ gtmId = '' }: CookieConsentProps) {
     }
   }, []);
 
-  // Visibility: open automatically after hydration while no decision exists —
-  // otherwise only on explicit open (footer link). `useSyncExternalStore`
-  // returns `false` during SSR and `true` after hydration (own snapshot, no
-  // effect-setState → no CLS: the dialog is `position: fixed`).
-  const mounted = useSyncExternalStore(
-    subscribeNoop,
-    () => true,
-    () => false,
-  );
-  const visible = mounted && (open || undecided);
   if (!visible) return null;
 
   /*
@@ -262,7 +264,7 @@ export function CookieConsent({ gtmId = '' }: CookieConsentProps) {
         aria-describedby={`${titleId}-description`}
         tabIndex={-1}
         onKeyDown={onKeyDown}
-        className="pointer-events-auto w-full max-w-2xl rounded-lg border border-border bg-surface/95 shadow-xl backdrop-blur outline-none supports-[backdrop-filter]:bg-surface/90"
+        className="pointer-events-auto max-h-[calc(100dvh-1.5rem)] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-lg border border-border bg-surface/95 shadow-xl backdrop-blur outline-none supports-[backdrop-filter]:bg-surface/90"
       >
         <div className="flex flex-col gap-4 p-4 sm:p-5">
           <div className="flex flex-col gap-1.5">

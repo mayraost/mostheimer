@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload';
 
 import { allBlocks } from '../blocks';
+import { rejectAnonymousAllLocales } from '../security/anonymousLocaleGuard';
 import { protectedAuthorshipFields } from '../security/authorship';
 import { normalizeSlug } from '../cache/frontend/utils';
 import {
@@ -37,6 +38,7 @@ export const Pages: CollectionConfig = {
   // path still passes draft:false and stays published-only.
   versions: { drafts: true },
   hooks: {
+    beforeOperation: [rejectAnonymousAllLocales],
     // OSR: publish/update/delete flush the route cache precisely and blocking
     // (see cache/frontend/revalidate.ts — the 'max' SWR window left pages stale
     // on prod). A slug rename also flushes the old path, which must serve 404

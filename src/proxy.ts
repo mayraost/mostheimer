@@ -78,8 +78,7 @@ export async function proxy(request: NextRequest) {
     // käme nie zum Zug — Next prüft `beforeFiles` erst NACH dem Proxy
     // (docs: next-config-js/rewrites, Reihenfolge 3 → 4).
     pathname === '/storybook' ||
-    pathname.startsWith('/storybook/') ||
-    pathname.includes('.') // file requests like .json, .js, .png
+    pathname.startsWith('/storybook/')
   ) {
     return NextResponse.next();
   }
@@ -88,6 +87,15 @@ export async function proxy(request: NextRequest) {
   const locale = FRONTEND_LOCALES.find(
     (candidate) => pathname.startsWith(`/${candidate}/`) || pathname === `/${candidate}`,
   );
+
+  // File requests (`.json`, `.js`, `.png`) at the ROOT are not ours. Under a
+  // locale prefix a dot never names a real file — `/de/foo.bar` used to be
+  // skipped here, rendered the 404 UI with status 200 and was cached at the
+  // edge for 30 days (soft-404 + cache pollution, review 17.12.2026). Those
+  // paths now reach `handleLocalizedRequest`, which answers 404.
+  if (!locale && pathname.includes('.')) {
+    return NextResponse.next();
+  }
 
   if (locale) {
     return handleLocalizedRequest(request, locale);
@@ -110,6 +118,11 @@ export async function proxy(request: NextRequest) {
  */
 async function handleLocalizedRequest(request: NextRequest, locale: FrontendLocale) {
   const { pathname } = request.nextUrl;
+
+  // A dotted path below a locale prefix can never be content (slugs have no
+  // dots): real 404 status, never cacheable at the edge.
+  if (pathname.includes('.')) return forward(request, pathname, locale, 404);
+
   const slug = pathnameToSlug(locale, pathname);
 
   // `null` = not addressable as a page (trailing slash), `''` = locale root.
@@ -130,13 +143,21 @@ async function handleLocalizedRequest(request: NextRequest, locale: FrontendLoca
 
   if (slug === '') return forward(request, pathname, locale);
 
+  // `imprint` is a CMS slug, but its public URL is `/impressum`. The duplicate
+  // would be indexable content under two URLs: permanent redirect, query kept.
+  if (slug === 'imprint') {
+    const target = request.nextUrl.clone();
+    target.pathname = `/${locale}/impressum`;
+    return NextResponse.redirect(target, 308);
+  }
+
   // `/[locale]/projects` (the listing page) also matches, so the first
   // segment must go through the page-slug snapshot — only the one-segment child
   // is a project. Two or more children are not a route at all.
   const [head, child, ...rest] = slug.split('/');
   if (head === PROJECT_SHOWCASE_SLUG && child !== undefined) {
     if (rest.length > 0) return forward(request, pathname, locale, 404);
-    const status = await publishedProjectStatus(child);
+    const status = await publishedProjectStatus(child, locale);
     return forward(request, pathname, locale, status === 'missing' ? 404 : undefined);
   }
 
@@ -146,7 +167,7 @@ async function handleLocalizedRequest(request: NextRequest, locale: FrontendLoca
     return forward(request, pathname, locale, isUnknownStaticChildRoute(slug) ? 404 : undefined);
   }
 
-  const status = await publishedSlugStatus(slug);
+  const status = await publishedSlugStatus(slug, locale);
 
   // `unknown` = no reliable answer (DB down, cache disabled): fail OPEN and
   // render normally. A DB outage must never turn existing pages into 404s.
@@ -184,7 +205,10 @@ function pathnameForLocaleRedirect(pathname: string): string {
 
 export const config = {
   matcher: [
-    // Skip internal paths (_next)
+    // Skip internal paths (_next) and root-level files (dot in the path)
     '/((?!_next|admin|api|.*\\..*).*)',
+    // …but DO run for dotted paths below a locale prefix, so they get a 404
+    // status instead of a cacheable 200 (see `proxy()`).
+    '/(de|en)/(.*\\..*)',
   ],
 };

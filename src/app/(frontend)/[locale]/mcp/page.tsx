@@ -28,7 +28,19 @@ export async function generateMetadata({
   return {
     title: { absolute: MCP_PAGE_TITLE },
     description: MCP_PAGE_DESCRIPTION,
-    alternates: { canonical: `${SITE_BASE}/${language}/mcp` },
+    alternates: {
+      canonical: `${SITE_BASE}/${language}/mcp`,
+      languages: {
+        de: `${SITE_BASE}/de/mcp`,
+        en: `${SITE_BASE}/en/mcp`,
+        'x-default': `${SITE_BASE}/en/mcp`,
+      },
+    },
+    openGraph: {
+      title: DEVELOPER_DOCS_TITLE,
+      url: `${SITE_BASE}/${language}/mcp`,
+      type: 'website',
+    },
   };
 }
 
@@ -52,7 +64,7 @@ export default function McpPage() {
   );
 
   return (
-    <article className="mx-auto w-full max-w-6xl pb-16 pt-8 lg:pt-12">
+    <article lang="en" className="mx-auto w-full max-w-6xl pb-16 pt-8 lg:pt-12">
       <header className="mb-10 border-b border-border pb-8">
         <Eyebrow>model context protocol</Eyebrow>
         <h1 className="mt-3 font-heading text-4xl font-bold tracking-[-0.03em] text-foreground lg:text-5xl">

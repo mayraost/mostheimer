@@ -102,10 +102,21 @@ export function MobileNavPortal({
     body.style.width = '100%';
     body.style.overflow = 'hidden';
 
-    // Move focus into the dialog, to the close button (the most stable target).
-    closeButtonRef.current?.focus();
-
     const drawer = drawerRef.current;
+
+    // Background inert: everything in <body> except the portal subtree. Without
+    // it Tab walks through the page hidden behind the overlay (WCAG 2.4.3).
+    const inertified: HTMLElement[] = [];
+    for (const child of Array.from(body.children)) {
+      if (!(child instanceof HTMLElement) || child.contains(drawer) || child.inert) continue;
+      child.inert = true;
+      inertified.push(child);
+    }
+
+    // Move focus into the dialog, to the close button. The container flips from
+    // `invisible` to `visible` in this same commit, so a synchronous focus() is
+    // ignored — wait one frame.
+    const focusFrame = requestAnimationFrame(() => closeButtonRef.current?.focus());
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -132,6 +143,8 @@ export function MobileNavPortal({
     document.addEventListener('keydown', onKeyDown);
 
     return () => {
+      cancelAnimationFrame(focusFrame);
+      for (const node of inertified) node.inert = false;
       document.removeEventListener('keydown', onKeyDown);
 
       // Reset inline properties individually — never 'unset' (see above).

@@ -115,6 +115,8 @@ type SlugEntry = { status: SlugStatus; expiresAt: number };
 type SlugCollection = 'pages' | 'projects';
 
 type SlugSnapshot = {
+  /** Locale this snapshot answers for (`_status` is evaluated per locale). */
+  locale: string;
   statusCache: Map<string, SlugEntry>;
   knownSlugs: Set<string> | null;
   knownCountAt: number;
@@ -128,8 +130,9 @@ type SlugSnapshot = {
  * payload's own state) keeps the two sets completely decoupled: a burst on a
  * project route can never reload the page list.
  */
-function createSignature(): SlugSnapshot {
+function createSignature(locale: string): SlugSnapshot {
   return {
+    locale,
     statusCache: new Map<string, SlugEntry>(),
     knownSlugs: null,
     knownCountAt: -1,
@@ -139,8 +142,22 @@ function createSignature(): SlugSnapshot {
   };
 }
 
-const PAGE_SIGNATURE = createSignature();
-const PROJECT_SIGNATURE = createSignature();
+/**
+ * One snapshot per collection AND locale: a document can be published in `de`
+ * while `en` is still a draft, so `/en/<slug>` must 404 although the slug
+ * exists in the other locale (review 17.12.2026, I4).
+ */
+const SNAPSHOTS = new Map<string, SlugSnapshot>();
+
+function snapshotFor(collection: SlugCollection, locale: string): SlugSnapshot {
+  const key = `${collection}:${locale}`;
+  let snapshot = SNAPSHOTS.get(key);
+  if (!snapshot) {
+    snapshot = createSignature(locale);
+    SNAPSHOTS.set(key, snapshot);
+  }
+  return snapshot;
+}
 
 async function payload() {
   return getPayload({ config: configPromise });
@@ -169,6 +186,8 @@ async function loadSlugsInto(
       // snapshot only ever receives the two route-bearing collections above.
       collection: collection as 'pages',
       draft: false,
+      locale: snapshot.locale as 'en',
+      fallbackLocale: false,
       limit: 10_000,
       depth: 0,
       pagination: false,
@@ -185,6 +204,8 @@ async function loadSlugsInto(
     const probe = await client.find({
       collection: collection as 'pages',
       draft: false,
+      locale: snapshot.locale as 'en',
+      fallbackLocale: false,
       depth: 0,
       limit: 1,
       pagination: false,
@@ -243,6 +264,8 @@ async function snapshotStillValid(
       client.find({
         collection: collection as 'pages',
         draft: false,
+        locale: snapshot.locale as 'en',
+        fallbackLocale: false,
         depth: 0,
         limit: 0,
         pagination: false,
@@ -251,6 +274,8 @@ async function snapshotStillValid(
       client.find({
         collection: collection as 'pages',
         draft: false,
+        locale: snapshot.locale as 'en',
+        fallbackLocale: false,
         depth: 0,
         limit: 1,
         pagination: false,
@@ -263,14 +288,6 @@ async function snapshotStillValid(
     const newest = (newestResult.docs?.[0] as SlugDocument | undefined)?.updatedAt;
     const newestAt = typeof newest === 'string' ? Date.parse(newest) : -1;
     const same = count === snapshot.knownCountAt && newestAt === snapshot.knownNewestUpdatedAt;
-    console.info('[proxy-cache-probe]', {
-      collection,
-      count,
-      knownCountAt: snapshot.knownCountAt,
-      newestAt,
-      knownNewestUpdatedAt: snapshot.knownNewestUpdatedAt,
-      same,
-    });
     return same;
   } catch {
     return true;
@@ -378,7 +395,7 @@ async function snapshotStatus(
 
 /** Drops every cached slug + both snapshots (same-process callers, tests). */
 export function invalidatePublishedSlugs(): void {
-  for (const snapshot of [PAGE_SIGNATURE, PROJECT_SIGNATURE]) {
+  for (const snapshot of SNAPSHOTS.values()) {
     snapshot.statusCache.clear();
     snapshot.knownSlugs = null;
     snapshot.knownCountAt = -1;
@@ -395,7 +412,7 @@ export function publishedSlugCacheStats(): {
   loadedAt: number;
   stale: boolean;
 } {
-  const snapshot = PAGE_SIGNATURE;
+  const snapshot = snapshotFor('pages', 'en');
   return {
     entries: snapshot.statusCache.size,
     slugCount: snapshot.knownSlugs?.size ?? 0,
@@ -409,13 +426,17 @@ export function publishedSlugCacheStats(): {
  * down, nothing loaded yet) — callers must let the request through.
  */
 export async function getPublishedSlugs(): Promise<Set<string> | null> {
-  if (!cacheEnabled()) return loadSlugsInto(PAGE_SIGNATURE, 'pages');
-  return currentSnapshot(PAGE_SIGNATURE, 'pages');
+  const snapshot = snapshotFor('pages', 'en');
+  if (!cacheEnabled()) return loadSlugsInto(snapshot, 'pages');
+  return currentSnapshot(snapshot, 'pages');
 }
 
 /** Status of one page slug against the (cached) published page set. */
-export async function publishedSlugStatus(slug: string): Promise<SlugStatus | 'unknown'> {
-  return snapshotStatus(PAGE_SIGNATURE, 'pages', slug);
+export async function publishedSlugStatus(
+  slug: string,
+  locale = 'en',
+): Promise<SlugStatus | 'unknown'> {
+  return snapshotStatus(snapshotFor('pages', locale), 'pages', slug);
 }
 
 /**
@@ -426,6 +447,9 @@ export async function publishedSlugStatus(slug: string): Promise<SlugStatus | 'u
  * fail-open — so a newly published project is reachable within 60 s and a DB
  * outage never 404s an existing one.
  */
-export async function publishedProjectStatus(slug: string): Promise<SlugStatus | 'unknown'> {
-  return snapshotStatus(PROJECT_SIGNATURE, 'projects', slug);
+export async function publishedProjectStatus(
+  slug: string,
+  locale = 'en',
+): Promise<SlugStatus | 'unknown'> {
+  return snapshotStatus(snapshotFor('projects', locale), 'projects', slug);
 }

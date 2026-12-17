@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { connection } from 'next/server';
 import { envConfig } from '@/envConfig';
 import { getCachedAllPages, getCachedAllProjects } from '@/cms/cache/frontend/frontendCache';
-import { PROJECT_SHOWCASE_SLUG, normalizeRouteSlug } from '@/cms/cache/frontend/routes';
+import { PROJECT_SHOWCASE_SLUG, normalizeRouteSlug, slugToPath } from '@/cms/cache/frontend/routes';
 import type { FrontendLocale } from '@/cms/cache/frontend/routes';
 
 // Pages come from the DB, which only exists at runtime (the Coolify build has
@@ -27,7 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const sitemapEntries: MetadataRoute.Sitemap = [];
 
   docs.forEach((page) => {
-    const slugPath = page.slug === 'home' ? '' : `/${page.slug}`;
+    const slugPath = slugToPath(page.slug);
     // `updatedAt` is document-wide, not per locale: both language variants
     // carry the same lastmod.
     const lastModified = page.updatedAt ? new Date(page.updatedAt) : undefined;

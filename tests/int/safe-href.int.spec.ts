@@ -26,6 +26,8 @@ describe('isSafeHref', () => {
   });
 
   it.each([
+    '/\\evil.example',
+    '\\\\evil.example',
     'javascript:alert(1)',
     'JavaScript:alert(1)',
     ' javascript:alert(1)',

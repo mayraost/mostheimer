@@ -28,7 +28,9 @@ const ALLOWED_SCHEMES = new Set(['http', 'https', 'mailto', 'tel']);
  * or a NUL inside the scheme name is a classic way to defeat a prefix test, so
  * the value is rejected outright rather than normalised into something else.
  */
-const FORBIDDEN_CHARS = /[\u0000-\u001f\u007f]/;
+const FORBIDDEN_CHARS = /[\u0000-\u001f\u007f\\]/;
+// Backslash is rejected too: browsers normalise `/\evil.example` to
+// `//evil.example`, i.e. an external host dressed up as a root-relative path.
 
 /**
  * True when `value` is a link the renderers may emit.
@@ -97,4 +99,13 @@ const ERROR_MESSAGE =
 export const validateHref: TextFieldValidation = (value) => {
   if (value === null || value === undefined || value === '') return true;
   return isSafeHref(value) || ERROR_MESSAGE;
+};
+
+const EXTERNAL_ERROR_MESSAGE = 'Use an absolute http(s):// URL.';
+
+/** Payload `validate` for external-only URL fields (repo, demo, Storybook). */
+export const validateExternalUrl: TextFieldValidation = (value) => {
+  if (value === null || value === undefined || value === '') return true;
+  if (typeof value !== 'string' || !/^https?:\/\//i.test(value)) return EXTERNAL_ERROR_MESSAGE;
+  return isSafeHref(value) || EXTERNAL_ERROR_MESSAGE;
 };

@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { RichText as LexicalRichText } from '@payloadcms/richtext-lexical/react';
+import { safeLinkConverters } from '@/lib/richTextConverters';
 import { BentoTile, CardHeader, Chip, CornerTicks, Eyebrow } from '../ui/industrial';
 import { ProjectChip, ProjectExternalLink } from './chips';
 import type { ProjectSectionKey, ProjectView } from './projectView';
@@ -203,7 +204,11 @@ export function ProjectDetail({
                 tone={section.key === 'outcome' ? 'primary' : 'muted'}
               >
                 {section.key === 'approach' && project.approach ? (
-                  <LexicalRichText data={project.approach} className="prose-industrial" />
+                  <LexicalRichText
+                    data={project.approach}
+                    converters={safeLinkConverters}
+                    className="prose-industrial"
+                  />
                 ) : section.key === 'context' ? (
                   <Paragraphs paragraphs={project.context} />
                 ) : section.key === 'learnings' ? (

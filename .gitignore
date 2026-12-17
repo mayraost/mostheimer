@@ -80,3 +80,6 @@ payload.db
 # Storybook-Build (wird von `npm run build` erzeugt und vom Next-Build aus
 # src/public mitgenommen; Artefakt, kein Quellcode)
 /src/public/storybook/
+
+# Superpowers-Agent-Arbeitsdateien (Specs, Pläne, Scratch)
+/.superpowers/

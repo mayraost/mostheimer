@@ -1,3 +1,5 @@
+import { resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { PAGINATED_ROUTES, pathnameToSlug } from '@/cms/cache/frontend/routes';
 
@@ -59,5 +61,29 @@ describe('pathnameToSlug feeds every proxy branch', () => {
     // Proxy answers 404 like for any other non-existent page.
     expect(PAGINATED_ROUTES).toEqual(['/projects']);
     expect(PAGINATED_ROUTES.join(',')).not.toMatch(/vibe/);
+  });
+});
+
+/**
+ * Dotted paths below a locale prefix (`/de/foo.bar`) must reach the Proxy so it
+ * can answer 404. Before 17.12.2026 the matcher excluded EVERY dotted path, the
+ * route rendered the 404 UI with status 200 and Cloudflare cached it for 30 days.
+ * `proxy.ts` pulls in `next/server`, so the contract is pinned at source level.
+ */
+describe('proxy matcher: dotted locale paths', () => {
+  const source = readFileSync(resolve(process.cwd(), 'src/proxy.ts'), 'utf8');
+
+  it('keeps the root-level file exclusion', () => {
+    expect(source).toContain("'/((?!_next|admin|api|.*\\\\..*).*)'");
+  });
+
+  it('adds a matcher for dotted paths below /de and /en', () => {
+    expect(source).toContain("'/(de|en)/(.*\\\\..*)'");
+  });
+
+  it('answers 404 for a dotted locale path instead of skipping it', () => {
+    expect(source).toMatch(
+      /pathname\.includes\('\.'\)\) return forward\(request, pathname, locale, 404\)/,
+    );
   });
 });

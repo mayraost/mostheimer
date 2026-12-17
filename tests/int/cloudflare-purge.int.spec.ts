@@ -45,7 +45,7 @@ describe('edge purge routes', () => {
   it('flushes every known route for the page set and for layout-level globals', () => {
     const paths = edgePurgePathsForTag(CACHE_TAGS.pages);
     expect(paths).toContain('/de');
-    expect(paths).toContain('/en/imprint');
+    expect(paths).toContain('/en/impressum');
     expect(paths).toEqual(
       edgePurgePathsForTag(
         CACHE_TAGS.pageByPath('site-settings').replace('cms:pages:', 'cms:global:'),
@@ -65,8 +65,8 @@ describe('edge purge routes', () => {
       // even when the caller passes a slug list that predates it.
       '/en/projects',
       '/de/projects',
-      '/en/imprint',
-      '/de/imprint',
+      '/en/impressum',
+      '/de/impressum',
     ]);
   });
 
@@ -189,7 +189,7 @@ describe('cloudflare purge client', () => {
     const fetchSpy = vi.fn().mockResolvedValue(new Response('{}', { status: 200 }));
     setCloudflareFetchForTests(fetchSpy);
 
-    const result = await purgeCloudflareCache({ type: 'urls', paths: ['/de', '/en/imprint'] });
+    const result = await purgeCloudflareCache({ type: 'urls', paths: ['/de', '/en/impressum'] });
     expect(result).toEqual({ status: 'purged', urls: 4, prefixes: 0, zones: 1 });
     expect(fetchSpy).toHaveBeenCalledTimes(1);
 
@@ -198,8 +198,8 @@ describe('cloudflare purge client', () => {
     const files = (JSON.parse(String(init.body)) as { files: string[] }).files;
     expect(files).toContain('https://mostheimer.de/de');
     expect(files).toContain('https://www.mostheimer.de/de');
-    expect(files).toContain('https://mostheimer.de/en/imprint');
-    expect(files).toContain('https://www.mostheimer.de/en/imprint');
+    expect(files).toContain('https://mostheimer.de/en/impressum');
+    expect(files).toContain('https://www.mostheimer.de/en/impressum');
     // No legacy host anywhere, and no static asset.
     for (const file of files) {
       expect(new URL(file).hostname.endsWith('mosthi.de')).toBe(false);

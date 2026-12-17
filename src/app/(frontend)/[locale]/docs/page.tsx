@@ -32,7 +32,19 @@ export async function generateMetadata({
   return {
     title: { absolute: DEVELOPER_DOCS_TITLE },
     description: DEVELOPER_DOCS_DESCRIPTION,
-    alternates: { canonical: `${SITE_BASE}/${language}/docs` },
+    alternates: {
+      canonical: `${SITE_BASE}/${language}/docs`,
+      languages: {
+        de: `${SITE_BASE}/de/docs`,
+        en: `${SITE_BASE}/en/docs`,
+        'x-default': `${SITE_BASE}/en/docs`,
+      },
+    },
+    openGraph: {
+      title: DEVELOPER_DOCS_TITLE,
+      url: `${SITE_BASE}/${language}/docs`,
+      type: 'website',
+    },
   };
 }
 
@@ -44,7 +56,7 @@ export function generateStaticParams() {
 
 export default function DeveloperDocsPage() {
   return (
-    <article className="mx-auto w-full max-w-6xl pb-16 pt-8 lg:pt-12">
+    <article lang="en" className="mx-auto w-full max-w-6xl pb-16 pt-8 lg:pt-12">
       <header className="mb-10 border-b border-border pb-8">
         <Eyebrow>developer resources</Eyebrow>
         <h1 className="mt-3 font-heading text-4xl font-bold tracking-[-0.03em] text-foreground lg:text-5xl">

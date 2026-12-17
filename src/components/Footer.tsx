@@ -74,7 +74,7 @@ export async function Footer({
 
         {navLinks && (navLinks.length > 0 || (localePath && (docsLabel || mcpLabel))) && (
           <nav aria-label={navAria}>
-            <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <ul className="flex flex-wrap items-center gap-x-5 gap-y-0">
               {navLinks
                 .map((item, index) => ({ item, index, href: safeHrefOrNull(item.link) }))
                 .filter(({ href }) => href)
@@ -90,7 +90,7 @@ export async function Footer({
                          * signal is emerald text + a leading dot instead of a rail.
                          */
                         className={[
-                          'mono-label inline-flex items-center gap-1.5 transition-colors',
+                          'mono-label inline-flex min-h-11 items-center gap-1.5 transition-colors',
                           active ? 'text-primary' : 'text-muted-foreground hover:text-primary',
                         ].join(' ')}
                         aria-current={active ? 'page' : undefined}
@@ -111,7 +111,7 @@ export async function Footer({
                   <Link
                     href={`${localePath}/docs`}
                     className={[
-                      'mono-label inline-flex items-center gap-1.5 transition-colors',
+                      'mono-label inline-flex min-h-11 items-center gap-1.5 transition-colors',
                       isActiveNavLink(`${localePath}/docs`, pathname)
                         ? 'text-primary'
                         : 'text-muted-foreground hover:text-primary',
@@ -129,7 +129,7 @@ export async function Footer({
                   <Link
                     href={`${localePath}/mcp`}
                     className={[
-                      'mono-label inline-flex items-center gap-1.5 transition-colors',
+                      'mono-label inline-flex min-h-11 items-center gap-1.5 transition-colors',
                       isActiveNavLink(`${localePath}/mcp`, pathname)
                         ? 'text-primary'
                         : 'text-muted-foreground hover:text-primary',

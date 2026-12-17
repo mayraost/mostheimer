@@ -262,6 +262,7 @@ export interface UserAuthOperations {
 export interface User {
   id: number;
   name: string;
+  roles: ('admin' | 'editor')[];
   createdBy?: {
     relationTo: 'users';
     value: number | User;
@@ -3220,6 +3221,7 @@ export interface PayloadLlmInstruction {
  */
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
+  roles?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;

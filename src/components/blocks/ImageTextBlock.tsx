@@ -1,6 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { RichText as LexicalRichText } from '@payloadcms/richtext-lexical/react';
+import { safeLinkConverters } from '@/lib/richTextConverters';
 import type { Page, Media } from '@/payload-types';
 import { mediaSrc } from '@/lib/mediaSrc';
 import { CardHeader } from '../ui/industrial';
@@ -63,7 +64,11 @@ export function ImageTextBlock({
             </h2>
             {block.text && (
               // Lexical renderer, never dangerouslySetInnerHTML (stored XSS).
-              <LexicalRichText data={block.text} className="prose-industrial" />
+              <LexicalRichText
+                data={block.text}
+                converters={safeLinkConverters}
+                className="prose-industrial"
+              />
             )}
           </div>
         </div>

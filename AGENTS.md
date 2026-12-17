@@ -8,9 +8,9 @@
 
 | Kategorie    | Technologie                                                                                                                                                                                                    |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Framework    | Next.js 16.4.5 (stable) – App Router, Turbopack                                                                                                                                                                |
+| Framework    | Next.js 16.5.1 (stable) – App Router, Turbopack                                                                                                                                                                |
 | Sprache      | TypeScript 6.0.3 (exakt gepinnt, strict mode) – kanonisch/Build-Autorität; natives TS 7.0.2 als `@typescript/native`-Alias-DevDep für `npm run typecheck` (Go-Compiler, 8–12× schnellerer Advisory-Typecheck)  |
-| CMS          | Payload CMS 4.0.0-beta.11 mit Lexical Rich Text (alle `@payloadcms/*` + `payload` exakt auf `4.0.0-beta.11`)                                                                                                     |
+| CMS          | Payload CMS 4.0.0-beta.14 mit Lexical Rich Text (alle `@payloadcms/*` + `payload` exakt auf `4.0.0-beta.14`; Migration `20261217_164927_beta14_row_ids` ist irreversibel, `down()` wirft bewusst)                                                                                                     |
 | Datenbank    | PostgreSQL (zentrale geteilte coolify-postgres; SQLite entfernt; lokale Dev ebenfalls zentrale Instanz `~/workspace/coolify-postgres` → `DATABASE_URL=postgresql://mostheimer:<pw>@localhost:5432/mostheimer`) |
 | Styling      | Tailwind CSS v4                                                                                                                                                                                                |
 | Doku         | Storybook 11.0.0-beta.3 (`@storybook/nextjs-vite`, Vite-Builder) – statischer Build unter `/storybook`, siehe Abschnitt „Storybook"                                                                            |
@@ -2490,3 +2490,52 @@ Prüfungen eine echte Seite sehen.
 `/api/projectTags`, `/api/media`, `/api/globals/*`) sind anonym lesbar; Writes und
 MCP brauchen `Authorization: users API-Key <key>`. Das OpenAPI-Spec dokumentiert
 nur die öffentlichen Reads, keine Admin-/Write-Pfade.
+
+## Review 17.12.2026: Fixes und neue Regeln
+
+Vier parallele Reviews (Security, UI/UX, Prod-Content, Code) — hier nur, was Code und Regeln ändert.
+
+- **`BlockRenderer` muss jeden Blocktyp kennen.** `case 'techSection'` fehlte seit #86: Datenschutz,
+  Kontakt, Leadership und Impressum renderten öffentlich **ohne Fließtext** (Preview hat einen
+  eigenen Dispatcher und zeigte es korrekt — deshalb im Admin unsichtbar). Jetzt: Case ergänzt,
+  `default` ruft `assertNever(block)` (Compile-Fehler bei neuem Blocktyp) und
+  `tests/int/block-dispatcher-parity.int.spec.ts` vergleicht beide Dispatcher mit der
+  `Page.layout`-Union. **Neuer Blocktyp = beide Dispatcher + Test grün.**
+- **Pfade mit Punkt unter `/de|/en` → 404.** Der Matcher schloss jeden Pfad mit `.` aus, `/de/foo.bar`
+  lieferte die 404-UI mit **200** und wurde 30 Tage am Edge gecacht. Jetzt zweiter Matcher
+  `'/(de|en)/(.*\\..*)'`, Proxy antwortet 404 (`handleLocalizedRequest`). Root-Dateien
+  (`/favicon.ico`) bleiben ausgenommen. Nach dem Deploy einmal `/de/foo.bar` messen (404, `BYPASS`).
+- **API-Key ≠ Admin.** `users` hat keine Rollen; ein API-Key (MCP) durfte per REST Users anlegen/
+  löschen, fremde Keys per `reveal` offenlegen und Media löschen (MCP-Scope gilt nur für MCP-Tools).
+  `src/cms/security/apiKeyGuard.ts`: `users.create/update/delete` und `media.delete` sind
+  `sessionOnly` (`user._strategy !== 'api-key'`), `users.read` liefert API-Keys nur den eigenen
+  Datensatz. **Folge:** MCP kann keine User mehr ändern/anlegen und `users.find` zeigt nur den
+  Key-Owner. Schema unverändert (keine Migration).
+- **`safeHref`:** Backslash ist verboten (`/\evil.example` wird vom Browser zu `//evil.example`).
+  Lexical-Links laufen über `src/lib/richTextConverters.tsx` (`safeLinkConverters`): unsicheres Ziel →
+  nur Text, kein `<a>`. Alle drei `LexicalRichText`-Stellen nutzen es; **neue Stelle = Converter mitgeben.**
+- **Media:** `upload.pasteURL: false` (kein serverseitiger Fetch einer Fremd-URL).
+- **`scripts/tmp/` entfernt** (Seed-/Probe-Skripte, widersprachen „Content nur per MCP", landeten im Image).
+- **Rollen (Migration `20261217_194656_users_roles`):** `users.roles` (`admin`/`editor`, `saveToJWT`,
+  Default `editor`; die Migration backfillt alle Bestands-User auf `admin`). `adminOnly` (create/delete
+  users, `media.delete`), `usersRead` (Admin alle, alle anderen nur den eigenen Datensatz), `usersUpdate`.
+  API-Keys sind nie Admin. **Neuer User = Editor**, Admin-Rechte nur über das Roles-Feld (nur Admins änderbar).
+- **`locale=all` nur mit Login:** `rejectAnonymousAllLocales` (`beforeOperation` in `pages`/`projects`) → anonym 400.
+- **Proxy-Slug-Cache ist pro Locale** (`pages:de`, `pages:en`, …): `_status` gilt pro Locale, `/en/x` kann 404
+  sein, obwohl `/de/x` published ist.
+- **Imprint:** CMS-Slug `imprint`, öffentliche URL `/impressum`. `slugToPath('imprint')` → `/impressum`
+  (Sitemap + Purge); `/de|en/imprint` → 308 → `/impressum`.
+- **Admin-ImportMap:** nur `(payload)/admin/importMap.js` (generiert, per `payload generate:importmap`).
+  Die frühere leere `(payload)/importMap.js` war die tatsächlich importierte → entfernt, Imports zeigen auf die generierte.
+- **Projekte:** `liveUrl`/`githubUrl`/`storybookUrl` mit `validateExternalUrl` (nur `http(s)`); die Projekt-Live-Preview
+  (zeigte auf nicht existierende Route `/preview/project`) ist entfernt — erst mit echter Preview-Route wieder einbauen.
+- **A11y-Fixes:** Consent-Fokus triggert auf `visible` (nicht `open`) + `max-h`/`overflow-y-auto`; Burger-Drawer setzt
+  Hintergrund `inert` und fokussiert per `requestAnimationFrame`; Light-Theme-Tokens abgedunkelt
+  (primary `#047857`, secondary `#0e7490`, ≥ 4.5:1 auf `#f8fafc`); Footer-Links `min-h-11`; Logo im Header
+  skaliert (`max-w-[46vw]`) → kein Burger-Abschnitt bei `large-font`; `/docs` + `/mcp` tragen `lang="en"` + hreflang.
+- **DE-Palette war leer:** die `commandItems.*`-Zeilen lagen in `values` statt `text` (Reader liest `text`). Nur
+  die Listen-Keys `blocks.hero.stackItems`/`metrics` nutzen `values`.
+- **CI:** `.github/workflows/ci.yml` (lint, tsc, migrate auf Wegwerf-Postgres, vitest).
+- **Weiterhin offen:** `/og`-Rate-Limit (Cloudflare-Regel), Compose-Härtung (`cap_drop`, `no-new-privileges`;
+  braucht Startfähigkeitsbeweis mit dem Docker-Sidecar), Purge-Queue wird erst beim nächsten Layout-Render geleert
+  (Design-Frage), Case-Study-/Page-Block-Texte (Rollenformel, Zeugnis-Zitat, Cloudflare im Datenschutz) per MCP.

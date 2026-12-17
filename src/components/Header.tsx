@@ -145,7 +145,7 @@ export function Header({
            */}
           <LogoLockupMark
             title=""
-            className="h-12 w-auto shrink-0 text-foreground transition-opacity group-hover:opacity-80 lg:h-[84px]"
+            className="h-10 w-auto max-w-[46vw] shrink text-foreground transition-opacity group-hover:opacity-80 lg:h-[84px] lg:max-w-none lg:shrink-0"
           />
           <span className="mono-label hidden text-primary lg:inline">{'//'} dev</span>
           <span className="sr-only">

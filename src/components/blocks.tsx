@@ -147,10 +147,24 @@ export async function BlockRenderer({
       return <RichTextBlock block={block} />;
     case 'testimonial':
       return <TestimonialBlock block={block} />;
+    // Regression 09.11.2026 (#86) → 17.12.2026: this case was dropped, so the
+    // privacy/contact/leadership/imprint bodies rendered nothing publicly while
+    // the preview (own dispatcher) still showed them.
+    case 'techSection':
+      return <TechSectionBlock block={block} />;
 
     default:
-      return null;
+      return assertNever(block);
   }
+}
+
+/**
+ * Compile-time exhaustiveness: a new block type that is not handled above
+ * fails the type check. At runtime an unknown block (stale stored data) is
+ * skipped rather than crashing the page.
+ */
+function assertNever(_block: never): null {
+  return null;
 }
 
 /**
