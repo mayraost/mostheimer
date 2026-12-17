@@ -1,0 +1,156 @@
+{
+  "id": 12,
+  "title": {
+    "en": "Case Studies & Enterprise Impact",
+    "de": "Case Studies & Enterprise Impact"
+  },
+  "slug": "case-studies",
+  "layout": {
+    "en": [
+      {
+        "id": "6aebb8e655cc0a00013b4f27",
+        "client": "valantic DXA — enterprise e-commerce & composable PIM",
+        "period": "Since 09/2024",
+        "context": "International enterprise brands and corporations, among them premium kitchen technology (BORA) and financial services and insurance (Allianz). Reliability is a baseline requirement, product data models are multilingual and deeply nested, enterprise backends have to be integrated — and the same quality and architecture standards should apply across the entire engineering chapter.",
+        "solution": "Scalable web applications combining Next.js (App Router, server components), Pimcore and modern headless interfaces. Plus reusable packages, standardised deployment solutions and caching strategies at the edge and via Varnish. In parallel I drive modernisation blueprints: stateless services, the evaluation of Payload CMS, AI-assisted development workflows and automated test pipelines.",
+        "contribution": "On top of that I am a sparring partner for chapter architecture, enablement and critical project setups. I lead my projects technically myself; as Team Manager (Teammanagerin), I also take on the organizational responsibilities within the team — currently including primary technical ownership for hoerzu.de alongside complex enterprise platform initiatives.",
+        "role": "Senior Fullstack Developer & Web / Application Architect · Technical Lead on projects · Team Manager",
+        "link": null,
+        "linkLabel": null,
+        "blockName": null,
+        "blockType": "caseStudy",
+        "tags": [
+          "BORA",
+          "Allianz",
+          "Pimcore",
+          "Next.js",
+          "Cloudflare",
+          "Varnish",
+          "hoerzu.de"
+        ]
+      },
+      {
+        "id": "6aebb8e655cc0a00013b4f28",
+        "client": "Visual B2B SaaS platform for ad editing (Lehnert & Wieners)",
+        "period": "08/2023 – 01/2024",
+        "context": "A new B2B SaaS platform that lets customers edit ads visually, directly in the browser, and speeds up approval and production workflows considerably. A fixed six-month mandate, from an empty repository to a production product.",
+        "solution": "Full technical concept and fullstack architecture from a blank slate: highly interactive frontend state management for real-time visual editing, backed by a clean, maintainable API and data structure. The internal and external development teams were fully remote and still had to deliver as one unit.",
+        "contribution": "From Florian Wieners’ reference letter: “Through her high professional competence, her quick grasp of new topics and her wealth of ideas, Ms Ostheimer contributed significantly to the success of the project. Particularly impressive was the seamless (remote) collaboration within the team.” — translated from the German reference letter.",
+        "role": "Technical Lead · Senior Fullstack Developer",
+        "link": null,
+        "linkLabel": null,
+        "blockName": null,
+        "blockType": "caseStudy",
+        "tags": [
+          "SaaS",
+          "B2B",
+          "TypeScript",
+          "Next.js",
+          "Remote lead"
+        ]
+      },
+      {
+        "id": "6aebb8e655cc0a00013b4f29",
+        "client": "High-traffic media portals & retail ecosystems — ZDF, TV Spielfilm, Budni (FFW / Cellular)",
+        "period": "12/2018 – 05/2023",
+        "context": "Media portals such as ZDF and TV Spielfilm see extreme, barely predictable traffic spikes at prime time. At the same time, retail ecosystems such as Budni demand omnichannel features, mobile and hybrid apps, and a level of accessibility that is not optional for public-facing offerings.",
+        "solution": "High-performance frontend and fullstack applications with TypeScript, React, Next.js and Express. Cross-platform hybrid apps with Ionic and Capacitor, including native device plugins, push notifications and PWA offline capability. The core contribution was the in-house headless CMS Cotype, which served as the foundation for numerous client projects — with primary responsibility for its architecture and ongoing development.",
+        "contribution": "Four and a half years in-house, senior level from 2020/2021. I owned selected client streams as project lead and was at the same time a driving force behind Cotype, the CMS that many of these projects were built on.",
+        "role": "Senior Fullstack Web Developer · Project Lead for selected client streams",
+        "link": null,
+        "linkLabel": null,
+        "blockName": null,
+        "blockType": "caseStudy",
+        "tags": [
+          "ZDF",
+          "TV Spielfilm",
+          "Budni",
+          "Rhenoflex",
+          "IFB Hamburg",
+          "Cotype",
+          "Ionic & Capacitor"
+        ]
+      }
+    ],
+    "de": [
+      {
+        "id": "6aebacf3d0bf6e0001e17bbc",
+        "client": "valantic DXA — Enterprise E-Commerce & Composable PIM",
+        "period": "Seit 09/2024",
+        "context": "Internationale Enterprise-Marken und Konzerne, unter anderem aus dem Bereich Premium-Küchentechnik (BORA) und dem Finanz- und Versicherungswesen (Allianz). Ausfallsicherheit ist Grundbedingung, Produktdatenmodelle sind mehrsprachig und tief verschachtelt, Enterprise-Backends müssen angebunden werden — und über das gesamte Engineering-Chapter hinweg sollen dieselben Qualitäts- und Architekturstandards gelten.",
+        "solution": "Skalierbare Web-Applikationen im Zusammenspiel aus Next.js (App Router, Server Components), Pimcore und modernen Headless-Schnittstellen. Dazu wiederverwendbare Packages, standardisierte Deployment-Lösungen und Caching-Strategien an der Edge bzw. über Varnish. Parallel treibe ich Modernisierungs-Blueprints voran: stateless Services, die Evaluierung von Payload CMS, KI-gestützte Entwicklungs-Workflows und automatisierte Test-Pipelines.",
+        "contribution": "Zusätzlich bin ich Sparringspartnerin für Chapter-Architektur, Enablement und kritische Projekt-Setups. Technisch leite ich meine Projekte selbst; als Teammanagerin übernehme ich zusätzlich die organisatorischen Aufgaben im Team – aktuell unter anderem in der technischen Hauptbetreuung von hoerzu.de sowie in komplexen Enterprise-Plattformen.",
+        "role": "Senior Fullstack Developer & Web-/Application-Architect · Technische Leitung in Projekten · Teammanagerin",
+        "link": null,
+        "linkLabel": null,
+        "blockName": null,
+        "blockType": "caseStudy",
+        "tags": [
+          "BORA",
+          "Allianz",
+          "Pimcore",
+          "Next.js",
+          "Cloudflare",
+          "Varnish",
+          "hoerzu.de"
+        ]
+      },
+      {
+        "id": "6aebacf3d0bf6e0001e17bbd",
+        "client": "Visuelle B2B-SaaS-Plattform für Anzeigenbearbeitung (Lehnert & Wieners)",
+        "period": "08/2023 – 01/2024",
+        "context": "Neuentwicklung einer B2B-SaaS-Plattform, mit der Kunden Werbeanzeigen direkt visuell im Browser bearbeiten und Freigabe- sowie Produktions-Workflows erheblich beschleunigen. Ein befristetes Mandat über sechs Monate, vom leeren Repository bis zum produktiven Produkt.",
+        "solution": "Technische Konzeption und Fullstack-Architektur von der grünen Wiese an: ein hochgradig interaktives Frontend-State-Management für die visuelle Echtzeit-Bearbeitung, dahinter eine saubere, wartbare API- und Datenstruktur. Internes und externes Entwicklungsteam waren vollständig remote und mussten trotzdem als eine Mannschaft liefern.",
+        "contribution": "Aus dem Arbeitszeugnis von Florian Wieners: „Durch ihre hohe fachliche Kompetenz, ihre schnelle Auffassungsgabe und ihren Ideenreichtum trug Frau Ostheimer wesentlich zum Erfolg des Projektes bei. Besonders beeindruckend war die problemlose (Remote-)Zusammenarbeit im Team.“",
+        "role": "Technical Lead · Senior Fullstack Developer",
+        "link": null,
+        "linkLabel": null,
+        "blockName": null,
+        "blockType": "caseStudy",
+        "tags": [
+          "SaaS",
+          "B2B",
+          "TypeScript",
+          "Next.js",
+          "Remote-Lead"
+        ]
+      },
+      {
+        "id": "6aebacf3d0bf6e0001e17bbe",
+        "client": "High-Traffic Media Portale & Retail Ecosystems — ZDF, TV Spielfilm, Budni (FFW / Cellular)",
+        "period": "12/2018 – 05/2023",
+        "context": "Medienportale wie ZDF und TV Spielfilm verzeichnen zur Prime-Time extreme, kaum prognostizierbare Traffic-Spitzen. Gleichzeitig verlangen Einzelhandels-Ökosysteme wie Budni Omnichannel-Features, Mobile- und Hybrid-Apps sowie Barrierefreiheit auf einem Niveau, das bei Publikumsangeboten nicht optional ist.",
+        "solution": "Hochperformante Frontend- und Fullstack-Applikationen mit TypeScript, React, Next.js und Express. Plattformübergreifende Hybrid-Apps mit Ionic und Capacitor, inklusive nativer Device-Plugins, Push Notifications und PWA-Offline-Fähigkeit. Kernbeitrag war das interne Headless CMS Cotype, das als Eigenentwicklung das Fundament zahlreicher Kundenprojekte bildete — mit maßgeblicher Verantwortung für Architektur und Weiterentwicklung.",
+        "contribution": "Über viereinhalb Jahre im Haus, ab 2020/2021 auf Senior-Level. Ich verantwortete ausgewählte Kundenstreams als Project Lead und war gleichzeitig tragende Kraft hinter Cotype, dem CMS, auf dem viele dieser Projekte aufsetzten.",
+        "role": "Senior Fullstack Web Developer · Project Lead für ausgewählte Kundenstreams",
+        "link": null,
+        "linkLabel": null,
+        "blockName": null,
+        "blockType": "caseStudy",
+        "tags": [
+          "ZDF",
+          "TV Spielfilm",
+          "Budni",
+          "Rhenoflex",
+          "IFB Hamburg",
+          "Cotype",
+          "Ionic & Capacitor"
+        ]
+      }
+    ]
+  },
+  "createdBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedAt": "2026-11-07T19:27:40.630Z",
+  "createdAt": "2026-11-04T19:43:00.435Z",
+  "_status": {
+    "en": "published",
+    "de": "published"
+  }
+}

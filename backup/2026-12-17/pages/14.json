@@ -1,0 +1,168 @@
+{
+  "id": 14,
+  "title": {
+    "en": "Career & Credentials",
+    "de": "Werdegang & Referenzen"
+  },
+  "slug": "career",
+  "layout": {
+    "en": [
+      {
+        "id": "6aebb8ff55cc0a00013b4f58",
+        "heading": "Career & credentials",
+        "blockName": null,
+        "entries": [
+          {
+            "id": "6aebb8ff55cc0a00013b4f52",
+            "period": "Since 09/2024 – present",
+            "company": "valantic DXA GmbH (Munich / Remote)",
+            "role": "Senior Fullstack Developer & Web / Application Architect · Technical Lead on projects · Team Manager",
+            "highlights": "End-to-end architecture and development of complex enterprise web projects (e-commerce, PIM, CMS), among others for BORA and Allianz. Designing reusable components and packages, building automated deployment and test pipelines, edge caching architectures, plus technical mentoring and standardisation across the development chapter. I lead my projects technically myself; as Team Manager (Teammanagerin), I also take on the organizational responsibilities within the team — currently including primary technical ownership for hoerzu.de alongside complex enterprise platform initiatives."
+          },
+          {
+            "id": "6aebb8ff55cc0a00013b4f53",
+            "period": "03/2024 – 07/2024",
+            "company": "New Digitals GmbH (Remote)",
+            "role": "Senior Full Stack Developer",
+            "highlights": "Fullstack web development in agile client projects. A deliberate, quick move to valantic DXA to work again in large-scale enterprise architectures with noticeably higher technical complexity."
+          },
+          {
+            "id": "6aebb8ff55cc0a00013b4f54",
+            "period": "08/2023 – 01/2024",
+            "company": "Lehnert & Wieners GmbH (Hamburg / Remote)",
+            "role": "Senior Full Stack Developer & Technical Project Lead (fixed six-month mandate)",
+            "highlights": "Overall technical lead, architecture concept and implementation of a new visual B2B SaaS platform — from a blank slate to the product. Leading a fully remote team of internal and external developers."
+          },
+          {
+            "id": "6aebb8ff55cc0a00013b4f55",
+            "period": "12/2018 – 05/2023",
+            "company": "FFW Germany GmbH (formerly Cellular GmbH, Hamburg)",
+            "role": "Senior Full Stack Web Developer (promoted to senior level in 2020/2021)",
+            "highlights": "Four and a half years at a leading international digital agency with over 800 people worldwide. Implementation and partial project leadership for major clients such as ZDF, TV Spielfilm, Budni, Rhenoflex and IFB Hamburg. Played a key role in developing the in-house headless CMS Cotype."
+          },
+          {
+            "id": "6aebb8ff55cc0a00013b4f56",
+            "period": "10/2016 – 11/2018",
+            "company": "Satzmedia GmbH (Hamburg)",
+            "role": "Web Developer (06/2018 – 11/2018) & vocational training as IT specialist in application development (10/2016 – 06/2018)",
+            "highlights": "Completed the shortened vocational training with 94 out of 100 points (grade 1.0, top grade)."
+          },
+          {
+            "id": "6aebb8ff55cc0a00013b4f57",
+            "period": "2012 – 2014",
+            "company": "Universität Hamburg",
+            "role": "Studies: software system development",
+            "highlights": "Theoretical computer science and system architecture as a foundation — after the Abitur in 2012 at SLG Ahrensburg."
+          }
+        ],
+        "blockType": "timeline"
+      },
+      {
+        "id": "6aebb8ff55cc0a00013b4f5b",
+        "heading": "Voices & references",
+        "blockName": null,
+        "items": [
+          {
+            "id": "6aebb8ff55cc0a00013b4f59",
+            "quote": "Ms Ostheimer took over technical leadership in the implementation of an innovative SaaS platform. Through her high professional competence, her quick grasp of new topics and her wealth of ideas, she contributed significantly to the success of the project. Particularly impressive was the seamless remote collaboration as well as her consistently solution-oriented way of working. — translated from the German reference letter.",
+            "author": "Florian Wieners",
+            "role": "Managing Director, Lehnert & Wieners GmbH"
+          },
+          {
+            "id": "6aebb8ff55cc0a00013b4f5a",
+            "quote": "The highest demands were always placed on the quality of the work, and these consistently met our highest requirements. With our clients too (including ZDF, Budni, TV Spielfilm), the expert advice was exceptionally well received. We are losing a valued part of our team and would be delighted to welcome Mayra Ostheimer back at FFW one day. — translated from the German reference letter.",
+            "author": "Panos Meyer & Bianca Schröder",
+            "role": "CEO & CHRO, FFW Germany GmbH"
+          }
+        ],
+        "blockType": "testimonial"
+      }
+    ],
+    "de": [
+      {
+        "id": "6aebad0cd0bf6e0001e17bc5",
+        "heading": "Werdegang & Credentials",
+        "blockName": null,
+        "entries": [
+          {
+            "id": "6aebad0cd0bf6e0001e17bbf",
+            "period": "Seit 09/2024 – heute",
+            "company": "valantic DXA GmbH (München / Remote)",
+            "role": "Senior Fullstack Developer & Web-/Application-Architect · Technische Leitung in Projekten · Teammanagerin",
+            "highlights": "Ganzheitliche Architektur und Entwicklung komplexer Enterprise-Webprojekte (E-Commerce, PIM, CMS), unter anderem für BORA und Allianz. Konzeption wiederverwendbarer Komponenten und Packages, Aufbau automatisierter Deployment- und Test-Pipelines, Edge-Caching-Architekturen sowie technisches Mentoring und Standardisierung im Development-Chapter. Technisch leite ich meine Projekte selbst; als Teammanagerin übernehme ich zusätzlich die organisatorischen Aufgaben im Team – aktuell unter anderem in der technischen Hauptbetreuung von hoerzu.de sowie in komplexen Enterprise-Plattformen."
+          },
+          {
+            "id": "6aebad0cd0bf6e0001e17bc0",
+            "period": "03/2024 – 07/2024",
+            "company": "New Digitals GmbH (Remote)",
+            "role": "Senior Full Stack Entwicklerin",
+            "highlights": "Fullstack-Webentwicklung in agilen Kundenprojekten. Bewusster, schneller Wechsel hin zu valantic DXA, um wieder in großvolumigen Enterprise-Architekturen mit spürbar höherer technischer Komplexität zu arbeiten."
+          },
+          {
+            "id": "6aebad0cd0bf6e0001e17bc1",
+            "period": "08/2023 – 01/2024",
+            "company": "Lehnert & Wieners GmbH (Hamburg / Remote)",
+            "role": "Senior Full Stack Entwicklerin & Technische Projektleiterin (befristetes 6-Monats-Mandat)",
+            "highlights": "Technische Gesamtleitung, Architektur-Konzeption und Umsetzung einer neuen visuellen B2B-SaaS-Plattform — von der grünen Wiese bis zum Produkt. Steuerung eines vollständig remote arbeitenden Teams aus internen und externen Entwicklern."
+          },
+          {
+            "id": "6aebad0cd0bf6e0001e17bc2",
+            "period": "12/2018 – 05/2023",
+            "company": "FFW Germany GmbH (vormals Cellular GmbH, Hamburg)",
+            "role": "Senior Full Stack Web Entwicklerin (Aufstieg zum Senior-Level 2020/2021)",
+            "highlights": "Über 4,5 Jahre in einer führenden internationalen Digitalagentur mit mehr als 800 Mitarbeitenden weltweit. Technische Umsetzung und Teilprojektleitung für Großkunden wie ZDF, TV Spielfilm, Budni, Rhenoflex und IFB Hamburg. Maßgebliche Mitentwicklung des internen Headless-CMS Cotype."
+          },
+          {
+            "id": "6aebad0cd0bf6e0001e17bc3",
+            "period": "10/2016 – 11/2018",
+            "company": "Satzmedia GmbH (Hamburg)",
+            "role": "Web Entwicklerin (06/2018 – 11/2018) & Ausbildung zur Fachinformatikerin für Anwendungsentwicklung (10/2016 – 06/2018)",
+            "highlights": "Verkürzte Ausbildung mit 94 von 100 Punkten (Note 1,0) abgeschlossen."
+          },
+          {
+            "id": "6aebad0cd0bf6e0001e17bc4",
+            "period": "2012 – 2014",
+            "company": "Universität Hamburg",
+            "role": "Studium: Software-System-Entwicklung",
+            "highlights": "Theoretische Informatik und Systemarchitektur als Grundlage — nach dem Abitur 2012 am SLG Ahrensburg."
+          }
+        ],
+        "blockType": "timeline"
+      },
+      {
+        "id": "6aebad0cd0bf6e0001e17bc8",
+        "heading": "Stimmen & Referenzen",
+        "blockName": null,
+        "items": [
+          {
+            "id": "6aebad0cd0bf6e0001e17bc6",
+            "quote": "Frau Ostheimer übernahm die technische Leitung bei der Umsetzung einer innovativen SaaS-Plattform. Durch ihre hohe fachliche Kompetenz, ihre schnelle Auffassungsgabe und ihren Ideenreichtum trug sie wesentlich zum Erfolg des Projektes bei. Besonders beeindruckend war die problemlose Remote-Zusammenarbeit sowie ihre stets lösungsorientierte Arbeitsweise.",
+            "author": "Florian Wieners",
+            "role": "Geschäftsführer, Lehnert & Wieners GmbH"
+          },
+          {
+            "id": "6aebad0cd0bf6e0001e17bc7",
+            "quote": "An die Qualität der Arbeit wurden stets höchste Ansprüche gestellt, die jederzeit unseren höchsten Anforderungen entsprachen. Auch bei unseren Kunden (u. a. ZDF, Budni, TV Spielfilm) war die fachkundige Beratung außerordentlich anerkannt. Wir verlieren einen geschätzten Teil unseres Teams und würden uns freuen, Mayra Ostheimer eines Tages wieder bei FFW zu begrüßen.",
+            "author": "Panos Meyer & Bianca Schröder",
+            "role": "CEO & CHRO, FFW Germany GmbH"
+          }
+        ],
+        "blockType": "testimonial"
+      }
+    ]
+  },
+  "createdBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedAt": "2026-11-07T19:27:49.899Z",
+  "createdAt": "2026-11-04T19:43:01.066Z",
+  "_status": {
+    "en": "published",
+    "de": "published"
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "id": 1,
+  "headerLinks": {
+    "en": [
+      {
+        "label": "Home",
+        "link": "/en",
+        "newTab": null,
+        "id": "6af2421c4953d70001714ce0"
+      },
+      {
+        "label": "Case Studies",
+        "link": "/en/case-studies",
+        "newTab": null,
+        "id": "6af2421c4953d70001714ce1"
+      },
+      {
+        "label": "Projects",
+        "link": "/en/projects",
+        "newTab": false,
+        "id": "6af2421c4953d70001714ce2"
+      },
+      {
+        "label": "Tech Radar",
+        "link": "/en/tech-radar",
+        "newTab": null,
+        "id": "6af2421c4953d70001714ce3"
+      },
+      {
+        "label": "Leadership",
+        "link": "/en/leadership",
+        "newTab": null,
+        "id": "6af2421c4953d70001714ce4"
+      },
+      {
+        "label": "Career",
+        "link": "/en/career",
+        "newTab": null,
+        "id": "6af2421c4953d70001714ce5"
+      },
+      {
+        "label": "Contact",
+        "link": "/en/contact",
+        "newTab": null,
+        "id": "6af2421c4953d70001714ce6"
+      }
+    ],
+    "de": [
+      {
+        "label": "Home",
+        "link": "/de",
+        "newTab": null,
+        "id": "6af242124953d70001714cd4"
+      },
+      {
+        "label": "Fallstudien",
+        "link": "/de/case-studies",
+        "newTab": null,
+        "id": "6af242124953d70001714cd5"
+      },
+      {
+        "label": "Projekte",
+        "link": "/de/projects",
+        "newTab": false,
+        "id": "6af242124953d70001714cd6"
+      },
+      {
+        "label": "Tech-Radar",
+        "link": "/de/tech-radar",
+        "newTab": null,
+        "id": "6af242124953d70001714cd7"
+      },
+      {
+        "label": "Leadership",
+        "link": "/de/leadership",
+        "newTab": null,
+        "id": "6af242124953d70001714cd8"
+      },
+      {
+        "label": "Werdegang",
+        "link": "/de/career",
+        "newTab": null,
+        "id": "6af242124953d70001714cd9"
+      },
+      {
+        "label": "Kontakt",
+        "link": "/de/contact",
+        "newTab": null,
+        "id": "6af242124953d70001714cda"
+      }
+    ]
+  },
+  "footerLinks": {
+    "en": [
+      {
+        "label": "Imprint",
+        "link": "/en/imprint",
+        "id": "6af2421c4953d70001714ce7"
+      },
+      {
+        "label": "Data Privacy",
+        "link": "/en/privacy",
+        "id": "6af2421c4953d70001714ce8"
+      },
+      {
+        "label": "GitHub",
+        "link": "https://github.com/mayraost",
+        "id": "6af2421c4953d70001714ce9"
+      },
+      {
+        "label": "LinkedIn",
+        "link": "https://de.linkedin.com/in/mayra-ostheimer-207355438",
+        "id": "6af2421c4953d70001714cea"
+      },
+      {
+        "label": "Email",
+        "link": "mailto:mayraostheimer@gmail.com",
+        "id": "6af2421c4953d70001714ceb"
+      }
+    ],
+    "de": [
+      {
+        "label": "Impressum",
+        "link": "/de/imprint",
+        "id": "6af242124953d70001714cdb"
+      },
+      {
+        "label": "Datenschutz",
+        "link": "/de/privacy",
+        "id": "6af242124953d70001714cdc"
+      },
+      {
+        "label": "GitHub",
+        "link": "https://github.com/mayraost",
+        "id": "6af242124953d70001714cdd"
+      },
+      {
+        "label": "LinkedIn",
+        "link": "https://de.linkedin.com/in/mayra-ostheimer-207355438",
+        "id": "6af242124953d70001714cde"
+      },
+      {
+        "label": "E-Mail",
+        "link": "mailto:mayraostheimer@gmail.com",
+        "id": "6af242124953d70001714cdf"
+      }
+    ]
+  },
+  "updatedBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedAt": "2026-02-28T22:54:58.035Z",
+  "createdAt": "2026-02-28T22:54:58.035Z",
+  "globalType": "navigation"
+}

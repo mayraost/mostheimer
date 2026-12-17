@@ -1,0 +1,22 @@
+{
+  "id": 1,
+  "title": {
+    "en": "404 - Page not found",
+    "de": "404 - Seite nicht gefunden"
+  },
+  "message": {
+    "en": "The page you are looking for doesn't exist or has been moved.",
+    "de": "Die gesuchte Seite existiert nicht oder wurde verschoben."
+  },
+  "buttonLabel": {
+    "en": "Back to Home",
+    "de": "Zurück zur Startseite"
+  },
+  "buttonLink": {
+    "en": "/en",
+    "de": "/de"
+  },
+  "updatedAt": "2026-02-28T22:55:01.310Z",
+  "createdAt": "2026-02-28T22:55:01.310Z",
+  "globalType": "not-found"
+}

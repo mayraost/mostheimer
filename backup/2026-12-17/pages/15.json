@@ -1,0 +1,184 @@
+{
+  "id": 15,
+  "title": {
+    "en": "Contact",
+    "de": "Kontakt"
+  },
+  "slug": "contact",
+  "layout": {
+    "en": [
+      {
+        "id": "6aebb8b955cc0a00013b4f12",
+        "heading": "Let’s talk about scalable architecture.",
+        "subheading": "Happy to talk about modern web stacks (Next.js, Payload CMS, edge infrastructure), enterprise architecture challenges or architectural exchange — write to me directly. I usually reply within one business day.",
+        "backgroundImage": null,
+        "showStackBadge": false,
+        "ctaLabel": "Send an email",
+        "ctaLink": "mailto:mayraostheimer@gmail.com",
+        "ctaLabel2": "GitHub",
+        "ctaLink2": "https://github.com/mayraost",
+        "blockName": null,
+        "blockType": "hero"
+      },
+      {
+        "id": "6aebb8b955cc0a00013b4f18",
+        "sectionLabel": "DIRECT CHANNELS",
+        "heading": "Mayra Ostheimer (she/her)",
+        "body": "Currently building enterprise web architectures as Senior Fullstack Developer & Web/Application Architect at valantic DXA GmbH. Always open to professional networking, architectural discourse, community exchange, and long-term strategic connections.",
+        "blockName": null,
+        "keyFacts": [
+          {
+            "id": "6aeda565962f4800011a8fd8",
+            "label": "Email",
+            "value": "mayraostheimer@gmail.com"
+          },
+          {
+            "id": "6aeda565962f4800011a8fd9",
+            "label": "Phone",
+            "value": "(+49) 176 63 78 79 51"
+          },
+          {
+            "id": "6aeda565962f4800011a8fda",
+            "label": "Location",
+            "value": "25368 Kiebitzreihe · Hamburg metropolitan area"
+          },
+          {
+            "id": "6aeda565962f4800011a8fdb",
+            "label": "Working mode",
+            "value": "100 % remote setup"
+          },
+          {
+            "id": "6aeda565962f4800011a8fdc",
+            "label": "Network",
+            "value": "github.com/mayraost · linkedin.com/in/mayra-ostheimer-207355438"
+          },
+          {
+            "id": "6aeda565962f4800011a8fdd",
+            "label": "Availability",
+            "value": "Usually replies within one business day"
+          }
+        ],
+        "blockType": "techSection"
+      },
+      {
+        "id": "6aebb8b955cc0a00013b4f1c",
+        "sectionLabel": "AVAILABILITY & SCOPE",
+        "heading": "Architectural Exchange & Professional Networking",
+        "body": "Whether you want to discuss modern composable web architectures (Next.js, Payload CMS, Edge Caching), exchange ideas on engineering standards and AI-augmented delivery pipelines, or connect with a fellow architect and technical leader — feel free to reach out directly.",
+        "blockName": null,
+        "keyFacts": [
+          {
+            "id": "6aeda565962f4800011a8fde",
+            "label": "Architecture",
+            "value": "Themes I discuss: reviews, trade-off decisions, modernisation blueprints"
+          },
+          {
+            "id": "6aeda565962f4800011a8fdf",
+            "label": "Platforms",
+            "value": "Next.js, Payload CMS, Pimcore, Symfony"
+          },
+          {
+            "id": "6aeda565962f4800011a8fe0",
+            "label": "Operations",
+            "value": "Edge caching, containerisation, CI/CD pipelines"
+          }
+        ],
+        "blockType": "techSection"
+      }
+    ],
+    "de": [
+      {
+        "id": "6aebad5cd0bf6e0001e17c07",
+        "heading": "Lass uns über skalierbare Architektur sprechen.",
+        "subheading": "Gern zu modernen Web-Stacks (Next.js, Payload CMS, Edge-Infrastruktur), Enterprise-Architekturfragen oder fachlichem Austausch – schreib mir direkt. Ich antworte in der Regel innerhalb eines Werktages.",
+        "backgroundImage": null,
+        "showStackBadge": false,
+        "ctaLabel": "E-Mail schreiben",
+        "ctaLink": "mailto:mayraostheimer@gmail.com",
+        "ctaLabel2": "GitHub",
+        "ctaLink2": "https://github.com/mayraost",
+        "blockName": null,
+        "blockType": "hero"
+      },
+      {
+        "id": "6aebad5cd0bf6e0001e17c0d",
+        "sectionLabel": "DIRECT CHANNELS",
+        "heading": "Mayra Ostheimer (sie/ihr)",
+        "body": "Aktuell als Senior Fullstack Developer & Web/Application Architect bei der valantic DXA GmbH in komplexen Enterprise-Projekten engagiert. Offen für fachlichen Austausch, Architektur-Diskurse, Konferenz-/Community-Themen und langfristige strategische Vernetzung.",
+        "blockName": null,
+        "keyFacts": [
+          {
+            "id": "6aeda565962f4800011a8fe1",
+            "label": "E-Mail",
+            "value": "mayraostheimer@gmail.com"
+          },
+          {
+            "id": "6aeda565962f4800011a8fe2",
+            "label": "Telefon",
+            "value": "(+49) 176 63 78 79 51"
+          },
+          {
+            "id": "6aeda565962f4800011a8fe3",
+            "label": "Standort",
+            "value": "25368 Kiebitzreihe · Metropolregion Hamburg"
+          },
+          {
+            "id": "6aeda565962f4800011a8fe4",
+            "label": "Arbeitsweise",
+            "value": "100 % Remote-Setup"
+          },
+          {
+            "id": "6aeda565962f4800011a8fe5",
+            "label": "Netzwerk",
+            "value": "github.com/mayraost · linkedin.com/in/mayra-ostheimer-207355438"
+          },
+          {
+            "id": "6aeda565962f4800011a8fe6",
+            "label": "Verfügbarkeit",
+            "value": "Antwort in der Regel innerhalb eines Werktages"
+          }
+        ],
+        "blockType": "techSection"
+      },
+      {
+        "id": "6aebad5cd0bf6e0001e17c11",
+        "sectionLabel": "AVAILABILITY & SCOPE",
+        "heading": "Fachlicher Austausch & Architektur-Vernetzungen",
+        "body": "Ob fachlicher Austausch zu modernen Composable-Web-Architekturen (Next.js, Payload CMS, Edge-Caching), Diskussionen über Engineering-Standards und KI-gestützte Entwicklungsprozesse oder professionelles Networking auf Architektur- und Tech-Leadership-Ebene – ich freue mich über eine direkte Nachricht.",
+        "blockName": null,
+        "keyFacts": [
+          {
+            "id": "6aeda565962f4800011a8fe7",
+            "label": "Architektur",
+            "value": "Themen, zu denen ich mich austausche: Reviews, Trade-off-Entscheidungen, Modernisierungs-Blueprints"
+          },
+          {
+            "id": "6aeda565962f4800011a8fe8",
+            "label": "Plattformen",
+            "value": "Next.js, Payload CMS, Pimcore, Symfony"
+          },
+          {
+            "id": "6aeda565962f4800011a8fe9",
+            "label": "Betrieb",
+            "value": "Edge-Caching, Containerisierung, CI/CD-Pipelines"
+          }
+        ],
+        "blockType": "techSection"
+      }
+    ]
+  },
+  "createdBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedAt": "2026-12-17T20:24:42.057Z",
+  "createdAt": "2026-11-04T19:43:01.393Z",
+  "_status": {
+    "en": "published",
+    "de": "published"
+  }
+}

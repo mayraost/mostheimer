@@ -1,0 +1,466 @@
+{
+  "id": 4,
+  "title": {
+    "en": "Mayra Ostheimer — Web & Application Architect",
+    "de": "Mayra Ostheimer — Web & Application Architect"
+  },
+  "slug": "home",
+  "layout": {
+    "en": [
+      {
+        "id": "6aebbeba9a1bb80001450eac",
+        "heading": "I design and build resilient web architectures that make enterprise complexity manageable.",
+        "subheading": "For almost a decade I have worked at the intersection of modern frontend architecture (Next.js, React, TypeScript), high-performance content and commerce platforms (Payload CMS, Pimcore, Node.js) and edge infrastructure that holds under load. I do not build isolated features, I build systems: with clear domain boundaries, types that run through every layer, and an operating model that keeps working without me.",
+        "backgroundImage": null,
+        "showStackBadge": true,
+        "ctaLabel": "Explore my architecture approach",
+        "ctaLink": "#architecture",
+        "ctaLabel2": "Get in touch",
+        "ctaLink2": "/en/contact",
+        "blockName": null,
+        "blockType": "hero"
+      },
+      {
+        "id": "6aebbeba9a1bb80001450eb1",
+        "badgeLabel": "Senior Fullstack Developer & Web/Application Architect · 100% Remote (Hamburg Area)",
+        "title": "Systems, not isolated decisions",
+        "description": "Enterprise complexity becomes manageable when architecture, data model and operations are designed as one — not as three compromises bolted on afterwards.",
+        "blockName": null,
+        "networkTopics": [
+          {
+            "id": "6aebbeba9a1bb80001450ead",
+            "topic": "~10 years of software engineering in production"
+          },
+          {
+            "id": "6aebbeba9a1bb80001450eae",
+            "topic": "Focus: composable web, edge caching, type-safe fullstack"
+          },
+          {
+            "id": "6aebbeba9a1bb80001450eaf",
+            "topic": "Location: Hamburg area (Kiebitzreihe) · 100 % remote experience"
+          },
+          {
+            "id": "6aebbeba9a1bb80001450eb0",
+            "topic": "Languages: German (native), English (fluent)"
+          }
+        ],
+        "blockType": "statusBlock"
+      },
+      {
+        "id": "6aebbeba9a1bb80001450eb8",
+        "heading": "How I architect systems — six pillars",
+        "blockName": null,
+        "items": [
+          {
+            "id": "6aebbeba9a1bb80001450eb2",
+            "highlight": "Spikes absorbed at the edge",
+            "title": "Edge-first performance & origin security",
+            "description": "Traffic spikes are absorbed at the network edge, not in the database. Varnish or Cloudflare sit in front of every enterprise application as a dedicated caching and security layer. Invalidation is surgical: cache tagging and surrogate keys, event-driven purges via webhook, plus ISR and stale-while-revalidate — for millisecond TTFB and stable Core Web Vitals. Origin protection means more than hidden DNS: strict firewall allowlists, mTLS via authenticated origin pulls or Cloudflare tunnels, so that no open inbound port remains reachable from the public internet.",
+            "ctaLabel": null,
+            "ctaLink": null,
+            "iconName": "Globe",
+            "featured": true
+          },
+          {
+            "id": "6aebbeba9a1bb80001450eb3",
+            "highlight": "Any instance may die",
+            "title": "Stateless cloud & zero configuration drift",
+            "description": "Any application instance must be able to die at any moment without a user noticing. Backends are strictly stateless — whether Node.js/Next.js or PHP/Symfony: no local session or file state on the application server. State lives exclusively and cleanly isolated in Redis, in relational or NoSQL databases and in object storage (S3). With infrastructure as code and containerisation (Docker, Kubernetes, cloud hosting, Vercel, Linux/Nginx/Apache) every server configuration is versioned — including isolated preview deployments per pull request, reproducible identically at the push of a button.",
+            "ctaLabel": null,
+            "ctaLink": null,
+            "iconName": "Cloud",
+            "featured": false
+          },
+          {
+            "id": "6aebbeba9a1bb80001450eb4",
+            "highlight": "The right cut",
+            "title": "Pragmatic system boundaries: modular monolith vs. microapps",
+            "description": "No reflexive microservices, but the cut that fits team size and business goal. PIM/CMS remains the single source of truth for product and content data, Next.js owns the presentation layer, and lean Node.js microapps or BFFs relieve the core system wherever integration workflows, third-party aggregation (such as live ERP/SAP data) or asynchronous bursts demand it. Typed end to end throughout: from the database schema through the API (GraphQL, REST, OpenAPI, tRPC) into React server and client components.",
+            "ctaLabel": null,
+            "ctaLink": null,
+            "iconName": "Layers",
+            "featured": false
+          },
+          {
+            "id": "6aebbeba9a1bb80001450eb5",
+            "highlight": "Technology follows the data model",
+            "title": "The right tool for the job: Payload CMS vs. Pimcore",
+            "description": "Technology decisions follow the data model and the developer experience, not dogma. For complex enterprise PIM/MDM landscapes with hundreds of thousands of SKUs and deep data workflows I bring hands-on experience with Pimcore and Symfony (PHP). For fast, content- and product-driven platforms I build out Payload CMS as a code-first, TypeScript-native headless alternative: it merges with Next.js, removes context switching between languages and cuts setup times noticeably.",
+            "ctaLabel": null,
+            "ctaLink": null,
+            "iconName": "Hammer",
+            "featured": true
+          },
+          {
+            "id": "6aebbeba9a1bb80001450eb6",
+            "highlight": "Verification over hope",
+            "title": "Quality gates & test automation in the age of AI",
+            "description": "When AI accelerates code generation, the bottleneck moves to verification. LLMs and coding assistants raise output — but without a safety net, technical debt and subtle regressions grow just as fast. I establish CI/CD pipelines (GitHub Actions, GitLab CI, Jenkins) as an automated safety net: E2E tests (Playwright, Cypress), unit and integration tests (Jest), visual regression testing, linting and schema validation. The result is a team that deploys on Friday afternoon without hesitation.",
+            "ctaLabel": null,
+            "ctaLink": null,
+            "iconName": "ShieldCheck",
+            "featured": false
+          },
+          {
+            "id": "6aebbeba9a1bb80001450eb7",
+            "highlight": "Accessible down to the detail",
+            "title": "Inclusive engineering, the UX bridge & accessibility",
+            "description": "Good architecture does not end at the API endpoint; it ends in the browser of every single person. That includes JS performance in the details — avoiding memory leaks, list virtualisation, moving compute-heavy tasks into web workers, progressive web apps with offline capability — and accessibility practised day to day according to WCAG 2.0/2.1 and BITV, with genuine screen-reader optimisation and semantic component architecture. Close collaboration with design and concept (Figma, UX prototyping) turns design systems into reusable, strictly typed UI libraries.",
+            "ctaLabel": null,
+            "ctaLink": null,
+            "iconName": "Accessibility",
+            "featured": false
+          }
+        ],
+        "blockType": "bentoGrid"
+      },
+      {
+        "id": "6aebbeba9a1bb80001450ec9",
+        "sectionLabel": "Architecture",
+        "heading": "What a system that holds under load actually looks like",
+        "description": "Four layers, one design. From the network edge down to isolated state — every layer has a single job, every transition is typed, and every piece of state lives where it survives a restart.",
+        "blockName": null,
+        "layers": [
+          {
+            "id": "6aebbeba9a1bb80001450ebc",
+            "title": "Edge",
+            "subtitle": "Traffic & security",
+            "summary": "Traffic spikes are absorbed at the network edge before they ever touch the database or the origin.",
+            "stack": "Varnish · Cloudflare · HTTP/3 · mTLS",
+            "metricLabel": "TTFB p95",
+            "metricValue": "< 120 ms",
+            "principles": [
+              {
+                "id": "6aebbeba9a1bb80001450eb9",
+                "title": "CDN caching & invalidation",
+                "text": "Varnish or Cloudflare sit in front of the application as a dedicated caching and security layer. Cache tags and surrogate keys allow precise purges per content change instead of a blanket flush."
+              },
+              {
+                "id": "6aebbeba9a1bb80001450eba",
+                "title": "ISR & stale-while-revalidate",
+                "text": "Serve statically, revalidate in the background: millisecond TTFB meets fresh content, and no visitor waits for origin rendering."
+              },
+              {
+                "id": "6aebbeba9a1bb80001450ebb",
+                "title": "Origin security & mTLS",
+                "text": "No open inbound port on the public internet: firewall allowlists, authenticated origin pulls or Cloudflare tunnels connect edge and origin exclusively over an encrypted channel."
+              }
+            ]
+          },
+          {
+            "id": "6aebbeba9a1bb80001450ec0",
+            "title": "App / BFF",
+            "subtitle": "Presentation & backend-for-frontend",
+            "summary": "Next.js as a high-performance presentation layer; lean Node.js BFFs relieve the core at every integration boundary.",
+            "stack": "Next.js 16 · React · Node.js · tRPC",
+            "metricLabel": "JS-Payload",
+            "metricValue": "minimal",
+            "principles": [
+              {
+                "id": "6aebbeba9a1bb80001450ebd",
+                "title": "Server-first rendering",
+                "text": "App Router, server components and streaming deliver finished HTML with minimal client JavaScript. Interactivity stays limited to where it is genuinely needed."
+              },
+              {
+                "id": "6aebbeba9a1bb80001450ebe",
+                "title": "A BFF, not an abused core",
+                "text": "Third-party aggregation (ERP, live SAP data), asynchronous bursts and integration workflows run in lean microapps — the core stays free for its actual job."
+              },
+              {
+                "id": "6aebbeba9a1bb80001450ebf",
+                "title": "End-to-end type safety",
+                "text": "Typing that runs from the database schema through GraphQL/REST/OpenAPI/tRPC into React server and client components. Failures at compile time, not in production."
+              }
+            ]
+          },
+          {
+            "id": "6aebbeba9a1bb80001450ec4",
+            "title": "Core / CMS",
+            "subtitle": "Source of Truth",
+            "summary": "PIM/CMS is the single source of truth for product and content data — chosen by data model and developer experience.",
+            "stack": "Payload 4 · Pimcore · Symfony",
+            "metricLabel": "Setup",
+            "metricValue": "code-first",
+            "principles": [
+              {
+                "id": "6aebbeba9a1bb80001450ec1",
+                "title": "Modular monolith before microservices",
+                "text": "The cut follows team size and business goal. A modular monolith with clear boundaries is usually more robust than a distributed system nobody can hold in their head anymore."
+              },
+              {
+                "id": "6aebbeba9a1bb80001450ec2",
+                "title": "Payload CMS as a code-first platform",
+                "text": "A TypeScript-native headless CMS that merges with Next.js: no context switching between languages, schema as code, setup measured in minutes."
+              },
+              {
+                "id": "6aebbeba9a1bb80001450ec3",
+                "title": "Pimcore for enterprise PIM",
+                "text": "Hundreds of thousands of SKUs, multilingual data models, deep workflows — this is where Symfony/Pimcore plays to its strengths. Technology follows the data model, not dogma."
+              }
+            ]
+          },
+          {
+            "id": "6aebbeba9a1bb80001450ec8",
+            "title": "Data / State",
+            "subtitle": "Stateful & isolated",
+            "summary": "State lives cleanly isolated from the application. Any instance may die at any moment without a user noticing.",
+            "stack": "PostgreSQL · Redis · S3 · Docker",
+            "metricLabel": "Drift",
+            "metricValue": "zero",
+            "principles": [
+              {
+                "id": "6aebbeba9a1bb80001450ec5",
+                "title": "Stateless compute",
+                "text": "No local session or file state on the application server. Backends are strictly stateless — horizontally scalable and replaceable at any time."
+              },
+              {
+                "id": "6aebbeba9a1bb80001450ec6",
+                "title": "Isolated persistence",
+                "text": "Relational SQL databases, Redis for sessions, pub/sub and caching, and object storage (S3) carry everything that has to survive. One place, one purpose."
+              },
+              {
+                "id": "6aebbeba9a1bb80001450ec7",
+                "title": "Reproducible environments",
+                "text": "Infrastructure as code, Docker and isolated preview deployments per pull request: environments are identically reproducible instead of hand-maintained."
+              }
+            ]
+          }
+        ],
+        "blockType": "architectureDiagram"
+      }
+    ],
+    "de": [
+      {
+        "id": "6aebbec59a1bb80001450eca",
+        "heading": "Ich entwerfe und baue resiliente Web-Architekturen, die Enterprise-Komplexität beherrschbar machen.",
+        "subheading": "Seit rund einem Jahrzehnt stehe ich an der Schnittstelle von moderner Frontend-Architektur (Next.js, React, TypeScript), leistungsstarken Content- und Commerce-Plattformen (Payload CMS, Pimcore, Node.js) und Edge-Infrastruktur, die auch unter Last hält. Ich baue keine einzelnen Features, sondern Systeme: mit klaren Domänengrenzen, sauberer Typisierung über alle Schichten und einem Betriebsmodell, das auch ohne mich weiterläuft.",
+        "backgroundImage": null,
+        "showStackBadge": true,
+        "ctaLabel": "Architektur-Ansatz entdecken",
+        "ctaLink": "#architektur",
+        "ctaLabel2": "Kontakt aufnehmen",
+        "ctaLink2": "/de/contact",
+        "blockName": null,
+        "blockType": "hero"
+      },
+      {
+        "id": "6aebbec59a1bb80001450ecf",
+        "badgeLabel": "Senior Fullstack Developer & Web/Application Architect · 100 % Remote (Metropolregion Hamburg)",
+        "title": "Systeme statt Einzelentscheidungen",
+        "description": "Enterprise-Komplexität wird dann beherrschbar, wenn Architektur, Datenmodell und Betrieb als ein Entwurf gedacht werden — nicht als drei nachgelagerte Kompromisse.",
+        "blockName": null,
+        "networkTopics": [
+          {
+            "id": "6aebbec59a1bb80001450ecb",
+            "topic": "~10 Jahre Softwareentwicklung im Produktivbetrieb"
+          },
+          {
+            "id": "6aebbec59a1bb80001450ecc",
+            "topic": "Schwerpunkt: Composable Web, Edge-Caching, Type-Safe Fullstack"
+          },
+          {
+            "id": "6aebbec59a1bb80001450ecd",
+            "topic": "Standort: Raum Hamburg (Kiebitzreihe) · 100 % Remote-Erfahrung"
+          },
+          {
+            "id": "6aebbec59a1bb80001450ece",
+            "topic": "Sprachen: Deutsch (Muttersprache), Englisch (fließend)"
+          }
+        ],
+        "blockType": "statusBlock"
+      },
+      {
+        "id": "6aebbec59a1bb80001450ed6",
+        "heading": "Wie ich Systeme architekturiere — sechs Säulen",
+        "blockName": null,
+        "items": [
+          {
+            "id": "6aebbec59a1bb80001450ed0",
+            "highlight": "Traffic-Spitzen am Edge",
+            "title": "Edge-First Performance & Origin Security",
+            "description": "Traffic-Spitzen fängt die Netzwerkkante ab, nicht die Datenbank. Varnish oder Cloudflare sitzen als eigener Caching- und Security-Layer vor jeder Enterprise-Applikation. Invalidiert wird gezielt: über Cache-Tagging und Surrogate Keys, event-getriebene Purges per Webhook, dazu ISR und Stale-While-Revalidate — für TTFB im Millisekundenbereich und belastbare Core Web Vitals. Zum Origin-Schutz gehört mehr als verstecktes DNS: strikte Firewall-Allowlists, mTLS über Authenticated Origin Pulls oder Cloudflare Tunnels, sodass im öffentlichen Netz kein offener Inbound-Port erreichbar bleibt.",
+            "ctaLabel": null,
+            "ctaLink": null,
+            "iconName": "Globe",
+            "featured": true
+          },
+          {
+            "id": "6aebbec59a1bb80001450ed1",
+            "highlight": "Jede Instanz darf sterben",
+            "title": "Stateless Cloud & Zero Configuration Drifts",
+            "description": "Jede Applikations-Instanz darf jederzeit sterben, ohne dass ein Nutzer es merkt. Backends sind strikt stateless — gleich ob Node.js/Next.js oder PHP/Symfony: kein lokaler Session- oder File-State auf dem Applikationsserver. State liegt ausschließlich isoliert in Redis, in relationalen oder NoSQL-Datenbanken und in Object Storage (S3). Mit Infrastructure as Code und Containerisierung (Docker, Kubernetes, Cloud Hosting, Vercel, Linux/Nginx/Apache) ist jede Server-Konfiguration versioniert — inklusive isolierter Preview-Deployments pro Pull Request, auf Knopfdruck identisch reproduzierbar.",
+            "ctaLabel": null,
+            "ctaLink": null,
+            "iconName": "Cloud",
+            "featured": false
+          },
+          {
+            "id": "6aebbec59a1bb80001450ed2",
+            "highlight": "Der passende Schnitt",
+            "title": "Pragmatische Systemgrenzen: Modular Monolith vs. Microapps",
+            "description": "Kein Microservice-Reflex, sondern der Schnitt, der zu Teamgröße und Geschäftsziel passt. PIM/CMS bleibt Single Source of Truth für Produkt- und Content-Daten, Next.js übernimmt den Presentation-Layer, und schlanke Node.js-Microapps bzw. BFFs entlasten das Kernsystem dort, wo Integrations-Workflows, Drittsystem-Aggregationen (etwa ERP-/SAP-Live-Daten) oder asynchrone Lastspitzen es verlangen. Durchgängig End-to-End typisiert: vom Datenbank-Schema über die API (GraphQL, REST, OpenAPI, tRPC) bis in React Server und Client Components.",
+            "ctaLabel": null,
+            "ctaLink": null,
+            "iconName": "Layers",
+            "featured": false
+          },
+          {
+            "id": "6aebbec59a1bb80001450ed3",
+            "highlight": "Technologie folgt dem Datenmodell",
+            "title": "Der richtige Hammer für den Nagel: Payload CMS vs. Pimcore",
+            "description": "Technologie-Entscheidungen folgen dem Datenmodell und der Developer Experience, nicht dem Dogma. Für komplexe Enterprise-PIM/MDM-Landschaften mit hunderttausenden SKUs und tiefen Daten-Workflows bringe ich Erfahrung mit Pimcore und Symfony (PHP) mit. Für schnelle, content- und produktgetriebene Plattformen baue ich Payload CMS als code-first, TypeScript-native Headless-Alternative aus: verschmilzt mit Next.js, eliminiert Kontextwechsel zwischen Sprachen und verkürzt Setup-Zeiten spürbar.",
+            "ctaLabel": null,
+            "ctaLink": null,
+            "iconName": "Hammer",
+            "featured": true
+          },
+          {
+            "id": "6aebbec59a1bb80001450ed4",
+            "highlight": "Verifikation statt Hoffnung",
+            "title": "Quality Gates & Test-Automation im KI-Zeitalter",
+            "description": "Wenn KI die Code-Generierung beschleunigt, verschiebt sich der Engpass auf die Verifikation. LLMs und Coding-Assistenten erhöhen den Output — ohne Sicherheitsnetz wachsen technische Schulden und subtile Regressionen im selben Tempo. Ich etabliere CI/CD-Pipelines (GitHub Actions, GitLab CI, Jenkins) als automatisiertes Schutzschild: E2E-Tests (Playwright, Cypress), Unit- und Integrationstests (Jest), Visual Regression Testing, Linting und Schema-Validierung. Das Ergebnis ist ein Team, das auch am Freitagnachmittag ohne Zögern deployt.",
+            "ctaLabel": null,
+            "ctaLink": null,
+            "iconName": "ShieldCheck",
+            "featured": false
+          },
+          {
+            "id": "6aebbec59a1bb80001450ed5",
+            "highlight": "Barrierefrei bis ins Detail",
+            "title": "Inclusive Engineering, UX-Brücke & Accessibility",
+            "description": "Gute Architektur endet nicht am API-Endpunkt, sondern im Browser jedes einzelnen Menschen. Dazu gehören JS-Performance im Detail — Memory-Leak-Vermeidung, Listen-Virtualisierung, rechenintensive Tasks in Web Workern, Progressive Web Apps mit Offline-Fähigkeit — und gelebte Barrierefreiheit nach WCAG 2.0/2.1 und BITV mit echter Screen-Reader-Optimierung und semantischer Komponenten-Architektur. Die enge Zusammenarbeit mit Design und Konzeption (Figma, UX-Prototyping) übersetzt Design-Systeme in wiederverwendbare, strikt typisierte UI-Bibliotheken.",
+            "ctaLabel": null,
+            "ctaLink": null,
+            "iconName": "Accessibility",
+            "featured": false
+          }
+        ],
+        "blockType": "bentoGrid"
+      },
+      {
+        "id": "6aebbec59a1bb80001450ee7",
+        "sectionLabel": "Architektur",
+        "heading": "Wie ein System aussieht, das unter Last hält",
+        "description": "Vier Layer, ein Entwurf. Von der Netzwerkkante bis zum isolierten State — jeder Layer hat eine Aufgabe, jeder Übergang ist typisiert, und jeder Zustand liegt dort, wo er einen Neustart überlebt.",
+        "blockName": null,
+        "layers": [
+          {
+            "id": "6aebbec59a1bb80001450eda",
+            "title": "Edge",
+            "subtitle": "Traffic & Security",
+            "summary": "Traffic-Spitzen werden an der Netzwerkkante abgefangen, bevor sie Datenbank oder Origin berühren.",
+            "stack": "Varnish · Cloudflare · HTTP/3 · mTLS",
+            "metricLabel": "TTFB p95",
+            "metricValue": "< 120 ms",
+            "principles": [
+              {
+                "id": "6aebbec59a1bb80001450ed7",
+                "title": "CDN-Caching & Invalidation",
+                "text": "Varnish oder Cloudflare sitzen als eigener Caching- und Security-Layer vor der Applikation. Cache-Tagging und Surrogate Keys erlauben punktgenaue Purges pro Content-Änderung statt pauschalem Flush."
+              },
+              {
+                "id": "6aebbec59a1bb80001450ed8",
+                "title": "ISR & Stale-While-Revalidate",
+                "text": "Statisch ausliefern, im Hintergrund revalidieren: TTFB im Millisekundenbereich trifft frischen Content, ohne dass Nutzer auf Origin-Rendering warten."
+              },
+              {
+                "id": "6aebbec59a1bb80001450ed9",
+                "title": "Origin Security & mTLS",
+                "text": "Kein offener Inbound-Port im öffentlichen Netz: Firewall-Allowlists, Authenticated Origin Pulls oder Cloudflare Tunnels verbinden Edge und Origin ausschließlich verschlüsselt."
+              }
+            ]
+          },
+          {
+            "id": "6aebbec59a1bb80001450ede",
+            "title": "App / BFF",
+            "subtitle": "Präsentation & Backend-for-Frontend",
+            "summary": "Next.js als hochperformanter Presentation-Layer; schlanke Node.js-BFFs entlasten den Kern an den Integrationskanten.",
+            "stack": "Next.js 16 · React · Node.js · tRPC",
+            "metricLabel": "JS-Payload",
+            "metricValue": "minimal",
+            "principles": [
+              {
+                "id": "6aebbec59a1bb80001450edb",
+                "title": "Server-First Rendering",
+                "text": "App Router, Server Components und Streaming liefern fertiges HTML mit minimalem Client-JavaScript. Interaktivität bleibt auf die Stellen beschränkt, die sie wirklich brauchen."
+              },
+              {
+                "id": "6aebbec59a1bb80001450edc",
+                "title": "BFF statt Kern-Missbrauch",
+                "text": "Drittsystem-Aggregationen (ERP, SAP-Live-Daten), asynchrone Lastspitzen und Integrations-Workflows laufen in schlanken Microapps — der Core bleibt frei für seine Kernaufgabe."
+              },
+              {
+                "id": "6aebbec59a1bb80001450edd",
+                "title": "End-to-End Type Safety",
+                "text": "Durchgängige Typisierung vom Datenbank-Schema über GraphQL/REST/OpenAPI/tRPC bis in React Server und Client Components. Fehler beim Kompilieren statt in der Produktion."
+              }
+            ]
+          },
+          {
+            "id": "6aebbec59a1bb80001450ee2",
+            "title": "Core / CMS",
+            "subtitle": "Source of Truth",
+            "summary": "PIM/CMS ist die Single Source of Truth für Produkt- und Content-Daten — gewählt nach Datenmodell und Developer Experience.",
+            "stack": "Payload 4 · Pimcore · Symfony",
+            "metricLabel": "Setup",
+            "metricValue": "code-first",
+            "principles": [
+              {
+                "id": "6aebbec59a1bb80001450edf",
+                "title": "Modularer Monolith vor Microservices",
+                "text": "Der Schnitt folgt Teamgröße und Geschäftsziel. Ein modularer Monolith mit klaren Grenzen ist meist robuster als ein verteiltes System, das niemand mehr überblickt."
+              },
+              {
+                "id": "6aebbec59a1bb80001450ee0",
+                "title": "Payload CMS als code-first Plattform",
+                "text": "TypeScript-native Headless-CMS, das mit Next.js verschmilzt: kein Kontextwechsel zwischen Sprachen, Schema als Code, Setup-Zeiten im Minutenbereich."
+              },
+              {
+                "id": "6aebbec59a1bb80001450ee1",
+                "title": "Pimcore für Enterprise-PIM",
+                "text": "Hunderttausende SKUs, mehrsprachige Datenmodelle, tiefe Workflows — dort spielt Symfony/Pimcore seine Stärke aus. Technologie folgt dem Datenmodell, nicht dem Dogma."
+              }
+            ]
+          },
+          {
+            "id": "6aebbec59a1bb80001450ee6",
+            "title": "Data / State",
+            "subtitle": "Stateful & isoliert",
+            "summary": "State liegt sauber isoliert von der Applikation. Jede Instanz darf jederzeit sterben, ohne dass ein Nutzer es merkt.",
+            "stack": "PostgreSQL · Redis · S3 · Docker",
+            "metricLabel": "Drift",
+            "metricValue": "zero",
+            "principles": [
+              {
+                "id": "6aebbec59a1bb80001450ee3",
+                "title": "Stateless Compute",
+                "text": "Kein lokaler Session- oder File-State auf dem Applikationsserver. Backends sind strikt stateless — horizontal skalierbar und jederzeit ersetzbar."
+              },
+              {
+                "id": "6aebbec59a1bb80001450ee4",
+                "title": "Isolierte Persistenz",
+                "text": "Relationale SQL-Datenbanken, Redis für Sessions, Pub/Sub und Caching sowie Object Storage (S3) übernehmen alles, was überleben muss. Ein Ort, ein Zweck."
+              },
+              {
+                "id": "6aebbec59a1bb80001450ee5",
+                "title": "Reproduzierbare Umgebungen",
+                "text": "Infrastructure as Code, Docker und isolierte Preview-Deployments pro Pull Request: Umgebungen sind identisch reproduzierbar statt handgepflegt."
+              }
+            ]
+          }
+        ],
+        "blockType": "architectureDiagram"
+      }
+    ]
+  },
+  "updatedBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedAt": "2026-12-17T20:22:32.992Z",
+  "createdAt": "2026-02-28T22:54:51.492Z",
+  "_status": {
+    "en": "published",
+    "de": "published"
+  }
+}

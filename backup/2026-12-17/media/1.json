@@ -1,0 +1,93 @@
+{
+  "id": 1,
+  "alt": "audit-scanner: nightly CVE audit across twelve repositories",
+  "createdBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedAt": "2026-11-09T19:19:17.548Z",
+  "createdAt": "2026-11-09T19:19:03.881Z",
+  "url": "https://mostheimer.de/api/media/file/audit-scanner.webp",
+  "thumbnailURL": "https://mostheimer.de/api/media/file/audit-scanner-400x300.png",
+  "filename": "audit-scanner.webp",
+  "mimeType": "image/webp",
+  "filesize": 46918,
+  "width": 1600,
+  "height": 900,
+  "_stored": null,
+  "_transforms": null,
+  "original": {
+    "filename": "audit-scanner.png",
+    "url": "https://mostheimer.de/api/media/file/audit-scanner.png",
+    "mimeType": "image/png",
+    "filesize": 166004,
+    "width": 1600,
+    "height": 900,
+    "prefix": null,
+    "_objectKey": null,
+    "_stored": null
+  },
+  "focalX": 50,
+  "focalY": 50,
+  "variants": {
+    "thumbnail": {
+      "url": "https://mostheimer.de/api/media/file/audit-scanner-400x300.png",
+      "width": 400,
+      "height": 300,
+      "mimeType": "image/png",
+      "filesize": 42674,
+      "filename": "audit-scanner-400x300.png",
+      "prefix": null,
+      "_objectKey": null,
+      "_stored": null
+    },
+    "card": {
+      "url": "https://mostheimer.de/api/media/file/audit-scanner-768x1024.png",
+      "width": 768,
+      "height": 1024,
+      "mimeType": "image/png",
+      "filesize": 158566,
+      "filename": "audit-scanner-768x1024.png",
+      "prefix": null,
+      "_objectKey": null,
+      "_stored": null
+    },
+    "tile": {
+      "url": "https://mostheimer.de/api/media/file/audit-scanner-768x432.png",
+      "width": 768,
+      "height": 432,
+      "mimeType": "image/png",
+      "filesize": 110760,
+      "filename": "audit-scanner-768x432.png",
+      "prefix": null,
+      "_objectKey": null,
+      "_stored": null
+    },
+    "tileWide": {
+      "url": "https://mostheimer.de/api/media/file/audit-scanner-1280x720.png",
+      "width": 1280,
+      "height": 720,
+      "mimeType": "image/png",
+      "filesize": 225468,
+      "filename": "audit-scanner-1280x720.png",
+      "prefix": null,
+      "_objectKey": null,
+      "_stored": null
+    },
+    "hero": {
+      "url": "https://mostheimer.de/api/media/file/audit-scanner-1920x800.png",
+      "width": 1920,
+      "height": 800,
+      "mimeType": "image/png",
+      "filesize": 311749,
+      "filename": "audit-scanner-1920x800.png",
+      "prefix": null,
+      "_objectKey": null,
+      "_stored": null
+    }
+  }
+}

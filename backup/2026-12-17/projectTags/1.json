@@ -1,0 +1,22 @@
+{
+  "id": 1,
+  "label": {
+    "en": "Developer tooling",
+    "de": "Developer Tooling"
+  },
+  "slug": "developer-tooling",
+  "description": {
+    "en": null,
+    "de": null
+  },
+  "createdBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedBy": {
+    "relationTo": "users",
+    "value": 2
+  },
+  "updatedAt": "2026-11-09T19:16:49.489Z",
+  "createdAt": "2026-11-09T19:16:38.754Z"
+}
