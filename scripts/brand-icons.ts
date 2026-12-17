@@ -31,6 +31,7 @@ import {
   PATHS,
   RETICLE,
   SUBLINE_SIZE,
+  SUBLINE_WEIGHT,
 } from '../src/components/brand/markGeometry';
 
 const P = MARK_PALETTE_DARK;
@@ -147,7 +148,7 @@ function markMarkup(detail = true): string {
  *
  * Opened outside the app, so it has no `next/font` and no CSS custom
  * properties: the dark palette is written literally and the type asks for
- * Space Grotesk with a fallback chain. Every measurement is imported from
+ * Schibsted Grotesk with a fallback chain. Every measurement is imported from
  * `markGeometry.ts`, so the file cannot drift from the in-app lockup.
  */
 function buildStandaloneLockup(): string {
@@ -157,8 +158,8 @@ function buildStandaloneLockup(): string {
   const dividerX = MARK.width + divider.gap;
   const { width, height } = LOCKUP_BOX.full;
 
-  const fonts = `'Space Grotesk','Helvetica Neue',Arial,sans-serif`;
-  const mono = `'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace`;
+  const fonts = `'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif`;
+  const mono = `'Atkinson Hyperlegible Mono',ui-monospace,SFMono-Regular,Menlo,monospace`;
   const midY = MARK_TOP_PAD + MARK.height / 2;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="Mayra Ostheimer — Web &amp; Application Architect">
@@ -169,7 +170,7 @@ function buildStandaloneLockup(): string {
   <rect x="${dividerX - divider.width + 1}" y="${midY - 23}" width="${divider.width + 2}" height="46" fill="${P.mRight[0]}"/>
   <text x="${textX}" y="${LOCKUP_BASELINE_1}" font-family="${fonts}" font-weight="700" font-size="${wordSize}" letter-spacing="${tracking}" fill="#F8FAFC">MAYRA</text>
   <text x="${textX}" y="${LOCKUP_BASELINE_2}" font-family="${fonts}" font-weight="700" font-size="${wordSize}" letter-spacing="${tracking}" fill="#F8FAFC">OSTHEIMER</text>
-  <text x="${textX + 2}" y="${LOCKUP_SUBLINE_Y}" font-family="${mono}" font-weight="700" font-size="${subSize}" letter-spacing="${subTracking}"><tspan fill="${P.reticleA}">// </tspan><tspan fill="${P.reticleB}">WEB &amp; APPLICATION ARCHITECT</tspan></text>
+  <text x="${textX + 2}" y="${LOCKUP_SUBLINE_Y}" font-family="${mono}" font-weight="${SUBLINE_WEIGHT}" font-size="${subSize}" letter-spacing="${subTracking}"><tspan fill="${P.reticleA}">// </tspan><tspan fill="${P.reticleB}">WEB &amp; APPLICATION ARCHITECT</tspan></text>
 </svg>
 `;
 }

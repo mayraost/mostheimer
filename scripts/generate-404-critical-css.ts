@@ -75,7 +75,7 @@ const CRITICAL_FONT_RULES =
   '.critical-fonts{' +
   '--font-schibsted:"Schibsted Grotesk","Schibsted Grotesk Fallback",ui-sans-serif;' +
   '--font-atkinson:"Atkinson Hyperlegible Next","Atkinson Hyperlegible Next Fallback",ui-sans-serif;' +
-  '--font-atkinson-mono:"Atkinson Hyperlegible Mono","Atkinson Hyperlegible Mono Fallback",ui-monospace;' +
+  '--font-atkinson-mono:"Atkinson Hyperlegible Mono","Atkinson Mono Fallback",ui-monospace;' +
   '--font-schibsted-stack:var(--font-schibsted),ui-sans-serif,system-ui,sans-serif;' +
   '--font-atkinson-stack:var(--font-atkinson),ui-sans-serif,system-ui,sans-serif;' +
   '--font-atkinson-mono-stack:var(--font-atkinson-mono),ui-monospace,SFMono-Regular,Menlo,monospace;' +

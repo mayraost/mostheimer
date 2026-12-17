@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -10,7 +13,9 @@ import {
   MARK_PALETTE_DARK,
   MARK_PALETTE_LIGHT,
   MARK_TOP_PAD,
+  SUBLINE_INK,
   SUBLINE_SIZE,
+  WORDMARK_INK,
 } from '../../src/components/brand/markGeometry';
 
 /**
@@ -45,11 +50,13 @@ const PALETTE_SLOTS = [
 
 describe('brand mark geometry', () => {
   it('keeps the subline inside every box that renders it', () => {
-    // Header composition: 38 units of JetBrains Mono 700 measure 748 units of
-    // ink, which is the widest element in the lockup.
-    const sublineRight = LOCKUP_TEXT_RIGHT + 748;
+    // Measured advance widths (getBBox in Chromium with the loaded next/font
+    // faces): Atkinson Hyperlegible Mono 600, 38 units, 796 units wide.
+    const sublineRight = LOCKUP_TEXT_RIGHT + SUBLINE_INK.header;
     expect(LOCKUP_BOX.full.width).toBeGreaterThanOrEqual(sublineRight);
-    expect(LOCKUP_BOX.display.width).toBeGreaterThanOrEqual(LOCKUP_TEXT_RIGHT + 472);
+    expect(LOCKUP_BOX.display.width).toBeGreaterThanOrEqual(
+      LOCKUP_TEXT_RIGHT + SUBLINE_INK.display,
+    );
 
     // Vertical: descenders must fit under the baseline.
     expect(LOCKUP_BOX.full.height).toBeGreaterThan(LOCKUP_SUBLINE_Y);
@@ -57,8 +64,35 @@ describe('brand mark geometry', () => {
   });
 
   it('leaves the wordmark enough room in the compact box', () => {
-    // OSTHEIMER at wordSize + tracking is 542 units wide.
-    expect(LOCKUP_BOX.compact.width).toBeGreaterThanOrEqual(LOCKUP_TEXT_RIGHT + 542);
+    // OSTHEIMER (Schibsted Grotesk 700 at wordSize + tracking) is 625 units
+    // wide. It was 1120 > viewBox 1078 (clipped) when 542 was still assumed.
+    expect(LOCKUP_BOX.compact.width).toBeGreaterThanOrEqual(LOCKUP_TEXT_RIGHT + WORDMARK_INK);
+  });
+
+  it('fits the measured ink inside every box that renders it', () => {
+    const wordRight = LOCKUP_TEXT_RIGHT - 2 + WORDMARK_INK;
+    const subRight = (ink: number) => LOCKUP_TEXT_RIGHT + ink;
+    expect(wordRight).toBeLessThanOrEqual(LOCKUP_BOX.compact.width);
+    expect(wordRight).toBeLessThanOrEqual(LOCKUP_BOX.full.width);
+    expect(wordRight).toBeLessThanOrEqual(LOCKUP_BOX.display.width);
+    expect(subRight(SUBLINE_INK.header)).toBeLessThanOrEqual(LOCKUP_BOX.full.width);
+    expect(subRight(SUBLINE_INK.display)).toBeLessThanOrEqual(LOCKUP_BOX.display.width);
+  });
+
+  it('uses the Plankopf font families and no retired ones in the lockup sources', () => {
+    const root = path.resolve(__dirname, '../..');
+    const files = [
+      'src/components/brand/LogoLockup.tsx',
+      'src/components/brand/LogoLockupMark.tsx',
+      'scripts/brand-icons.ts',
+      'src/public/logo-lockup.svg',
+    ];
+    for (const file of files) {
+      const source = readFileSync(path.join(root, file), 'utf8');
+      expect(source, file).not.toMatch(/space[ -_]?grotesk|jetbrains/i);
+      expect(source, file).toMatch(/Schibsted Grotesk/);
+      expect(source, file).toMatch(/Atkinson Hyperlegible Mono/);
+    }
   });
 
   it('reserves headroom so the reticle is never clipped', () => {

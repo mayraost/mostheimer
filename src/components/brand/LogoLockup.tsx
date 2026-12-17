@@ -13,6 +13,7 @@ import {
   MARK_TOP_PAD,
   SUBLINE,
   SUBLINE_SIZE,
+  SUBLINE_WEIGHT,
 } from './markGeometry';
 
 type FullLockupProps = {
@@ -54,7 +55,7 @@ export function LogoLockup({
     >
       <title>{title}</title>
       <defs>
-        <style>{`.mark-wm { font-family: 'Space Grotesk', var(--font-heading, ''), 'Helvetica Neue', Arial, sans-serif; }`}</style>
+        <style>{`.mark-wm { font-family: 'Schibsted Grotesk', var(--font-heading, ''), 'Helvetica Neue', Arial, sans-serif; }`}</style>
       </defs>
       <MarkDefs id={id} mode={mode} />
       <g transform={`translate(0, ${MARK_TOP_PAD})`}>
@@ -105,9 +106,9 @@ export function LogoLockup({
           x={LOCKUP_TEXT_X + 2}
           y={LOCKUP_SUBLINE_Y}
           fontSize={SUBLINE_SIZE.display}
-          fontWeight="700"
+          fontWeight={SUBLINE_WEIGHT}
           letterSpacing={LOCKUP.subTracking}
-          fontFamily="'JetBrains Mono', var(--font-mono, ''), ui-monospace, monospace"
+          fontFamily="'Atkinson Hyperlegible Mono', var(--font-mono, ''), ui-monospace, monospace"
         >
           <tspan fill="var(--mark-reticle-a)">{SUBLINE.slash}</tspan>
           <tspan fill="var(--mark-reticle-b)">{SUBLINE.text}</tspan>

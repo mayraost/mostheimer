@@ -50,9 +50,12 @@
  */
 body {
   --font-schibsted-stack: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
-  --font-atkinson-stack: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+  --font-atkinson-stack:
+    var(--font-atkinson), 'Atkinson Hyperlegible Next Fallback', ui-sans-serif, system-ui,
+    sans-serif;
   --font-atkinson-mono-stack:
-    var(--font-atkinson-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+    var(--font-atkinson-mono), 'Atkinson Mono Fallback', ui-monospace, SFMono-Regular, Menlo,
+    monospace;
 
   --font-sans: var(--font-atkinson-stack);
   --font-heading: var(--font-schibsted-stack);
@@ -67,6 +70,31 @@ body {
      --default-font-family, code/kbd/pre --default-mono-font-family. */
   --default-font-family: var(--font-body);
   --default-mono-font-family: var(--font-mono);
+}
+
+/* ─── Metrik-angepasste Fallback-Faces ───────────────────────────────────
+ * next/font erzeugt nur für Schibsted Grotesk einen angepassten Fallback; für
+ * die Atkinson-Familien fehlen Metrikdaten. Diese beiden Faces verhindern den
+ * Reflow beim Font-Wechsel (gemessen: Hero-h1 CLS). Die Namen werden in
+ * `scripts/generate-404-critical-css.ts` (404-Chrome) mitverwendet.
+ * Atkinson Hyperlegible Next (Text) ≈ Arial, Atkinson Hyperlegible Mono ≈
+ * Courier New. */
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Liberation Sans');
+  size-adjust: 100%; /* gemessen: 98.7 % ergibt /en 375 CLS 0.0054 (Umbruch), 99.5–101.5 % jeweils 0 */
+  ascent-override: 99.29%;
+  descent-override: 32.42%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Atkinson Mono Fallback';
+  src: local('Courier New'), local('CourierNewPSMT'), local('Liberation Mono');
+  size-adjust: 105.32%;
+  ascent-override: 93.05%;
+  descent-override: 30.38%;
+  line-gap-override: 0%;
 }
 
 /* Fallback ohne next/font-Variable (Admin, Error-Shell, bevor die
@@ -289,7 +317,7 @@ body {
     background-color: var(--color-background);
     color: var(--color-text);
     font-family: var(--font-body);
-    font-size: 1.125rem; /* 18px Body-Basis (Atkinson Hyperlegible, Plankopf) */
+    font-size: 1.125rem; /* 18px Body-Basis (Atkinson Hyperlegible, Plankopf); html.large-font (18px) macht daraus ≈ 20.25px (18 × 1.125) */
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;

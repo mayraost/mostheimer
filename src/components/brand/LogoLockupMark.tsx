@@ -13,6 +13,7 @@ import {
   MARK_TOP_PAD,
   SUBLINE,
   SUBLINE_SIZE,
+  SUBLINE_WEIGHT,
 } from './markGeometry';
 
 /** Props of {@link LogoLockupMark}. */
@@ -102,7 +103,7 @@ export function LogoLockupMark({ className, title = 'Mayra Ostheimer' }: LogoLoc
         focusable="false"
       >
         <defs>
-          <style>{`.mark-wm { font-family: 'Space Grotesk', var(--font-heading, ''), 'Helvetica Neue', Arial, sans-serif; }`}</style>
+          <style>{`.mark-wm { font-family: 'Schibsted Grotesk', var(--font-heading, ''), 'Helvetica Neue', Arial, sans-serif; }`}</style>
         </defs>
         <MarkDefs id={idCompact} mode={mode} />
         <g transform={`translate(0, ${MARK_TOP_PAD})`}>
@@ -121,7 +122,7 @@ export function LogoLockupMark({ className, title = 'Mayra Ostheimer' }: LogoLoc
         focusable="false"
       >
         <defs>
-          <style>{`.mark-wm { font-family: 'Space Grotesk', var(--font-heading, ''), 'Helvetica Neue', Arial, sans-serif; }`}</style>
+          <style>{`.mark-wm { font-family: 'Schibsted Grotesk', var(--font-heading, ''), 'Helvetica Neue', Arial, sans-serif; }`}</style>
         </defs>
         <MarkDefs id={idFull} mode={mode} />
         <g transform={`translate(0, ${MARK_TOP_PAD})`}>
@@ -132,9 +133,9 @@ export function LogoLockupMark({ className, title = 'Mayra Ostheimer' }: LogoLoc
           x={LOCKUP_TEXT_X + 2}
           y={LOCKUP_SUBLINE_Y}
           fontSize={SUBLINE_SIZE.header}
-          fontWeight="700"
+          fontWeight={SUBLINE_WEIGHT}
           letterSpacing={LOCKUP.subTracking}
-          fontFamily="'JetBrains Mono', var(--font-mono, ''), ui-monospace, monospace"
+          fontFamily="'Atkinson Hyperlegible Mono', var(--font-mono, ''), ui-monospace, monospace"
           className="mark-subline"
         >
           <tspan fill="var(--mark-reticle-a)">{SUBLINE.slash}</tspan>

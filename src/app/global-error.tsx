@@ -11,7 +11,8 @@ import { COPY_KEYS } from '@/lib/translations';
  * - Next replaces the whole document, so no `globals.css` link, no next/font,
  *   no Tailwind and no CMS/token module can be guaranteed.
  * - Therefore: one self-contained <style> block, system-font stack with
- *   Schibsted Grotesk first (cached webfont wins when present), Plankopf paper surface,
+ *   Atkinson Hyperlegible Next for text and Schibsted Grotesk for the h1
+ *   (cached webfonts win when present), Plankopf paper surface,
  *   sea accent, hairlines — the same card/label/button family as the
  *   404/error screens, styled like the standalone placeholder-404 page.
  * - Zero data access, zero external requests, English only.
@@ -27,7 +28,7 @@ main{width:100%;max-width:32rem}
 .label{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#c8261c}
 .label::before{content:"";width:6px;height:6px;border-radius:0;background:#c8261c}
 .card{background:#fafaf7;border:1px solid #c5cbc6;border-radius:0;padding:32px}
-h1{margin:0 0 12px;font-size:clamp(1.75rem,4vw,2.25rem);line-height:1.15;font-weight:700;letter-spacing:-.025em;color:#121c22}
+h1{margin:0 0 12px;font-family:"Schibsted Grotesk","Atkinson Hyperlegible Next",ui-sans-serif,system-ui,sans-serif;font-size:clamp(1.75rem,4vw,2.25rem);line-height:1.15;font-weight:700;letter-spacing:-.025em;color:#121c22}
 p{margin:0 0 24px;font-size:1rem;line-height:1.6;color:#3f4c54}
 .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 a,button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 24px;border-radius:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;cursor:pointer;text-decoration:none}

@@ -142,8 +142,8 @@ export const MARK_PALETTE_LIGHT: MarkPalette = {
  * illegible. So `full` uses a *tight* box (no dead space under the mark) and a
  * proportionally larger subline, which lands around 8 px at 56–64 px.
  *
- * Wordmark metrics are measured against Space Grotesk 700, not guessed:
- * OSTHEIMER at 96 units + 4 tracking has an ink width of 542 units.
+ * Wordmark metrics are measured against Schibsted Grotesk 700, not guessed
+ * (see `WORDMARK_INK`).
  */
 export const LOCKUP = {
   wordSize: 96,
@@ -159,6 +159,12 @@ export const LOCKUP = {
   /** Divider bar between mark and type. */
   divider: { gap: 28, width: 2 },
 } as const;
+
+/**
+ * Subline weight (Atkinson Hyperlegible Mono). 600 is the heaviest weight the
+ * design uses for mono data; the wordmark stays Schibsted Grotesk 700.
+ */
+export const SUBLINE_WEIGHT = 600;
 
 /** Subline type size per composition. */
 export const SUBLINE_SIZE = {
@@ -205,15 +211,21 @@ export const LOCKUP_SUBLINE_Y = LOCKUP_BASELINE_2 + LOCKUP.subGap;
  * the mark at exactly the same size; only the type scales with the box.
  */
 /**
- * Bootbox width, measured rather than assumed.
+ * Box width, measured rather than assumed.
  *
- * The subline is the widest element in the lockup (JetBrains Mono 700 at
- * `SUBLINE_SIZE.header` is 676 units — it ends at x≈1238, far past the mark's
- * 440). A hardcoded 1000 clipped it to "WEB & APPLICATION A". These are the
- * measured ink widths (see `tests/int/brand.int.spec.ts`); the boxes add a
- * small right margin so a font fallback cannot clip either.
+ * The subline is the widest element in the lockup (Atkinson Hyperlegible Mono
+ * 600 at `SUBLINE_SIZE.header` is 796 units of advance width — it ends at
+ * x≈1294, far past the mark's 440). A hardcoded 1000 once clipped it to
+ * "WEB & APPLICATION A", and the values of the previous fonts (748 / 542,
+ * historical: Space Grotesk / JetBrains Mono) clipped both after the swap.
+ *
+ * Measured with `getBBox()` / `getComputedTextLength()` in Chromium against the
+ * loaded next/font faces (`//` + text, letter-spacing included); mono advance
+ * does not vary with weight. Re-measure on every font or tracking change —
+ * `tests/int/brand.int.spec.ts` fails if the ink no longer fits the viewBox.
+ * The boxes add a small right margin so a font fallback cannot clip either.
  */
-const SUBLINE_INK = { header: 748, display: 472 } as const;
+export const SUBLINE_INK = { header: 796, display: 530 } as const;
 const BOX_RIGHT_PAD = 40;
 
 /**
@@ -223,11 +235,19 @@ const BOX_RIGHT_PAD = 40;
  */
 const SUBLINE_BOTTOM_PAD = 1.6;
 
-/** Widest content per composition. */
-const CONTENT_RIGHT = LOCKUP_TEXT_X + 2 + SUBLINE_INK.header;
+/** OSTHEIMER (Schibsted Grotesk 700, `wordSize` + tracking) measures 625 units. */
+export const WORDMARK_INK = 625;
 
-/** OSTHEIMER at `wordSize` plus tracking measures 542 units of ink. */
-const WORDMARK_INK = 542;
+/** Widest content per composition. */
+const CONTENT_RIGHT = Math.max(
+  LOCKUP_TEXT_X + WORDMARK_INK,
+  LOCKUP_TEXT_X + 2 + SUBLINE_INK.header,
+);
+/** Same for the display composition: the wordmark can be wider than its subline. */
+const DISPLAY_RIGHT = Math.max(
+  LOCKUP_TEXT_X + WORDMARK_INK,
+  LOCKUP_TEXT_X + 2 + SUBLINE_INK.display,
+);
 
 export const LOCKUP_BOX = {
   /** No subline: the box ends where the wordmark ends, keeping the mark big. */
@@ -240,7 +260,7 @@ export const LOCKUP_BOX = {
     height: LOCKUP_SUBLINE_Y + SUBLINE_SIZE.header * SUBLINE_BOTTOM_PAD,
   },
   display: {
-    width: LOCKUP_TEXT_X + 2 + SUBLINE_INK.display + BOX_RIGHT_PAD,
+    width: DISPLAY_RIGHT + BOX_RIGHT_PAD,
     height: LOCKUP_SUBLINE_Y + SUBLINE_SIZE.display * SUBLINE_BOTTOM_PAD,
   },
 } as const;
