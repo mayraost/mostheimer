@@ -88,5 +88,3 @@ export const PlanHero: Block = {
     },
   ],
 };
-
-export { validatePortraitAlt };

@@ -178,8 +178,8 @@ export const mockCopy: {
     stationSingular: 'Station',
     stationPlural: 'Stationen',
     emptyPeriod: 'Zeitraum folgt',
-    referencesLabel: 'References',
-    layerMarkerLabel: 'Layers touched',
+    referencesLabel: 'Referenzen',
+    layerMarkerLabel: 'Berührte Schichten',
   },
   techRadar: {
     tierCore: 'Core',

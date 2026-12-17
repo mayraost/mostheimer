@@ -41,5 +41,3 @@ export const SystemMap: Block = {
     },
   ],
 };
-
-export { validateLayers };

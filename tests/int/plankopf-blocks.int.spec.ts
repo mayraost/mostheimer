@@ -59,6 +59,17 @@ describe('planHero', () => {
     expect(callValidate(alt.validate, undefined, { siblingData: { image: 'm1' } })).toBe(error);
   });
 
+  it('treats real upload values (id or populated object) as a set image', () => {
+    for (const image of [42, { id: 42 }]) {
+      expect(callValidate(alt.validate, '', { siblingData: { image } })).toBe(error);
+      expect(callValidate(alt.validate, '  ', { siblingData: { image } })).toBe(error);
+      expect(callValidate(alt.validate, 'Portrait', { siblingData: { image } })).toBe(true);
+    }
+    for (const image of [null, undefined]) {
+      expect(callValidate(alt.validate, undefined, { siblingData: { image } })).toBe(true);
+    }
+  });
+
   it('accepts alt text when an image is set', () => {
     expect(callValidate(alt.validate, 'Portrait', { siblingData: { image: 'm1' } })).toBe(true);
   });
