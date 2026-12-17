@@ -29,7 +29,7 @@ export const MCP_MANIFEST = {
     name: 'Authorization',
     scheme: 'users API-Key',
     description:
-      'Payload user API key. Create it in the Payload admin under Users → API Key. Anonymous initialize is answered, tool calls require the key.',
+      'Payload user API key. Create it in the Payload admin under Users → API Key. Every request, including initialize, requires the key; without it the endpoint answers 401.',
   },
   capabilities: {
     tools: {},

@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload';
 import { protectedAuthorshipFields } from '../security/authorship';
+import { sessionOnly, usersRead } from '../security/apiKeyGuard';
 
 export const Users: CollectionConfig = {
   slug: 'users',
@@ -30,7 +31,13 @@ export const Users: CollectionConfig = {
     // Public `GET /api/pages?depth=1` used to populate `createdBy`/`updatedBy`
     // into full user documents (email, apiKey metadata, active sessions). The
     // read rule plus the defaultPopulate allowlist below close that path.
-    read: ({ req: { user } }) => Boolean(user),
+    read: usersRead,
+    // Identity management is session-only: an API key (MCP) must not create,
+    // change or delete users, nor reveal other users' keys (the reveal
+    // endpoint is gated by `update`). See `security/apiKeyGuard.ts`.
+    create: sessionOnly,
+    update: sessionOnly,
+    delete: sessionOnly,
   },
   // Relation populates of users only ever carry the display name. Even an
   // access-allowed read can therefore not leak email, sessions, api_key or
