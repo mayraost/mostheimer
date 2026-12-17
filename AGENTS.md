@@ -518,12 +518,17 @@ bzw. lokaler Standalone), weil der Edge-Cache alte API-Antworten nicht kennt —
 - Animations-Toggle (on/off/system) via `body.no-animations`
 - User-Einstellungen werden in `localStorage` gespeichert
 - Theme-Klassen `.dark` / `.light` werden auf `<html>` gesetzt
-- **Default = dark** (Umbau 04.11.2026, „Dark Industrial"): `SettingsProvider`
-  startet mit `DEFAULT_THEME='dark'`; ein Pre-Hydration-`<script>`
-  (`THEME_BOOTSTRAP` im `[locale]/layout.tsx`) setzt die Klasse vor dem
-  ersten Paint (kein Flash). `<html className="dark">` ist der SSR-Default.
-- **`:`root`ist IMMER dunkel** — nur`.light`schaltet hell (auch bei
-light-preferring OS gilt Dark als App-Default). Kein`@media (prefers-color-scheme: …)`-Token-Block mehr.
+- **Default = light („Tag“)** (Plankopf-Umbau, Gate 1): `SettingsProvider`
+  startet mit `DEFAULT_THEME='light'`; ein Pre-Hydration-`<script>`
+  (`THEME_BOOTSTRAP` in `DocumentShell`) setzt die Klasse vor dem
+  ersten Paint (kein Flash) und fällt bei fehlendem/ungültigem
+  `localStorage.theme` auf `light` zurück. `<html className="light">` ist der
+  SSR-Default; `system` löst per `matchMedia` auf.
+- **`:root` ist IMMER hell (Tag)** — nur `.dark` (Nachtausgabe) schaltet dunkel;
+  `.light` ist ein Alias auf die `:root`-Werte (auch bei dark-preferring OS gilt
+  Light als App-Default). Kein `@media (prefers-color-scheme: …)`-Token-Block.
+- **Storybook:** Toolbar-Default `light` („Tag“), Alternative `dark` („Nachtausgabe“)
+  (`.storybook/preview.tsx`, `decorators.tsx`).
 - **Token-Overrides in `.dark`/`.light` NICHT mit `!important`** — sonst
   erben `.dark`-Kinder per Kaskade den falschen Fallback-Wert. Ohne
   `!important` gewinnt die Klassen-Spezifität (0,1,0) korrekt.

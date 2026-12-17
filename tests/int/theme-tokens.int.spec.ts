@@ -125,12 +125,29 @@ describe('Plankopf-Tokens in globals.css', () => {
     expect(CSS).not.toMatch(/prefers-color-scheme/);
   });
 
-  it('enthält keine Alt-Werte (Emerald/Cyan/Neon)', () => {
-    const raw = readFileSync(path.join(ROOT, 'src/app/globals.css'), 'utf8').toLowerCase();
-    expect(raw).not.toContain('#10b981');
-    expect(raw).not.toContain('#06b6d4');
-    expect(raw).not.toMatch(/16,\s*185,\s*129/);
-    expect(raw).not.toMatch(/6,\s*182,\s*212/);
+  it('enthält keine Alt-Werte (Emerald/Cyan/Neon-Familie)', () => {
+    // Kommentare sind bereits entfernt (CSS); Alias-NAMEN wie
+    // `--color-accent-emerald` bleiben bis zum Gate-2-Cleanup erlaubt, nur
+    // WERTE sind verboten.
+    const values = CSS.toLowerCase().replace(/--color-accent-(emerald|cyan)/g, '--alias');
+    const forbiddenHex = [
+      '10b981',
+      '34d399',
+      '059669',
+      '06b6d4',
+      '22d3ee',
+      '0891b2',
+      '0e7490',
+      '0d9488',
+      '0ea5e9',
+      '0284c7',
+    ];
+    for (const hex of forbiddenHex) expect(values, `#${hex}`).not.toContain(`#${hex}`);
+    for (const triple of ['16,185,129', '6,182,212', '52,211,153', '34,211,238']) {
+      const pattern = new RegExp(triple.split(',').join(',\\s*'));
+      expect(values, triple).not.toMatch(pattern);
+    }
+    expect(values).not.toMatch(/emerald|cyan/);
   });
 
   it('setzt Radien auf 0', () => {
@@ -148,6 +165,16 @@ describe('Plankopf-Tokens in globals.css', () => {
     const focus = BLOCKS.find((b) => b.selector === ':focus-visible');
     expect(focus?.decls.get('outline')).toBe('2px solid var(--color-sea)');
     expect(focus?.decls.get('outline-offset')).toBe('3px');
+  });
+
+  it('lässt keine abweichende outline-Farbe auf :focus-visible zu', () => {
+    for (const block of BLOCKS.filter((b) => b.selector.includes(':focus-visible'))) {
+      for (const prop of ['outline', 'outline-color']) {
+        const value = block.decls.get(prop);
+        if (value === undefined || value === 'none') continue;
+        expect(value, `${block.selector} { ${prop} }`).toMatch(/var\(--color-sea\)/);
+      }
+    }
   });
 });
 

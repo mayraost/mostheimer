@@ -204,7 +204,7 @@ body {
  * These are ALIASES over the existing palette, never a second colour system:
  * `--color-accent-emerald` IS `--color-primary`, `--color-bg-deep` IS
  * `--color-background`. Re-declaring the raw values would fork the palette and
- * break the light theme (a hardcoded `#090A0D` stays dark in `.light`).
+ * break the theme switch (a hardcoded raw hex would not follow `.dark`).
  * `--border-subtle` is the resting card border the spec asks for, defined as
  * the hairline the design system already uses.
  *
@@ -555,7 +555,7 @@ body {
     top: 0.65em;
     width: 4px;
     height: 4px;
-    border-radius: 999px;
+    border-radius: 0;
     background: var(--color-primary);
   }
 
