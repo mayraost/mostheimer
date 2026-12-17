@@ -88,6 +88,7 @@
   "overrides": {
     "dompurify": "3.5.0",
     "ws": "8.23.0",
-    "sharp": "$sharp"
+    "sharp": "$sharp",
+    "vite": "8.3.7"
   }
 }
