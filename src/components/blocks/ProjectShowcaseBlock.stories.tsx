@@ -39,7 +39,7 @@ const meta = {
     block: projectShowcaseBlock,
     view: showcaseViewDefault,
     basePath: '/de/projects',
-    copy: mockCopy.projectShowcase,
+    copy: mockCopy.de.projectShowcase,
   },
   argTypes: {
     block: { control: false },

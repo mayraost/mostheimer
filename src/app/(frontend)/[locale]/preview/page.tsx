@@ -182,6 +182,7 @@ export default async function PreviewPage({ params, searchParams }: PreviewPageP
         initialPage={page}
         serverURL={serverURL}
         copy={previewCopy}
+        locale={locale}
         variant={slug === 'home' ? 'home' : 'compact'}
       />
     </>

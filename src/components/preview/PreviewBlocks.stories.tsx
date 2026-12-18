@@ -25,8 +25,9 @@ import {
  *
  * `copy` ist vollständig (`PreviewCopy`) und kommt in der App aus demselben
  * gecachten Translations-Global wie die veröffentlichte Seite; hier liefert
- * `mockCopy` + Registry-Seeds dieselben Labels. `locale` entscheidet nur
- * Varianten (Hero `home`/`compact`, Bento-Pillar-Sprache).
+ * `mockCopy` + Registry-Seeds dieselben Labels. `variant` entscheidet den
+ * Hero-Look (`home`/`compact`), `locale` die Sprachvarianten (Bento-Anker,
+ * Pillar-Sprache).
  */
 const meta = {
   title: 'Features/PreviewBlocks',
@@ -51,47 +52,47 @@ type Story = StoryObj<typeof meta>;
 /** Hero in der Home-Variante (volle H1, Stack-Zeile, Metriken). */
 export const HeroHome: Story = {
   name: 'Hero (home)',
-  args: { block: heroHome, locale: 'home', copy: previewCopy },
+  args: { block: heroHome, locale: 'de', variant: 'home', copy: previewCopy },
 };
 
 /** Derselbe Hero als Seitenkopf (`compact`): kleinere H1, Breadcrumb-Eyebrow. */
 export const HeroCompact: Story = {
   name: 'Hero (compact)',
-  args: { block: heroHome, locale: 'compact', copy: previewCopy },
+  args: { block: heroHome, locale: 'de', variant: 'compact', copy: previewCopy },
 };
 
 /** Status-Leiste mit Gauge-Ring und Themenliste. */
 export const Status: Story = {
-  args: { block: statusBlockDefault, locale: 'de', copy: previewCopy },
+  args: { block: statusBlockDefault, locale: 'de', variant: 'compact', copy: previewCopy },
 };
 
 /** Bento-Raster — `locale` steuert „Säule"/„Pillar". */
 export const BentoGrid: Story = {
   name: 'Bento-Grid',
-  args: { block: bentoGridFull, locale: 'de', copy: previewCopy },
+  args: { block: bentoGridFull, locale: 'de', variant: 'compact', copy: previewCopy },
 };
 
 /** Dieselben Karten auf `en`: der Zähler heißt „Pillar" statt „Säule". */
 export const BentoGridEn: Story = {
   name: 'Bento-Grid (en)',
-  args: { block: bentoGridFull, locale: 'en', copy: previewCopy },
+  args: { block: bentoGridFull, locale: 'en', variant: 'compact', copy: previewCopy },
 };
 
 /** Skillset-Karten mit Highlight-Karte. */
 export const Skillset: Story = {
-  args: { block: skillsetDefault, locale: 'de', copy: previewCopy },
+  args: { block: skillsetDefault, locale: 'de', variant: 'compact', copy: previewCopy },
 };
 
 /** Call-to-Action mit Button-Pille. */
 export const CallToAction: Story = {
   name: 'Call-to-Action',
-  args: { block: callToActionPrimary, locale: 'de', copy: previewCopy },
+  args: { block: callToActionPrimary, locale: 'de', variant: 'compact', copy: previewCopy },
 };
 
 /** Lexical-Rich-Text über den echten Payload-Renderer. */
 export const RichText: Story = {
   name: 'Rich-Text',
-  args: { block: richTextBlockStructured, locale: 'de', copy: previewCopy },
+  args: { block: richTextBlockStructured, locale: 'de', variant: 'compact', copy: previewCopy },
 };
 
 /** Listing-Block — nur mit `projectListing`-Daten, sonst rendert er nichts. */
@@ -100,6 +101,7 @@ export const ProjectShowcase: Story = {
   args: {
     block: projectShowcaseBlock,
     locale: 'de',
+    variant: 'compact',
     copy: previewCopy,
     projectListing: previewProjectListing,
   },
@@ -112,7 +114,7 @@ export const ProjectShowcase: Story = {
  */
 export const ProjectShowcaseWithoutData: Story = {
   name: 'Projekt-Listing ohne Daten',
-  args: { block: projectShowcaseBlock, locale: 'de', copy: previewCopy },
+  args: { block: projectShowcaseBlock, locale: 'de', variant: 'compact', copy: previewCopy },
   render: (args) => (
     <div className="flex flex-col gap-3">
       <div className="min-h-11 rounded-[6px] border border-dashed border-border px-4 py-3">
@@ -157,7 +159,7 @@ export const RegistryCopy: StoryObj = {
         imageText.imagePlaceholder = {previewCopy.imageText.imagePlaceholder}
       </p>
       <p className="mono-label text-muted-foreground">
-        projectDetail.eyebrow = {mockCopy.projectDetail.eyebrow}
+        projectDetail.eyebrow = {mockCopy.de.projectDetail.eyebrow}
       </p>
     </div>
   ),

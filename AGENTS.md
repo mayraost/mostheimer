@@ -2483,7 +2483,7 @@ Build liegt im Next-Projekt und wird unter `/storybook` ausgeliefert.
 4. **States sind eigene Exports** (`Default`, `Compact`, `Empty`, `LongContent`, `De`, `En`,
    `AllVariants` …), kein Sammel-Canvas — nur so prüft der a11y-Addon sie einzeln.
 5. Copy kommt aus `src/stories/mockTranslations.ts` (`mockTranslations` für den Context,
-   `mockCopy.<bundle>` für Block-Props) — **nie** hartkodierte Labels.
+   `mockCopy.<de|en>.<bundle>` für Block-Props) — **nie** hartkodierte Labels.
 6. Block-Fixtures liegen in `src/stories/fixtures/*.ts`, typisiert über
    `Extract<NonNullable<Page['layout']>[number], { blockType: '…' }>` (kein `any`).
 7. **Async Server Components** (z. B. `Footer`) nicht direkt rendern: `Suspense` +
@@ -2510,9 +2510,16 @@ Backgrounds-Addon ist abgeschaltet (`backgrounds: { disable: true }`) — der Gr
   Stylesheets), `Motion` (zeigt `motionEnabled()` und `--motion-draw` live).
 - **`Compositions/*`** (`src/stories/compositions/PageComposition.tsx`): ganze Seiten aus `PreviewBlockRenderer` je Block (kein `SiteChrome` —
   Server-Reads). Heute `Bestandsseite Start` (+ „Als Unterseite"). **Gate-2-Plan:** Kompositionen Plankopf Start (ohne/mit Porträt), Architecture,
-  Principles, Career, Contact aus einer Fixture-Quelle. **Vorbedingung:** `PreviewBlockRenderer`/`PreviewLive` bekommen ein **eigenes
-  `variant`-Prop** — heute wird `variant` (`home`/`compact`) als `locale` durchgereicht und verbiegt dadurch nebenbei die Bento-Anker-ID.
-- **`mockCopy` ist nur DE**; EN-Block-Bundles und die Plankopf-Copy in `PreviewCopy` kommen mit Gate 2 (`mockTranslationsEn` deckt nur den Translations-Context).
+  Principles, Career, Contact — alle aus **einer** Fixture-Quelle `src/stories/fixtures/plankopf.ts` (`plankopfStartPage`, `plankopfStartPageWithPortrait`,
+  `architecturePage`, `principlesPage`, `careerPage`, `contactPage`, je `{ de, en }`; Block-Fixtures `planHeroNoPortrait` … `careerTimelineBlock`; Porträt =
+  neutrale `sea-wash`-Fläche als Data-URI, kein Foto). `PreviewBlockRenderer`/`PreviewLive`/`PageComposition` haben seit Gate 2 Task 1 **getrennte**
+  Props `locale` (`de`/`en`, Sprachvarianten wie Bento-Anker) und `variant` (`home`/`compact`, Hero-Look); `variant` wird nie mehr als `locale` durchgereicht.
+  `tests/int/preview-dispatch.int.spec.ts` hält das fest.
+- **`mockCopy` ist je Locale gegliedert** (`mockCopy.de.<bundle>` / `mockCopy.en.<bundle>`, Typ `MockBlockCopy` = `PreviewCopy` ohne `status`/`imageText`);
+  `previewCopyByLocale` (`fixtures/features.ts`) ergänzt diese zwei Gruppen aus der Registry, `previewCopy` ist der DE-Default. `PreviewCopy` führt die
+  Plankopf-Bundles (`planHero`, `systemMap`, `tradeOffs`, `beyondWork`, `topicMatrix`; Typen `PlanHeroCopy` … aus `translationBundles.server.ts`, Komponenten
+  re-exportieren sie, deklarieren keine zweite Form); die Timeline-Copy trägt `referencesLabel`/`layerMarkerLabel`. Server-Dispatcher laden ein Bundle
+  erst, wenn die Komponente existiert (kein verworfener Cache-Read).
 - Farbmathe: `src/stories/foundations/colorMath.ts` (`parseColorWith` — siehe „Gelernte Fehler"). Alle Foundations-Stories sind axe-sauber (0 Verstöße, Tag + Nachtausgabe).
 
 ### Projekte: `storybookUrl`

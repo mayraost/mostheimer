@@ -32,6 +32,7 @@ import { getCachedTranslation } from '@/lib/translations.server';
 import type { FrontendLocale } from '@/cms/cache/frontend/routes';
 import { PROJECT_SHOWCASE_SLUG } from '@/cms/cache/frontend/routes';
 import type { HeroCopy } from './blocks/HeroBlock';
+import { assertNever } from '@/lib/assertNever';
 
 export type PageBlock = NonNullable<Page['layout']>[number];
 
@@ -153,25 +154,28 @@ export async function BlockRenderer({
     case 'techSection':
       return <TechSectionBlock block={block} />;
 
+    // Plankopf blocks (Gate 2). Each task replaces ITS `null` here AND in
+    // `preview/PreviewBlocks.tsx`, loading the bundle the component needs, e.g.
+    // `copy={await loadPlanHeroCopy(locale)}`. The loaders
+    // (`loadPlanHeroCopy`, `loadSystemMapCopy`, `loadTradeOffsCopy`,
+    // `loadBeyondWorkCopy`, `loadTopicMatrixCopy`) and their `*Copy` types exist
+    // in `lib/translationBundles.server.ts` and are already part of
+    // `loadPreviewCopy`. Not called here yet: a read whose result is discarded
+    // is a cache hit for nothing on every page that holds the block.
     case 'planHero':
+      return null;
     case 'systemMap':
+      return null;
     case 'tradeOffs':
+      return null;
     case 'beyondWork':
+      return null;
     case 'topicMatrix':
-      return null; // UI folgt in Gate 2
+      return null;
 
     default:
       return assertNever(block);
   }
-}
-
-/**
- * Compile-time exhaustiveness: a new block type that is not handled above
- * fails the type check. At runtime an unknown block (stale stored data) is
- * skipped rather than crashing the page.
- */
-function assertNever(_block: never): null {
-  return null;
 }
 
 /**

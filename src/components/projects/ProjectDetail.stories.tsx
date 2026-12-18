@@ -44,31 +44,31 @@ type Story = StoryObj<typeof meta>;
 /** Vollständig: Cover, Stack, Tags, alle Sektionen und drei Links. */
 export const FullProject: Story = {
   name: 'Vollständiges Projekt',
-  args: { project: projectFull, copy: mockCopy.projectDetail },
+  args: { project: projectFull, copy: mockCopy.de.projectDetail },
 };
 
 /** Minimalfall: nur `context`, kein Cover, keine Links, keine Tags. */
 export const MinimalProject: Story = {
   name: 'Minimales Projekt',
-  args: { project: projectMinimal, copy: mockCopy.projectDetail },
+  args: { project: projectMinimal, copy: mockCopy.de.projectDetail },
 };
 
 /** Voller Inhalt, aber ohne externen Link — die Link-Zeile entfällt. */
 export const NoLinks: Story = {
   name: 'Ohne Links',
-  args: { project: projectNoLinks, copy: mockCopy.projectDetail },
+  args: { project: projectNoLinks, copy: mockCopy.de.projectDetail },
 };
 
 /** Ohne Hero: der Renderer reserviert die 12:5-Fläche und zeigt `noCover`. */
 export const WithoutCover: Story = {
   name: 'Ohne Cover',
-  args: { project: { ...projectNoLinks, hero: null }, copy: mockCopy.projectDetail },
+  args: { project: { ...projectNoLinks, hero: null }, copy: mockCopy.de.projectDetail },
 };
 
 /** Keine Sektion gefüllt: statt leerer Überschriften steht `copy.empty`. */
 export const Empty: Story = {
   name: 'Ohne Sektionen',
-  args: { project: projectEmpty, copy: mockCopy.projectDetail },
+  args: { project: projectEmpty, copy: mockCopy.de.projectDetail },
 };
 
 /** Sehr langer Titel: die H1 bricht um, der Kopf bleibt lesbar. */
@@ -80,14 +80,14 @@ export const LongTitle: Story = {
       title:
         'Ein Projekttitel, der deutlich länger ist als die Regel und deshalb über mehrere Zeilen läuft — inklusive Untertitel und Klammerzusatz',
     },
-    copy: mockCopy.projectDetail,
+    copy: mockCopy.de.projectDetail,
   },
 };
 
 /** Deutsche Copy (CMS-Locale `de`). */
 export const De: Story = {
   name: 'Deutsch',
-  args: { project: projectFull, copy: mockCopy.projectDetail },
+  args: { project: projectFull, copy: mockCopy.de.projectDetail },
 };
 
 /** Englische Copy (CMS-Locale `en`) — dieselben Daten, andere Labels. */

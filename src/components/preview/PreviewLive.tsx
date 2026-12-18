@@ -47,8 +47,9 @@
 import { useLivePreview } from '@payloadcms/live-preview-react';
 import type { Page } from '@/payload-types';
 import { PREVIEW_DEPTH } from '@/cms/preview/constants';
+import type { FrontendLocale } from '@/cms/cache/frontend/routes';
 import { PreviewBlockRenderer } from './PreviewBlocks';
-import type { PreviewCopy } from './PreviewBlocks';
+import type { PreviewCopy, PreviewVariant } from './PreviewBlocks';
 
 /**
  * A page without a layout has nothing to preview (fresh draft, all blocks
@@ -65,14 +66,17 @@ export function PreviewLive({
   initialPage,
   serverURL,
   copy,
-  /** Cosmetic only (deadlines, count chips): the preview mimics the public route. */
+  locale,
+  /** Page look: the preview mimics the public route (`home` only on the homepage). */
   variant = 'compact',
 }: {
   initialPage: Page;
   serverURL: string;
   /** Shell copy for every block type, resolved server-side from the cache. */
   copy: PreviewCopy;
-  variant?: 'home' | 'compact';
+  /** Content language of the previewed draft — separate from `variant`. */
+  locale: FrontendLocale;
+  variant?: PreviewVariant;
 }) {
   const { data } = useLivePreview<Page>({
     initialData: initialPage,
@@ -90,7 +94,8 @@ export function PreviewLive({
           <PreviewBlockRenderer
             key={block.id ?? index}
             block={block}
-            locale={variant}
+            locale={locale}
+            variant={variant}
             copy={copy}
           />
         );

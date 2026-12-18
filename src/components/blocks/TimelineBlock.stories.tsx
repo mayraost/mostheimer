@@ -30,7 +30,7 @@ const meta = {
       },
     },
   },
-  args: { block: timelineDefault, copy: mockCopy.timeline },
+  args: { block: timelineDefault, copy: mockCopy.de.timeline },
   argTypes: {
     block: { control: false },
     copy: { control: false },

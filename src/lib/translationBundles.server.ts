@@ -594,6 +594,11 @@ export async function loadPreviewCopy(
     // `projectShowcase` block) or a project document, so both bundles ship.
     projectShowcase: await loadProjectShowcaseCopy(locale),
     projectDetail: await loadProjectDetailCopy(locale),
+    planHero: await loadPlanHeroCopy(locale),
+    systemMap: await loadSystemMapCopy(locale),
+    tradeOffs: await loadTradeOffsCopy(locale),
+    beyondWork: await loadBeyondWorkCopy(locale),
+    topicMatrix: await loadTopicMatrixCopy(locale),
   };
 }
 

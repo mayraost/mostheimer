@@ -36,10 +36,12 @@ const meta = {
   args: {
     serverURL: 'http://localhost:6006',
     copy: previewCopy,
+    locale: 'de',
   },
   argTypes: {
     serverURL: { control: 'text' },
     variant: { control: 'select', options: ['home', 'compact'] },
+    locale: { control: 'inline-radio', options: ['de', 'en'] },
   },
 } satisfies Meta<typeof PreviewLive>;
 

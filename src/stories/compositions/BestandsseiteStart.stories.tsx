@@ -34,6 +34,7 @@ const meta = {
   },
   argTypes: {
     variant: { control: 'inline-radio', options: ['home', 'compact'] },
+    locale: { control: 'inline-radio', options: ['de', 'en'] },
     blocks: { control: false },
     copy: { control: false },
     projectListing: { control: false },

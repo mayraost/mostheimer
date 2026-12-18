@@ -56,6 +56,18 @@ import type {
 } from '@/components/blocks/ProjectShowcaseBlock';
 import type { ProjectDetailCopy } from '@/components/projects/ProjectDetail';
 import { PROJECT_SHOWCASE_SLUG } from '@/cms/cache/frontend/routes';
+import type { FrontendLocale } from '@/cms/cache/frontend/routes';
+import { assertNever } from '@/lib/assertNever';
+// Types only (erased at build time): the Plankopf copy types live next to their
+// loaders, so the components that arrive in Gate 2 re-export them instead of
+// declaring a second shape.
+import type {
+  BeyondWorkCopy,
+  PlanHeroCopy,
+  SystemMapCopy,
+  TopicMatrixCopy,
+  TradeOffsCopy,
+} from '@/lib/translationBundles.server';
 
 export type PreviewBlock = NonNullable<Page['layout']>[number];
 
@@ -73,16 +85,37 @@ export type PreviewCopy = {
   imageText: { eyebrow: string; imagePlaceholder: string };
   projectShowcase: ProjectShowcaseCopy;
   projectDetail: ProjectDetailCopy;
+  // Plankopf blocks (Gate 2). The timeline's `referencesLabel` /
+  // `layerMarkerLabel` already travel inside `timeline` (`TimelineCopy`).
+  planHero: PlanHeroCopy;
+  systemMap: SystemMapCopy;
+  tradeOffs: TradeOffsCopy;
+  beyondWork: BeyondWorkCopy;
+  topicMatrix: TopicMatrixCopy;
 };
+
+/** Page-level look of the hero: full homepage hero or compact page header. */
+export type PreviewVariant = 'home' | 'compact';
 
 export function PreviewBlockRenderer({
   block,
   locale,
+  variant,
   copy,
   projectListing,
 }: {
   block: PreviewBlock;
-  locale?: string;
+  /**
+   * Content language (`de`/`en`). Drives language-dependent output only
+   * (Bento anchor id `architektur`/`architecture`, listing base path).
+   */
+  locale: FrontendLocale;
+  /**
+   * Page look (`home` only on the homepage). Independent of `locale`: the two
+   * used to share one prop, which turned the Bento anchor into the English
+   * variant on every page.
+   */
+  variant: PreviewVariant;
   /** Resolved shell copy (`PreviewCopy`), from the server page. */
   copy: PreviewCopy;
   /**
@@ -99,13 +132,7 @@ export function PreviewBlockRenderer({
   switch (block.blockType) {
     case 'hero':
       // The preview mirrors the public route: full hero only on the homepage.
-      return (
-        <HeroBlock
-          block={block}
-          variant={locale === 'home' ? 'home' : 'compact'}
-          copy={copy.hero}
-        />
-      );
+      return <HeroBlock block={block} variant={variant} copy={copy.hero} />;
     case 'callToAction':
       return <CallToActionBlock block={block} copy={copy.callToAction} />;
     case 'featureGrid':
@@ -138,17 +165,24 @@ export function PreviewBlockRenderer({
         <ProjectShowcaseBlock
           block={block}
           view={projectListing}
-          basePath={`/${locale === 'de' ? 'de' : 'en'}/${PROJECT_SHOWCASE_SLUG}`}
+          basePath={`/${locale}/${PROJECT_SHOWCASE_SLUG}`}
           copy={copy.projectShowcase}
         />
       ) : null;
+    // Plankopf blocks: copy (`copy.planHero` …) and fixtures are in place, the
+    // components follow in Gate 2. Each task replaces ITS `null` here AND in
+    // `components/blocks.tsx`.
     case 'planHero':
-    case 'systemMap':
-    case 'tradeOffs':
-    case 'beyondWork':
-    case 'topicMatrix':
-      return null; // UI folgt in Gate 2
-    default:
       return null;
+    case 'systemMap':
+      return null;
+    case 'tradeOffs':
+      return null;
+    case 'beyondWork':
+      return null;
+    case 'topicMatrix':
+      return null;
+    default:
+      return assertNever(block);
   }
 }

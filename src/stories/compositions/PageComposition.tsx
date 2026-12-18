@@ -2,7 +2,8 @@ import type { Page } from '@/payload-types';
 import { PreviewBlockRenderer } from '@/components/preview/PreviewBlocks';
 import type { PreviewCopy } from '@/components/preview/PreviewBlocks';
 import type { ProjectShowcaseView } from '@/components/blocks/ProjectShowcaseBlock';
-import { previewCopy } from '@/stories/fixtures/features';
+import type { FrontendLocale } from '@/cms/cache/frontend/routes';
+import { previewCopyByLocale } from '@/stories/fixtures/features';
 
 /**
  * Kompositions-Werkbank: setzt eine ganze Seite aus einem `Page['layout']`-Array
@@ -15,26 +16,15 @@ import { previewCopy } from '@/stories/fixtures/features';
  * aber ohne `SiteChrome`: Header/Footer lesen im Betrieb Server-Daten, und eine
  * Komposition soll den Block-Rhythmus zeigen, nicht die Chrome.
  *
- * `variant` folgt `PreviewLive`: der Wert geht als `locale`-Prop an den
- * Dispatcher und entscheidet Hero `home`/`compact`. Nebenwirkung (vorbestehend):
- * Blöcke, die `locale` für Sprachvarianten lesen (Bento: Anker-ID
- * `architektur`/`architecture`), sehen dann `home`/`compact` statt `de`/`en`
- * und fallen auf die englische Variante. Labels kommen aus `copy`, nicht aus
- * `locale`.
+ * `variant` und `locale` sind getrennte Props (wie bei `PreviewLive`):
+ * `variant` (`home`/`compact`) entscheidet den Hero-Look, `locale` (`de`/`en`)
+ * die Sprachvarianten (Bento-Anker `architektur`/`architecture`, Listen-Pfad)
+ * und die Default-Copy. Beides lässt sich unabhängig setzen.
  *
- * GATE 2 hängt hier an (eine Fixture-Quelle: dieselben Block-Fixtures wie die
- * Block-Stories unter `Blocks/`, keine Kopien):
- * - `Compositions/Plankopf Start` (ohne und mit Porträt)
- * - `Compositions/Architecture`
- * - `Compositions/Principles`
- * - `Compositions/Career`
- * - `Compositions/Contact`
- * VORBEDINGUNG für Gate 2: `PreviewBlockRenderer` (und `PreviewLive`) bekommen
- * ein eigenes `variant`-Prop, statt `variant` über `locale` zu reichen. Erst
- * dann können Kompositionen `de`/`en` und `home`/`compact` unabhängig setzen,
- * und dieser Helper reicht beides getrennt durch.
- * Dafür wächst `PreviewCopy` um die Plankopf-Copy-Bundles (Task 5/6) und der
- * Dispatcher um die Plankopf-Blöcke — beides gehört zu Gate 2, nicht hierher.
+ * Die Plankopf-Seiten (`Compositions/Plankopf Start`, `Architecture`,
+ * `Principles`, `Career`, `Contact`) entstehen aus DERSELBEN Fixture-Quelle wie
+ * die Block-Stories: `@/stories/fixtures/plankopf` (`plankopfStartPage`,
+ * `architecturePage`, … je `de`/`en`).
  */
 export type CompositionVariant = 'home' | 'compact';
 
@@ -43,7 +33,9 @@ export type PageCompositionProps = {
   blocks: NonNullable<Page['layout']>;
   /** Hero-Variante der Seite: `home` nur für die Startseite. */
   variant: CompositionVariant;
-  /** Block-Copy; Default sind die Story-Fixtures (`mockCopy` + Registry-Seeds). */
+  /** Inhaltssprache; Default `de`. */
+  locale?: FrontendLocale;
+  /** Block-Copy; Default sind die Story-Fixtures der Locale (`mockCopy` + Registry-Seeds). */
   copy?: PreviewCopy;
   /** Nur für Seiten mit `projectShowcase`-Block. */
   projectListing?: ProjectShowcaseView;
@@ -52,7 +44,8 @@ export type PageCompositionProps = {
 export function PageComposition({
   blocks,
   variant,
-  copy = previewCopy,
+  locale = 'de',
+  copy = previewCopyByLocale[locale],
   projectListing,
 }: PageCompositionProps) {
   return (
@@ -61,7 +54,8 @@ export function PageComposition({
         <PreviewBlockRenderer
           key={block.id ?? index}
           block={block}
-          locale={variant}
+          locale={locale}
+          variant={variant}
           copy={copy}
           projectListing={projectListing}
         />
