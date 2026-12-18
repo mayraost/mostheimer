@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import { useTranslationsOrNull } from '@/components/TranslationsProvider';
 import { getLegacyCopy } from '@/lib/translations';
-import { actionButtonClass } from './ActionLinkButton';
+import { actionButtonBaseClass, actionButtonToneClass } from './ActionLinkButton';
 
 /**
  * Copy-to-clipboard button.
@@ -109,11 +109,12 @@ export function CopyButton({
         // not change under the user's focus while the confirmation runs.
         aria-label={text.copyLabel}
         className={[
-          actionButtonClass,
+          actionButtonBaseClass,
+          // Confirmation state REPLACES the idle tone (no competing bg/border
+          // utilities): `sea` border/text on `sea-wash` plus the check icon and
+          // the inline terminal line — never colour alone (no layout).
+          copied ? 'border-sea bg-sea-wash text-sea' : actionButtonToneClass,
           className,
-          // Confirmation state: `sea` border/text on `sea-wash` plus the check
-          // icon and the inline terminal line — never colour alone (no layout).
-          copied ? 'border-sea bg-sea-wash text-sea' : '',
         ]
           .filter(Boolean)
           .join(' ')}

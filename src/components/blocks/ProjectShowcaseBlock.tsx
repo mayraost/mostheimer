@@ -234,7 +234,9 @@ function FilterChip({
       {active && <span aria-hidden="true" className="inline-block h-1.5 w-1.5 shrink-0 bg-paper" />}
       <span>{label}</span>
       {typeof count === 'number' && count > 0 && (
-        <span className="tabular-nums text-slate">{count}</span>
+        <span className={['tabular-nums', active ? 'text-paper' : 'text-slate'].join(' ')}>
+          {count}
+        </span>
       )}
     </>
   );

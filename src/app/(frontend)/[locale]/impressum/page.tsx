@@ -127,19 +127,25 @@ export default async function ImpressumPage({ params }: PageProps<'/[locale]/imp
               {section.keyFacts && section.keyFacts.length > 0 && (
                 <dl className="mt-6 grid grid-cols-1 gap-2 border-t border-line pt-5 sm:grid-cols-2">
                   {section.keyFacts.map((fact) => (
+                    // `bg-paper`, not `sea-wash`: the action button's `line-2`
+                    // border needs >= 3:1 against the card. dt/dd sit directly
+                    // in the div (valid dl grouping); the button lives in the dd.
                     <div
                       key={fact.id ?? fact.label}
-                      className="flex flex-col justify-between gap-2 border border-line bg-sea-wash p-3"
+                      className="flex flex-col gap-1 border border-line bg-paper p-3"
                     >
-                      <div>
-                        <dt className="mono-label mb-1 text-slate">{fact.label}</dt>
-                        <dd className="break-words font-mono text-sm font-semibold text-sea">
+                      <dt className="mono-label text-slate">{fact.label}</dt>
+                      <dd className="flex flex-1 flex-col justify-between gap-2">
+                        <span className="break-words font-mono text-sm font-semibold text-sea">
                           {fact.value}
-                        </dd>
-                      </div>
-                      <div className="flex flex-wrap gap-2 empty:hidden">
-                        <KeyFactActionButton value={fact.value} className="w-full justify-center" />
-                      </div>
+                        </span>
+                        <span className="flex flex-wrap gap-2 empty:hidden">
+                          <KeyFactActionButton
+                            value={fact.value}
+                            className="w-full justify-center"
+                          />
+                        </span>
+                      </dd>
                     </div>
                   ))}
                 </dl>

@@ -13,8 +13,13 @@ import React from 'react';
  *   and the focus ring is drawn as an outline (2px `sea`, 3px outside);
  * - `mono-label` (uppercase mono) is the house style for chips.
  */
-export const actionButtonClass =
-  'mono-label inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap border border-line-2 bg-sheet px-3 text-ink transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-sea';
+export const actionButtonBaseClass =
+  'mono-label inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap border px-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-sea';
+
+/** Idle tone of the action chip; state variants (e.g. CopyButton "copied") swap it, never stack on it. */
+export const actionButtonToneClass = 'border-line-2 bg-sheet text-ink hover:border-ink';
+
+export const actionButtonClass = `${actionButtonBaseClass} ${actionButtonToneClass}`;
 
 /**
  * Legacy CTA interaction (§3.3) — only the old HeroBlock still uses it (Gate 4
