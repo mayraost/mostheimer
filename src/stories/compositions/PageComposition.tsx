@@ -6,6 +6,7 @@ import type { PreviewCopy } from '@/components/preview/PreviewBlocks';
 import type { ProjectShowcaseView } from '@/components/blocks/ProjectShowcaseBlock';
 import type { FrontendLocale } from '@/cms/cache/frontend/routes';
 import { previewCopyByLocale } from '@/stories/fixtures/features';
+import { PageTitleHeader, needsPageTitleHeading } from '@/components/layout/PageTitleHeader';
 
 /**
  * Kompositions-Werkbank: setzt eine ganze Seite aus einem `Page['layout']`-Array
@@ -27,6 +28,10 @@ import { previewCopyByLocale } from '@/stories/fixtures/features';
  * `Principles`, `Career`, `Contact`) entstehen aus DERSELBEN Fixture-Quelle wie
  * die Block-Stories: `@/stories/fixtures/plankopf` (`plankopfStartPage`,
  * `architecturePage`, … je `de`/`en`).
+ *
+ * `title` spiegelt den CMS-Seitentitel: wie auf der öffentlichen Seite wird er
+ * nur dann als `<h1>` gerendert (`PageTitleHeader`), wenn kein Block selbst
+ * eine H1 trägt (`hero`, `planHero`).
  */
 export type CompositionVariant = 'home' | 'compact';
 
@@ -41,6 +46,8 @@ export type PageCompositionProps = {
   copy?: PreviewCopy;
   /** Nur für Seiten mit `projectShowcase`-Block. */
   projectListing?: ProjectShowcaseView;
+  /** CMS-Seitentitel; H1 nur ohne eigenen Einstiegsblock. */
+  title?: string;
 };
 
 export function PageComposition({
@@ -49,11 +56,13 @@ export function PageComposition({
   locale = 'de',
   copy = previewCopyByLocale[locale],
   projectListing,
+  title,
 }: PageCompositionProps) {
   // Wie die öffentliche Seite: genau ein Block trägt `#references`.
   const referencesIndex = referencesAnchorIndex(blocks);
   return (
     <article className="mx-auto w-full max-w-6xl">
+      {title && needsPageTitleHeading(blocks) && <PageTitleHeader title={title} />}
       {blocks.map((block, index) =>
         // Wie die öffentliche Seite: nur die erste Systemkarte rendert.
         isRepeatedSystemMap(blocks, index) ? null : (

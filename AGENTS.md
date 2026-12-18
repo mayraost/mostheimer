@@ -601,7 +601,12 @@ Light-first: `:root, .light` = **Tag** (Default), `.dark` = **Nachtausgabe**. Ra
 
 - Alle drei variabel (keine Gewichtsliste), self-hosted von `next/font`. Die Stack-Tokens liegen bewusst
   im `body {}`-Scope (gleicher Scope wie die `next/font`-Variablen; in `:root` wären sie „invalid at computed-value time").
-- Fallback-Faces in `globals.css`: `Atkinson Hyperlegible Next Fallback` (Arial, `size-adjust: 100%`) und
+- **`font-heading`/`font-body` sind eigene `@utility`-Einträge** in `globals.css`. Tailwind erzeugt `font-<name>` nur für
+  `@theme`-Tokens, die Rollen liegen aber im `body`-Scope — bis 18.12.2026 war `.font-heading` deshalb ein stiller No-op
+  (CTAs, Band-Lead, Nav-/Index-Labels liefen in Atkinson, nur `h1`–`h6` über die Base-Regel in Schibsted). Test:
+  `fonts.int.spec.ts` kompiliert `globals.css` mit `@tailwindcss/node` und verlangt die drei Utilities.
+- Fallback-Faces in `globals.css`: `Atkinson Hyperlegible Next Fallback` (Arial, `size-adjust: 98.75%`, Messung im Kommentar:
+  2000 Textelemente der Kompositionen, Umbruch-Abweichungen 100 % → 43, 98,5–99 % → 14 = Minimum) und
   `Atkinson Mono Fallback` (Courier New, `size-adjust: 105.32%`); Schibsted bekommt seinen Fallback von `next/font`.
   Dieselben Namen nutzt `scripts/generate-404-critical-css.ts` (404-Chrome). Legacy-Aliase `--font-averia`/`--font-geist-mono` zeigen auf die neuen Stacks.
 - **Body 18 px** (`body { font-size: 1.125rem; line-height: 1.6 }` bei 16-px-Root); `html.large-font` setzt den Root auf 18 px → Body ≈ 20,25 px.
@@ -656,8 +661,9 @@ Regeneration: `npm run generate:icons`.
   Chromium und Firefox geprüft); die
   Animation steht nur in `globals.css` unter `@media (prefers-reduced-motion: no-preference)` +
   `html.motion-assets:not(.no-animations) body:not(.no-animations)`. CTAs in `font-heading`: Schibsted ist `optional`
-  (kein Swap), ein Atkinson-Swap des Primär-Labels verschob sonst den Sekundär-Link (gemessen 0.00002–0.00006).
-  Storybook emuliert `display: optional` als `swap` — kalte Story-Messungen zeigen dort diesen Rest, warm 0.
+  (kein Swap). Achtung: bis 18.12.2026 wirkte `font-heading` nicht (siehe Fonts) — der damals gemessene Rest
+  0.00002–0.00006 war ein Atkinson-Swap. Storybook lädt die Fonts per Google-CSS mit `swap` und ohne metrischen
+  Schibsted-Fallback — kalte Story-Messungen zeigen dort Swap-Reste, warm 0; maßgeblich ist der Standalone-Build.
 - **`systemMap` rendert (Gate 2, Task 3):** `SystemMapBlock.tsx` (Prop-Renderer) + Client-Insel `SystemMapTabs.tsx`,
   Logik in `systemMapLogic.ts` (`nextLayerIndex`, `toLayerViews` nach `LAYER_ORDER`, `isRepeatedSystemMap`), Hash-Store
   `layerHashStore.ts`. Der URL-Hash `#layer-<key>` ist die **einzige** Quelle der aktiven Schicht: Klick/Tastatur schreiben
@@ -1894,6 +1900,16 @@ Vor jedem Commit wird diese Datei auf Aktualität geprüft und bei Bedarf ergän
 - **[Fonts/CLS] Schibsted mit `display: 'swap'` ließ das Hero-`h1` beim Font-Wechsel umbrechen** (Gate 1, Task 2). Gemessen non-caret CLS 0.011 (`/de` 1280) und 0.044 (`/en` 375). Fix: `display: 'optional'` + metrische Fallback-Faces (`Atkinson … Fallback`) und `TypingHeading` wartet per `document.fonts.load(...)` statt `check()`. `size-adjust` des Text-Fallbacks war empfindlich: 98.7 % ergab 0.0054 (Umbruch der Hero-Lead), 99.5–101.5 % jeweils 0 — nach Änderungen an Copy/Breite neu messen. Ergebnis kalt/gedrosselt: non-caret CLS 0.0000 auf `/de` + `/en` bei 375/768/1280.
 - **[Storybook/Farbmathe] `ctx.fillStyle = css` schluckt ungültige Farben still** (Gate 1, Task 8): ein Tippfehler im Token blieb auf dem Vorwert (`#000`), `rgba(0,0,0,0)` wurde zu `{0,0,0}` und die Kontrastzeile sah plausibel aus. `parseColorWith(ctx, css)` prüft jetzt mit zwei Sentinel-Farben (`#ffffff`/`#000000`) und gibt bei ungültig **oder** Alpha ≠ 255 `null` zurück; die Colors-Story zeigt dann „⚠ nicht auflösbar" (Icon + Text). Absichtlich nicht gegen `paper` komponiert: ein transparenter Token heißt fast immer „Token fehlt", und eine berechnete Farbe würde das als plausiblen Wert tarnen. Chromium normalisiert `oklch()`/`color(srgb …)` über denselben Weg korrekt. Der CSS-Build minifiziert `900ms` zu `.9s` — die Motion-Story rechnet zurück.
 - **[Migration] `add_plankopf_blocks` kam churn-frei aus `migrate:create`** (Gate 1, Task 7: nur neue Tabellen/Enums, keine `*_icon_name`-Drops) — die Prüfung bleibt trotzdem Pflicht (Snapshot-Diff gegen den Vorgänger, Enum-Zählung vor/nach up/down/up, Drift-Check mit `< /dev/null`). Auf der Test-DB wurden 12 286 `*_icon_name`-Werte nie berührt; Prod-Daten beweist das nicht, deshalb Deploy erst nach Gate 4.
+- **[Tailwind/Fonts] `font-heading` war seit dem Rebrand ein stiller No-op** (gefunden 18.12.2026, Gate 2 Task 10). Tailwind v4 erzeugt
+  `font-<name>` nur für Tokens im `@theme`-Namespace; `--font-heading`/`--font-body` liegen absichtlich im `body`-Scope. Folge: weder im
+  Storybook- noch im Next-Build gab es eine `.font-heading`-Regel, alles außer `h1`–`h6` lief in Atkinson. Erkannt an
+  `getComputedStyle(<p class="font-heading">).fontFamily` = Atkinson. Fix: `@utility font-heading`/`font-body` in `globals.css` + Kompilier-Test.
+  **Merke:** eine Klasse im Markup beweist nichts — im gebauten CSS nach der Regel suchen bzw. computed style messen.
+- **[Page/H1] Seitentitel-H1 neben `planHero` wäre ein zweites H1 gewesen.** `[[...slug]]/page.tsx` rendert den Seitentitel als `<h1>`, sobald
+  kein `hero`-Block da ist — die Plankopf-Startseite (planHero, kein hero) hätte „Home“ + Headline als zwei H1 gezeigt. Regel jetzt zentral:
+  `needsPageTitleHeading(layout)` (`hero`/`planHero` tragen ihre H1 selbst); Seite und Storybook-Kompositionen nutzen `PageTitleHeader`.
+- **[Anker] `scroll-mt-*` addiert sich zu `html { scroll-padding-top: 6rem }`.** `SystemMapTabs` hatte `scroll-mt-24` → `#layer-<key>` landete
+  bei 192 px. Ziele bekommen höchstens `lg:scroll-mt-4` (88-px-Header) wie `#references`; Test in `system-map.int.spec.tsx`.
 - **[Lint] `npm run lint:fix` formatiert zwei Fremddateien um** — `src/migrations/20261211_235026_payload_beta13_api_key_indexes.ts` und `src/app/(payload)/admin/importMap.js` (82 vorbestehende Prettier-Fehler auf `main`, generierter Payload-Code, nicht Teil des Redesign-Branches). Nach **jedem** `lint:fix` per `git checkout -- <dateien>` zurücksetzen und nie mitcommitten; `npm run lint` meldet dann genau diese 82 Fehler in genau diesen 2 Dateien (`git diff origin/main` auf beide: leer). Nicht durch Umformatieren „lösen" — der Generator überschreibt sie beim nächsten Lauf ohnehin.
 
 ## CMS-Linkfelder: Scheme-Allowlist (10.11.2026)
@@ -2684,11 +2700,17 @@ Backgrounds-Addon ist abgeschaltet (`backgrounds: { disable: true }`) — der Gr
   keine Hex-Liste; Kontrast-Badges mit Icon + Text, nie nur Farbe), `Typography` (nur Klassen, die Blöcke heute nutzen, Pixel gemessen),
   `Layout` (12-Spalten-Overlay, max 1280 px, gap 24 px, Radius 0), `Focus` (spiegelt die echte `:focus-visible`-Regel aus den geladenen
   Stylesheets), `Motion` (zeigt `motionEnabled()` und `--motion-draw` live).
-- **`Compositions/*`** (`src/stories/compositions/PageComposition.tsx`): ganze Seiten aus `PreviewBlockRenderer` je Block (kein `SiteChrome` —
-  Server-Reads). Heute `Bestandsseite Start` (+ „Als Unterseite"). **Gate-2-Plan:** Kompositionen Plankopf Start (ohne/mit Porträt), Architecture,
-  Principles, Career, Contact — alle aus **einer** Fixture-Quelle `src/stories/fixtures/plankopf.ts` (`plankopfStartPage`, `plankopfStartPageWithPortrait`,
-  `architecturePage`, `principlesPage`, `careerPage`, `contactPage`, je `{ de, en }`; Block-Fixtures `planHeroNoPortrait` … `careerTimelineBlock`; Porträt =
-  neutrale `sea-wash`-Fläche als Data-URI, kein Foto). `PreviewBlockRenderer`/`PreviewLive`/`PageComposition` haben seit Gate 2 Task 1 **getrennte**
+- **`Compositions/*`** (`src/stories/compositions/`, Gate 2 Task 10): ganze Seiten aus `PreviewBlockRenderer` je Block über `PageComposition.tsx`
+  (kein `SiteChrome` — Server-Reads). Stories `Compositions/Plankopf Start` (`Ohne Porträt`, `Mit Porträt`; `variant` `home`), `Architecture`,
+  `Principles`, `Career` (genau ein `#references`), `Contact` (`variant` `compact`). **Sprache nur über das Toolbar-Global `locale`**
+  (`compositionLocale(globals)` wählt die DE/EN-Fixture) — keine `De`/`En`-Duplikate. Unterseiten bekommen den CMS-Seitentitel als `title`;
+  `PageComposition` rendert ihn wie die öffentliche Seite über `PageTitleHeader` (`src/components/layout/PageTitleHeader.tsx`) nur, wenn kein
+  Block selbst eine H1 trägt (`needsPageTitleHeading`: `hero`, `planHero`). Alle Seiten aus **einer** Fixture-Quelle
+  `src/stories/fixtures/plankopf.ts` (`plankopfStartPage`, `plankopfStartPageWithPortrait`, `architecturePage`, `principlesPage`, `careerPage`,
+  `contactPage`, je `{ de, en }`; Titel `plankopfPageTitles`; Block-Fixtures `planHeroNoPortrait` … `careerTimelineBlock`,
+  `contactChannelsBlock` (`techSection` mit Attrappen `mail@example.com`/`+49 000 0000000`/Musteradresse — nie echte Kontaktdaten);
+  Porträt = neutrale `sea-wash`-Fläche als Data-URI, kein Foto). `Compositions/Bestandsseite Start (Alt)` zeigt die heutige Prod-Startseite
+  aus Alt-Blöcken als Vergleich und **entfällt mit Gate 4** zusammen mit den Blöcken. Test: `tests/int/page-compositions.int.spec.ts`. `PreviewBlockRenderer`/`PreviewLive`/`PageComposition` haben seit Gate 2 Task 1 **getrennte**
   Props `locale` (`de`/`en`, Sprachvarianten wie Bento-Anker) und `variant` (`home`/`compact`, Hero-Look); `variant` wird nie mehr als `locale` durchgereicht.
   `tests/int/preview-dispatch.int.spec.ts` hält das fest.
 - **`mockCopy` ist je Locale gegliedert** (`mockCopy.de.<bundle>` / `mockCopy.en.<bundle>`, Typ `MockBlockCopy` = `PreviewCopy` ohne `status`/`imageText`);

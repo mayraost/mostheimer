@@ -9,10 +9,11 @@ import {
 } from '@/stories/fixtures/blocksA';
 
 /**
- * Erste Komposition: die heutige Startseite aus den vorhandenen Block-Fixtures
- * (dieselben Objekte wie in `Blocks/*`). Sie beweist die Pipeline
- * Fixture → `PreviewBlockRenderer` → ganze Seite; die Plankopf-Seiten folgen in
- * Gate 2 (siehe Kommentar in `PageComposition.tsx`).
+ * ALT-DESIGN, entfällt mit Gate 4: die Startseite, wie sie heute auf Prod steht
+ * (Hero, Status, Bento, Skillset, Call-to-Action). Sie bleibt als Vergleich,
+ * solange diese Blöcke existieren und Prod-Inhalte sie noch nutzen — Gate 4
+ * löscht die Blöcke und mit ihnen diese Story. Die neuen Seiten stehen unter
+ * `Compositions/Plankopf Start`, `Architecture`, `Principles`, `Career`, `Contact`.
  */
 /**
  * Bento ohne die Testfall-Kachel `bento-5` („Ohne Icon … KEINEN Rahmen“): die
@@ -25,7 +26,7 @@ const bentoForPage = {
 };
 
 const meta = {
-  title: 'Compositions/Bestandsseite Start',
+  title: 'Compositions/Bestandsseite Start (Alt)',
   component: PageComposition,
   tags: ['autodocs'],
   args: {
@@ -44,7 +45,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Bestandsseite „Start“ aus Hero, Status, Bento-Grid, Skillset und Call-to-Action. Werkbank für Abstände und Übergänge zwischen Blöcken; `variant` schaltet den Hero zwischen `home` und `compact`.',
+          '**Alt-Design, entfällt mit Gate 4.** Bestandsseite „Start“ aus Hero, Status, Bento-Grid, Skillset und Call-to-Action — so, wie Prod sie bis zum Plankopf-Launch zeigt. Nur als Vergleich; neue Seiten unter `Compositions/Plankopf Start` u. a. `variant` schaltet den Hero zwischen `home` und `compact`.',
       },
     },
   },

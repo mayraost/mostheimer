@@ -13,7 +13,8 @@ import type { FrontendLocale } from '@/cms/cache/frontend/routes';
  * sind Platzhalter im selben Ton. Der echte Content entsteht in Gate 3 über den
  * Payload-MCP. Die Zeiträume der Referenzen sind bewusst `20XX – 20XX`. Leitplanken
  * (gelten für diese Fixtures, nicht für den späteren CMS-Content): kein Ortsname
- * außer „vor den Toren Hamburgs“, keine Kontaktdaten, kein Foto (das Porträt
+ * außer „vor den Toren Hamburgs“, keine echten Kontaktdaten (nur Attrappen:
+ * `mail@example.com`, `+49 000 0000000`, Musteradresse), kein Foto (das Porträt
  * ist eine neutrale Fläche), Anrede „Du“, deutsche Rolle immer „Teammanagerin“.
  *
  * Typen kommen aus `Page['layout']` (kein `any`, kein Neudeklarieren): ein
@@ -33,6 +34,7 @@ export type TradeOffsBlockData = Extract<LayoutBlock, { blockType: 'tradeOffs' }
 export type BeyondWorkBlockData = Extract<LayoutBlock, { blockType: 'beyondWork' }>;
 export type TopicMatrixBlockData = Extract<LayoutBlock, { blockType: 'topicMatrix' }>;
 export type TimelineBlockData = Extract<LayoutBlock, { blockType: 'timeline' }>;
+export type TechSectionBlockData = Extract<LayoutBlock, { blockType: 'techSection' }>;
 
 /** Block-Array einer Seite, wie Payload es in `layout` speichert. */
 export type PlankopfPage = NonNullable<Page['layout']>;
@@ -513,6 +515,41 @@ export const topicMatrixShortBlock = {
   },
 } satisfies ByLocale<TopicMatrixBlockData>;
 
+/* ── techSection (Kanäle auf „Austausch“) ──────────────────────────────── */
+
+/**
+ * Kanäle der Kontaktseite. `techSection` ist kein Alt-Block (Task 9 hat ihn auf
+ * die Plankopf-Palette gebracht, er bleibt über Gate 4 hinaus) und trägt im
+ * Betrieb die Kontaktdaten. Hier NUR Attrappen (`example.com`, `000`, Muster-
+ * adresse) — echte Kontaktdaten gehören ins CMS, nie in eine Fixture.
+ */
+export const contactChannelsBlock = {
+  de: {
+    blockType: 'techSection',
+    id: 'ts-contact-de',
+    sectionLabel: 'Kanäle',
+    heading: 'So erreichst Du mich',
+    body: 'Am schnellsten per E-Mail. Ich antworte in der Regel innerhalb von zwei Werktagen.',
+    keyFacts: [
+      { id: 'ts-contact-de-1', label: 'E-Mail', value: 'mail@example.com' },
+      { id: 'ts-contact-de-2', label: 'Telefon', value: '+49 000 0000000' },
+      { id: 'ts-contact-de-3', label: 'Post', value: 'Musterstraße 1, 00000 Musterstadt' },
+    ],
+  },
+  en: {
+    blockType: 'techSection',
+    id: 'ts-contact-en',
+    sectionLabel: 'Channels',
+    heading: 'How to reach me',
+    body: 'Email is the fastest way. I usually reply within two working days.',
+    keyFacts: [
+      { id: 'ts-contact-en-1', label: 'Email', value: 'mail@example.com' },
+      { id: 'ts-contact-en-2', label: 'Phone', value: '+49 000 0000000' },
+      { id: 'ts-contact-en-3', label: 'Post', value: 'Musterstraße 1, 00000 Musterstadt' },
+    ],
+  },
+} satisfies ByLocale<TechSectionBlockData>;
+
 /* ── timeline (Werdegang mit Referenzen) ───────────────────────────────── */
 
 /**
@@ -649,8 +686,8 @@ export const principlesPage = pageOf((l) => [tradeOffsBlock[l], topicMatrixShort
 /** `/career`: Maßkette der Stationen mit den Referenzen. */
 export const careerPage = pageOf((l) => [careerTimelineBlock[l]]);
 
-/** `/contact`: Gesprächsthemen und „Nicht im Angebot“, kein Formular. */
-export const contactPage = pageOf((l) => [topicMatrixContactBlock[l]]);
+/** `/contact`: Gesprächsthemen, Kanäle und „Nicht im Angebot“, kein Formular. */
+export const contactPage = pageOf((l) => [topicMatrixContactBlock[l], contactChannelsBlock[l]]);
 
 /** Alle Kompositions-Seiten unter ihrem Slug (Tests, Stories). */
 export const plankopfPages = {
@@ -661,3 +698,15 @@ export const plankopfPages = {
   career: careerPage,
   contact: contactPage,
 } satisfies Record<string, ByLocale<PlankopfPage>>;
+
+/**
+ * CMS-Seitentitel der Unterseiten (`pages.title`). Ohne eigenen Einstiegsblock
+ * rendert die öffentliche Seite ihn als `<h1>` (`PageTitleHeader`); die
+ * Startseite hat keinen Eintrag, dort trägt `planHero` die H1.
+ */
+export const plankopfPageTitles = {
+  architecture: { de: 'Systemkarte', en: 'System map' },
+  principles: { de: 'Arbeitsweise', en: 'Principles' },
+  career: { de: 'Werdegang', en: 'Career' },
+  contact: { de: 'Austausch', en: 'Contact' },
+} satisfies Record<string, ByLocale<string>>;

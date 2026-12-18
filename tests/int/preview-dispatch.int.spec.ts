@@ -124,7 +124,9 @@ describe('Plankopf-Fixtures', () => {
     'testimonial',
     'caseStudy',
     'architectureDiagram',
-    'techSection',
+    // `techSection` bleibt über Gate 4 hinaus (Task 9) und trägt auf „Austausch“
+    // die Kanäle — erlaubt. `richText`/`imageText`/`callToAction` bleiben zwar
+    // auch, gehören aber nicht in die Plankopf-Seiten.
     'richText',
     'imageText',
     'callToAction',
