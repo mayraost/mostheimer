@@ -1978,11 +1978,7 @@ Vor jedem Commit wird diese Datei auf Aktualität geprüft und bei Bedarf ergän
   Alt-`StatusBlock` ab `lg` mit 170-px-Beschreibungsstreifen (lange Badge-Zeile, jetzt `lg:max-w-[40%]`). **Offen, vorbestehend:**
   Atkinson-Swap-CLS 0,0177 auf `/de/projects/<slug>` 768 px und 0,0172 auf `/de/projects` 768 px + large-font (Lead `text-lg`
   bricht im Fallback eine Zeile mehr; kein `size-adjust`-Wert 98,75–102 % hält beide Zellen bei 0) — braucht Höhenreservierung, nicht Kalibrierung.
-- **[Lint] `npm run lint:fix` formatiert zwei Fremddateien um** — `src/migrations/20261211_235026_payload_beta13_api_key_indexes.ts` und `src/app/(payload)/admin/importMap.js` (82 vorbestehende Prettier-Fehler auf `main`, generierter Payload-Code, nicht Teil des Redesign-Branches). Nach **jedem** `lint:fix` per `git checkout -- <dateien>` zurücksetzen und nie mitcommitten; `npm run lint` meldet dann genau diese 82 Fehler in genau diesen 2 Dateien (`git diff origin/main` auf beide: leer). Nicht durch Umformatieren „lösen" — der Generator überschreibt sie beim nächsten Lauf ohnehin.
-  **Segfault:** `npm run lint`/`lint:fix` brach am 18.12.2026 zweimal mit `Segmentation fault` (Exit 139, ohne Befund) ab — auch
-  nach `rm -rf src/public/storybook`. Mit `NODE_OPTIONS=--max-old-space-size=8192 npx eslint` lief es durch (82 bekannte Fehler).
-  Ein Exit 139 ist kein „Lint grün“; im Zweifel mit mehr Heap wiederholen. CI (`.github/workflows/ci.yml`) kann denselben
-  Absturz treffen.
+- **[Lint] Generierte Payload-Dateien sind in `eslint.config.mjs` ignoriert** (18.12.2026) — `src/app/(payload)/admin/importMap.js` und `src/migrations/20261211_235026_payload_beta13_api_key_indexes.ts` trugen 82 Prettier-Fehler (Generator formatiert ohne Semikolons) und hielten CI (`verify`, Step Lint) seit dem 17.12. rot. Das Format gehört dem Generator, nicht uns: **nie** umformatieren, nie per `lint:fix` anfassen lassen; neue generierte Dateien mit abweichendem Format ebenfalls in `globalIgnores` aufnehmen. `npm run lint` ist damit lokal und in CI grün. Ein einmaliger `Segmentation fault` (Exit 139) am 18.12.2026 war kein Befund — Exit 139 ist kein „Lint grün“, im Zweifel mit `NODE_OPTIONS=--max-old-space-size=8192` wiederholen.
 
 ## CMS-Linkfelder: Scheme-Allowlist (10.11.2026)
 
