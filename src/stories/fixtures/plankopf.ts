@@ -79,7 +79,7 @@ export const planHeroNoPortrait = {
     roleLine: 'Specialist FullStack TypeScript · Teammanagerin',
     heading: 'Gute Architektur merkt man im dritten Jahr.',
     subline:
-      'Ich baue Web-Plattformen mit TypeScript, von der Edge bis zur Datenbank, so, dass Teams im dritten Jahr noch gern daran weiterbauen. Bei valantic DXA als Specialist und als Teammanagerin.',
+      'Ich baue Web-Plattformen mit TypeScript, von der Edge bis zur Datenbank – so, dass Teams langfristig gern daran weiterbauen. Bei valantic DXA als Specialist und als Teammanagerin.',
     primaryLabel: 'Zur Systemkarte',
     primaryLink: '/de/architecture',
     secondaryLabel: 'Worüber wir reden können',
@@ -92,7 +92,7 @@ export const planHeroNoPortrait = {
       { id: 'ph-de-4', label: 'Basis', value: 'vor den Toren Hamburgs' },
     ],
     bandText:
-      'Ich mag Systeme, die man nach drei Jahren noch erklären kann. Und Teams, die das nicht mir überlassen müssen.\n\nAls Specialist entscheide ich, wo welche Logik wohnt. Als Teammanagerin sorge ich dafür, dass das Team dafür Zeit, Werkzeuge und klare Regeln hat. Beides ist Architektur, nur mit anderem Material.',
+      'Ich mag Systeme, die man auch später noch erklären kann. Und Teams, die das nicht mir überlassen müssen.\n\nAls Specialist entscheide ich, wo welche Logik wohnt. Als Teammanagerin sorge ich dafür, dass das Team dafür Zeit, Werkzeuge und klare Regeln hat. Beides ist Architektur, nur mit anderem Material.',
   },
   en: {
     blockType: 'planHero',
@@ -100,7 +100,7 @@ export const planHeroNoPortrait = {
     roleLine: 'Specialist FullStack TypeScript · Team Manager',
     heading: 'Good architecture shows in year three.',
     subline:
-      'I build web platforms in TypeScript, from the edge to the database, so teams still like working on them in year three. As team manager, I set up the conditions engineers work in: standards, tooling, time to think.',
+      'I build web platforms in TypeScript, edge to database—so teams still enjoy working on them long after launch. At valantic DXA as a Specialist and Team Manager, I set up the conditions engineers work in: standards, tooling, time to think.',
     primaryLabel: 'To the system map',
     primaryLink: '/en/architecture',
     secondaryLabel: 'What we can talk about',
@@ -113,7 +113,7 @@ export const planHeroNoPortrait = {
       { id: 'ph-en-4', label: 'Based', value: 'just outside Hamburg' },
     ],
     bandText:
-      'I like systems you can still explain after three years. And teams who do not have to leave that to me.\n\nAs a specialist I decide where which logic lives. As team manager I make sure the team has the time, the tools and the rules to do it. Both are architecture, just in different material.',
+      'I like systems you can still explain later. And teams who do not have to leave that to me.\n\nAs a specialist I decide where which logic lives. As team manager I make sure the team has the time, the tools and the rules to do it. Both are architecture, just in different material.',
   },
 } satisfies ByLocale<PlanHeroBlockData>;
 
