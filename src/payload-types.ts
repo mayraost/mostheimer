@@ -803,9 +803,9 @@ export interface Project {
   teaser: string;
   kind: 'experiment' | 'tool' | 'product';
   /**
-   * Tile-Preview (16:9 — Varianten tile / tileWide / hero); Alt-Text ist im Media-Dokument Pflicht
+   * Optional: Basisbild des gezeichneten Teasers (Kachel + Detail-Hero, Varianten tile / tileWide / hero; Fokuspunkt bestimmt den Ausschnitt). Ohne Bild zeichnet der Teaser eine typografische Fläche. Alt-Text ist im Media-Dokument Pflicht.
    */
-  coverImage: number | Media;
+  coverImage?: (number | null) | Media;
   gallery?: (number | Media)[] | null;
   /**
    * Chips, z. B. "Next.js 16" (Reihenfolge = Anzeige)

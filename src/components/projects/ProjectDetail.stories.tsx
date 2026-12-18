@@ -31,7 +31,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Hero mit Cover, Stack-Chips und drei externen Links; darunter die Case-Study-Sektionen (Kontext → Vorgehen → Learnings → Ergebnis) und eine Sidebar mit Tags, Stack und Links. Alle Labels kommen aus `routes.project.*` (`ProjectDetailCopy`).',
+          'Hero-Teaser (gezeichnetes Planblatt mit Basisbild), Stack-Chips und drei externen Links; darunter die Case-Study-Sektionen (Kontext → Vorgehen → Learnings → Ergebnis) und eine Sidebar mit Tags, Stack und Links. Alle Labels kommen aus `routes.project.*` (`ProjectDetailCopy`).',
       },
     },
   },
@@ -59,7 +59,7 @@ export const NoLinks: Story = {
   args: { project: projectNoLinks, copy: mockCopy.de.projectDetail },
 };
 
-/** Ohne Hero: der Renderer reserviert die 12:5-Fläche und zeigt `noCover`. */
+/** Ohne Basisbild: der 12:5-Teaser setzt den Titel typografisch ins Planfeld. */
 export const WithoutCover: Story = {
   name: 'Ohne Cover',
   args: { project: { ...projectNoLinks, hero: null }, copy: mockCopy.de.projectDetail },

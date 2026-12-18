@@ -31,6 +31,8 @@ type LexicalContent = Extract<
 >['content'];
 
 export type ProjectView = {
+  /** Locale of the rendered document — the hero teaser prints it. */
+  locale: FrontendLocale;
   id: number | null;
   slug: string;
   title: string;
@@ -40,7 +42,10 @@ export type ProjectView = {
   path: string;
   /** Listing route of this locale (`/de/projects`) — breadcrumb + back link. */
   listingPath: string;
-  /** Wide hero image (`hero` variant, falls back to the original). */
+  /**
+   * Base image of the hero teaser (`hero` crop → tile crop → original);
+   * `null` without an upload (`coverImage` is optional).
+   */
   hero: ProjectImage | null;
   /** Tile crop, used as the OG/JSON-LD image when no hero exists. */
   cover: ProjectImage | null;
@@ -82,6 +87,7 @@ export function toProjectView(project: Project, locale: FrontendLocale): Project
   if (!slug) return null;
   const cover = pickProjectImage(project.coverImage, 'tile');
   return {
+    locale,
     id: typeof project.id === 'number' ? project.id : null,
     slug,
     title: project.title ?? '',
