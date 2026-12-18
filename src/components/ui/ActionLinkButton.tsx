@@ -13,7 +13,7 @@ import React from 'react';
  * - `mono-label` (uppercase mono) is the house style for chips.
  */
 export const actionButtonClass =
-  'mono-label inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-[6px] border border-border bg-surface-raised px-3 text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+  'mono-label inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-[6px] border border-border bg-surface-raised px-3 text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary';
 
 /**
  * Precision CTA interaction (§3.3), shared by the hero and CTA buttons:

@@ -43,7 +43,7 @@ const FOCUSABLE =
  * accepting (GDPR/EDPB: no dark patterns).
  */
 const ACTION_CLASS =
-  'mono-label inline-flex min-h-11 flex-1 items-center justify-center rounded-[6px] border border-border-strong bg-surface-raised px-5 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+  'mono-label inline-flex min-h-11 flex-1 items-center justify-center rounded-[6px] border border-border-strong bg-surface-raised px-5 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary';
 
 /** Hydration probe: constant snapshot, no external subscription needed. */
 const subscribeNoop = () => () => {};

@@ -43,7 +43,7 @@ export function ProjectExternalLink({
       rel="noopener noreferrer"
       className={[
         'mono-label inline-flex min-h-11 items-center gap-2 rounded-[6px] border px-4 transition-colors',
-        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+        'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary',
         tone === 'primary'
           ? 'border-primary/40 bg-primary-muted text-primary hover:border-primary'
           : 'border-border-strong bg-transparent text-foreground hover:border-secondary hover:text-secondary',

@@ -639,7 +639,7 @@ Regeneration: `npm run generate:icons`.
 | `tradeOffs`           | Abwägungen Code/Team mit Position und „was mich umstimmt"                 | `pairs`                                                                                               |
 | `beyondWork`          | Ablauf Trigger → Bedingung → Aktion (+ Fallback), Prinzipien              | `flow`, `principles`                                                                                  |
 | `topicMatrix`         | Gesprächs-/Nicht-Themen                                                   | `offered`, `notOffered`                                                                               |
-| `timeline.references` | Referenzen je Station (Name, Zeitraum, optionale Beschreibung, Schichten) | `referencesHeading`, `references[]` (`maxRows: 8`)                                                    |
+| `timeline.references` | Referenzen je Timeline-Block (Name, Zeitraum, Beschreibung, Schichten)    | `referencesHeading`, `references[]` (`maxRows: 8`)                                                    |
 
 - **Dispatcher:** `BlockRenderer` (`src/components/blocks.tsx`) und `PreviewBlocks.tsx` haben die fünf Cases, geben bis
   Gate 2 aber `null` zurück (`assertNever` und `block-dispatcher-parity` bleiben aktiv). Neuer Blocktyp = beide Dispatcher.
@@ -655,6 +655,10 @@ Regeneration: `npm run generate:icons`.
 - **Migration `20261217_232651_add_plankopf_blocks`:** rein additiv (28 Tabellen, 4 neue Enums `…_layer`/`…_layers`,
   2× `references_heading`), **kein Enum-Churn** bestehender `*_icon_name`, Drift-Check danach „No schema changes detected".
   up/down/up auf der Test-DB bewiesen (`down()` verwirft die neuen Daten). **Prod-Deploy erst nach Gate 4.**
+- **Merge-/Deploy-Sperre:** `feat/redesign-plankopf` ist bis Gate 4 bewusst unfertig (heller Grund mit Emerald-Altkomponenten, die neuen
+  Blöcke rendern `null`, DE fällt bis Gate 3 auf die EN-Registry zurück, die Migration `20261217_232651_add_plankopf_blocks` würde beim
+  Deploy auf Prod laufen). **Nicht nach `main` mergen und nicht deployen vor Gate 4 und ausdrücklicher Freigabe; PR nur als Draft.** `main`
+  deployt per Webhook — Merge = Deploy, falls Auto-Deploy aktiv ist; vorher klären.
 - **Alt-Blöcke bleiben bis Gate 4:** Bento, Skillset, TechRadar, FeatureGrid, Status, Testimonial, CaseStudy (und Hero). Ihre harten
   `emerald-*`/`cyan-*`-Klassen, Radien, Glows und Gradienten (~25 Komponenten: Blocks, Footer, CommandPalette, MobileNavPortal …) werden in
   Gate 2/4 abgelöst; bis dahin sehen sie auf dem hellen Plankopf-Grund wie Alt-Design aus. `translations.settings.dark` heißt als CMS-Default

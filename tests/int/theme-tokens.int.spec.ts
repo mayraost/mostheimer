@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -288,5 +288,32 @@ describe('THEME_BOOTSTRAP', () => {
   it('rendert die SSR-<html> ohne Dark-Klasse', () => {
     expect(source).not.toMatch(/<html[^>]*className="dark"/);
     expect(source).toMatch(/<html[^>]*className="light"/);
+  });
+});
+
+describe('Fokus-Abstand', () => {
+  /** Rekursiv alle .ts/.tsx unter src/, ohne Stories und Build-Artefakte. */
+  function sourceFiles(dir: string): string[] {
+    return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        return entry.name === 'storybook' || entry.name === 'node_modules' ? [] : sourceFiles(full);
+      }
+      return /\.tsx?$/.test(entry.name) && !/\.stories\.tsx?$/.test(entry.name) ? [full] : [];
+    });
+  }
+
+  it('erlaubt in src nur outline-offset-3 (globale Regel: 3 px Abstand außen)', () => {
+    const offenders: string[] = [];
+    for (const file of sourceFiles(path.join(ROOT, 'src'))) {
+      const text = readFileSync(file, 'utf8');
+      for (const match of text.matchAll(/outline-offset-(?!3(?![\w.[-]))[^\s'"`]*/g)) {
+        offenders.push(`${path.relative(ROOT, file)}: ${match[0]}`);
+      }
+    }
+    expect(
+      offenders,
+      'Fokus-Ring: `outline-offset` muss 3 px sein (globals.css :focus-visible). Utility überschreibt die globale Regel — `outline-offset-3` verwenden.',
+    ).toEqual([]);
   });
 });

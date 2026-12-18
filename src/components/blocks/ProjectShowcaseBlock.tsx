@@ -164,7 +164,7 @@ function ShowcaseTile({ item, copy }: { item: ProjectShowcaseItem; copy: Project
         <h3 className="mb-2 font-heading text-lg font-semibold leading-snug tracking-tight text-foreground">
           <Link
             href={item.href}
-            className="rounded-[2px] outline-none after:absolute after:inset-0 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary group-hover:text-primary"
+            className="rounded-[2px] outline-none after:absolute after:inset-0 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary group-hover:text-primary"
           >
             {item.title}
           </Link>
@@ -207,7 +207,7 @@ function TileExternal({ href, label, hint }: { href: string | null; label: strin
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="mono-label inline-flex min-h-8 items-center gap-1 rounded-[4px] border border-border px-2 text-muted-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      className="mono-label inline-flex min-h-8 items-center gap-1 rounded-[4px] border border-border px-2 text-muted-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary"
     >
       {label}
       <span aria-hidden="true">↗</span>
@@ -218,7 +218,7 @@ function TileExternal({ href, label, hint }: { href: string | null; label: strin
 
 /** Filter chip state: the active chip is a `<span>`, never a link to itself. */
 const CHIP_BASE =
-  'mono-label inline-flex min-h-11 items-center gap-2 rounded-[4px] border px-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+  'mono-label inline-flex min-h-11 items-center gap-2 rounded-[4px] border px-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary';
 const CHIP_ACTIVE = 'border-primary bg-primary-muted text-primary';
 const CHIP_IDLE =
   'border-border-strong bg-transparent text-foreground hover:border-secondary hover:text-secondary';
@@ -361,7 +361,7 @@ function Pagination({
               href={href(currentPage - 1)}
               rel="prev"
               aria-label={copy.prevLabel}
-              className={`${stepClass} rounded-[4px] border border-border-strong text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
+              className={`${stepClass} rounded-[4px] border border-border-strong text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary`}
             >
               <span aria-hidden="true">←</span>
             </Link>
@@ -380,7 +380,7 @@ function Pagination({
             <li>
               <Link
                 href={href(1)}
-                className={`${stepClass} rounded-[4px] border border-border-strong tabular-nums text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
+                className={`${stepClass} rounded-[4px] border border-border-strong tabular-nums text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary`}
               >
                 1
               </Link>
@@ -410,7 +410,7 @@ function Pagination({
             <li key={page}>
               <Link
                 href={href(page)}
-                className={`${stepClass} rounded-[4px] border border-border-strong tabular-nums text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
+                className={`${stepClass} rounded-[4px] border border-border-strong tabular-nums text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary`}
               >
                 {page}
               </Link>
@@ -431,7 +431,7 @@ function Pagination({
             <li>
               <Link
                 href={href(totalPages)}
-                className={`${stepClass} rounded-[4px] border border-border-strong tabular-nums text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
+                className={`${stepClass} rounded-[4px] border border-border-strong tabular-nums text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary`}
               >
                 {totalPages}
               </Link>
@@ -445,7 +445,7 @@ function Pagination({
               href={href(currentPage + 1)}
               rel="next"
               aria-label={copy.nextLabel}
-              className={`${stepClass} rounded-[4px] border border-border-strong text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
+              className={`${stepClass} rounded-[4px] border border-border-strong text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary`}
             >
               <span aria-hidden="true">→</span>
             </Link>

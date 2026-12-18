@@ -114,7 +114,7 @@ export function ProjectDetail({
         <nav aria-label={copy.eyebrow} className="mb-4">
           <Link
             href={project.listingPath}
-            className="mono-label inline-flex min-h-11 items-center gap-2 text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="mono-label inline-flex min-h-11 items-center gap-2 text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary"
           >
             <span aria-hidden="true">←</span>
             {copy.backToList}
