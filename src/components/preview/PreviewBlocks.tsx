@@ -54,6 +54,7 @@ import { PlanHeroBlock } from '@/components/blocks/PlanHeroBlock';
 import { SystemMapBlock } from '@/components/blocks/SystemMapBlock';
 import { TopicMatrixBlock } from '@/components/blocks/TopicMatrixBlock';
 import { TradeOffsBlock } from '@/components/blocks/TradeOffsBlock';
+import { BeyondWorkBlock } from '@/components/blocks/BeyondWorkBlock';
 import type {
   ProjectShowcaseCopy,
   ProjectShowcaseView,
@@ -173,7 +174,8 @@ export function PreviewBlockRenderer({
           copy={copy.projectShowcase}
         />
       ) : null;
-    // Plankopf blocks: components follow in Gate 2 (see `components/blocks.tsx`).
+    // Plankopf blocks (Gate 2): same components as `components/blocks.tsx`,
+    // copy from the preloaded `PreviewCopy`.
     case 'planHero':
       return <PlanHeroBlock block={block} locale={locale} copy={copy.planHero} />;
     case 'systemMap':
@@ -181,7 +183,7 @@ export function PreviewBlockRenderer({
     case 'tradeOffs':
       return <TradeOffsBlock block={block} locale={locale} copy={copy.tradeOffs} />;
     case 'beyondWork':
-      return null;
+      return <BeyondWorkBlock block={block} locale={locale} copy={copy.beyondWork} />;
     case 'topicMatrix':
       return <TopicMatrixBlock block={block} locale={locale} copy={copy.topicMatrix} />;
     default:

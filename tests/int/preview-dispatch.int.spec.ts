@@ -53,31 +53,21 @@ describe('PreviewBlockRenderer: variant und locale sind unabhängig', () => {
     expect(html).not.toContain('id="architecture"');
   });
 
-  /**
-   * Plankopf-Blöcke, deren Komponente noch fehlt: der Dispatcher gibt `null`
-   * zurück, also leeres Markup. Jeder Task (2–6) nimmt SEINEN Blocktyp hier
-   * heraus; danach muss der Block sichtbar rendern (Markup nicht leer).
-   */
-  const STILL_NULL = new Set<string>(['beyondWork']);
-
-  it.each(LOCALES)(
-    '%s: Plankopf-Blöcke rendern leer, solange sie keine Komponente haben',
-    (locale) => {
-      const blocks = [...plankopfPages.start[locale], ...plankopfPages.startWithPortrait[locale]];
-      for (const block of blocks) {
-        const html = renderToStaticMarkup(
-          createElement(PreviewBlockRenderer, {
-            block,
-            locale,
-            variant: 'home',
-            copy: previewCopyByLocale[locale],
-          }),
-        );
-        if (STILL_NULL.has(block.blockType)) expect(html, block.blockType).toBe('');
-        else expect(html, block.blockType).not.toBe('');
-      }
-    },
-  );
+  /** Seit Gate 2 hat jeder Plankopf-Block eine Komponente: kein Block rendert leer. */
+  it.each(LOCALES)('%s: jeder Plankopf-Block der Startseite rendert sichtbar', (locale) => {
+    const blocks = [...plankopfPages.start[locale], ...plankopfPages.startWithPortrait[locale]];
+    for (const block of blocks) {
+      const html = renderToStaticMarkup(
+        createElement(PreviewBlockRenderer, {
+          block,
+          locale,
+          variant: 'home',
+          copy: previewCopyByLocale[locale],
+        }),
+      );
+      expect(html, block.blockType).not.toBe('');
+    }
+  });
 });
 
 describe('Preview-Copy', () => {

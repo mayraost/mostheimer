@@ -19,6 +19,7 @@ import { PlanHeroBlock } from './blocks/PlanHeroBlock';
 import { SystemMapBlock } from './blocks/SystemMapBlock';
 import { TopicMatrixBlock } from './blocks/TopicMatrixBlock';
 import { TradeOffsBlock } from './blocks/TradeOffsBlock';
+import { BeyondWorkBlock } from './blocks/BeyondWorkBlock';
 import type { ProjectShowcaseView } from './blocks/ProjectShowcaseBlock';
 import { getCachedSiteSettings } from '@/cms/cache/frontend/queries';
 import {
@@ -32,6 +33,7 @@ import {
   loadTimelineCopy,
   loadProjectShowcaseCopy,
   loadPlanHeroCopy,
+  loadBeyondWorkCopy,
   loadSystemMapCopy,
   loadTopicMatrixCopy,
   loadTradeOffsCopy,
@@ -162,14 +164,9 @@ export async function BlockRenderer({
     case 'techSection':
       return <TechSectionBlock block={block} />;
 
-    // Plankopf blocks (Gate 2). Each task replaces ITS `null` here AND in
-    // `preview/PreviewBlocks.tsx`, loading the bundle the component needs, e.g.
-    // `copy={await loadPlanHeroCopy(locale)}`. The loaders
-    // (`loadPlanHeroCopy`, `loadSystemMapCopy`, `loadTradeOffsCopy`,
-    // `loadBeyondWorkCopy`, `loadTopicMatrixCopy`) and their `*Copy` types exist
-    // in `lib/translationBundles.server.ts` and are already part of
-    // `loadPreviewCopy`. Not called here yet: a read whose result is discarded
-    // is a cache hit for nothing on every page that holds the block.
+    // Plankopf blocks (Gate 2): each loads only the copy bundle its component
+    // needs. A new Plankopf block = component + case here AND in
+    // `preview/PreviewBlocks.tsx` (parity test + `assertNever`).
     case 'planHero':
       return <PlanHeroBlock block={block} locale={locale} copy={await loadPlanHeroCopy(locale)} />;
     case 'systemMap':
@@ -181,7 +178,9 @@ export async function BlockRenderer({
         <TradeOffsBlock block={block} locale={locale} copy={await loadTradeOffsCopy(locale)} />
       );
     case 'beyondWork':
-      return null;
+      return (
+        <BeyondWorkBlock block={block} locale={locale} copy={await loadBeyondWorkCopy(locale)} />
+      );
     case 'topicMatrix':
       return (
         <TopicMatrixBlock block={block} locale={locale} copy={await loadTopicMatrixCopy(locale)} />

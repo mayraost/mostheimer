@@ -641,8 +641,9 @@ Regeneration: `npm run generate:icons`.
 | `topicMatrix`         | Gesprächs-/Nicht-Themen                                                   | `offered`, `notOffered`                                                                               |
 | `timeline.references` | Referenzen je Timeline-Block (Name, Zeitraum, Beschreibung, Schichten)    | `referencesHeading`, `references[]` (`maxRows: 8`)                                                    |
 
-- **Dispatcher:** `BlockRenderer` (`src/components/blocks.tsx`) und `PreviewBlocks.tsx` haben die fünf Cases; noch
-  ohne Komponente gibt nur `beyondWork` `null` zurück (`assertNever` und `block-dispatcher-parity` bleiben aktiv). Neuer Blocktyp = beide Dispatcher.
+- **Dispatcher:** `BlockRenderer` (`src/components/blocks.tsx`) und `PreviewBlocks.tsx` rendern alle fünf Plankopf-Blöcke
+  (seit Task 5 gibt keiner mehr `null` zurück; `preview-dispatch.int.spec.ts` prüft, dass jeder Block der Startseite
+  sichtbar rendert). `assertNever` und `block-dispatcher-parity` bleiben aktiv. Neuer Blocktyp = beide Dispatcher.
 - **`planHero` rendert (Gate 2, Task 2):** `src/components/blocks/PlanHeroBlock.tsx` (Props `block`, `locale`, `copy`).
   Oberhalb der Falz (`data-plan-hero="above-fold"`) hängt NICHT vom Porträt ab (Test vergleicht das Markup); rechts
   steht die **Schnitt-Zeichnung** (`data-plan-hero="cut"`, `aria-hidden`, keine Links/Tab-Stopps). Der Schicht-Index
@@ -680,6 +681,15 @@ Regeneration: `npm run generate:icons`.
   kein Block. „Nicht im Angebot“ nie nur über Farbe: eigene Überschrift, durchgestrichenes Planwerk-Kästchen je Eintrag
   (`aria-hidden`, `slate`), gestrichelte Linien. CTA (`topicMatrixCta`) nur bei Label **und** `safeHrefOrNull`-Link, als
   sekundärer `sea`-Unterstrich-Link (44 px).
+- **`beyondWork` rendert (Gate 2, Task 5):** `BeyondWorkBlock.tsx`, reiner Server-Renderer ohne Client-JS. Ablaufschema als
+  `<ol aria-label={flowLabel}>` mit genau vier `<li>` in fester Reihenfolge (`BEYOND_WORK_STEPS` = trigger → condition →
+  action → fallback; `toBeyondWorkFlow` gibt `null`, sobald ein Schritt leer ist — dann kein Schema statt eines lückenhaften).
+  Kästen `border-line-2` auf `bg-sheet`, Label `font-mono`/`slate`, Inhalt `font-heading`/`ink`, beides HTML. Ab `lg` drei
+  Kästen nebeneinander, Rückfall unter „Aktion“ (`lg:col-start-3`); mobil untereinander. Verbindungen (`Connector`,
+  `aria-hidden`) sitzen absolut im Grid-Gap (Länge = Gap in rem, wächst mit `large-font`): Fluss mobil ↓ / ab `lg` →,
+  Rückfall immer ↓ und **gestrichelt** (Kasten ebenfalls) — Linienart statt Farbe. **Genau ein** Passkreuz (`sea`) an der
+  Ecke des ersten Kastens. Kein `signal`, keine Animation. Prinzipien (max 4, `slice`) als `ul` mit `border-t border-line`,
+  ab `lg` eine Zeile (`grid-flow-col auto-cols-fr`), dann optionale Schlusszeile. Kein Schema und keine Prinzipien → kein Block.
 - **Storybook-`large-font` ist kein Komponenten-CLS:** der Decorator setzt `html.large-font` per `useEffect` nach dem
   ersten Paint → kalte Load-Shifts bis ~0.19 auch bei Blöcken ohne Client-JS (TopicMatrix), warm schwankend. In Prod setzt
   der Bootstrap die Klasse vor dem Paint. Umschalt-CLS immer getrennt vom Load messen.
