@@ -5,7 +5,6 @@ import {
   Chip,
   CornerTicks,
   Eyebrow,
-  GaugeRing,
   RuleAccent,
   StatusDot,
   buttonClass,
@@ -28,7 +27,7 @@ import {
  */
 
 type Tone = 'primary' | 'secondary' | 'warning' | 'error' | 'muted';
-type ChipVariant = 'fill' | 'outline' | 'cyan' | 'solid';
+type ChipVariant = 'fill' | 'outline' | 'accent' | 'solid';
 type HeaderTone = 'primary' | 'secondary' | 'muted';
 
 const meta = {
@@ -95,7 +94,7 @@ export const ChipVariants: StoryObj<{ variant: ChipVariant; interactive: boolean
   name: 'Chip — Varianten',
   args: { variant: 'outline', interactive: false },
   argTypes: {
-    variant: { control: 'select', options: ['fill', 'outline', 'cyan', 'solid'] },
+    variant: { control: 'select', options: ['fill', 'outline', 'accent', 'solid'] },
     interactive: { control: 'boolean' },
   },
   render: ({ variant, interactive }) => (
@@ -108,7 +107,7 @@ export const ChipVariants: StoryObj<{ variant: ChipVariant; interactive: boolean
         <Chip variant={variant}>Postgres</Chip>
       </div>
       <div className="flex flex-wrap gap-2">
-        {(['fill', 'outline', 'cyan', 'solid'] as const).map((v) => (
+        {(['fill', 'outline', 'accent', 'solid'] as const).map((v) => (
           <Chip key={v} variant={v} interactive={interactive}>
             {v}
           </Chip>
@@ -146,26 +145,6 @@ export const CornerTicksDetail: StoryObj<{ className: string }> = {
       <CornerTicks className={className} />
       <span className="mono-label text-muted-foreground">Corner-Ticks ({className})</span>
     </BentoTile>
-  ),
-};
-
-/* ── GaugeRing ─────────────────────────────────────────────────────────── */
-
-export const GaugeRingValues: StoryObj<{ value: number; label: string; size: number }> = {
-  name: 'GaugeRing',
-  args: { value: 42, label: 'Score', size: 88 },
-  argTypes: {
-    value: { control: { type: 'range', min: 0, max: 100, step: 1 } },
-    label: { control: 'text' },
-    size: { control: { type: 'range', min: 48, max: 160, step: 4 } },
-  },
-  render: ({ value, label, size }) => (
-    <div className="flex flex-wrap items-center gap-6">
-      <GaugeRing value={value} label={label || undefined} size={size} />
-      <GaugeRing value={0} label="leer" />
-      <GaugeRing value={42} label="Score" />
-      <GaugeRing value={100} label="voll" />
-    </div>
   ),
 };
 

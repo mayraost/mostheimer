@@ -21,7 +21,7 @@ export function ConsentSettingsLink({ label, className }: { label: string; class
       onClick={() => window.dispatchEvent(new Event(CONSENT_OPEN_EVENT))}
       className={
         className ??
-        'mono-label inline-flex min-h-11 cursor-pointer items-center text-muted-foreground transition-colors hover:text-primary'
+        'mono-label inline-flex min-h-11 cursor-pointer items-center text-slate transition-colors hover:text-ink'
       }
     >
       {label}

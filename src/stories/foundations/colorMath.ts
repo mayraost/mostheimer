@@ -31,7 +31,7 @@ export type ColorProbeContext = {
  *   denselben Wert).
  * - **Nicht deckend (Alpha < 255):** `null`, NICHT gegen paper komponiert.
  *   Alle neun Tokens sind deckend; ein transparenter Wert heißt fast immer
- *   „Token umbenannt / Utility fehlt“ (`rgba(0,0,0,0)`). Ein komponierter Wert
+ *   „Token umbenannt / Utility fehlt“ (vollständig transparentes Schwarz). Ein komponierter Wert
  *   würde genau diesen Fehler als plausible Farbe tarnen.
  */
 export function parseColorWith(ctx: ColorProbeContext, cssColor: string): Rgb | null {

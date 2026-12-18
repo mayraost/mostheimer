@@ -1,7 +1,6 @@
 import React from 'react';
 import type { Page } from '@/payload-types';
 import { Eyebrow, StatusDot } from '../ui/industrial';
-import { ctaArrowClass, ctaArrowHoverClass, ctaMotionClass } from '../ui/ActionLinkButton';
 import { safeHrefOrNull } from '@/lib/safeHref';
 
 type CallToActionBlockData = Extract<
@@ -37,31 +36,27 @@ export function CallToActionBlock({
       <div className="mx-auto w-full max-w-4xl">
         <div
           className={[
-            'relative overflow-hidden rounded-[8px] border p-8 lg:p-12',
-            isPrimary
-              ? 'border-primary/40 bg-surface shadow-[0_0_50px_-20px_rgba(16,185,129,0.6)]'
-              : 'border-secondary/40 bg-surface shadow-[0_0_50px_-20px_rgba(6,182,212,0.55)]',
+            'relative border bg-sheet p-8 lg:p-12',
+            isPrimary ? 'border-line-2' : 'border-line',
           ].join(' ')}
         >
-          <div className="grid-matrix absolute inset-0 opacity-60" aria-hidden="true" />
+          {/* Flat top rule instead of the former glow/gradient: `sea` marks the
+              primary card, `line-2` the secondary one (decorative, not state). */}
           <div
-            className={[
-              'absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent to-transparent',
-              isPrimary ? 'via-primary' : 'via-secondary',
-            ].join(' ')}
+            className={['absolute inset-x-0 top-0 h-0.5', isPrimary ? 'bg-sea' : 'bg-line-2'].join(
+              ' ',
+            )}
             aria-hidden="true"
           />
 
           <div className="relative flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
             <div className="min-w-0">
               {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-              <h2 className="mt-3 font-heading text-2xl font-bold tracking-[-0.02em] text-foreground lg:text-4xl">
+              <h2 className="mt-3 font-heading text-2xl font-bold tracking-[-0.02em] text-ink lg:text-4xl">
                 {block.heading}
               </h2>
               {block.text && (
-                <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">
-                  {block.text}
-                </p>
+                <p className="mt-3 max-w-xl text-base leading-relaxed text-slate">{block.text}</p>
               )}
             </div>
 
@@ -69,23 +64,21 @@ export function CallToActionBlock({
               <a
                 href={buttonHref}
                 className={[
-                  'group mono-label inline-flex min-h-11 shrink-0 items-center gap-2 rounded-[6px] px-5',
+                  'mono-label inline-flex min-h-11 shrink-0 items-center gap-2 border px-5 transition-colors',
+                  'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-sea',
                   isPrimary
-                    ? 'bg-primary text-primary-foreground hover:bg-primary-hover'
-                    : 'border border-secondary text-secondary hover:bg-secondary hover:text-secondary-foreground',
-                  ctaMotionClass,
+                    ? 'border-ink bg-ink text-paper hover:border-sea hover:bg-sea'
+                    : 'border-line-2 bg-transparent text-ink hover:border-ink',
                 ].join(' ')}
               >
                 {block.buttonLabel}
-                <span aria-hidden="true" className={`${ctaArrowClass} ${ctaArrowHoverClass}`}>
-                  →
-                </span>
+                <span aria-hidden="true">→</span>
               </a>
             )}
           </div>
 
           {copy.responseNote && (
-            <p className="mono-label relative mt-8 flex items-center gap-2 border-t border-border pt-4 text-muted-foreground">
+            <p className="mono-label relative mt-8 flex items-center gap-2 border-t border-line pt-4 text-slate">
               <StatusDot tone={isPrimary ? 'primary' : 'secondary'} />
               {copy.responseNote}
             </p>

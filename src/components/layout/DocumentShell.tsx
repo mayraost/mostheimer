@@ -36,7 +36,7 @@ function SkipLink({ label }: { label: string }) {
   return (
     <a
       href="#main-content"
-      className="sr-only rounded-[6px] border border-primary bg-surface-raised px-4 py-2 font-mono text-sm text-primary focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:inline-block"
+      className="sr-only border border-ink bg-sheet px-4 py-3 font-mono text-sm text-ink focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:inline-block"
     >
       {label}
     </a>

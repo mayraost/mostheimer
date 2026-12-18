@@ -14,7 +14,7 @@ export function TechSectionBlock({ block }: { block: TechSectionBlockData }) {
   const paragraphs = splitParagraphs(block.body);
 
   return (
-    <section className="w-full border-t border-border pt-6 pb-14 lg:py-14">
+    <section className="w-full border-t border-line pt-6 pb-14 lg:py-14">
       <div className="mx-auto w-full max-w-4xl">
         <BentoTile className="p-5 lg:p-8">
           {/* Eyebrow only when the editor set a section label. The previous
@@ -22,13 +22,13 @@ export function TechSectionBlock({ block }: { block: TechSectionBlockData }) {
               card — including the 20 legal sections of /privacy. */}
           <CardHeader label={block.sectionLabel} />
 
-          <h2 className="mb-6 font-heading text-2xl font-bold leading-tight tracking-[-0.02em] text-foreground lg:text-3xl">
+          <h2 className="mb-6 font-heading text-2xl font-bold leading-tight tracking-[-0.02em] text-ink lg:text-3xl">
             {block.heading}
           </h2>
 
           <div className="space-y-4">
             {paragraphs.map((para, i) => (
-              <p key={i} className="text-base leading-relaxed text-foreground">
+              <p key={i} className="text-base leading-relaxed text-ink">
                 {para}
               </p>
             ))}
@@ -37,7 +37,7 @@ export function TechSectionBlock({ block }: { block: TechSectionBlockData }) {
           {block.keyFacts && block.keyFacts.length > 0 && (
             <RevealGrid
               as="dl"
-              className="mt-8 grid grid-cols-1 gap-2 border-t border-border pt-6 sm:grid-cols-2 lg:grid-cols-3"
+              className="mt-8 grid grid-cols-1 gap-2 border-t border-line pt-6 sm:grid-cols-2 lg:grid-cols-3"
             >
               {block.keyFacts.map((fact) => {
                 // Contact values are often several targets in one line
@@ -52,32 +52,36 @@ export function TechSectionBlock({ block }: { block: TechSectionBlockData }) {
                   <div
                     key={fact.id ?? fact.label}
                     data-reveal=""
-                    className="flex flex-col justify-between gap-2 rounded-[6px] border border-border bg-surface-raised/50 p-3"
+                    className="flex flex-col gap-1 border border-line bg-paper p-3"
                   >
-                    <div>
-                      <dt className="mono-label mb-1 text-muted-foreground">{fact.label}</dt>
+                    <dt className="mono-label text-slate">{fact.label}</dt>
+                    <dd className="flex flex-1 flex-col justify-between gap-2">
                       {single ? (
-                        <dd className="break-words font-mono text-sm font-semibold text-primary">
+                        <span className="break-words font-mono text-sm font-semibold text-sea">
                           {fact.value}
-                        </dd>
+                        </span>
                       ) : (
-                        <dd className="flex flex-col gap-0.5">
+                        <span className="flex flex-col gap-0.5">
                           {values.map((v) => (
                             <span
                               key={v}
-                              className="break-all font-mono text-sm font-semibold leading-snug text-primary"
+                              className="break-all font-mono text-sm font-semibold leading-snug text-sea"
                             >
                               {v}
                             </span>
                           ))}
-                        </dd>
+                        </span>
                       )}
-                    </div>
-                    <div className="flex flex-wrap gap-2 empty:hidden">
-                      {values.map((v) => (
-                        <KeyFactActionButton key={v} value={v} className="w-full justify-center" />
-                      ))}
-                    </div>
+                      <span className="flex flex-wrap gap-2 empty:hidden">
+                        {values.map((v) => (
+                          <KeyFactActionButton
+                            key={v}
+                            value={v}
+                            className="w-full justify-center"
+                          />
+                        ))}
+                      </span>
+                    </dd>
                   </div>
                 );
               })}

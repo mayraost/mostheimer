@@ -16,29 +16,28 @@ export function SettingsPageClient() {
   const common = t.common;
 
   const optionBase =
-    'mono-label inline-flex min-h-11 items-center justify-center rounded-[6px] border px-4 transition-colors';
-  const optionActive = 'border-primary bg-primary text-primary-foreground';
-  const optionIdle =
-    'border-border bg-surface-raised/50 text-muted-foreground hover:border-border-strong hover:text-foreground';
+    'mono-label inline-flex min-h-11 items-center justify-center border px-4 transition-colors';
+  // Selected = flat `ink` fill with `paper` text (plus `aria-pressed`), idle =
+  // `line-2` outline: the state reads as fill vs. outline, never as hue alone.
+  const optionActive = 'border-ink bg-ink text-paper';
+  const optionIdle = 'border-line-2 bg-sheet text-ink hover:border-ink';
 
   return (
     <div className="mx-auto w-full max-w-3xl py-6">
-      <div className="mb-6 border-b border-border pb-4">
-        <p className="mono-label mb-2 text-primary">
-          &gt;_ {getTranslation(t, 'settings.eyebrow')}
-        </p>
-        <h1 className="font-heading text-3xl font-bold tracking-tight text-foreground">
+      <div className="mb-6 border-b border-line pb-4">
+        <p className="mono-label mb-2 text-sea">&gt;_ {getTranslation(t, 'settings.eyebrow')}</p>
+        <h1 className="font-heading text-3xl font-bold tracking-tight text-ink">
           {settings.title}
         </h1>
       </div>
 
       <div className="grid gap-2">
         {/* Theme Settings */}
-        <section className="rounded-[6px] border border-border bg-surface p-6">
-          <h2 className="mb-1 font-heading text-lg font-semibold text-foreground">
+        <section className="border border-line bg-sheet p-6">
+          <h2 className="mb-1 font-heading text-lg font-semibold text-ink">
             {settings.themeHeading}
           </h2>
-          <p className="mb-4 text-sm text-muted-foreground">{settings.themeDescription}</p>
+          <p className="mb-4 text-sm text-slate">{settings.themeDescription}</p>
           <div className="flex flex-col gap-2 sm:flex-row">
             {(['dark', 'light', 'system'] as const).map((themeType) => (
               <button
@@ -55,11 +54,11 @@ export function SettingsPageClient() {
         </section>
 
         {/* Font Size Settings */}
-        <section className="rounded-[6px] border border-border bg-surface p-6">
-          <h2 className="mb-1 font-heading text-lg font-semibold text-foreground">
+        <section className="border border-line bg-sheet p-6">
+          <h2 className="mb-1 font-heading text-lg font-semibold text-ink">
             {settings.fontSizeHeading}
           </h2>
-          <p className="mb-4 text-sm text-muted-foreground">{settings.fontSizeDescription}</p>
+          <p className="mb-4 text-sm text-slate">{settings.fontSizeDescription}</p>
           <div className="flex gap-2">
             {(['normal', 'large'] as const).map((size) => (
               <button
@@ -76,11 +75,11 @@ export function SettingsPageClient() {
         </section>
 
         {/* Animations Settings */}
-        <section className="rounded-[6px] border border-border bg-surface p-6">
-          <h2 className="mb-1 font-heading text-lg font-semibold text-foreground">
+        <section className="border border-line bg-sheet p-6">
+          <h2 className="mb-1 font-heading text-lg font-semibold text-ink">
             {settings.animationsHeading}
           </h2>
-          <p className="mb-4 text-sm text-muted-foreground">{settings.animationsDescription}</p>
+          <p className="mb-4 text-sm text-slate">{settings.animationsDescription}</p>
           <div className="flex flex-wrap gap-2">
             {(['system', 'on', 'off'] as const).map((anim) => (
               <button

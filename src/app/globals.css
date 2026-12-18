@@ -231,8 +231,7 @@ body {
  * Easing + Durations for the scroll reveal / micro-interaction layer.
  *
  * These are ALIASES over the existing palette, never a second colour system:
- * `--color-accent-emerald` IS `--color-primary`, `--color-bg-deep` IS
- * `--color-background`. Re-declaring the raw values would fork the palette and
+ * `--color-bg-deep` IS `--color-background`. Re-declaring the raw values would fork the palette and
  * break the theme switch (a hardcoded raw hex would not follow `.dark`).
  * `--border-subtle` is the resting card border the spec asks for, defined as
  * the hairline the design system already uses.
@@ -285,8 +284,6 @@ body {
      var() am eigenen Element aufgelöst wird (siehe Kopfkommentar). */
   --color-bg-deep: var(--color-background);
   --color-surface-onyx: var(--color-surface);
-  --color-accent-emerald: var(--color-primary);
-  --color-accent-cyan: var(--color-secondary);
   --color-text-primary: var(--color-foreground);
   --color-text-muted: var(--color-muted-foreground);
   --border-subtle: var(--color-border);
@@ -450,8 +447,11 @@ body {
   min-height: max(100dvh, 1400px);
 }
 
+/* dot-grid / dot-grid-dense / grid-matrix: Alt-Design-Muster, nur noch von den
+   Gate-4-Löschkandidaten (Hero, BentoGrid, ArchitectureDiagram) genutzt. Bleibende
+   Komponenten verwenden sie nicht mehr; Gate 4 entfernt die Utilities mit den Blöcken. */
 @utility dot-grid {
-  /* Radial-Gradient-Punktmatrix, sehr niedrige Opazität (Spec) */
+  /* Radial-Gradient-Punktmatrix, sehr niedrige Opazität */
   background-image: radial-gradient(
     color-mix(in srgb, var(--color-foreground) 14%, transparent) 1px,
     transparent 1px
@@ -624,14 +624,4 @@ body {
 /* Tabular numerals: Zahlen springen nie horizontal. */
 [data-count-up] {
   font-variant-numeric: tabular-nums;
-}
-
-/* Header-Verdichtung: kein Layout-Übergang, nur Hintergrund und Linie. */
-[data-header-compact='true'] {
-  background-color: color-mix(in srgb, var(--color-background) 84%, transparent);
-  backdrop-filter: blur(12px);
-}
-
-[data-header-compact='true'] .header-rule {
-  border-bottom-color: var(--color-border-strong);
 }

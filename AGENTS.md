@@ -515,7 +515,8 @@ Theme-System (Klassen, Persistenz, Bootstrap).
 ### Theme-System
 
 - Light / Dark / System-Theme via CSS Custom Properties (`globals.css`)
-- Font-Size-Einstellung (normal/large) via `html.large-font`
+- Font-Size-Einstellung (normal/large) via `html.large-font`; `FONT_SIZE_BOOTSTRAP` (`DocumentShell`,
+  `<head>` direkt nach `THEME_BOOTSTRAP`) setzt die Klasse vor dem ersten Paint (`localStorage.fontSize === 'large'`)
 - Animations-Toggle (on/off/system) via `body.no-animations`
 - User-Einstellungen werden in `localStorage` gespeichert
 - Theme-Klassen `.dark` / `.light` werden auf `<html>` gesetzt
@@ -579,7 +580,8 @@ Light-first: `:root, .light` = **Tag** (Default), `.dark` = **Nachtausgabe**. Ra
   `success`/`info`→`sea`, `warning`→`slate`, `error`→`signal`, alle `*-foreground`→`paper`) bleiben und
   zeigen per `var()` auf die Palette. Das Mapping steht in `@theme` (Utilities) **und** in
   `:root, .light, .dark` (löst am eigenen Element auf — Storybook-`.dark`-Wrapper). Aliase
-  (`--color-bg-deep`, `--color-accent-emerald` …) zeigen auf Legacy-Namen; der Name „emerald" ist nur noch Name.
+  (`--color-bg-deep` …) zeigen auf Legacy-Namen. `--color-accent-emerald`/`--color-accent-cyan` sind seit Gate 2 Task 9
+  entfernt (0 Verwendungen); neuer Code nutzt die Palette-Namen direkt, Legacy-Namen nur noch in Gate-4-Altblöcken.
 - **Kein `!important`** in Token-Overrides, **kein** `prefers-color-scheme`-Token-Block. `system` löst per `matchMedia`
   im `SettingsProvider`/`THEME_BOOTSTRAP` auf; ohne gespeicherte Wahl gilt immer Tag — auch bei dunklem OS.
 - **Fokus:** global `:focus-visible { outline: 2px solid var(--color-sea); outline-offset: 3px; }`, kein Radius.
@@ -767,6 +769,24 @@ nie in der Sitemap).
   aber nach dem Deploy messen; (c) **einmaliger Purge** der sechs Alt-URLs (`/de|/en` × `case-studies`, `leadership`,
   `tech-radar`) direkt nach dem Deploy: der Deploy-Purge leitet seine Liste aus der Sitemap ab und kennt sie nicht mehr, alte
   200-Objekte blieben sonst bis zu 1 d (plus SWR) am Edge; (d) Markdown-Request auf einen Alt-Pfad durch den Edge (301).
+
+### Alt-Design-Reste: Guard + Gate-4-Allowlist (Gate 2 Task 9)
+
+- `tests/int/legacy-design-residue.int.spec.ts` scannt `src/**/*.{ts,tsx,css}` (ohne `*.stories.tsx`, `*.generated.ts`,
+  `payload-types.ts`, `src/migrations/`, `src/public/`) auf `emerald|cyan|rounded|shadow-|backdrop-blur|animate-pulse|rgba(`.
+  Treffer außerhalb von `GATE4_ALLOWLIST` = rot. Allowlist = die Altblöcke, die Gate 4 löscht (ArchitectureDiagram, BentoGrid,
+  CaseStudy, FeatureGrid, Hero, Skillset, Status, TechRadar, Testimonial) + `src/components/ui/legacyGauge.tsx`. Der Test
+  prüft auch, dass jeder Allowlist-Eintrag existiert **und** noch Treffer hat — nach dem Löschen/Umbau den Eintrag entfernen.
+- `GaugeRing`/`stableGaugeValue` liegen in `legacyGauge.tsx` (nur `StatusBlock`), nicht mehr in `industrial.tsx`.
+- `Chip`-Variante `cyan` heißt `accent` (`border-sea text-sea`).
+- Bedienelemente-Rahmen: `border-line-2` (≥ 3:1), nie `border-line` (Deko, ~1,4:1). Primäraktion = flache `bg-ink text-paper`,
+  Sekundär = `border-line-2` auf `bg-sheet`, Fokus `outline-sea` außen (`outline-offset-3`). Skeletons statisch (`bg-sea-wash`/
+  `border-line`), kein `animate-pulse`.
+- Utilities `dot-grid`/`dot-grid-dense`/`grid-matrix` und `ctaMotionClass`/Arrow-Glide nutzen nur noch Gate-4-Altblöcke.
+- **OpSec Copy-Fallbacks:** `COPY_KEYS` dürfen keine konkreten Orte nennen (nur „vor den Toren Hamburgs“ / „Outside Hamburg“);
+  Test `tests/int/copy-opsec.int.spec.ts`. Die Seed-Migration `20261108_150000_seed_ui_copy_translations` enthält noch
+  Ortsnamen in `chrome.drawerStatus`/`chrome.locationBadge` (Migration bleibt unverändert, append-only) — die CMS-Zeilen
+  korrigiert Gate 3 per Payload-MCP.
 
 ### Phase-2-Vorbereitung
 
@@ -2091,9 +2111,11 @@ und Settings als eigene Zeilen unter der Nav-Liste, abgetrennt mit `border-t`.
   CMS-Labels (Gate 3) → neu messen, bevor Gaps verkleinert werden. Bei 390 px: fokussierbar
   nur Suche, Sprache und Menü.
 - **Alle Header-Bedienelemente sind 44 px** (`h-11 w-11`, auch ab `xl`; früher `lg:h-9`).
-- **Bekannt, offen:** die Scroll-Kompression (`compact ? 'h-14' : 'h-16 lg:h-[88px]'`) setzt die
-  Zeile auch ab `lg` auf 56 px, während das Lockup `lg:h-[84px]` hoch bleibt (ragt über die
-  Leiste) und der Inhalt darunter um 32 px hochrutscht.
+- **Scroll-Kompression entfernt (Gate 2 Task 9):** sie schaltete die sticky Zeile beim Scrollen
+  von `h-16`/`lg:h-[88px]` auf `h-14` → der Inhalt im Normalfluss rutschte mit (gemessen
+  Scroll-CLS 0.0089 @375, 0.0250 @1280; Header 89 → 57 px). Jetzt feste Höhe `h-16 lg:h-[88px]`,
+  kein Scroll-Listener, kein `data-header-compact`; Scroll-CLS danach 0.0000. Nicht wieder
+  einbauen — eine schrumpfende Leiste bräuchte einen `position: fixed`-Header mit Platzhalter.
 - Der **MobileNavPortal-Prop-Vertrag ist erweitert** — wer den Drawer je von woanders
   rendert, muss die fünf neuen Props mitgeben (TypeScript erzwingt das).
 - **Drawer-Fokus fiel beim Öffnen auf `<body>`** (gemessen, Gate 2 Task 8): der Container
@@ -2106,9 +2128,11 @@ und Settings als eigene Zeilen unter der Nav-Liste, abgetrennt mit `border-t`.
 - **Command-Palette-ARIA:** `listbox` → `group` (`aria-labelledby` Gruppentitel) → `option`;
   keine `ul`/`li` im `listbox`, Leer-Zustand **außerhalb** des `listbox` (axe
   `aria-required-children/parent`).
-- **CLS `large-font`:** `html.large-font` setzt erst der `SettingsProvider` nach der Hydration
-  (kein Bootstrap wie beim Theme) → ganzseitiger Shift 0.07–0.43 auf allen Breiten, unabhängig
-  von der Navigation. Ohne `large-font` misst die Leiste 0.0001–0.0002 (Standalone, kalt).
+- **CLS `large-font` (behoben Gate 2 Task 9):** vorher setzte erst der `SettingsProvider` die Klasse
+  nach der Hydration → ganzseitiger Shift (gemessen non-caret 0.28 `/de` 375, 0.07 `/de` 1280,
+  0.24/0.08 `/en`). Jetzt `FONT_SIZE_BOOTSTRAP` vor dem ersten Paint (gleicher Key/Wert wie der
+  Provider, `<html suppressHydrationWarning>`); danach non-caret 0.0000 auf `/de`+`/en` bei 375/1280.
+  Test: `theme-tokens.int.spec.ts` (`FONT_SIZE_BOOTSTRAP`).
 
 ## Scroll-Animationen & Micro-Interactions (07.11.2026) — größtenteils abgelöst
 
@@ -2158,9 +2182,8 @@ Nie `opacity:0` als CSS-Default auf Reveal-Ziele schreiben.
 
 ### CLS-Regeln, die hier gelten
 
-- Header-Kompression ändert `h-16 → h-14`: **nicht** animieren (Layout-Property),
-  nur Backdrop/Border transitionen. Der Inhalt liegt im Normalfluss unter dem
-  sticky Header → kein Shift.
+- ~~Header-Kompression `h-16 → h-14`~~ — **entfernt** (Gate 2 Task 9): die sticky Leiste liegt im
+  Normalfluss, jede Höhenänderung schiebt den Inhalt (gemessen bis 0.025). Header-Höhe bleibt fest.
 - `Decode` bei Zahlen: `font-variant-numeric: tabular-nums` ist Pflicht, sonst
   zittert die Breite beim Hochzählen.
 - Spotlight/Glint färben nur `border-color`/`background` — keine Boxänderung.

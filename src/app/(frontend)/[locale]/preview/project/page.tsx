@@ -42,7 +42,7 @@ async function getRequestServerURL(): Promise<string> {
 function Notice({ title, message }: { title: string; message: string }) {
   return (
     <div className="flex min-h-[50vh] w-full flex-col items-center justify-center px-4 text-center">
-      <h1 className="mb-3 font-heading text-3xl font-bold text-primary">{title}</h1>
+      <h1 className="mb-3 font-heading text-3xl font-bold text-sea">{title}</h1>
       <p className="mx-auto max-w-xl text-lg opacity-80">{message}</p>
     </div>
   );
@@ -119,7 +119,7 @@ export default async function ProjectPreviewPage({
   const copy = await loadProjectDetailCopy(locale);
   return (
     <>
-      <div className="mb-2 text-center text-xs text-muted-foreground">
+      <div className="mb-2 text-center text-xs text-slate">
         Live Preview – Projekt {slug} ({locale})
       </div>
       <PreviewProjectLive

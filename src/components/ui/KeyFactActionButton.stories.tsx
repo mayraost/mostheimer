@@ -25,7 +25,7 @@ export default meta;
 
 function KeyFact({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex flex-col gap-2 rounded-[6px] border border-border bg-surface p-4">
+    <div className="flex flex-col gap-2 border border-line bg-sheet p-4">
       <span className="mono-label text-muted-foreground">{label}</span>
       <span className="font-mono text-sm text-foreground">{value}</span>
       <KeyFactActionButton value={value} />
@@ -67,7 +67,7 @@ export const PlainText: StoryObj<typeof meta> = {
   args: { value: 'Vor den Toren Hamburgs' },
   render: (args) => (
     <div className="flex flex-col gap-3">
-      <div className="rounded-[6px] border border-dashed border-border-strong p-4">
+      <div className="border border-dashed border-line-2 p-4">
         <KeyFactActionButton {...args} />
       </div>
       <p className="text-sm text-muted-foreground">

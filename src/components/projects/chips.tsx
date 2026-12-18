@@ -42,11 +42,11 @@ export function ProjectExternalLink({
       target="_blank"
       rel="noopener noreferrer"
       className={[
-        'mono-label inline-flex min-h-11 items-center gap-2 rounded-[6px] border px-4 transition-colors',
-        'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary',
+        'mono-label inline-flex min-h-11 items-center gap-2 border px-4 transition-colors',
+        'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-sea',
         tone === 'primary'
-          ? 'border-primary/40 bg-primary-muted text-primary hover:border-primary'
-          : 'border-border-strong bg-transparent text-foreground hover:border-secondary hover:text-secondary',
+          ? 'border-ink bg-ink text-paper hover:border-sea hover:bg-sea'
+          : 'border-line-2 bg-transparent text-ink hover:border-ink',
       ].join(' ')}
     >
       {label}
@@ -71,10 +71,10 @@ export function ProjectChip({
   return (
     <span
       className={[
-        'mono-label inline-flex items-center gap-1.5 rounded-[4px] border px-2 py-1',
+        'mono-label inline-flex items-center gap-1.5 border px-2 py-1',
         variant === 'solid'
-          ? 'border-primary/40 bg-primary-muted text-primary'
-          : 'border-border-strong bg-transparent text-foreground',
+          ? 'border-sea-wash bg-sea-wash text-sea'
+          : 'border-line-2 bg-transparent text-ink',
       ].join(' ')}
     >
       {children}

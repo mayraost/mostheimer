@@ -346,7 +346,7 @@ export const callToActionSecondary = {
   id: 'cta-secondary',
   blockType: 'callToAction',
   heading: 'Erst ein Gespräch, dann ein Angebot',
-  text: 'Sekundärer Stil: cyanfarbene Kante, Outline-Button.',
+  text: 'Sekundärer Stil: Haarlinie statt Akzentkante, Outline-Button.',
   buttonLabel: 'Termin vorschlagen',
   buttonLink: '/de/contact',
   style: 'secondary',

@@ -198,7 +198,7 @@ export function CommandPalette({ locale, items }: { locale: string; items: Comma
       <button
         type="button"
         onClick={openPalette}
-        className="mono-label group hidden h-11 items-center gap-2 border border-line bg-sheet px-3 text-slate transition-colors hover:border-line-2 hover:text-ink md:inline-flex"
+        className="mono-label group hidden h-11 items-center gap-2 border border-line-2 bg-sheet px-3 text-slate transition-colors hover:border-ink hover:text-ink md:inline-flex"
         aria-label={t.triggerLabel}
         aria-haspopup="dialog"
       >
@@ -227,7 +227,7 @@ export function CommandPalette({ locale, items }: { locale: string; items: Comma
       <button
         type="button"
         onClick={openPalette}
-        className="flex h-11 w-11 items-center justify-center border border-line bg-sheet text-slate transition-colors hover:border-line-2 hover:text-ink md:hidden"
+        className="flex h-11 w-11 items-center justify-center border border-line-2 bg-sheet text-slate transition-colors hover:border-ink hover:text-ink md:hidden"
         aria-label={t.triggerLabel}
         aria-haspopup="dialog"
       >

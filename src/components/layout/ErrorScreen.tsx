@@ -58,7 +58,7 @@ export function ErrorScreen({
             setRetrying(true);
             reset();
           }}
-          className="mono-label inline-flex min-h-11 items-center justify-center rounded-[6px] border border-border-strong bg-surface-raised px-6 text-foreground transition-colors hover:border-primary disabled:opacity-60"
+          className="mono-label inline-flex min-h-11 items-center justify-center border border-line-2 bg-sheet px-6 text-ink transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-sea disabled:opacity-60"
         >
           {copy.retry}
         </button>

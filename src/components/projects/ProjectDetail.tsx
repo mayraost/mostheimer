@@ -66,12 +66,12 @@ function SectionCard({
   return (
     <BentoTile as="section" className="p-5 lg:p-6">
       <h2 className="mono-label mb-4 flex items-baseline gap-2">
-        <span className={tone === 'primary' ? 'text-primary' : 'text-secondary'}>
+        <span className={tone === 'primary' ? 'text-sea' : 'text-slate'}>
           {String(index).padStart(2, '0')}
         </span>
-        <span className="text-muted-foreground">{label}</span>
+        <span className="text-slate">{label}</span>
       </h2>
-      <div className="space-y-3 text-base leading-relaxed text-foreground">{children}</div>
+      <div className="space-y-3 text-base leading-relaxed text-ink">{children}</div>
     </BentoTile>
   );
 }
@@ -110,11 +110,11 @@ export function ProjectDetail({
 
   return (
     <article className="mx-auto w-full max-w-6xl pb-16">
-      <header className="border-b border-border pb-8 pt-2 lg:pt-6">
+      <header className="border-b border-line pb-8 pt-2 lg:pt-6">
         <nav aria-label={copy.eyebrow} className="mb-4">
           <Link
             href={project.listingPath}
-            className="mono-label inline-flex min-h-11 items-center gap-2 text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary"
+            className="mono-label inline-flex min-h-11 items-center gap-2 text-slate transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-sea"
           >
             <span aria-hidden="true">←</span>
             {copy.backToList}
@@ -125,14 +125,12 @@ export function ProjectDetail({
           {[copy.eyebrow, copy.kindLabels[project.kind]].filter(Boolean).join(' // ')}
         </Eyebrow>
 
-        <h1 className="mb-4 mt-3 font-heading text-4xl font-bold tracking-[-0.03em] text-foreground lg:text-5xl">
+        <h1 className="mb-4 mt-3 font-heading text-4xl font-bold tracking-[-0.03em] text-ink lg:text-5xl">
           {project.title}
         </h1>
 
         {project.teaser && (
-          <p className="max-w-3xl text-lg leading-relaxed text-muted-foreground">
-            {project.teaser}
-          </p>
+          <p className="max-w-3xl text-lg leading-relaxed text-slate">{project.teaser}</p>
         )}
 
         {(project.stack.length > 0 || hasLinks) && (
@@ -184,14 +182,14 @@ export function ProjectDetail({
           </BentoTile>
         ) : (
           <BentoTile className="flex aspect-[12/5] items-center justify-center">
-            <span className="mono-label text-muted-foreground">{copy.noCover}</span>
+            <span className="mono-label text-slate">{copy.noCover}</span>
           </BentoTile>
         )}
       </div>
 
       {sections.length === 0 ? (
         <BentoTile className="mt-2 p-5 lg:p-8">
-          <p className="text-base leading-relaxed text-foreground">{copy.empty}</p>
+          <p className="text-base leading-relaxed text-ink">{copy.empty}</p>
         </BentoTile>
       ) : (
         <div className="mt-2 grid gap-2 lg:grid-cols-[minmax(0,1fr)_280px]">

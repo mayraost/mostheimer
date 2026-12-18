@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Page } from '@/payload-types';
-import { GaugeRing, StatusDot, stableGaugeValue } from '../ui/industrial';
+import { StatusDot } from '../ui/industrial';
+import { GaugeRing, stableGaugeValue } from '../ui/legacyGauge';
 
 type StatusBlockData = Extract<NonNullable<Page['layout']>[number], { blockType: 'statusBlock' }>;
 

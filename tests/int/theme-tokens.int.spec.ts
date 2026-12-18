@@ -126,10 +126,10 @@ describe('Plankopf-Tokens in globals.css', () => {
   });
 
   it('enthält keine Alt-Werte (Emerald/Cyan/Neon-Familie)', () => {
-    // Kommentare sind bereits entfernt (CSS); Alias-NAMEN wie
-    // `--color-accent-emerald` bleiben bis zum Gate-2-Cleanup erlaubt, nur
-    // WERTE sind verboten.
-    const values = CSS.toLowerCase().replace(/--color-accent-(emerald|cyan)/g, '--alias');
+    // Kommentare sind bereits entfernt (CSS). Seit Gate 2 (Task 9) sind auch
+    // die Alias-NAMEN `--color-accent-emerald/-cyan` weg: weder Namen noch
+    // Werte der Alt-Familie bleiben.
+    const values = CSS.toLowerCase();
     const forbiddenHex = [
       '10b981',
       '34d399',

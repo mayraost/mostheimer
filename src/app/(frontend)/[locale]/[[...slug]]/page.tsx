@@ -339,8 +339,8 @@ export default async function Page({ params, searchParams }: PageProps<'/[locale
       <JsonLdScript data={jsonLd} />
       <article className="mx-auto w-full max-w-6xl">
         {heroIndex === -1 && (
-          <header className="mb-8 border-b border-border pb-6 pt-6 lg:pt-10">
-            <h1 className="font-heading text-4xl font-bold tracking-[-0.03em] text-foreground lg:text-5xl">
+          <header className="mb-8 border-b border-line pb-6 pt-6 lg:pt-10">
+            <h1 className="font-heading text-4xl font-bold tracking-[-0.03em] text-ink lg:text-5xl">
               {page.title}
             </h1>
           </header>

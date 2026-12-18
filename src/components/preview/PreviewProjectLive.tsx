@@ -44,7 +44,7 @@ export function PreviewProjectLive({
 
   const view = toProjectView(data, locale);
   if (!view) {
-    return <p className="mono-label py-16 text-center text-muted-foreground">{incompleteHint}</p>;
+    return <p className="mono-label py-16 text-center text-slate">{incompleteHint}</p>;
   }
   return <ProjectDetail project={view} copy={copy} />;
 }

@@ -95,7 +95,7 @@ function PreviewNotice({ state, detail }: { state: PreviewNoticeState; detail?: 
   const copy = NOTICES[state];
   return (
     <div className="flex flex-col items-center justify-center min-h-[50vh] text-center w-full px-4">
-      <h1 className="text-3xl font-averia font-bold text-primary mb-3">{copy.title}</h1>
+      <h1 className="mb-3 font-heading text-3xl font-bold text-sea">{copy.title}</h1>
       <p className="text-lg opacity-80 max-w-xl mx-auto font-geist-mono">
         {copy.message}
         {detail ? ` (${detail})` : ''}
@@ -172,7 +172,7 @@ export default async function PreviewPage({ params, searchParams }: PreviewPageP
 
   return (
     <>
-      <div className="text-center mb-2 text-xs text-muted-foreground font-geist-mono">
+      <div className="text-center mb-2 font-mono text-xs text-slate">
         Live Preview – Draft {slug} ({locale})
       </div>
       {/* Client island: `useLivePreview` merges the admin's form values into

@@ -43,7 +43,7 @@ const FOCUSABLE =
  * accepting (GDPR/EDPB: no dark patterns).
  */
 const ACTION_CLASS =
-  'mono-label inline-flex min-h-11 flex-1 items-center justify-center rounded-[6px] border border-border-strong bg-surface-raised px-5 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary';
+  'mono-label inline-flex min-h-11 flex-1 items-center justify-center border border-line-2 bg-sheet px-5 text-center text-ink transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-sea';
 
 /** Hydration probe: constant snapshot, no external subscription needed. */
 const subscribeNoop = () => () => {};
@@ -75,7 +75,7 @@ function Toggle({
   badge?: string;
 }) {
   return (
-    <div className="flex items-start gap-3 rounded-[6px] border border-border bg-surface-raised/50 p-3">
+    <div className="flex items-start gap-3 border border-line bg-paper p-3">
       <input
         id={id}
         type="checkbox"
@@ -83,17 +83,14 @@ function Toggle({
         disabled={disabled}
         aria-describedby={`${id}-description`}
         onChange={(event) => onChange?.(event.target.checked)}
-        className="peer mt-1 h-4 w-4 shrink-0 cursor-pointer accent-primary disabled:cursor-not-allowed"
+        className="peer mt-1 h-4 w-4 shrink-0 cursor-pointer accent-sea disabled:cursor-not-allowed"
       />
       <label htmlFor={id} className="min-w-0 flex-1 cursor-pointer select-none">
         <span className="mb-0.5 flex flex-wrap items-center gap-2">
-          <span className="text-sm font-semibold text-foreground">{title}</span>
-          {badge ? <span className="mono-label text-primary">{badge}</span> : null}
+          <span className="text-sm font-semibold text-ink">{title}</span>
+          {badge ? <span className="mono-label text-sea">{badge}</span> : null}
         </span>
-        <span
-          id={`${id}-description`}
-          className="block text-xs leading-relaxed text-muted-foreground"
-        >
+        <span id={`${id}-description`} className="block text-xs leading-relaxed text-slate">
           {description}
         </span>
       </label>
@@ -264,33 +261,24 @@ export function CookieConsent({ gtmId = '' }: CookieConsentProps) {
         aria-describedby={`${titleId}-description`}
         tabIndex={-1}
         onKeyDown={onKeyDown}
-        className="pointer-events-auto max-h-[calc(100dvh-1.5rem)] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-lg border border-border bg-surface/95 shadow-xl backdrop-blur outline-none supports-[backdrop-filter]:bg-surface/90"
+        className="pointer-events-auto max-h-[calc(100dvh-1.5rem)] w-full max-w-2xl overflow-y-auto overscroll-contain border border-ink bg-sheet outline-none"
       >
         <div className="flex flex-col gap-4 p-4 sm:p-5">
           <div className="flex flex-col gap-1.5">
-            <p className="mono-label flex items-center gap-2 text-primary">
-              <span
-                aria-hidden="true"
-                className="inline-block h-1.5 w-1.5 rounded-full bg-primary"
-              />
+            <p className="mono-label flex items-center gap-2 text-sea">
+              <span aria-hidden="true" className="inline-block h-1.5 w-1.5 bg-sea" />
               {copy.eyebrow}
             </p>
-            <h2
-              id={titleId}
-              className="font-heading text-lg font-bold tracking-tight text-foreground"
-            >
+            <h2 id={titleId} className="font-heading text-lg font-bold tracking-tight text-ink">
               {copy.title}
             </h2>
-            <p
-              id={`${titleId}-description`}
-              className="text-sm leading-relaxed text-muted-foreground"
-            >
+            <p id={`${titleId}-description`} className="text-sm leading-relaxed text-slate">
               {copy.description}{' '}
               {copy.privacyLink ? (
                 <a
                   href={copy.privacyLink}
                   onClick={closeIfDecided}
-                  className="text-primary underline underline-offset-2 hover:text-primary-hover"
+                  className="text-sea underline underline-offset-2 hover:text-ink"
                 >
                   {copy.privacyLabel}
                 </a>
@@ -327,26 +315,26 @@ export function CookieConsent({ gtmId = '' }: CookieConsentProps) {
             />
           </div>
 
-          <div className="flex flex-col gap-2 border-t border-border pt-4 sm:flex-row">
+          <div className="flex flex-col gap-2 border-t border-line pt-4 sm:flex-row">
             <button
               ref={rejectRef}
               type="button"
               onClick={() => decide({ analytics: false, marketing: false })}
-              className={`${ACTION_CLASS} text-foreground hover:border-primary`}
+              className={ACTION_CLASS}
             >
               {copy.rejectAll}
             </button>
             <button
               type="button"
               onClick={() => decide({ analytics, marketing })}
-              className={`${ACTION_CLASS} text-foreground hover:border-primary`}
+              className={ACTION_CLASS}
             >
               {copy.saveSelection}
             </button>
             <button
               type="button"
               onClick={() => decide({ analytics: true, marketing: true })}
-              className={`${ACTION_CLASS} text-foreground hover:border-primary`}
+              className={ACTION_CLASS}
             >
               {copy.acceptAll}
             </button>
