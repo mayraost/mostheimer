@@ -83,7 +83,7 @@ const CSP_ENFORCE = [
 // otherwise the probe would report GTM noise instead of the real
 // unsafe-inline target. No report-to endpoint on purpose.
 const CSP_REPORT_ONLY = [
-  "script-src 'self'",
+  `script-src 'self' ${GOOGLE_SCRIPT_SRC}`,
   `connect-src 'self' ${GOOGLE_CONNECT_SRC}`,
   `img-src 'self' data: blob: ${GOOGLE_IMG_SRC}`,
   `frame-src 'self' ${GOOGLE_SCRIPT_SRC}`,
