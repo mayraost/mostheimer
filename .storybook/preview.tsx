@@ -75,13 +75,10 @@ const preview: Preview = {
   parameters: {
     // Der Decorator padded selbst — Storybook soll keinen zweiten Rahmen legen.
     layout: 'fullscreen',
-    backgrounds: {
-      default: 'light',
-      options: {
-        light: { name: 'Tag (App-Default)', value: '#eeefea' },
-        dark: { name: 'Nachtausgabe', value: '#10161a' },
-      },
-    },
+    // Hintergrund kommt aus den Tokens (`withTheme` → `bg-background`) und
+    // schaltet mit dem Theme. Das Backgrounds-Tool wäre eine zweite Quelle mit
+    // festen Hex-Werten, die beim Theme-Wechsel nicht mitzieht.
+    backgrounds: { disable: true },
     controls: { expanded: true },
   },
 };

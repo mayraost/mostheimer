@@ -51,17 +51,16 @@ function FocusStates({ forceFocus }: { forceFocus: boolean }) {
         <style>{`.focus-demo [data-force-focus] { ${declarations} }`}</style>
       ) : null}
 
-      <p className="text-base text-foreground">
-        Regel: 2 px <code>sea</code>, 3 px Abstand nach außen, kein Radius. Quelle:{' '}
-        <code className="font-mono text-sm">:focus-visible</code> in{' '}
-        <code className="font-mono text-sm">globals.css</code>
-        {declarations ? (
-          <>
-            {' '}
-            — <code className="font-mono text-sm">{declarations}</code>
-          </>
-        ) : null}
-      </p>
+      <div className="flex flex-col gap-2">
+        <p className="text-base text-foreground">
+          Regel: 2 px <code>sea</code>, 3 px Abstand nach außen, kein Radius. Quelle:{' '}
+          <code className="font-mono text-sm">:focus-visible</code> in{' '}
+          <code className="font-mono text-sm">globals.css</code>:
+        </p>
+        <pre className="overflow-x-auto border border-line bg-sheet px-3 py-2 font-mono text-sm whitespace-pre text-foreground">
+          <code>{declarations || '…'}</code>
+        </pre>
+      </div>
 
       <div className="flex flex-wrap items-center gap-10">
         <a href="#fokus" data-force-focus={force} className="text-sea underline underline-offset-4">
@@ -73,7 +72,7 @@ function FocusStates({ forceFocus }: { forceFocus: boolean }) {
           data-force-focus={force}
           className="border border-line-2 bg-sheet px-5 py-3 font-semibold text-foreground"
         >
-          Button hell
+          Button sheet
         </button>
 
         <button
@@ -81,7 +80,7 @@ function FocusStates({ forceFocus }: { forceFocus: boolean }) {
           data-force-focus={force}
           className="bg-ink px-5 py-3 font-semibold text-paper"
         >
-          Button dunkel
+          Button ink
         </button>
 
         <label className="flex flex-col gap-2 text-sm text-foreground">
@@ -113,7 +112,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Fokus-Ring auf Link, hellem und dunklem Button und Eingabefeld. „Fokus erzwingen“ spiegelt die echte `:focus-visible`-Regel aus `globals.css` auf alle Elemente gleichzeitig; ausgeschaltet zeigt Tab den nativen Zustand.',
+          'Fokus-Ring auf Link, Button auf `sheet`, Button auf `ink` und Eingabefeld. „Fokus erzwingen“ spiegelt die echte `:focus-visible`-Regel aus `globals.css` auf alle Elemente gleichzeitig; ausgeschaltet zeigt Tab den nativen Zustand.',
       },
     },
   },

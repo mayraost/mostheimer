@@ -35,19 +35,19 @@ const SCALE = [
     as: 'h4',
   },
   {
-    step: 'Lead',
+    step: 'Lead (Einleitung)',
     family: 'Atkinson Hyperlegible Next · Text',
     className: 'font-body text-lg text-muted-foreground',
     as: 'p',
   },
   {
-    step: 'Body (Basis)',
+    step: 'Fließtext (body, Standard)',
     family: 'Atkinson Hyperlegible Next · Text',
     className: 'font-body',
     as: 'p',
   },
   {
-    step: 'Body',
+    step: 'Body kompakt (Karten)',
     family: 'Atkinson Hyperlegible Next · Text',
     className: 'font-body text-base',
     as: 'p',
@@ -145,7 +145,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Drei Familien: Schibsted Grotesk (Display, Überschriften), Atkinson Hyperlegible Next (Text; `body` erbt 1.125rem = 18 px, Blöcke setzen meist `text-base` = 16 px), Atkinson Hyperlegible Mono (Daten, Labels). `html.large-font` (Toolbar „Schrift“) hebt die rem-Basis von 16 auf 18 px; die gemessenen Werte je Stufe zeigen das Ergebnis. Die Überschriften-Stufen sind echte `h1`–`h4`, deshalb steht diese Story nicht im Fließtext anderer Seiten.',
+          'Drei Familien: Schibsted Grotesk (Display, Überschriften), Atkinson Hyperlegible Next (Text; `body` erbt 1.125rem = 18 px, Blöcke setzen meist `text-base` = 16 px), Atkinson Hyperlegible Mono (Daten, Labels). `html.large-font` (Toolbar „Schrift“) hebt die rem-Basis von 16 auf 18 px; die gemessenen Werte je Stufe zeigen das Ergebnis.',
       },
     },
   },

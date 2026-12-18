@@ -1,7 +1,7 @@
 'use client';
 
 import type { Decorator } from '@storybook/nextjs-vite';
-import { useEffect } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import { SettingsProvider } from '@/components/SettingsProvider';
 import { TranslationsProvider } from '@/components/TranslationsProvider';
 import { mockTranslations, mockTranslationsEn } from '@/stories/mockTranslations';
@@ -34,10 +34,21 @@ type StoryGlobals = {
   motion?: string;
 };
 
-function resolveTheme(choice: StoryThemeChoice): StoryTheme {
-  if (choice !== 'system') return choice;
-  if (typeof window === 'undefined') return 'light';
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+const DARK_QUERY = '(prefers-color-scheme: dark)';
+
+/** OS-Farbschema als Store: `system` folgt einem Wechsel live (nicht nur beim Mount). */
+function subscribeColorScheme(onChange: () => void) {
+  const query = window.matchMedia(DARK_QUERY);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+}
+
+function useOsPrefersDark(): boolean {
+  return useSyncExternalStore(
+    subscribeColorScheme,
+    () => window.matchMedia(DARK_QUERY).matches,
+    () => false,
+  );
 }
 
 /** Schreibt einen `localStorage`-Wert nur, wenn er sich ändert (Render-Phase, idempotent). */
@@ -72,8 +83,15 @@ function ThemeFrame({
   prime('theme', choice);
   prime('fontSize', fontSize);
   prime('animations', motion);
-  const theme = resolveTheme(choice);
+  const osDark = useOsPrefersDark();
+  const theme: StoryTheme = choice === 'system' ? (osDark ? 'dark' : 'light') : choice;
 
+  /**
+   * BEWUSST redundant zum `SettingsProvider`, der dieselben Klassen nach seinem
+   * Mount setzt: hier greifen sie schon im ersten Commit (kein Flackern beim
+   * Toolbar-Wechsel), und `system` folgt OS-Wechseln, auf die der Provider
+   * nicht hört. Beide schreiben dieselben Werte, es gibt keinen Konflikt.
+   */
   useEffect(() => {
     const root = document.documentElement;
     root.classList.remove('light', 'dark');

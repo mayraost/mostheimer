@@ -10,6 +10,47 @@
 
 export type Rgb = { r: number; g: number; b: number };
 
+/**
+ * Die Teile eines 2D-Canvas-Contexts, die {@link parseColorWith} braucht —
+ * schmal gehalten, damit Tests einen Fake injizieren können (Node hat kein Canvas).
+ */
+export type ColorProbeContext = {
+  fillStyle: string | CanvasGradient | CanvasPattern;
+  clearRect(x: number, y: number, w: number, h: number): void;
+  fillRect(x: number, y: number, w: number, h: number): void;
+  getImageData(x: number, y: number, w: number, h: number): { data: ArrayLike<number> };
+};
+
+/**
+ * CSS-Farbstring → sRGB-Bytes, oder `null`, wenn er nicht aufgelöst werden kann.
+ *
+ * - **Ungültig:** Canvas ignoriert eine ungültige Zuweisung an `fillStyle`
+ *   still. Deshalb Zwei-Sentinel-Probe: nach `#fff` und nach `#000` jeweils
+ *   den String zuweisen — bleibt `fillStyle` in beiden Fällen beim Sentinel
+ *   stehen, ist der String keine Farbe (eine echte Farbe ergibt beide Male
+ *   denselben Wert).
+ * - **Nicht deckend (Alpha < 255):** `null`, NICHT gegen paper komponiert.
+ *   Alle neun Tokens sind deckend; ein transparenter Wert heißt fast immer
+ *   „Token umbenannt / Utility fehlt“ (`rgba(0,0,0,0)`). Ein komponierter Wert
+ *   würde genau diesen Fehler als plausible Farbe tarnen.
+ */
+export function parseColorWith(ctx: ColorProbeContext, cssColor: string): Rgb | null {
+  if (!cssColor) return null;
+  ctx.fillStyle = '#ffffff';
+  ctx.fillStyle = cssColor;
+  const afterWhite = String(ctx.fillStyle);
+  ctx.fillStyle = '#000000';
+  ctx.fillStyle = cssColor;
+  const afterBlack = String(ctx.fillStyle);
+  if (afterWhite !== afterBlack) return null;
+
+  ctx.clearRect(0, 0, 1, 1);
+  ctx.fillRect(0, 0, 1, 1);
+  const data = ctx.getImageData(0, 0, 1, 1).data;
+  if (data[3] !== 255) return null;
+  return { r: data[0], g: data[1], b: data[2] };
+}
+
 let canvasContext: CanvasRenderingContext2D | null | undefined;
 
 function context2d(): CanvasRenderingContext2D | null {
@@ -21,16 +62,10 @@ function context2d(): CanvasRenderingContext2D | null {
   return canvasContext;
 }
 
-/** Beliebiger CSS-Farbstring → sRGB-Bytes (null, wenn nicht auflösbar). */
+/** Beliebiger CSS-Farbstring → sRGB-Bytes (`null`: ungültig oder nicht deckend). */
 export function toRgb(cssColor: string): Rgb | null {
   const ctx = context2d();
-  if (!ctx || !cssColor) return null;
-  ctx.clearRect(0, 0, 1, 1);
-  ctx.fillStyle = '#000';
-  ctx.fillStyle = cssColor;
-  ctx.fillRect(0, 0, 1, 1);
-  const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
-  return { r, g, b };
+  return ctx ? parseColorWith(ctx, cssColor) : null;
 }
 
 export function toHex({ r, g, b }: Rgb): string {

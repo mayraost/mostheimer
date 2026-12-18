@@ -3,6 +3,9 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 /**
  * Raster der Plankopf-Seiten: 12 Spalten, max. 1280 px Inhaltsbreite,
  * 24 px Gutter (`gap-6`), Haarlinien statt Schatten, Radius 0.
+ *
+ * Das Overlay liegt OBENAUF (halbtransparent, `pointer-events: none`), damit
+ * es auch über den deckenden Karten sichtbar bleibt.
  */
 const COLUMNS = Array.from({ length: 12 }, (_, index) => index + 1);
 
@@ -10,10 +13,13 @@ function GridOverlay() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 grid grid-cols-12 gap-6"
+      className="pointer-events-none absolute inset-0 z-10 grid grid-cols-12 gap-6"
     >
       {COLUMNS.map((column) => (
-        <div key={column} className="flex items-start justify-center bg-sea-wash pt-1">
+        <div
+          key={column}
+          className="flex items-start justify-center border-x border-sea/50 bg-sea/15 pt-1"
+        >
           <span className="font-mono text-xs text-slate">{column}</span>
         </div>
       ))}
@@ -69,11 +75,11 @@ function LayoutGrid({ showGrid }: { showGrid: boolean }) {
       <section className="mx-auto flex w-full max-w-[1280px] flex-col gap-4">
         <h2 className="font-heading text-lg font-semibold text-foreground">Radius</h2>
         <div className="flex flex-wrap gap-6">
-          <div className="flex h-24 w-40 items-center justify-center border border-line-2 bg-sheet">
-            <span className="font-mono text-sm text-foreground">radius 0</span>
+          <div className="flex h-24 w-52 items-center justify-center border border-line-2 bg-sheet">
+            <span className="font-mono text-sm text-foreground">sheet · radius 0</span>
           </div>
-          <div className="flex h-24 w-40 items-center justify-center border border-line-2 bg-sea-wash">
-            <span className="font-mono text-sm text-foreground">radius 0</span>
+          <div className="flex h-24 w-52 items-center justify-center border border-line-2 bg-sea-wash">
+            <span className="font-mono text-sm text-foreground">sea-wash · radius 0</span>
           </div>
         </div>
         <p className="text-sm text-muted-foreground">
@@ -95,7 +101,7 @@ const meta = {
     docs: {
       description: {
         component:
-          '12-Spalten-Raster, maximal 1280 px breit, 24 px Gutter. Das Overlay liegt hinter dem Inhalt und lässt sich über das Control abschalten.',
+          '12-Spalten-Raster, maximal 1280 px breit, 24 px Gutter. Das Overlay liegt halbtransparent über dem Inhalt und lässt sich über das Control abschalten.',
       },
     },
   },

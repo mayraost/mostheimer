@@ -9,16 +9,25 @@ import { useRootClassSnapshot } from './useRootClassSnapshot';
  * eines Swatches), damit es keine zweite Hex-Liste gibt, die driften kann.
  */
 const TOKENS = [
-  { name: 'paper', role: 'Seitengrund' },
-  { name: 'sheet', role: 'Fläche: Karten, Kopfzeile' },
-  { name: 'ink', role: 'Text, Überschriften' },
-  { name: 'slate', role: 'Sekundärtext, Metadaten' },
-  { name: 'sea', role: 'Akzent, Links, Fokus-Ring' },
-  { name: 'sea-wash', role: 'Getönte Fläche (aktiv, Hover)' },
-  { name: 'signal', role: 'Fehler, Warnung — sparsam' },
-  { name: 'line', role: 'Haarlinie (dekorativ)' },
-  { name: 'line-2', role: 'Betonte Linie, Nicht-Text-Kontrast' },
+  { name: 'paper', role: 'Seitengrund', kind: 'surface' },
+  { name: 'sheet', role: 'Fläche: Karten, Kopfzeile', kind: 'surface' },
+  { name: 'ink', role: 'Text, Überschriften', kind: 'text' },
+  { name: 'slate', role: 'Sekundärtext, Metadaten', kind: 'text' },
+  { name: 'sea', role: 'Akzent, Links, Fokus-Ring', kind: 'text' },
+  { name: 'sea-wash', role: 'Getönte Fläche (aktiv, Hover)', kind: 'surface' },
+  { name: 'signal', role: 'Anfrage-Linie, Aktiv-Zustand, Fehler — sonst nirgends', kind: 'text' },
+  { name: 'line', role: 'Haarlinie (dekorativ)', kind: 'decor' },
+  { name: 'line-2', role: 'Betonte Linie, Nicht-Text-Kontrast', kind: 'nontext' },
 ] as const;
+
+/**
+ * Wofür ein Kontrastwert zählt:
+ * - `text`: Text/Interaktion → AAA/AA/AA groß/Fail.
+ * - `nontext`: trägt Information als Linie (Eingabefeld) → Wert zählt (≥ 3:1).
+ * - `surface`/`decor`: Fläche bzw. reine Deko-Linie → kein Kontrastanspruch,
+ *   neutrales „Fläche“/„Deko“ statt eines irreführenden Fail.
+ */
+type TokenKind = (typeof TOKENS)[number]['kind'];
 
 type TokenName = (typeof TOKENS)[number]['name'];
 
@@ -62,6 +71,44 @@ function ContrastBadge({ ratio }: { ratio: number }) {
   );
 }
 
+/** Neutraler Platz für Paarungen ohne Kontrastanspruch (Icon + Text, kein Farbsignal). */
+function NeutralBadge({ label }: { label: string }) {
+  return (
+    <span className="inline-flex items-center gap-2 px-2 py-0.5 font-mono text-sm text-muted-foreground">
+      <span aria-hidden="true">–</span>
+      <span>{label}</span>
+    </span>
+  );
+}
+
+/** Wert ließ sich nicht auflösen (ungültig oder transparent): nie eine erfundene Farbe zeigen. */
+function Unresolved() {
+  return (
+    <span className="inline-flex items-center gap-2 border border-dashed border-line-2 px-2 py-0.5 font-mono text-sm text-foreground">
+      <span aria-hidden="true">⚠</span>
+      <span>nicht auflösbar</span>
+    </span>
+  );
+}
+
+function ContrastCell({
+  kind,
+  value,
+  base,
+  pending,
+}: {
+  kind: TokenKind;
+  value: Rgb | null;
+  base: Rgb | null;
+  pending: boolean;
+}) {
+  if (pending) return <>…</>;
+  if (kind === 'surface') return <NeutralBadge label="Fläche" />;
+  if (kind === 'decor') return <NeutralBadge label="Deko" />;
+  if (!value || !base) return <Unresolved />;
+  return <ContrastBadge ratio={contrastRatio(value, base)} />;
+}
+
 /** Berechnete Swatch-Farben als ein String (primitiver Snapshot). */
 function readSwatches(container: HTMLDivElement): string {
   return TOKENS.map(({ name }) => {
@@ -72,6 +119,8 @@ function readSwatches(container: HTMLDivElement): string {
 
 function ColorTokens() {
   const [containerRef, snapshot] = useRootClassSnapshot(readSwatches);
+  // Leerer Snapshot = erster Render vor dem Messen; danach heißt `null` „nicht auflösbar“.
+  const pending = snapshot === '';
   const measured = snapshot.split('|');
   const values = new Map<TokenName, Rgb | null>(
     TOKENS.map(({ name }, index) => [name, measured[index] ? toRgb(measured[index]) : null]),
@@ -108,7 +157,7 @@ function ColorTokens() {
           </tr>
         </thead>
         <tbody>
-          {TOKENS.map(({ name, role }) => {
+          {TOKENS.map(({ name, role, kind }) => {
             const value = values.get(name) ?? null;
             return (
               <tr key={name} className="border-b border-line">
@@ -121,12 +170,14 @@ function ColorTokens() {
                 </td>
                 <td className="py-3 pr-4 font-mono text-sm">--color-{name}</td>
                 <td className="py-3 pr-4">{role}</td>
-                <td className="py-3 pr-4 font-mono text-sm">{value ? toHex(value) : '…'}</td>
+                <td className="py-3 pr-4 font-mono text-sm">
+                  {pending ? '…' : value ? toHex(value) : <Unresolved />}
+                </td>
                 <td className="py-3 pr-4">
-                  {value && paper ? <ContrastBadge ratio={contrastRatio(value, paper)} /> : '…'}
+                  <ContrastCell kind={kind} value={value} base={paper} pending={pending} />
                 </td>
                 <td className="py-3">
-                  {value && sheet ? <ContrastBadge ratio={contrastRatio(value, sheet)} /> : '…'}
+                  <ContrastCell kind={kind} value={value} base={sheet} pending={pending} />
                 </td>
               </tr>
             );
@@ -135,8 +186,9 @@ function ColorTokens() {
       </table>
       <p className="text-sm text-muted-foreground">
         Schwellen (WCAG 2.x): AAA ≥ 7:1, AA ≥ 4.5:1 für Fließtext; AA groß ≥ 3:1 für großen Text und
-        Nicht-Text (Linien, Fokus-Ring). Flächen-Tokens gegen sich selbst ergeben 1:1 und sind kein
-        Fehler.
+        Nicht-Text (line-2, Fokus-Ring). Flächen (paper, sheet, sea-wash) und die Deko-Linie (line)
+        haben keinen Kontrastanspruch und stehen als „Fläche“/„Deko“. „Nicht auflösbar“ heißt: Token
+        fehlt oder ist transparent.
       </p>
     </div>
   );

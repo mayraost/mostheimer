@@ -29,6 +29,10 @@ import { previewCopy } from '@/stories/fixtures/features';
  * - `Compositions/Principles`
  * - `Compositions/Career`
  * - `Compositions/Contact`
+ * VORBEDINGUNG für Gate 2: `PreviewBlockRenderer` (und `PreviewLive`) bekommen
+ * ein eigenes `variant`-Prop, statt `variant` über `locale` zu reichen. Erst
+ * dann können Kompositionen `de`/`en` und `home`/`compact` unabhängig setzen,
+ * und dieser Helper reicht beides getrennt durch.
  * Dafür wächst `PreviewCopy` um die Plankopf-Copy-Bundles (Task 5/6) und der
  * Dispatcher um die Plankopf-Blöcke — beides gehört zu Gate 2, nicht hierher.
  */

@@ -14,13 +14,23 @@ import {
  * Fixture → `PreviewBlockRenderer` → ganze Seite; die Plankopf-Seiten folgen in
  * Gate 2 (siehe Kommentar in `PageComposition.tsx`).
  */
+/**
+ * Bento ohne die Testfall-Kachel `bento-5` („Ohne Icon … KEINEN Rahmen“): die
+ * gehört in `Blocks/BentoGrid`, nicht in eine Seite. Abgeleitet statt kopiert —
+ * die Fixture bleibt die eine Quelle (und passt so zur Überschrift „Vier Säulen“).
+ */
+const bentoForPage = {
+  ...bentoGridFull,
+  items: (bentoGridFull.items ?? []).filter((item) => item.id !== 'bento-5'),
+};
+
 const meta = {
   title: 'Compositions/Bestandsseite Start',
   component: PageComposition,
   tags: ['autodocs'],
   args: {
     variant: 'home',
-    blocks: [heroHome, statusBlockDefault, bentoGridFull, skillsetDefault, callToActionPrimary],
+    blocks: [heroHome, statusBlockDefault, bentoForPage, skillsetDefault, callToActionPrimary],
   },
   argTypes: {
     variant: { control: 'inline-radio', options: ['home', 'compact'] },
