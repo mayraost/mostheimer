@@ -255,7 +255,7 @@ import type { Page } from '@payload-config'; // Payload-Config-Alias
 - `CtaBlock` – Call-to-Action; Button-Pill nur rendern wenn `buttonLabel && buttonLink` gesetzt (kein leerer Pill)
 - `FeatureGridBlock` – Feature-Raster. Die `iconName`-Optionen kommen aus der statischen Liste `src/cms/blocks/featureGridIconNames.ts` (= Werte der beiden Postgres-Enums), **nicht** aus `lucide-react`: ein lucide-Bump ändert so weder Schema noch gespeicherte Inhalte. Liste nur ergänzen, nie kürzen, und nur zusammen mit einer Migration (Test `tests/int/feature-grid-icons.int.spec.ts`)
 - `ImageTextBlock` – Bild + Text
-- **Plankopf-Blöcke (Gate 1, 17.12.2026; UI folgt in Gate 2):** `planHero`, `systemMap`, `topicMatrix`, `tradeOffs`, `beyondWork` und `timeline.references` (+ `referencesHeading`). Schema, Dispatcher-Cases und Copy-Keys stehen, die Renderer nicht — Details im Abschnitt „Redesign Plankopf".
+- **Plankopf-Blöcke (Schema Gate 1, UI Gate 2, Stand 18.12.2026):** `planHero`, `systemMap`, `topicMatrix`, `tradeOffs`, `beyondWork` und `timeline.references` (+ `referencesHeading`). Schema, Renderer in beiden Dispatchern, Stories und Copy-Keys stehen; die echte DE/EN-Copy setzt Gate 3 per Payload-MCP — Details im Abschnitt „Redesign Plankopf".
 
 ### Typen generieren
 
@@ -509,7 +509,7 @@ bzw. lokaler Standalone), weil der Edge-Cache alte API-Antworten nicht kennt —
 ### Plankopf-Tokens → siehe „Redesign Plankopf"
 
 Palette, Legacy-Mapping, Fokus-Regel, Fonts und Motion stehen konsolidiert im Abschnitt
-**„Redesign Plankopf (Phase 1, Stand 17.12.2026)"** weiter unten. Hier bleibt nur das
+**„Redesign Plankopf (Phase 1, Stand 18.12.2026)"** weiter unten. Hier bleibt nur das
 Theme-System (Klassen, Persistenz, Bootstrap).
 
 ### Theme-System
@@ -552,11 +552,36 @@ keine Radien, keine Tailwind-Standardfarben (`emerald-*`, `cyan-*`, `rose-*` …
 </section>
 ```
 
-## Redesign Plankopf (Phase 1, Stand 17.12.2026)
+## Redesign Plankopf (Phase 1, Stand 18.12.2026)
 
-Gate 1 des Redesigns (Branch `feat/redesign-plankopf`): Fundament — Tokens, Fonts, Motion, Monogramm,
-Schicht-Konstante, Block-Schema, Storybook-Werkbank. **Gate 2** baut die Block-UIs, **Gate 3** seedet
-Copy per Payload-MCP, **Gate 4** räumt die Alt-Blöcke ab und deployt. Nichts davon ist auf Prod.
+Branch `feat/redesign-plankopf` (Draft-PR #152). **Gate 1** (17.12.): Fundament — Tokens, Fonts, Motion, Monogramm,
+Schicht-Konstante, Block-Schema, Storybook-Werkbank. **Gate 2** (18.12.): Block-UIs, Routenmodell + Legacy-301,
+Navigation, Alt-Design-Reste in bleibenden Komponenten, Storybook-Kompositionen. **Gate 3** setzt Copy und Seiten per
+Payload-MCP direkt auf Prod, **Gate 4** räumt die Alt-Blöcke ab (Drop-Migration). Stand 18.12.2026: nichts davon ist auf Prod.
+
+**Gate-2-Überblick (Details in den Unterabschnitten):**
+
+| Block / Fläche        | Komponente(n)                                                    | Client-Insel                       | Ohne JS                                                     |
+| --------------------- | ---------------------------------------------------------------- | ---------------------------------- | ----------------------------------------------------------- |
+| `planHero`            | `PlanHeroBlock`, `ui/RequestLine`                                | keine (Linie = CSS-Animation)      | vollständig, Linie statisch sichtbar                        |
+| `systemMap`           | `SystemMapBlock` + `systemMapLogic`, `layerHashStore`            | `SystemMapTabs` (Tablist, Hash)    | `<noscript><style>`: alle Panels untereinander              |
+| `tradeOffs`           | `TradeOffsBlock` + `tradeOffsLogic`                              | `TradeOffsSwitch` (Radiogruppe)    | `<noscript><style>`: Schalter weg, beide Ebenen gestapelt   |
+| `topicMatrix`         | `TopicMatrixBlock`                                               | keine                              | Server-Markup                                               |
+| `beyondWork`          | `BeyondWorkBlock`                                                | keine                              | Server-Markup                                               |
+| `timeline.references` | `TimelineBlock` + `timelineLogic`                                | `TimelineRail` (Alt-Beam bis G4)   | Referenzen Server-Markup; Beam fehlt                        |
+| Header/Drawer/Footer  | `Header`, `DesktopNav`, `MobileNavPortal`, `Footer`, `navLinkState` | Header/Drawer/Palette           | Desktop-Nav ab `nav-desktop` als Links; Drawer braucht JS   |
+
+Muster, die für alle Blöcke gelten: synchrone Prop-Renderer `({ block, locale, copy })`, Copy nur aus Bundles (nie Literale),
+Zustand mit Wechsel = gestapelte Grid-Zelle mit `invisible` (CLS 0 beim Umschalten), No-JS-Fallback per `<noscript><style>` und
+nicht per `<noscript>`-Markup, Aktiv-Zustand nie nur Farbe, Bedienelemente ≥ 44 px, Fokus `outline-sea` + `offset-3`,
+`signal` nur Anfrage-Linie/Aktiv/Fehler.
+
+**Gate-2-Abnahme (18.12.2026, gebautes Storybook + Standalone, Chromium):** alle sechs Blöcke axe 0 Verstöße in Tag und
+Nachtausgabe, DE und EN (Blöcke einzeln und in den sechs `Compositions/*`); Umschalt-CLS (Tabs, Schalter, Hash) 0; warmer
+Load-CLS 0; kalter Storybook-Rest = Schibsted-`swap`-Emulation (Prod `optional`, Gegenprobe mit blockiertem Schibsted 0);
+Storybook-`large-font`-Load-Shifts sind Decorator-Artefakt (Prod-Bootstrap: 0, Standalone gemessen); reduced-motion/Motion aus →
+Anfrage-Linie statisch. No-JS im Browser geprüft nur für `systemMap`/`tradeOffs` (Fallback-CSS); die reinen Server-Blöcke sind über
+SSR-Markup-Tests abgedeckt, ein Standalone-Lauf mit echten Plankopf-Seiten fehlt bis Gate 3 (lokale DB hat Alt-Content).
 
 ### Palette (Quelle: `src/app/globals.css`, Test: `tests/int/theme-tokens.int.spec.ts`)
 
@@ -647,7 +672,7 @@ strikte Parität TS ↔ CSS. Statische Icons (`icon.svg`, `favicon.ico`, `apple-
 `logo-lockup.svg`) liegen auf einer **`#10161A`-Platte** (helle Nachtausgabe-Tinte, sonst verschwindet sie im hellen Tab);
 Regeneration: `npm run generate:icons`.
 
-### Neue Blöcke (Schema fertig, UI in Gate 2)
+### Neue Blöcke (Schema Gate 1, UI Gate 2)
 
 | Slug                  | Zweck                                                                     | Felder (Kern)                                                                                         |
 | --------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
@@ -724,7 +749,7 @@ Regeneration: `npm run generate:icons`.
   Anker-Abstand: `html { scroll-padding-top: 6rem }` (globals.css) **addiert sich** zu `scroll-margin-top` — ein
   zusätzliches `scroll-mt-24` ergab gemessen 192 px statt 96 px. Deshalb nur `lg:scroll-mt-4` (Header `h-16` = 64 px →
   96 px Abstand; ab `lg` `lg:h-[88px]` → 112 px). **Ändert sich die Header-Höhe, den Anker-Abstand mitziehen.** (`SystemMapTabs`
-  hat noch `scroll-mt-24` zusätzlich → 192 px; nicht Teil von Task 6.) Timeline/Rail sind auf Plankopf-Tokens umgestellt (quadratische Planmarker, `bg-sheet`-Flächen,
+  nutzt seit Task 10 dasselbe `lg:scroll-mt-4`; `ProjectShowcaseBlock` hat noch `scroll-mt-24` → Gate 4.) Timeline/Rail sind auf Plankopf-Tokens umgestellt (quadratische Planmarker, `bg-sheet`-Flächen,
   Rail `line-2`, Beam flach `sea` und jetzt auch ab `md` auf der Rail-Achse); der JS-Beam bleibt bis Gate 4.
 - **Storybook-`large-font` ist kein Komponenten-CLS:** der Decorator setzt `html.large-font` per `useEffect` nach dem
   ersten Paint → kalte Load-Shifts bis ~0.19 auch bei Blöcken ohne Client-JS (TopicMatrix), warm schwankend. In Prod setzt
@@ -740,15 +765,19 @@ Regeneration: `npm run generate:icons`.
   Array lesen → ergänzen → zurückschreiben). **DE fällt bis dahin auf die EN-Registry zurück.**
 - **Migration `20261217_232651_add_plankopf_blocks`:** rein additiv (28 Tabellen, 4 neue Enums `…_layer`/`…_layers`,
   2× `references_heading`), **kein Enum-Churn** bestehender `*_icon_name`, Drift-Check danach „No schema changes detected".
-  up/down/up auf der Test-DB bewiesen (`down()` verwirft die neuen Daten). **Prod-Deploy erst nach Gate 4.**
-- **Merge-/Deploy-Sperre:** `feat/redesign-plankopf` ist bis Gate 4 bewusst unfertig (heller Grund mit Emerald-Altkomponenten, die neuen
-  Blöcke rendern `null`, DE fällt bis Gate 3 auf die EN-Registry zurück, die Migration `20261217_232651_add_plankopf_blocks` würde beim
-  Deploy auf Prod laufen). **Nicht nach `main` mergen und nicht deployen vor Gate 4 und ausdrücklicher Freigabe; PR nur als Draft.** `main`
-  deployt per Webhook — Merge = Deploy, falls Auto-Deploy aktiv ist; vorher klären.
-- **Alt-Blöcke bleiben bis Gate 4:** Bento, Skillset, TechRadar, FeatureGrid, Status, Testimonial, CaseStudy (und Hero). Ihre harten
-  `emerald-*`/`cyan-*`-Klassen, Radien, Glows und Gradienten (~25 Komponenten: Blocks, Footer, CommandPalette, MobileNavPortal …) werden in
-  Gate 2/4 abgelöst; bis dahin sehen sie auf dem hellen Plankopf-Grund wie Alt-Design aus. `translations.settings.dark` heißt als CMS-Default
-  noch „Dark" (Schema-Default → Gate 3 per MCP).
+  up/down/up auf der Test-DB bewiesen (`down()` verwirft die neuen Daten). Läuft auf Prod mit dem Merge (siehe nächster Punkt).
+- **Merge/Deploy (Freigabe der Userin 18.12.2026):** Gate 3 schreibt Copy und Seiten per Payload-MCP **auf Prod** — dafür müssen
+  Schema (Migration `20261217_232651_add_plankopf_blocks`) und Renderer dort live sein. Deshalb wird Draft-PR #152 nach der
+  Gate-2-Abnahme zum Merge bereitgemacht; Merge und Deploy sind für dieses Projekt freigegeben. `main` deployt per Webhook (Merge =
+  Deploy). Folgen des Deploys vor Gate 3/4, die bewusst in Kauf genommen werden: Bestandsseiten zeigen weiter die Alt-Blöcke (jetzt auf
+  hellem Plankopf-Grund), DE-Labels der neuen Blöcke fallen bis Gate 3 auf die EN-Registry zurück, die Legacy-301 greifen sofort
+  (Gate-4-Prüfliste im Routenmodell gilt dann **direkt nach dem Deploy**: Fragment im Browser, Purge der sechs Alt-URLs, Markdown-301
+  am Edge). Nach dem Deploy die üblichen Checks: `docker history` presence-only, `[cf-purge]`-Bootlog, `/de`/`/en`/`/api/health`.
+  **Weiterhin nur nach ausdrücklicher Bestätigung:** die Drop-Migration der Alt-Blöcke (Gate 4) — sie vernichtet Daten.
+- **Alt-Blöcke bleiben bis Gate 4:** ArchitectureDiagram, Bento, Skillset, TechRadar, FeatureGrid, Status, Testimonial, CaseStudy (und Hero).
+  Die bleibenden Komponenten (Header, Footer, Drawer, Palette, Consent, Projekte, TechSection, CTA, ImageText, 404/Status-Screens …) sind
+  seit Gate 2 Task 9 auf Plankopf-Tokens; Reste stehen nur noch in den Altblöcken (Guard + Allowlist unten). `translations.settings.dark`
+  heißt als CMS-Default noch „Dark" (Schema-Default → Gate 3 per MCP).
 
 ### Routenmodell Plankopf (Gate 2, Task 7)
 
@@ -806,7 +835,7 @@ nie in der Sitemap).
 
 ### Phase-2-Vorbereitung
 
-`decisions` (Entscheidungs-Collection) importiert `LAYER_KEYS`/`LAYER_SELECT_OPTIONS` aus `src/lib/layers.ts`. Kein Code dafür in Gate 1.
+`decisions` (Entscheidungs-Collection) importiert `LAYER_KEYS`/`LAYER_SELECT_OPTIONS` aus `src/lib/layers.ts`. Kein Code dafür in Gate 1/2.
 
 ## Deployment (Coolify)
 
@@ -1928,6 +1957,9 @@ Vor jedem Commit wird diese Datei auf Aktualität geprüft und bei Bedarf ergän
   Atkinson-Swap-CLS 0,0177 auf `/de/projects/<slug>` 768 px und 0,0172 auf `/de/projects` 768 px + large-font (Lead `text-lg`
   bricht im Fallback eine Zeile mehr; kein `size-adjust`-Wert 98,75–102 % hält beide Zellen bei 0) — braucht Höhenreservierung, nicht Kalibrierung.
 - **[Lint] `npm run lint:fix` formatiert zwei Fremddateien um** — `src/migrations/20261211_235026_payload_beta13_api_key_indexes.ts` und `src/app/(payload)/admin/importMap.js` (82 vorbestehende Prettier-Fehler auf `main`, generierter Payload-Code, nicht Teil des Redesign-Branches). Nach **jedem** `lint:fix` per `git checkout -- <dateien>` zurücksetzen und nie mitcommitten; `npm run lint` meldet dann genau diese 82 Fehler in genau diesen 2 Dateien (`git diff origin/main` auf beide: leer). Nicht durch Umformatieren „lösen" — der Generator überschreibt sie beim nächsten Lauf ohnehin.
+  **Segfault:** `npm run lint`/`lint:fix` brach am 18.12.2026 zweimal mit `Segmentation fault` (Exit 139, ohne Befund) ab — auch
+  nach `rm -rf src/public/storybook`. Mit `NODE_OPTIONS=--max-old-space-size=8192 npx eslint` lief es durch (82 bekannte Fehler).
+  Ein Exit 139 ist kein „Lint grün“; im Zweifel mit mehr Heap wiederholen.
 
 ## CMS-Linkfelder: Scheme-Allowlist (10.11.2026)
 
@@ -2859,8 +2891,9 @@ Vier parallele Reviews (Security, UI/UX, Prod-Content, Code) — hier nur, was C
   (Sitemap + Purge); `/de|en/imprint` → 308 → `/impressum`.
 - **Admin-ImportMap:** nur `(payload)/admin/importMap.js` (generiert, per `payload generate:importmap`).
   Die frühere leere `(payload)/importMap.js` war die tatsächlich importierte → entfernt, Imports zeigen auf die generierte.
-- **Projekte:** `liveUrl`/`githubUrl`/`storybookUrl` mit `validateExternalUrl` (nur `http(s)`); die Projekt-Live-Preview
-  (zeigte auf nicht existierende Route `/preview/project`) ist entfernt — erst mit echter Preview-Route wieder einbauen.
+- **Projekte:** `liveUrl`/`githubUrl`/`storybookUrl` mit `validateExternalUrl` (nur `http(s)`). Die Projekt-Live-Preview
+  zeigte damals auf eine nicht existierende Route und wurde kurz entfernt; inzwischen gibt es die echte Route
+  `/[locale]/preview/project` — siehe „Projekt-Live-Preview + Compose-Härtung“.
 - **A11y-Fixes:** Consent-Fokus triggert auf `visible` (nicht `open`) + `max-h`/`overflow-y-auto`; Burger-Drawer setzt
   Hintergrund `inert` und fokussiert per `requestAnimationFrame`; Light-Theme-Tokens abgedunkelt
   (primary `#047857`, secondary `#0e7490`, ≥ 4.5:1 auf `#f8fafc` — **historisch**, abgelöst durch die Plankopf-Palette); Footer-Links `min-h-11`; Logo im Header
