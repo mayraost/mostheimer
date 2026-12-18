@@ -10,9 +10,10 @@
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Framework    | Next.js 16.5.1 (stable) – App Router, Turbopack                                                                                                                                                                |
 | Sprache      | TypeScript 6.0.3 (exakt gepinnt, strict mode) – kanonisch/Build-Autorität; natives TS 7.0.2 als `@typescript/native`-Alias-DevDep für `npm run typecheck` (Go-Compiler, 8–12× schnellerer Advisory-Typecheck)  |
-| CMS          | Payload CMS 4.0.0-beta.14 mit Lexical Rich Text (alle `@payloadcms/*` + `payload` exakt auf `4.0.0-beta.14`; Migration `20261217_164927_beta14_row_ids` ist irreversibel, `down()` wirft bewusst)                                                                                                     |
+| CMS          | Payload CMS 4.0.0-beta.14 mit Lexical Rich Text (alle `@payloadcms/*` + `payload` exakt auf `4.0.0-beta.14`; Migration `20261217_164927_beta14_row_ids` ist irreversibel, `down()` wirft bewusst)              |
 | Datenbank    | PostgreSQL (zentrale geteilte coolify-postgres; SQLite entfernt; lokale Dev ebenfalls zentrale Instanz `~/workspace/coolify-postgres` → `DATABASE_URL=postgresql://mostheimer:<pw>@localhost:5432/mostheimer`) |
 | Styling      | Tailwind CSS v4                                                                                                                                                                                                |
+| Design       | „Plankopf" (Light-first, Ink/Sea/Signal-Palette, Schibsted Grotesk + Atkinson Hyperlegible) – siehe Abschnitt „Redesign Plankopf"                                                                              |
 | Doku         | Storybook 11.0.0-beta.3 (`@storybook/nextjs-vite`, Vite-Builder) – statischer Build unter `/storybook`, siehe Abschnitt „Storybook"                                                                            |
 | Icons        | Lucide React                                                                                                                                                                                                   |
 | Node-Version | >= 26 (engine in `package.json`), npm ^11                                                                                                                                                                      |
@@ -254,6 +255,7 @@ import type { Page } from '@payload-config'; // Payload-Config-Alias
 - `CtaBlock` – Call-to-Action; Button-Pill nur rendern wenn `buttonLabel && buttonLink` gesetzt (kein leerer Pill)
 - `FeatureGridBlock` – Feature-Raster. Die `iconName`-Optionen kommen aus der statischen Liste `src/cms/blocks/featureGridIconNames.ts` (= Werte der beiden Postgres-Enums), **nicht** aus `lucide-react`: ein lucide-Bump ändert so weder Schema noch gespeicherte Inhalte. Liste nur ergänzen, nie kürzen, und nur zusammen mit einer Migration (Test `tests/int/feature-grid-icons.int.spec.ts`)
 - `ImageTextBlock` – Bild + Text
+- **Plankopf-Blöcke (Gate 1, 17.12.2026; UI folgt in Gate 2):** `planHero`, `systemMap`, `topicMatrix`, `tradeOffs`, `beyondWork` und `timeline.references` (+ `referencesHeading`). Schema, Dispatcher-Cases und Copy-Keys stehen, die Renderer nicht — Details im Abschnitt „Redesign Plankopf".
 
 ### Typen generieren
 
@@ -504,12 +506,11 @@ bzw. lokaler Standalone), weil der Edge-Cache alte API-Antworten nicht kennt —
 
 ## Theming & UI
 
-### Plankopf-Tokens (Redesign Gate 1, Task 1) — ersetzt die Farbtabellen unten
+### Plankopf-Tokens → siehe „Redesign Plankopf"
 
-- **Light-first:** `:root`/`.light` = Tag, `.dark` = Nachtausgabe (Umkehrung der alten Orientierung). `DEFAULT_THEME='light'`, `THEME_BOOTSTRAP` fällt auf `light` zurück, SSR-`<html className="light">`.
-- **Palette** (Tailwind-Utilities `bg-paper`, `text-ink`, …): `paper`, `sheet`, `ink`, `slate`, `sea`, `sea-wash`, `signal`, `line`, `line-2` — Werte exakt in `tests/int/theme-tokens.int.spec.ts` (Quelle: `globals.css`). Radien 0; Fokus-Ring global 2 px `sea`, `outline-offset: 3px`.
-- **Legacy-Namen** (`primary`, `surface`, `border`, …) bleiben und zeigen per `var()` auf die Palette; das Mapping steht in JEDEM Modus-Scope (`:root, .light, .dark`), weil `var()` am eigenen Element auflöst (Storybook-`.dark`-Wrapper). Die Farbtabellen weiter unten sind veraltet (Rose/Violet/Amber, Dark-first).
-- `--mark-*` (Logo) hängt vorläufig an der Palette; die TS-Paletten in `markGeometry.ts` zieht Task 4 nach.
+Palette, Legacy-Mapping, Fokus-Regel, Fonts und Motion stehen konsolidiert im Abschnitt
+**„Redesign Plankopf (Phase 1, Stand 17.12.2026)"** weiter unten. Hier bleibt nur das
+Theme-System (Klassen, Persistenz, Bootstrap).
 
 ### Theme-System
 
@@ -533,89 +534,135 @@ bzw. lokaler Standalone), weil der Edge-Cache alte API-Antworten nicht kennt —
   erben `.dark`-Kinder per Kaskade den falschen Fallback-Wert. Ohne
   `!important` gewinnt die Klassen-Spezifität (0,1,0) korrekt.
 
-### Design Tokens (`src/app/globals.css`)
+### Design Tokens
 
-Alle Tokens sind als Tailwind CSS v4 `@theme`-Variablen definiert und stehen als Utilities zur Verfügung (z. B. `bg-primary`, `text-muted-foreground`).
-
-#### Primary (Rose/Pink)
-
-| Token                | Light     | Dark      | Verwendung                        |
-| -------------------- | --------- | --------- | --------------------------------- |
-| `primary`            | `#C2185B` | `#F06292` | Brand-Farbe, CTAs, Akzente        |
-| `primary-hover`      | `#AD1457` | `#EC407A` | Hover-Zustand auf Primary-Flächen |
-| `primary-foreground` | `#ffffff` | `#ffffff` | Text auf Primary-Hintergrund      |
-| `primary-muted`      | `#FCE4EC` | `#3D1A26` | Subtile Primary-Hintergründe      |
-
-#### Secondary (Violet)
-
-| Token                  | Light     | Dark      | Verwendung                     |
-| ---------------------- | --------- | --------- | ------------------------------ |
-| `secondary`            | `#6D28D9` | `#A78BFA` | Sekundäre Aktionen, Badges     |
-| `secondary-hover`      | `#5B21B6` | `#8B5CF6` | Hover auf Secondary            |
-| `secondary-foreground` | `#ffffff` | `#ffffff` | Text auf Secondary-Hintergrund |
-
-#### Accent (Amber)
-
-| Token               | Light     | Dark      | Verwendung                  |
-| ------------------- | --------- | --------- | --------------------------- |
-| `accent`            | `#F59E0B` | `#FBBF24` | Highlights, Tags, Badges    |
-| `accent-foreground` | `#1A1A1A` | `#1A1A1A` | Text auf Accent-Hintergrund |
-
-#### Backgrounds & Surfaces
-
-| Token            | Light     | Dark      | Verwendung                        |
-| ---------------- | --------- | --------- | --------------------------------- |
-| `background`     | `#FFFFFF` | `#121212` | Seitenhintergrund                 |
-| `surface`        | `#F8F8F8` | `#1E1E1E` | Cards, Panels                     |
-| `surface-raised` | `#F0F0F0` | `#252525` | Elevated Cards, Modals            |
-| `header`         | `#F8F8F8` | `#1E1E1E` | Header-Hintergrund (legacy alias) |
-
-#### Text
-
-| Token                 | Light     | Dark      | Verwendung                   |
-| --------------------- | --------- | --------- | ---------------------------- |
-| `foreground` / `text` | `#1A1A1A` | `#EDEDED` | Primärer Fließtext           |
-| `muted-foreground`    | `#6B6B6B` | `#9E9E9E` | Sekundärer Text, Platzhalter |
-
-#### Border
-
-| Token           | Light     | Dark      | Verwendung           |
-| --------------- | --------- | --------- | -------------------- |
-| `border`        | `#E5E5E5` | `#333333` | Standard-Trennlinien |
-| `border-strong` | `#CCCCCC` | `#444444` | Betonte Rahmen       |
-
-#### Feedback
-
-| Token     | Light     | Dark      |
-| --------- | --------- | --------- |
-| `success` | `#16A34A` | `#4ADE80` |
-| `warning` | `#D97706` | `#FBBF24` |
-| `error`   | `#DC2626` | `#F87171` |
-| `info`    | `#2563EB` | `#60A5FA` |
-
-Jeder Feedback-Token hat einen passenden `*-foreground`-Token für Text auf dem jeweiligen Hintergrund.
-
-### Nutzung in Komponenten
+Die frühere Token-Doku (Rose/Pink, Violet, Amber, Dark-first, Glow-Effekte via `rgba(194,24,91,…)`)
+ist mit dem Plankopf-Redesign **entfernt** — die Werte stimmten nicht mehr. Maßgeblich ist
+`src/app/globals.css` (`@theme`, `:root, .light`, `.dark`); die Tabelle steht im Abschnitt
+„Redesign Plankopf". Neue UI nutzt die Palette-Utilities (`bg-paper`, `bg-sheet`, `text-ink`,
+`text-slate`, `border-line`, `text-sea`, `bg-sea-wash`, `text-signal`), keine Glow-/Shadow-Dekoration,
+keine Radien, keine Tailwind-Standardfarben (`emerald-*`, `cyan-*`, `rose-*` …).
 
 ```tsx
-// Hintergründe
-<div className="bg-surface border border-border rounded-lg">
-<div className="bg-primary text-primary-foreground">
-
-// Text
-<p className="text-foreground">Primärtext</p>
-<p className="text-muted-foreground">Sekundärtext</p>
-
-// Feedback
-<span className="bg-error text-error-foreground">Fehler</span>
-<span className="bg-success text-success-foreground">Erfolg</span>
-
-// Glow-Effekte (Primary-Farbe hardcoded für drop-shadow/text-shadow)
-className="drop-shadow-[0_0_6px_rgba(194,24,91,0.4)]"         // Light
-className="[text-shadow:0_0_10px_rgba(194,24,91,0.25)]"        // Light
+<section className="bg-sheet border border-line">
+  <h2 className="text-ink">Titel</h2>
+  <p className="text-slate">Sekundärtext</p>
+  <a className="text-sea underline">Link</a>
+</section>
 ```
 
-> **Hinweis:** Für `drop-shadow` und `text-shadow` müssen die RGBA-Werte der Primary-Farbe hardcoded werden (`194,24,91` für Light, `240,98,146` für Dark), da Tailwind diese nicht automatisch interpoliert.
+## Redesign Plankopf (Phase 1, Stand 17.12.2026)
+
+Gate 1 des Redesigns (Branch `feat/redesign-plankopf`): Fundament — Tokens, Fonts, Motion, Monogramm,
+Schicht-Konstante, Block-Schema, Storybook-Werkbank. **Gate 2** baut die Block-UIs, **Gate 3** seedet
+Copy per Payload-MCP, **Gate 4** räumt die Alt-Blöcke ab und deployt. Nichts davon ist auf Prod.
+
+### Palette (Quelle: `src/app/globals.css`, Test: `tests/int/theme-tokens.int.spec.ts`)
+
+Light-first: `:root, .light` = **Tag** (Default), `.dark` = **Nachtausgabe**. Radien überall 0.
+
+| Token      | Tag (`:root`) | Nachtausgabe (`.dark`) | Rolle                                                  |
+| ---------- | ------------- | ---------------------- | ------------------------------------------------------ |
+| `paper`    | `#EEEFEA`     | `#10161A`              | Seitenhintergrund                                      |
+| `sheet`    | `#FAFAF7`     | `#182024`              | Karten/Flächen                                         |
+| `ink`      | `#121C22`     | `#E7EAE5`              | Text, starke Linien                                    |
+| `slate`    | `#3F4C54`     | `#A7B2AE`              | Sekundärtext                                           |
+| `sea`      | `#29534C`     | `#8DB8AD`              | Marke, Links, Fokus-Ring                               |
+| `sea-wash` | `#DCE5E1`     | `#1C2A2B`              | Tönung für Flächen                                     |
+| `signal`   | `#C8261C`     | `#FF6A55`              | Tonnenrot: Anfrage-Linie, Aktiv-Zustand, Fehler        |
+| `line`     | `#C5CBC6`     | `#2B353A`              | Haarlinien (Deko, kein Kontrastanspruch)               |
+| `line-2`   | `#7F8A85`     | `#5F6C70`              | Nicht-Text-Linien mit ≥ 3:1 (z. B. Eingabefeld-Rahmen) |
+
+- **Legacy-Namen** (`primary`→`sea`, `primary-hover`→`ink`, `primary-muted`→`sea-wash`, `secondary`→`slate`,
+  `accent`→`sea`, `background`→`paper`, `surface`→`sheet`, `surface-raised`→`sea-wash`, `header`→`sheet`,
+  `foreground`/`text`→`ink`, `muted-foreground`→`slate`, `border`→`line`, `border-strong`→`line-2`,
+  `success`/`info`→`sea`, `warning`→`slate`, `error`→`signal`, alle `*-foreground`→`paper`) bleiben und
+  zeigen per `var()` auf die Palette. Das Mapping steht in `@theme` (Utilities) **und** in
+  `:root, .light, .dark` (löst am eigenen Element auf — Storybook-`.dark`-Wrapper). Aliase
+  (`--color-bg-deep`, `--color-accent-emerald` …) zeigen auf Legacy-Namen; der Name „emerald" ist nur noch Name.
+- **Kein `!important`** in Token-Overrides, **kein** `prefers-color-scheme`-Token-Block. `system` löst per `matchMedia`
+  im `SettingsProvider`/`THEME_BOOTSTRAP` auf; ohne gespeicherte Wahl gilt immer Tag — auch bei dunklem OS.
+- **Fokus:** global `:focus-visible { outline: 2px solid var(--color-sea); outline-offset: 3px; }`, kein Radius.
+  Der Test lässt in `:focus-visible`-Blöcken nur `var(--color-sea)` zu.
+- **`signal` (Tonnenrot) sparsam:** nur Anfrage-Linie (Gate 2), Aktiv-Zustand (aktive Schicht/Menüpunkt) und
+  Fehler — Fehler immer mit Icon **und** Text, nie nur Farbe. Alles andere in `ink`/`slate`/`sea`.
+- Kontraste sind gemessen (ink/slate/sea auf paper/sheet in beiden Modi ≥ 7:1, `signal` ≥ 4,5:1); `line` hat
+  bewusst keinen Anspruch, `line-2` ≥ 3:1. Storybook `Foundations/Colors` rechnet die Werte live nach.
+
+### Fonts (`src/components/layout/fonts.ts`, Stacks in `globals.css`)
+
+| Rolle                | Font                       | Variable               | `display`  | Stack-Token      |
+| -------------------- | -------------------------- | ---------------------- | ---------- | ---------------- |
+| Überschriften, Marke | Schibsted Grotesk          | `--font-schibsted`     | `optional` | `--font-heading` |
+| Fließtext            | Atkinson Hyperlegible Next | `--font-atkinson`      | `swap`     | `--font-body`    |
+| Daten/Metadaten/Code | Atkinson Hyperlegible Mono | `--font-atkinson-mono` | `swap`     | `--font-mono`    |
+
+- Alle drei variabel (keine Gewichtsliste), self-hosted von `next/font`. Die Stack-Tokens liegen bewusst
+  im `body {}`-Scope (gleicher Scope wie die `next/font`-Variablen; in `:root` wären sie „invalid at computed-value time").
+- Fallback-Faces in `globals.css`: `Atkinson Hyperlegible Next Fallback` (Arial, `size-adjust: 100%`) und
+  `Atkinson Mono Fallback` (Courier New, `size-adjust: 105.32%`); Schibsted bekommt seinen Fallback von `next/font`.
+  Dieselben Namen nutzt `scripts/generate-404-critical-css.ts` (404-Chrome). Legacy-Aliase `--font-averia`/`--font-geist-mono` zeigen auf die neuen Stacks.
+- **Body 18 px** (`body { font-size: 1.125rem; line-height: 1.6 }` bei 16-px-Root); `html.large-font` setzt den Root auf 18 px → Body ≈ 20,25 px.
+- **Warum `display: 'optional'` für Schibsted:** Zero-CLS. Mit `swap` brach das Hero-`h1` nach dem Font-Wechsel um
+  (gemessen non-caret CLS 0.011 `/de` 1280, 0.044 `/en` 375). Mit `optional` + Fallback-Faces: 0.0000 (kalter Cache, gedrosselt,
+  3 Läufe je Zelle). Preis: ein langsamer Erstbesuch sieht Überschriften im Fallback (Arial-nah), erst der nächste Load im Webfont.
+- Test: `tests/int/fonts.int.spec.ts` (Familien, Variablen, `display`, Fallback-Faces, keine Alt-Fonts außerhalb `src/public`).
+
+### Motion-Regel
+
+- **Dekorative Animationen sind entfernt** (Gate 1, Task 3): Reveal, Spotlight, Decode-Keyframes, Scroll-Progress,
+  Puls/Glint/Flow. `ScrollProgressBar` rendert `null`; `[data-reveal]`/`[data-decode]`/`[data-scroll-progress]`
+  und `--mouse-x/--mouse-y`-CSS gibt es nicht mehr (die Hooks setzen die Attribute noch, ohne CSS wirkungslos — Rauschen bis Gate 4).
+- **Guardrail unverändert:** `MOTION_BOOTSTRAP` setzt `html.motion-assets` bzw. `no-animations`; `motionEnabled()`
+  (`src/hooks/useScrollReveal.ts`) ist die einzige Motion-Entscheidung; `body.no-animations` und
+  `prefers-reduced-motion` schalten Transitions/Animationen hart ab.
+- **Einzige erlaubte Zeichen-Animation ab Gate 2:** die Anfrage-Linie, einmalig, `stroke-dashoffset`, Dauer
+  `--motion-draw: 900ms` (`:root`). Sonst keine dekorative Motion.
+- **Bleibt bis Gate 4** (bewusst nicht entfernt): `TimelineRail`-Beam (JS-Scroll, `scaleY(var(--rail-progress))`),
+  Theme-Transition (`body` 0.3 s), `Decode`-Count-Up (JS), `TypingHeading` (Hero-Tippen, statischer Caret).
+
+### Monogramm
+
+Eine Geometrie, alle Flächen: `src/components/brand/markGeometry.ts` (Details im Abschnitt „Brand"). Flach in
+**Ink** (M, Code) und **Sea** (O, Reticle A), Falte in `slate`; keine Verläufe mehr (Gradient-Stops identisch).
+`--mark-*` in `globals.css` sind literale Hex-Werte (`:root, .light` Tag, `.dark` Nachtausgabe), der Test prüft
+strikte Parität TS ↔ CSS. Statische Icons (`icon.svg`, `favicon.ico`, `apple-icon.png`, `icon-192/512(-maskable).png`,
+`logo-lockup.svg`) liegen auf einer **`#10161A`-Platte** (helle Nachtausgabe-Tinte, sonst verschwindet sie im hellen Tab);
+Regeneration: `npm run generate:icons`.
+
+### Neue Blöcke (Schema fertig, UI in Gate 2)
+
+| Slug                  | Zweck                                                                     | Felder (Kern)                                                                                         |
+| --------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `planHero`            | Plankopf-Startblock mit Anfrage-Linie und Schicht-Index                   | `roleLine`, `heading`, `subline`, CTAs, `availability`, `planHeader`, `bandText`, `portrait` (+`alt`) |
+| `systemMap`           | vier Schichten mit Belegen von dieser Site                                | `layers` (`layer` ∈ Schicht-Konstante, `evidence`)                                                    |
+| `tradeOffs`           | Abwägungen Code/Team mit Position und „was mich umstimmt"                 | `pairs`                                                                                               |
+| `beyondWork`          | Ablauf Trigger → Bedingung → Aktion (+ Fallback), Prinzipien              | `flow`, `principles`                                                                                  |
+| `topicMatrix`         | Gesprächs-/Nicht-Themen                                                   | `offered`, `notOffered`                                                                               |
+| `timeline.references` | Referenzen je Station (Name, Zeitraum, optionale Beschreibung, Schichten) | `referencesHeading`, `references[]` (`maxRows: 8`)                                                    |
+
+- **Dispatcher:** `BlockRenderer` (`src/components/blocks.tsx`) und `PreviewBlocks.tsx` haben die fünf Cases, geben bis
+  Gate 2 aber `null` zurück (`assertNever` und `block-dispatcher-parity` bleiben aktiv). Neuer Blocktyp = beide Dispatcher.
+- **Schicht-Konstante `src/lib/layers.ts`:** `LAYER_KEYS = ['edge','app','core','data']`, `LayerKey`, `isLayerKey`,
+  `LAYER_ORDER`, `LAYER_SELECT_OPTIONS` (Admin-Labels, keine Public-Copy). Client-sicher, **ohne Imports**. `systemMap.layers`,
+  `timeline.references[].layers` und (Phase 2) die `decisions`-Collection importieren dieselbe Konstante — nie eine zweite Liste anlegen.
+- **Copy-Keys-Muster:** alle Labels der Blöcke sind `COPY_KEYS`-Einträge in `src/lib/translations.ts`
+  (`layers.<key>.name`, `blocks.planHero.*`, `blocks.systemMap.*`, `blocks.tradeOffs.*`, `blocks.beyondWork.*`,
+  `blocks.topicMatrix.*`, `blocks.timeline.referencesLabel`/`layerMarkerLabel`), geladen über die Bundles in
+  `src/lib/translationBundles.server.ts` (`loadPlanHeroCopy` …, `LayerNames`). **Kein SQL-Seed** (Seed-Migrationen sind abgeschafft):
+  die Registry-Werte (EN) sind der Fallback; die echten DE/EN-Zeilen setzt Gate 3 per Payload-MCP (`translations.copy`, vollständiges
+  Array lesen → ergänzen → zurückschreiben). **DE fällt bis dahin auf die EN-Registry zurück.**
+- **Migration `20261217_232651_add_plankopf_blocks`:** rein additiv (28 Tabellen, 4 neue Enums `…_layer`/`…_layers`,
+  2× `references_heading`), **kein Enum-Churn** bestehender `*_icon_name`, Drift-Check danach „No schema changes detected".
+  up/down/up auf der Test-DB bewiesen (`down()` verwirft die neuen Daten). **Prod-Deploy erst nach Gate 4.**
+- **Alt-Blöcke bleiben bis Gate 4:** Bento, Skillset, TechRadar, FeatureGrid, Status, Testimonial, CaseStudy (und Hero). Ihre harten
+  `emerald-*`/`cyan-*`-Klassen, Radien, Glows und Gradienten (~25 Komponenten: Blocks, Footer, CommandPalette, MobileNavPortal …) werden in
+  Gate 2/4 abgelöst; bis dahin sehen sie auf dem hellen Plankopf-Grund wie Alt-Design aus. `translations.settings.dark` heißt als CMS-Default
+  noch „Dark" (Schema-Default → Gate 3 per MCP).
+
+### Phase-2-Vorbereitung
+
+`decisions` (Entscheidungs-Collection) importiert `LAYER_KEYS`/`LAYER_SELECT_OPTIONS` aus `src/lib/layers.ts`. Kein Code dafür in Gate 1.
 
 ## Deployment (Coolify)
 
@@ -1715,6 +1762,12 @@ Vor jedem Commit wird diese Datei auf Aktualität geprüft und bei Bedarf ergän
 
 - **[Beiwerk statt Verifikation] `ReleaseGuard` + `sessionStorage` erzeugte beim Messen eine Navigationsschleife** (05.11.2026). Nach mehreren Server-Neustarts mit unterschiedlichen Build-IDs hielt der Tab eine alte Release-ID; der Guard lädt bei Mismatch hart neu, was in der Messsitzung wie ein Endlos-Redirect aussah (`Execution context was destroyed` / „interrupted by another navigation"). Vor Browser-Verifikation daher `sessionStorage.clear()` + `localStorage.clear()` im Tab (oder frischer Context). Kein Produktbug — aber es kostet Messzeit, wenn man ihn nicht kennt.
 
+- **[Brand/Mark] `MarkArtwork.paint()` emittierte `var(--mark-m-left)` für Gradient-Stop 0, CSS deklariert aber `--mark-m-left-0`** (Gate 1, Task 4, vorbestehend auf `main`). Eine nicht deklarierte Custom Property ist „invalid at computed-value time" → Stop 0 ungesetzt = schwarz → sichtbarer Schwarz→Farbe-Verlauf auf M/O. Fix: Array-Slots bekommen den Index-Suffix. `brand.int.spec.ts` prüft jetzt, dass **jede** im gerenderten Mark referenzierte `var(--mark-*)` in `globals.css` deklariert ist (rot ohne Fix).
+- **[Fonts/CLS] Schibsted mit `display: 'swap'` ließ das Hero-`h1` beim Font-Wechsel umbrechen** (Gate 1, Task 2). Gemessen non-caret CLS 0.011 (`/de` 1280) und 0.044 (`/en` 375). Fix: `display: 'optional'` + metrische Fallback-Faces (`Atkinson … Fallback`) und `TypingHeading` wartet per `document.fonts.load(...)` statt `check()`. `size-adjust` des Text-Fallbacks war empfindlich: 98.7 % ergab 0.0054 (Umbruch der Hero-Lead), 99.5–101.5 % jeweils 0 — nach Änderungen an Copy/Breite neu messen. Ergebnis kalt/gedrosselt: non-caret CLS 0.0000 auf `/de` + `/en` bei 375/768/1280.
+- **[Storybook/Farbmathe] `ctx.fillStyle = css` schluckt ungültige Farben still** (Gate 1, Task 8): ein Tippfehler im Token blieb auf dem Vorwert (`#000`), `rgba(0,0,0,0)` wurde zu `{0,0,0}` und die Kontrastzeile sah plausibel aus. `parseColorWith(ctx, css)` prüft jetzt mit zwei Sentinel-Farben (`#ffffff`/`#000000`) und gibt bei ungültig **oder** Alpha ≠ 255 `null` zurück; die Colors-Story zeigt dann „⚠ nicht auflösbar" (Icon + Text). Absichtlich nicht gegen `paper` komponiert: ein transparenter Token heißt fast immer „Token fehlt", und eine berechnete Farbe würde das als plausiblen Wert tarnen. Chromium normalisiert `oklch()`/`color(srgb …)` über denselben Weg korrekt. Der CSS-Build minifiziert `900ms` zu `.9s` — die Motion-Story rechnet zurück.
+- **[Migration] `add_plankopf_blocks` kam churn-frei aus `migrate:create`** (Gate 1, Task 7: nur neue Tabellen/Enums, keine `*_icon_name`-Drops) — die Prüfung bleibt trotzdem Pflicht (Snapshot-Diff gegen den Vorgänger, Enum-Zählung vor/nach up/down/up, Drift-Check mit `< /dev/null`). Auf der Test-DB wurden 12 286 `*_icon_name`-Werte nie berührt; Prod-Daten beweist das nicht, deshalb Deploy erst nach Gate 4.
+- **[Lint] `npm run lint:fix` formatiert zwei Fremddateien um** — `src/migrations/20261211_235026_payload_beta13_api_key_indexes.ts` und `src/app/(payload)/admin/importMap.js` (82 vorbestehende Prettier-Fehler auf `main`, generierter Payload-Code, nicht Teil des Redesign-Branches). Nach **jedem** `lint:fix` per `git checkout -- <dateien>` zurücksetzen und nie mitcommitten; `npm run lint` meldet dann genau diese 82 Fehler in genau diesen 2 Dateien (`git diff origin/main` auf beide: leer). Nicht durch Umformatieren „lösen" — der Generator überschreibt sie beim nächsten Lauf ohnehin.
+
 ## CMS-Linkfelder: Scheme-Allowlist (10.11.2026)
 
 **Jedes CMS-Feld, dessen Wert in ein `href` geht, hat `validate: validateHref`** aus
@@ -1818,7 +1871,7 @@ kommen.**
   (`/de/leadership/2025` → Leadership bleibt aktiv), Trailing-Slash/Query/Hash
   werden ignoriert, `#anchor` und `http(s)://`/`mailto:` sind **nie** aktiv.
 - Der sichtbare Zustand (Rail + `bg-primary-muted` + `// now` im Drawer,
-  Emerald-Text + Punkt im Footer) ist reine Deko; die Information für
+  Akzenttext + Punkt im Footer; Alt-Klassen noch `emerald-*`, Gate 2/4 ersetzt sie) ist reine Deko; die Information für
   Screenreader ist `aria-current="page"`. **Beides setzen** — nur Farbe ist buggy.
 - Der **Footer ist eine Server Component**: kein `usePathname()`. Er nutzt
   `getPathname()` (`src/components/serverPathname.ts` → `x-pathname` aus dem
@@ -1911,7 +1964,12 @@ mit `border-t`.
 - Der **MobileNavPortal-Prop-Vertrag ist erweitert** — wer den Drawer je von woanders
   rendert, muss die fünf neuen Props mitgeben (TypeScript erzwingt das).
 
-## Scroll-Animationen & Micro-Interactions (07.11.2026)
+## Scroll-Animationen & Micro-Interactions (07.11.2026) — größtenteils abgelöst
+
+> **Stand 17.12.2026 (Plankopf Gate 1):** Die dekorative Schicht (Reveal, Spotlight, Decode-Keyframes,
+> Scroll-Progress, Puls, Glint) ist **entfernt**; maßgeblich ist „Redesign Plankopf → Motion-Regel". Gültig
+> bleiben hier der Motion-Guardrail (`motionEnabled()`, `motion-assets`/`no-animations`), `tabular-nums`
+> bei Zahlen und die CLS-Regeln. Die Datei-Tabelle unten beschreibt den Stand VOR Gate 1.
 
 Umsetzung der Spec „High-Performance Scroll Animations". Leitregel: **nur
 `transform`/`opacity`**, kein Scroll-Jacking, CLS = 0.
@@ -1925,8 +1983,8 @@ Umsetzung der Spec „High-Performance Scroll Animations". Leitregel: **nur
 | `src/hooks/useTimelineProgress.ts`        | Scroll-Fortschritt → `--rail-progress` + `data-active` auf der aktiven Station                                                                         |
 | `src/components/ui/MotionWrappers.tsx`    | `RevealGrid` / `SpotlightGrid`: Client-Wrapper, nehmen Server-`children` (Seiten bleiben RSC)                                                          |
 | `src/components/ui/Decode.tsx`            | Mono-Decode (280ms) + Count-Up (350ms) für numerische Metriken                                                                                         |
-| `src/components/ui/ScrollProgressBar.tsx` | Top-Bar, primär `animation-timeline: scroll(root)`, Fallback `--scroll-progress`                                                                       |
-| `src/components/ui/LiveDot.tsx`           | Telemetrie-Puls (3.5s, Ring `scale(1)→2.2`, `opacity .5→0`)                                                                                            |
+| `src/components/ui/ScrollProgressBar.tsx` | **rendert `null`** (Gate 1); frühere Top-Bar mit `animation-timeline`/`--scroll-progress` entfernt                                                     |
+| `src/components/ui/LiveDot.tsx`           | statischer Punkt (Puls/Ring in Gate 1 entfernt)                                                                                                        |
 | `src/components/blocks/TimelineRail.tsx`  | Client-Island für die Timeline-Rails (Beam `scaleY`)                                                                                                   |
 
 ### Dual Motion-Guardrail — EINE Quelle, `<html>`
@@ -1939,11 +1997,11 @@ Umsetzung der Spec „High-Performance Scroll Animations". Leitregel: **nur
 - **Gotcha:** `SettingsProvider` toggelt historisch `root.classList`
   (= `<html>`), meine CSS-Regeln zielten zuerst nur auf `body`. Beides muss
   abgedeckt bleiben — sonst greift der Guardrail je nach Schreibweg nur halb.
-- **Gotcha:** Der bestehende `@media (prefers-reduced-motion)`-Block setzt nur
-  `animation-duration: 0.001ms`; das **kann einen per Klasse gesetzten
-  Startzustand (`opacity:0`) NIE aufheben.** Deshalb der eigene Block, der
-  `[data-reveal]`/`[data-decode]`/`[data-scroll-progress]` hart auf
-  `opacity:1; transform:none` zwingt.
+- **Gotcha:** Der `@media (prefers-reduced-motion)`-Block setzt nur Dauern auf
+  `0.001ms`; er **kann einen per Klasse gesetzten Startzustand (`opacity:0`) NIE
+  aufheben.** Der frühere Sonderblock für `[data-reveal]`/`[data-decode]`/
+  `[data-scroll-progress]` ist mit den Selektoren in Gate 1 entfallen — wer je wieder
+  einen versteckten Startzustand einführt, braucht dafür einen eigenen Override.
 
 ### Startzustand ist per Default SICHTBAR
 
@@ -2011,16 +2069,17 @@ klein", sondern unlesbar. Deshalb:
 ### Farben: Theme über CSS-Custom-Properties
 
 Ein Inline-SVG kann keine Tailwind-Klassen auf `fill` anwenden. Brücke sind die
-`--mark-*`-Properties in `globals.css` (`:root` = dunkel, `.light` = hell);
+`--mark-*`-Properties in `globals.css` (`:root, .light` = Tag, `.dark` = Nachtausgabe);
 `MarkArtwork.paint()` referenziert sie. **Die Werte spiegeln
-`MARK_PALETTE_DARK` / `MARK_PALETTE_LIGHT` — nicht ein drittes Mal duplizieren.**
+`MARK_PALETTE_LIGHT` / `MARK_PALETTE_DARK` — nicht ein drittes Mal duplizieren** (der Test erzwingt Parität).
 
-- Dark = Neon-Paar `#10B981` → `#06B6D4` (identisch zu den `.dark`-Tokens).
-- Light = dunkleres Token-Paar `#059669` / `#0891b2`. **Gemessen:** Neon auf
-  `#f8fafc` hat nur **2.42:1** (Schmier), das Light-Paar **3.4+:1** — der Test
-  nagelt beide Werte fest.
+- Tag: M/Code **ink** `#121C22`, O/Reticle A **sea** `#29534C`, Falte `#3F4C54`, Brücken-Lücke = paper `#EEEFEA`.
+- Nachtausgabe: ink `#E7EAE5`, sea `#8DB8AD`, Falte `#A7B2AE`, Lücke `#10161A`. Flach, keine Verläufe
+  (Gradient-Stops identisch, die Slots `-0/-1/-2` bleiben für das Renderer-Schema).
+- Gemessene Kontraste jeder Mark-Farbe ≥ 4,5:1 gegen ihren Grund (Tag ink 14,96 / sea 7,46; Nachtausgabe ink 15,02 / sea 8,33).
 - Wortmarke nutzt `currentColor` → folgt der Textfarbe in beiden Themes.
-- **Statische Icons nutzen IMMER die Dark-Palette.** Ein Favicon kennt kein Theme.
+- **Statische Icons nutzen IMMER die Nachtausgabe-Palette auf einer `#10161A`-Platte.** Ein Favicon kennt kein Theme,
+  und helle Tinte auf hellem Tab verschwindet.
 
 ### Icon-Set: Fallstricke
 
@@ -2038,9 +2097,10 @@ Ein Inline-SVG kann keine Tailwind-Klassen auf `fill` anwenden. Brücke sind die
 
 ### Boxmaße messen, nicht raten
 
-Die Subline (JetBrains Mono 700 @34 Units) ist **676 Units** breit und endet bei
-x≈1238 — weit rechts der 440-Unit-Marke. Eine hartkodierte 1000er-Box schnitt sie
-zu `"WEB & APPLICATION A"` ab. `LOCKUP_BOX` leitet Breite/Höhe aus `SUBLINE_INK`
+Die Subline (Atkinson Hyperlegible Mono 600, `SUBLINE_WEIGHT`) ist im Header-Lockup **796 Units**
+(`SUBLINE_INK.header`), im Display-Lockup 530 breit; die Wortmarke (Schibsted Grotesk) misst
+`WORDMARK_INK = 625`. Eine hartkodierte Box schnitt die Subline früher ab (`"WEB & APPLICATION A"`).
+`LOCKUP_BOX` leitet Breite/Höhe aus diesen gemessenen Konstanten (max aus Wortmarke und Subline)
 
 - Padding ab, `MARK_TOP_PAD` (12) gibt dem Reticle Luft, und
   `tests/int/brand.int.spec.ts` prüft, dass Text in jeder Box Platz hat.
@@ -2051,7 +2111,7 @@ zu `"WEB & APPLICATION A"` ab. `LOCKUP_BOX` leitet Breite/Höhe aus `SUBLINE_INK
   reicht, State gibt es keinen. Der 404-Chrome (Server) rendert denselben Lockup.
 - Der **Statische-404-Chrome** zeigt jetzt das echte Mark; das alte „MO"-Textbadge
   ist entfernt.
-- Die **OG-Card** ist immer dunkel und malt flache Fills (`MARK_PALETTE_DARK`):
+- Die **OG-Card** ist immer dunkel (Platte `#10161A`, sea-Linie) und malt flache Fills (`MARK_PALETTE_DARK`):
   Satori löst weder `var()` noch `currentColor` verlässlich auf.
 - `src/public/logo-lockup.svg` wird mitgeneriert und nutzt einen
   `font-family`-Stack (kein eingebettetes woff2 mehr).
@@ -2409,8 +2469,8 @@ Build liegt im Next-Projekt und wird unter `/storybook` ausgeliefert.
 ### Konventionen für Stories
 
 1. Datei **neben** der Komponente: `src/components/…/X.stories.tsx`, Titel `'<Gruppe>/<Name>'`
-   mit fester Sortierung `UI`, `Blocks`, `Chrome`, `Features`, `Brand`, `Projects`, `Layout`
-   (`storySorts` in `.storybook/main.ts`).
+   mit fester Sortierung `Foundations`, `UI`, `Blocks`, `Compositions`, `Chrome`, `Features`,
+   `Brand`, `Projects`, `Layout` (`storySorts` in `.storybook/main.ts`, Test `storybook-foundations.int.spec.ts`).
 2. `tags: ['autodocs']` ist global gesetzt — jede Story-Datei bekommt eine Docs-Seite.
 3. **Kein eigener Provider-/Theme-Wrapper in Stories.** Global laufen `withTheme`
    (SettingsProvider + `.dark`/`.light` auf `<html>`), `withTranslations` (Fixture) und
@@ -2432,6 +2492,24 @@ Build liegt im Next-Projekt und wird unter `/storybook` ausgeliefert.
 8. Storybook 11 nutzt **serverseitiges Docgen** (TypeScript-Compiler-API) — es braucht das
    Projekt-`typescript` (6.x), **nicht** `@typescript/native` (TS 7 hat keine Compiler-API).
    `typescript.reactDocgen` ist deshalb bewusst nicht konfiguriert.
+
+### Werkbank: Foundations + Compositions (Gate 1, 17.12.2026)
+
+**Toolbar-Globals** (`.storybook/preview.tsx`, `initialGlobals`: `light`/`de`/`normal`/`on`): `theme` (Tag · Nachtausgabe · System;
+setzt `html.light|dark`, `system` folgt dem OS live), `locale` (`de`/`en`; Translations-Fixture + `<html lang>`), `fontSize`
+(normal / `html.large-font`), `motion` (an = `html.motion-assets`, aus = `no-animations` auf `<html>` und `<body>`).
+Backgrounds-Addon ist abgeschaltet (`backgrounds: { disable: true }`) — der Grund kommt aus dem Theme.
+
+- **`Foundations/*`** (`src/stories/foundations/`): `Colors` (Werte **nur zur Laufzeit** per `getComputedStyle` der `bg-<token>`-Swatches,
+  keine Hex-Liste; Kontrast-Badges mit Icon + Text, nie nur Farbe), `Typography` (nur Klassen, die Blöcke heute nutzen, Pixel gemessen),
+  `Layout` (12-Spalten-Overlay, max 1280 px, gap 24 px, Radius 0), `Focus` (spiegelt die echte `:focus-visible`-Regel aus den geladenen
+  Stylesheets), `Motion` (zeigt `motionEnabled()` und `--motion-draw` live).
+- **`Compositions/*`** (`src/stories/compositions/PageComposition.tsx`): ganze Seiten aus `PreviewBlockRenderer` je Block (kein `SiteChrome` —
+  Server-Reads). Heute `Bestandsseite Start` (+ „Als Unterseite"). **Gate-2-Plan:** Kompositionen Plankopf Start (ohne/mit Porträt), Architecture,
+  Principles, Career, Contact aus einer Fixture-Quelle. **Vorbedingung:** `PreviewBlockRenderer`/`PreviewLive` bekommen ein **eigenes
+  `variant`-Prop** — heute wird `variant` (`home`/`compact`) als `locale` durchgereicht und verbiegt dadurch nebenbei die Bento-Anker-ID.
+- **`mockCopy` ist nur DE**; EN-Block-Bundles und die Plankopf-Copy in `PreviewCopy` kommen mit Gate 2 (`mockTranslationsEn` deckt nur den Translations-Context).
+- Farbmathe: `src/stories/foundations/colorMath.ts` (`parseColorWith` — siehe „Gelernte Fehler"). Alle Foundations-Stories sind axe-sauber (0 Verstöße, Tag + Nachtausgabe).
 
 ### Projekte: `storybookUrl`
 
@@ -2543,7 +2621,7 @@ Vier parallele Reviews (Security, UI/UX, Prod-Content, Code) — hier nur, was C
   (zeigte auf nicht existierende Route `/preview/project`) ist entfernt — erst mit echter Preview-Route wieder einbauen.
 - **A11y-Fixes:** Consent-Fokus triggert auf `visible` (nicht `open`) + `max-h`/`overflow-y-auto`; Burger-Drawer setzt
   Hintergrund `inert` und fokussiert per `requestAnimationFrame`; Light-Theme-Tokens abgedunkelt
-  (primary `#047857`, secondary `#0e7490`, ≥ 4.5:1 auf `#f8fafc`); Footer-Links `min-h-11`; Logo im Header
+  (primary `#047857`, secondary `#0e7490`, ≥ 4.5:1 auf `#f8fafc` — **historisch**, abgelöst durch die Plankopf-Palette); Footer-Links `min-h-11`; Logo im Header
   skaliert (`max-w-[46vw]`) → kein Burger-Abschnitt bei `large-font`; `/docs` + `/mcp` tragen `lang="en"` + hreflang.
 - **DE-Palette war leer:** die `commandItems.*`-Zeilen lagen in `values` statt `text` (Reader liest `text`). Nur
   die Listen-Keys `blocks.hero.stackItems`/`metrics` nutzen `values`.
