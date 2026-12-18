@@ -15,7 +15,7 @@ import { PageTitleHeader, needsPageTitleHeading } from '@/components/layout/Page
  * `'use cache'`-Reads; `BlockRenderer` (`components/blocks.tsx`) ist dagegen
  * nicht storybar.
  *
- * Rahmung wie die öffentliche Seite (`<article class="mx-auto max-w-6xl">`),
+ * Rahmung wie die öffentliche Seite (`<article class="mx-auto max-w-[80rem]">`),
  * aber ohne `SiteChrome`: Header/Footer lesen im Betrieb Server-Daten, und eine
  * Komposition soll den Block-Rhythmus zeigen, nicht die Chrome.
  *
@@ -61,7 +61,7 @@ export function PageComposition({
   // Wie die öffentliche Seite: genau ein Block trägt `#references`.
   const referencesIndex = referencesAnchorIndex(blocks);
   return (
-    <article className="mx-auto w-full max-w-6xl">
+    <article className="mx-auto w-full max-w-[80rem]">
       {title && needsPageTitleHeading(blocks) && <PageTitleHeader title={title} />}
       {blocks.map((block, index) =>
         // Wie die öffentliche Seite: nur die erste Systemkarte rendert.

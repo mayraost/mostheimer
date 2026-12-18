@@ -91,7 +91,7 @@ export function StaticHeader({ locale = 'en' }: { locale?: ChromeLocale }) {
   const copy = COPY[locale];
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-paper">
-      <div className="mx-auto flex min-h-16 w-full max-w-6xl flex-wrap items-center justify-between gap-x-3 px-4 md:px-8">
+      <div className="mx-auto flex min-h-16 w-full max-w-[84rem] flex-wrap items-center justify-between gap-x-3 px-4 md:px-8">
         <Link href={`/${locale}`} className="flex items-center gap-3">
           <LogoLockupMark title="" className="h-7 w-auto shrink-0 text-ink sm:h-8" />
           <span className="mono-label hidden text-sea lg:inline">{'//'} dev</span>
@@ -131,7 +131,7 @@ export function StaticFooter({ locale = 'en' }: { locale?: ChromeLocale }) {
 
   return (
     <footer className="mt-auto w-full border-t border-line bg-sheet">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 md:flex-row md:items-center md:justify-between md:px-8">
+      <div className="mx-auto flex w-full max-w-[84rem] flex-col gap-6 px-4 py-8 md:flex-row md:items-center md:justify-between md:px-8">
         <p className="mono-label text-slate">
           Mayra Ostheimer <span className="text-sea">/</span> {copy.claim}
         </p>
@@ -151,7 +151,7 @@ export function StaticFooter({ locale = 'en' }: { locale?: ChromeLocale }) {
         </nav>
       </div>
       <div className="border-t border-line">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-1 px-4 py-4 md:flex-row md:items-center md:justify-between md:px-8">
+        <div className="mx-auto flex w-full max-w-[84rem] flex-col gap-1 px-4 py-4 md:flex-row md:items-center md:justify-between md:px-8">
           <p className="mono-label text-slate">{copy.rights}</p>
           <p className="mono-label text-slate">
             Next.js 16 <span className="text-sea">/</span> Payload 4{' '}

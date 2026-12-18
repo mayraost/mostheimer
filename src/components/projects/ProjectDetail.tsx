@@ -109,7 +109,7 @@ export function ProjectDetail({
   const hasLinks = Boolean(project.liveUrl || project.githubUrl || project.storybookUrl);
 
   return (
-    <article className="mx-auto w-full max-w-6xl pb-16">
+    <article className="mx-auto w-full max-w-[80rem] pb-16">
       <header className="border-b border-line pb-8 pt-2 lg:pt-6">
         <nav aria-label={copy.eyebrow} className="mb-4">
           <Link

@@ -7,13 +7,7 @@ import type { ProjectShowcaseItem, ProjectShowcaseView } from '@/components/proj
 import { getTranslation } from '@/lib/translations';
 import { mockCopy, mockTranslations, mockTranslationsEn } from '@/stories/mockTranslations';
 import type { FrontendLocale } from '@/cms/cache/frontend/routes';
-import {
-  bentoGridFull,
-  callToActionPrimary,
-  heroHome,
-  richTextStructured,
-  statusBlockDefault,
-} from './blocksA';
+import { callToActionPrimary, heroHome, richTextStructured } from './blocksA';
 
 /**
  * Fixtures für die Feature-/Projekt-Komponenten (Consent, Settings, Projects,
@@ -172,15 +166,14 @@ export const previewProjectListing: ProjectShowcaseView = {
 
 /**
  * Alle Copy-Gruppen, die der Preview-Dispatcher braucht, je Locale. `mockCopy`
- * deckt die Block-Bundles ab; `status` und `imageText` liegen nicht als Bundle
- * vor und kommen deshalb über den typisierten Reader aus der `COPY_KEYS`-
+ * deckt die Block-Bundles ab; `imageText` liegt nicht als Bundle
+ * vor und kommt deshalb über den typisierten Reader aus der `COPY_KEYS`-
  * Registry (derselbe Seed, den die CMS-Migration schreibt).
  */
 function buildPreviewCopy(locale: FrontendLocale): PreviewCopy {
   const translations = locale === 'en' ? mockTranslationsEn : mockTranslations;
   return {
     ...mockCopy[locale],
-    status: { gaugeLabel: getTranslation(translations, 'blocks.status.gaugeLabel') },
     imageText: {
       eyebrow: getTranslation(translations, 'blocks.imageText.eyebrow'),
       imagePlaceholder: getTranslation(translations, 'blocks.imageText.imagePlaceholder'),
@@ -201,7 +194,7 @@ export const previewPageHome = {
   id: 101,
   title: 'Home',
   slug: 'home',
-  layout: [heroHome, statusBlockDefault, bentoGridFull, callToActionPrimary],
+  layout: [heroHome, callToActionPrimary],
   updatedAt: '2026-11-13T09:30:00.000Z',
   createdAt: '2026-10-01T08:00:00.000Z',
   _status: 'published',

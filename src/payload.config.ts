@@ -168,7 +168,7 @@ export default buildConfig({
       collections: {
         pages: {
           description:
-            'CMS-Seiten mit block-basiertem Layout (Hero, RichText, BentoGrid, Skillset u. a.), Slug-Routing fuer /{locale}/[...slug].',
+            'CMS-Seiten mit block-basiertem Layout (PlanHero, SystemMap, TechSection, RichText u. a.), Slug-Routing fuer /{locale}/[...slug].',
         },
         users: {
           tools: {

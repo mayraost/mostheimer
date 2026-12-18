@@ -122,7 +122,7 @@ const pageSchema: JsonSchema = {
     layout: {
       type: 'array',
       description:
-        'Ordered content blocks. Each block has a `blockType` discriminator (hero, richText, caseStudy, …).',
+        'Ordered content blocks. Each block has a `blockType` discriminator (planHero, systemMap, richText, …).',
       items: { type: 'object', additionalProperties: true },
     },
     updatedAt: { type: 'string', format: 'date-time' },

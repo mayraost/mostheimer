@@ -193,8 +193,8 @@ export const mockTranslationsEn: Translation = {
  * Renderer und bekommen ihre Labels als Prop — die Stories reichen dieses
  * Objekt durch: `mockCopy.de.hero`, `mockCopy.en.planHero` …
  *
- * Form = {@link PreviewCopy} ohne die zwei Gruppen, die `mockCopy` nicht führt
- * (`status`, `imageText` — kommen über die Registry, siehe
+ * Form = {@link PreviewCopy} ohne die Gruppe, die `mockCopy` nicht führt
+ * (`imageText` — kommt über die Registry, siehe
  * `fixtures/features.ts` → `previewCopy`). Die Typen der Plankopf-Bundles
  * stammen aus `translationBundles.server.ts` und sind damit exakt die Form,
  * die die Loader im Betrieb liefern.
@@ -202,7 +202,7 @@ export const mockTranslationsEn: Translation = {
  * Die englischen Werte sind die Registry-Seeds (`COPY_KEYS`), die deutschen
  * die Entwürfe, die Gate 3 per MCP als `translations.copy` setzt.
  */
-export type MockBlockCopy = Omit<PreviewCopy, 'status' | 'imageText'>;
+export type MockBlockCopy = Omit<PreviewCopy, 'imageText'>;
 
 /** Schichtnamen sind in beiden Sprachen gleich (Eigennamen der Schichten). */
 const layerNames: LayerNames = {
@@ -235,35 +235,10 @@ const mockCopyDe: MockBlockCopy = {
       { label: 'Antwort', value: '< 24 h' },
     ],
   },
-  bento: {
-    pillarPrefix: 'Säule',
-    featuredLabel: 'Featured',
-    eyebrow: 'Architektur',
-    pillarSingular: 'Säule',
-    pillarPlural: 'Säulen',
-    architectureChip: 'Architektur',
-    composableChip: 'composable',
-  },
-  skillset: {
-    eyebrow: 'Skillset',
-    itemPrefix: 'Skill',
-  },
   callToAction: {
     eyebrowPrimary: 'Projekt starten',
     eyebrowSecondary: 'Zusammenarbeit',
     responseNote: 'Antwort in der Regel innerhalb von 24 Stunden.',
-  },
-  caseStudy: {
-    eyebrow: 'Case Study',
-    periodLabel: 'Zeitraum',
-    roleLabel: 'Rolle',
-    contextLabel: 'Kontext',
-    solutionLabel: 'Lösung',
-    impactLabel: 'Wirkung',
-    tagsLabel: 'Tags',
-    linkSrLabel: 'Case Study öffnen',
-    linkFallbackLabel: 'Mehr lesen',
-    impactEyebrow: 'Impact',
   },
   timeline: {
     stationSingular: 'Station',
@@ -272,21 +247,6 @@ const mockCopyDe: MockBlockCopy = {
     referencesLabel: 'Referenzen',
     layerMarkerLabel: 'Berührte Schichten',
     layerNames,
-  },
-  techRadar: {
-    tierCore: 'Core',
-    tierProven: 'Proven',
-    tierFocus: 'Focus',
-    entriesSingular: 'Eintrag',
-    entriesPlural: 'Einträge',
-    quadrantPrefix: 'Quadrant',
-  },
-  architecture: {
-    defaultSectionLabel: 'Architektur',
-    layerSingular: 'Layer',
-    layerPlural: 'Layer',
-    tablistAria: 'Architektur-Layer',
-    stackLabel: 'Stack',
   },
   projectShowcase: {
     eyebrow: 'Projekte',
@@ -380,35 +340,10 @@ const mockCopyEn: MockBlockCopy = {
       { label: 'Response', value: '< 24 h' },
     ],
   },
-  bento: {
-    pillarPrefix: 'Pillar',
-    featuredLabel: 'Featured',
-    eyebrow: 'Architecture approach',
-    pillarSingular: 'pillar',
-    pillarPlural: 'pillars',
-    architectureChip: 'System architecture',
-    composableChip: 'composable',
-  },
-  skillset: {
-    eyebrow: 'skillset',
-    itemPrefix: 'skill',
-  },
   callToAction: {
     eyebrowPrimary: 'call to action',
     eyebrowSecondary: 'next step',
     responseNote: 'Usually answered within 24 hours',
-  },
-  caseStudy: {
-    eyebrow: 'case study',
-    periodLabel: 'period',
-    roleLabel: 'role',
-    contextLabel: 'Context',
-    solutionLabel: 'Architecture',
-    impactLabel: 'Impact',
-    tagsLabel: 'context',
-    linkSrLabel: 'Reference link',
-    linkFallbackLabel: 'Link',
-    impactEyebrow: 'impact',
   },
   timeline: {
     stationSingular: 'station',
@@ -417,21 +352,6 @@ const mockCopyEn: MockBlockCopy = {
     referencesLabel: 'References',
     layerMarkerLabel: 'Layers touched',
     layerNames,
-  },
-  techRadar: {
-    tierCore: 'core',
-    tierProven: 'proven',
-    tierFocus: 'focus',
-    entriesSingular: 'entry',
-    entriesPlural: 'entries',
-    quadrantPrefix: 'q',
-  },
-  architecture: {
-    defaultSectionLabel: 'Architecture',
-    layerSingular: 'layer',
-    layerPlural: 'layers',
-    tablistAria: 'Architecture layers',
-    stackLabel: 'stack',
   },
   projectShowcase: {
     eyebrow: 'projects',

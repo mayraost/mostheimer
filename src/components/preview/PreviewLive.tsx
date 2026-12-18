@@ -94,7 +94,7 @@ export function PreviewLive({
   const referencesIndex = referencesAnchorIndex(layout);
 
   return (
-    <article className="max-w-6xl mx-auto w-full">
+    <article className="max-w-[80rem] mx-auto w-full">
       {/* Same rule as the public route: the page title is the H1 only when no
           block carries its own (`hero`, `planHero`). */}
       {data.title && needsPageTitleHeading(layout) && <PageTitleHeader title={data.title} />}

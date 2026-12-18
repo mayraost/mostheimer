@@ -135,13 +135,6 @@ export const commandItemsFixture: CommandItem[] = [
   },
   { id: 'impressum', label: 'Impressum', href: '/impressum', group: 'pages' },
   { id: 'settings', label: 'Einstellungen', href: '/settings', group: 'pages' },
-  {
-    id: 'architektur',
-    label: 'Architektur',
-    href: '#architektur',
-    group: 'sections',
-    keywords: ['architecture', 'aufbau'],
-  },
 ];
 
 /** Command-Palette-Einträge (EN), gleiche Struktur. */

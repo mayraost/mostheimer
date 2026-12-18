@@ -1,15 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { isActiveNavLink } from '@/components/navLinkState';
-import { ICON_CATALOG, ICON_NAMES, isKnownIcon } from '@/components/blocks/Icon';
 
 /**
- * Navigation + icon contracts (no DB, no browser).
+ * Navigation contract (no DB, no browser).
  *
- * Both were observed broken on the live site:
- * - the mobile drawer gave no indication which page was open (no
- *   `aria-current`, no visual state), and
- * - CMS icons outside `ICON_CATALOG` rendered as an empty ring instead of not
- *   rendering at all.
+ * Observed broken on the live site: the mobile drawer gave no indication which
+ * page was open (no `aria-current`, no visual state).
  */
 describe('isActiveNavLink', () => {
   it('marks the page itself', () => {
@@ -47,29 +43,5 @@ describe('isActiveNavLink', () => {
 
   it('is inert without a pathname', () => {
     expect(isActiveNavLink('/de/leadership', null)).toBe(false);
-  });
-});
-
-describe('icon catalog contract', () => {
-  it('resolves every name the CMS select offers', () => {
-    for (const name of ICON_NAMES) {
-      expect(isKnownIcon(name), `catalog name ${name} must resolve`).toBe(true);
-      expect(ICON_CATALOG[name].length).toBeGreaterThan(0);
-    }
-  });
-
-  it('resolves the bento pillar icons that are live in the CMS', () => {
-    // Zap/Users/Bot/Heart/Layers — Users, Bot and Heart were missing once and
-    // rendered as empty circles.
-    for (const name of ['Zap', 'Bot', 'Users', 'Layers', 'Heart']) {
-      expect(isKnownIcon(name), `${name} must resolve`).toBe(true);
-    }
-  });
-
-  it('reports unknown names as missing instead of rendering a placeholder', () => {
-    expect(isKnownIcon('DefinitelyNotAnIcon')).toBe(false);
-    expect(isKnownIcon('')).toBe(false);
-    expect(isKnownIcon(null)).toBe(false);
-    expect(isKnownIcon(undefined)).toBe(false);
   });
 });

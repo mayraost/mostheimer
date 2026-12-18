@@ -1,17 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { PreviewBlockRenderer } from './PreviewBlocks';
 import { mockCopy } from '@/stories/mockTranslations';
-import {
-  bentoGridFull,
-  callToActionPrimary,
-  heroHome,
-  richTextBlockStructured,
-  skillsetDefault,
-  statusBlockDefault,
-} from '@/stories/fixtures/blocksA';
+import { callToActionPrimary, heroHome, richTextBlockStructured } from '@/stories/fixtures/blocksA';
 import {
   previewCopy,
-  previewCopyByLocale,
   previewProjectListing,
   projectShowcaseBlock,
 } from '@/stories/fixtures/features';
@@ -27,8 +19,8 @@ import {
  * `copy` ist vollständig (`PreviewCopy`) und kommt in der App aus demselben
  * gecachten Translations-Global wie die veröffentlichte Seite; hier liefert
  * `mockCopy` + Registry-Seeds dieselben Labels. `variant` entscheidet den
- * Hero-Look (`home`/`compact`), `locale` die Sprachvarianten (Bento-Anker,
- * Pillar-Sprache).
+ * Hero-Look (`home`/`compact`), `locale` die Sprachvarianten (Listing-Pfad,
+ * Schicht-Links).
  */
 const meta = {
   title: 'Features/PreviewBlocks',
@@ -60,28 +52,6 @@ export const HeroHome: Story = {
 export const HeroCompact: Story = {
   name: 'Hero (compact)',
   args: { block: heroHome, locale: 'de', variant: 'compact', copy: previewCopy },
-};
-
-/** Status-Leiste mit Gauge-Ring und Themenliste. */
-export const Status: Story = {
-  args: { block: statusBlockDefault, locale: 'de', variant: 'compact', copy: previewCopy },
-};
-
-/** Bento-Raster — `locale` steuert „Säule"/„Pillar". */
-export const BentoGrid: Story = {
-  name: 'Bento-Grid',
-  args: { block: bentoGridFull, locale: 'de', variant: 'compact', copy: previewCopy },
-};
-
-/** Dieselben Karten auf `en`: der Zähler heißt „Pillar" statt „Säule". */
-export const BentoGridEn: Story = {
-  name: 'Bento-Grid (en)',
-  args: { block: bentoGridFull, locale: 'en', variant: 'compact', copy: previewCopyByLocale.en },
-};
-
-/** Skillset-Karten mit Highlight-Karte. */
-export const Skillset: Story = {
-  args: { block: skillsetDefault, locale: 'de', variant: 'compact', copy: previewCopy },
 };
 
 /** Call-to-Action mit Button-Pille. */
@@ -150,9 +120,6 @@ export const RegistryCopy: StoryObj = {
   name: 'Registry-Copy',
   render: () => (
     <div className="flex flex-col gap-2">
-      <p className="mono-label text-muted-foreground">
-        status.gaugeLabel = {previewCopy.status.gaugeLabel}
-      </p>
       <p className="mono-label text-muted-foreground">
         imageText.eyebrow = {previewCopy.imageText.eyebrow}
       </p>

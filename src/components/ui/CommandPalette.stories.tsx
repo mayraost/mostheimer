@@ -19,7 +19,7 @@ const items: CommandItem[] = commandItemsFixture;
 const manyItems: CommandItem[] = [
   ...items,
   { id: 'privacy', label: 'Datenschutz', href: '/privacy', group: 'pages' },
-  { id: 'skills', label: 'Skillset', href: '#skillset', group: 'sections' },
+  { id: 'references', label: 'Referenzen', href: '#references', group: 'sections' },
   { id: 'stack', label: 'Stack', href: '#stack', group: 'sections' },
   { id: 'timeline', label: 'Timeline', href: '#timeline', group: 'sections' },
   { id: 'kontakt-mail', label: 'E-Mail', href: '#kontakt', group: 'sections' },

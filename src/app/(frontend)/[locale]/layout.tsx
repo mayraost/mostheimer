@@ -75,7 +75,7 @@ function LayoutSkeleton() {
     <div className="flex min-h-page flex-col" aria-hidden="true">
       <div className="h-16 border-b border-line bg-paper" />
       <main className="flex-1 px-4 md:px-8">
-        <div className="mx-auto w-full max-w-6xl space-y-2">
+        <div className="mx-auto w-full max-w-[80rem] space-y-2">
           <div className="h-8 w-2/3 bg-sea-wash" />
           <div className="h-40 border border-line bg-sheet" />
         </div>

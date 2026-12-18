@@ -41,7 +41,7 @@ const meta = {
     locale: 'de',
     skipToContent: 'Zum Inhalt springen',
     children: (
-      <div className="mx-auto w-full max-w-6xl px-4 py-10 md:px-8">
+      <div className="mx-auto w-full max-w-[80rem] px-4 py-10 md:px-8">
         <p className="mono-label text-sea">{'// app shell'}</p>
         <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight text-ink">
           Dokument-Rahmen

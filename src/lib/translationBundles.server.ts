@@ -6,13 +6,8 @@ import {
 } from './translations.server';
 import type { LayerNames } from './layers';
 import type { HeroCopy } from '@/components/blocks/HeroBlock';
-import type { BentoCopy } from '@/components/blocks/BentoGridBlock';
-import type { SkillsetCopy } from '@/components/blocks/SkillsetBlock';
-import type { CaseStudyCopy } from '@/components/blocks/CaseStudyBlock';
 import type { TimelineCopy } from '@/components/blocks/TimelineBlock';
-import type { TechRadarCopy } from '@/components/blocks/TechRadarBlock';
 import type { CtaCopy } from '@/components/blocks/CallToActionBlock';
-import type { ArchitectureCopy } from '@/components/blocks/ArchitectureDiagramBlock';
 import type { ProjectShowcaseCopy } from '@/components/blocks/ProjectShowcaseBlock';
 import type { ProjectDetailCopy } from '@/components/projects/ProjectDetail';
 import type { PreviewCopy } from '@/components/preview/PreviewBlocks';
@@ -176,84 +171,6 @@ export async function loadErrorCopy(locale: FrontendLocale) {
   return { code, title, message, home, retry };
 }
 
-/** Bento grid shell copy (`blocks.bento.*`). */
-export async function loadBentoCopy(locale: FrontendLocale): Promise<BentoCopy> {
-  const [
-    pillarPrefix,
-    featuredLabel,
-    eyebrow,
-    pillarSingular,
-    pillarPlural,
-    architectureChip,
-    composableChip,
-  ] = await Promise.all([
-    getCachedTranslation(locale, 'blocks.bento.pillarPrefix'),
-    getCachedTranslation(locale, 'blocks.bento.featuredLabel'),
-    getCachedTranslation(locale, 'blocks.bento.eyebrow'),
-    getCachedTranslation(locale, 'blocks.bento.pillarSingular'),
-    getCachedTranslation(locale, 'blocks.bento.pillarPlural'),
-    getCachedTranslation(locale, 'blocks.bento.architectureChip'),
-    getCachedTranslation(locale, 'blocks.bento.composableChip'),
-  ]);
-  return {
-    pillarPrefix,
-    featuredLabel,
-    eyebrow,
-    pillarSingular,
-    pillarPlural,
-    architectureChip,
-    composableChip,
-  };
-}
-
-/** Skillset shell copy (`blocks.skillset.*`). */
-export async function loadSkillsetCopy(locale: FrontendLocale): Promise<SkillsetCopy> {
-  const [eyebrow, itemPrefix] = await Promise.all([
-    getCachedTranslation(locale, 'blocks.skillset.eyebrow'),
-    getCachedTranslation(locale, 'blocks.skillset.itemPrefix'),
-  ]);
-  return { eyebrow, itemPrefix };
-}
-
-/** Case-study shell copy (`blocks.caseStudy.*`). */
-export async function loadCaseStudyCopy(locale: FrontendLocale): Promise<CaseStudyCopy> {
-  const [
-    eyebrow,
-    periodLabel,
-    roleLabel,
-    contextLabel,
-    solutionLabel,
-    impactLabel,
-    tagsLabel,
-    linkSrLabel,
-    linkFallbackLabel,
-    impactEyebrow,
-  ] = await Promise.all([
-    getCachedTranslation(locale, 'blocks.caseStudy.eyebrow'),
-    getCachedTranslation(locale, 'blocks.caseStudy.periodLabel'),
-    getCachedTranslation(locale, 'blocks.caseStudy.roleLabel'),
-    getCachedTranslation(locale, 'blocks.caseStudy.contextLabel'),
-    getCachedTranslation(locale, 'blocks.caseStudy.solutionLabel'),
-    getCachedTranslation(locale, 'blocks.caseStudy.impactLabel'),
-    getCachedTranslation(locale, 'blocks.caseStudy.tagsLabel'),
-    getCachedTranslation(locale, 'blocks.caseStudy.linkSrLabel'),
-    getCachedTranslation(locale, 'blocks.caseStudy.linkFallbackLabel'),
-    getCachedTranslation(locale, 'blocks.caseStudy.impactEyebrow'),
-  ]);
-  return {
-    eyebrow,
-    periodLabel,
-    roleLabel,
-    contextLabel,
-    solutionLabel,
-    impactLabel,
-    tagsLabel,
-    linkSrLabel,
-    linkFallbackLabel,
-    impactEyebrow,
-  };
-}
-
 /** Timeline shell copy (`blocks.timeline.*` + layer names for the markers). */
 export async function loadTimelineCopy(locale: FrontendLocale): Promise<TimelineCopy> {
   const [
@@ -389,20 +306,6 @@ export async function loadTopicMatrixCopy(locale: FrontendLocale): Promise<Topic
   return { offeredLabel, notOfferedLabel };
 }
 
-/** Tech-radar shell copy (`blocks.techRadar.*`). */
-export async function loadTechRadarCopy(locale: FrontendLocale): Promise<TechRadarCopy> {
-  const [tierCore, tierProven, tierFocus, entriesSingular, entriesPlural, quadrantPrefix] =
-    await Promise.all([
-      getCachedTranslation(locale, 'blocks.techRadar.tierCore'),
-      getCachedTranslation(locale, 'blocks.techRadar.tierProven'),
-      getCachedTranslation(locale, 'blocks.techRadar.tierFocus'),
-      getCachedTranslation(locale, 'blocks.techRadar.entriesSingular'),
-      getCachedTranslation(locale, 'blocks.techRadar.entriesPlural'),
-      getCachedTranslation(locale, 'blocks.techRadar.quadrantPrefix'),
-    ]);
-  return { tierCore, tierProven, tierFocus, entriesSingular, entriesPlural, quadrantPrefix };
-}
-
 /** CTA shell copy (`blocks.callToAction.*`). */
 export async function loadCtaCopy(locale: FrontendLocale): Promise<CtaCopy> {
   const [eyebrowPrimary, eyebrowSecondary, responseNote] = await Promise.all([
@@ -411,19 +314,6 @@ export async function loadCtaCopy(locale: FrontendLocale): Promise<CtaCopy> {
     getCachedTranslation(locale, 'blocks.callToAction.responseNote'),
   ]);
   return { eyebrowPrimary, eyebrowSecondary, responseNote };
-}
-
-/** Architecture-diagram shell copy (`blocks.architecture.*`). */
-export async function loadArchitectureCopy(locale: FrontendLocale): Promise<ArchitectureCopy> {
-  const [defaultSectionLabel, layerSingular, layerPlural, tablistAria, stackLabel] =
-    await Promise.all([
-      getCachedTranslation(locale, 'blocks.architecture.defaultSectionLabel'),
-      getCachedTranslation(locale, 'blocks.architecture.layerSingular'),
-      getCachedTranslation(locale, 'blocks.architecture.layerPlural'),
-      getCachedTranslation(locale, 'blocks.architecture.tablistAria'),
-      getCachedTranslation(locale, 'blocks.architecture.stackLabel'),
-    ]);
-  return { defaultSectionLabel, layerSingular, layerPlural, tablistAria, stackLabel };
 }
 
 /**
@@ -592,14 +482,8 @@ export async function loadPreviewCopy(
 ): Promise<PreviewCopy> {
   return {
     hero: await loadHeroCopy(locale, brandName),
-    bento: await loadBentoCopy(locale),
-    skillset: await loadSkillsetCopy(locale),
-    caseStudy: await loadCaseStudyCopy(locale),
     timeline: await loadTimelineCopy(locale),
-    techRadar: await loadTechRadarCopy(locale),
     callToAction: await loadCtaCopy(locale),
-    architecture: await loadArchitectureCopy(locale),
-    status: { gaugeLabel: await getCachedTranslation(locale, 'blocks.status.gaugeLabel') },
     imageText: {
       eyebrow: await getCachedTranslation(locale, 'blocks.imageText.eyebrow'),
       imagePlaceholder: await getCachedTranslation(locale, 'blocks.imageText.imagePlaceholder'),

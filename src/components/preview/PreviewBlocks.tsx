@@ -8,7 +8,7 @@
  * The block components are plain prop renderers — they take a block object plus
  * a resolved `copy` object and return JSX. No `server-only`, no Payload server
  * config, no Node APIs, no data reads (verified per block: only `next/image`,
- * `TypingHeading` and `ArchitectureDiagramBlock` are reactive/client islands,
+ * `TypingHeading` and the Plankopf tab/switch islands are reactive/client islands,
  * the rest is pure markup). They are therefore safe to render on the client.
  *
  * Marking the shared dispatcher `'use client'` would ALSO put it in the client
@@ -31,24 +31,11 @@ import { HeroBlock } from '@/components/blocks/HeroBlock';
 import type { HeroCopy } from '@/components/blocks/HeroBlock';
 import { CallToActionBlock } from '@/components/blocks/CallToActionBlock';
 import type { CtaCopy } from '@/components/blocks/CallToActionBlock';
-import { FeatureGridBlock } from '@/components/blocks/FeatureGridBlock';
 import { ImageTextBlock } from '@/components/blocks/ImageTextBlock';
 import { RichTextBlock } from '@/components/blocks/RichTextBlock';
-import { BentoGridBlock } from '@/components/blocks/BentoGridBlock';
-import type { BentoCopy } from '@/components/blocks/BentoGridBlock';
-import { StatusBlock } from '@/components/blocks/StatusBlock';
 import { TechSectionBlock } from '@/components/blocks/TechSectionBlock';
-import { SkillsetBlock } from '@/components/blocks/SkillsetBlock';
-import type { SkillsetCopy } from '@/components/blocks/SkillsetBlock';
-import { CaseStudyBlock } from '@/components/blocks/CaseStudyBlock';
-import type { CaseStudyCopy } from '@/components/blocks/CaseStudyBlock';
 import { TimelineBlock } from '@/components/blocks/TimelineBlock';
 import type { TimelineCopy } from '@/components/blocks/TimelineBlock';
-import { TestimonialBlock } from '@/components/blocks/TestimonialBlock';
-import { TechRadarBlock } from '@/components/blocks/TechRadarBlock';
-import type { TechRadarCopy } from '@/components/blocks/TechRadarBlock';
-import { ArchitectureDiagramBlock } from '@/components/blocks/ArchitectureDiagramBlock';
-import type { ArchitectureCopy } from '@/components/blocks/ArchitectureDiagramBlock';
 import { ProjectShowcaseBlock } from '@/components/blocks/ProjectShowcaseBlock';
 import { PlanHeroBlock } from '@/components/blocks/PlanHeroBlock';
 import { SystemMapBlock } from '@/components/blocks/SystemMapBlock';
@@ -79,14 +66,8 @@ export type PreviewBlock = NonNullable<Page['layout']>[number];
 /** Every block copy group the dispatcher below can need. */
 export type PreviewCopy = {
   hero: HeroCopy;
-  bento: BentoCopy;
-  skillset: SkillsetCopy;
-  caseStudy: CaseStudyCopy;
   timeline: TimelineCopy;
-  techRadar: TechRadarCopy;
   callToAction: CtaCopy;
-  architecture: ArchitectureCopy;
-  status: { gaugeLabel: string };
   imageText: { eyebrow: string; imagePlaceholder: string };
   projectShowcase: ProjectShowcaseCopy;
   projectDetail: ProjectDetailCopy;
@@ -113,13 +94,12 @@ export function PreviewBlockRenderer({
   block: PreviewBlock;
   /**
    * Content language (`de`/`en`). Drives language-dependent output only
-   * (Bento anchor id `architektur`/`architecture`, listing base path).
+   * (listing base path, layer links).
    */
   locale: FrontendLocale;
   /**
    * Page look (`home` only on the homepage). Independent of `locale`: the two
-   * used to share one prop, which turned the Bento anchor into the English
-   * variant on every page.
+   * used to share one prop.
    */
   variant: PreviewVariant;
   /** Resolved shell copy (`PreviewCopy`), from the server page. */
@@ -146,22 +126,12 @@ export function PreviewBlockRenderer({
       return <HeroBlock block={block} variant={variant} copy={copy.hero} />;
     case 'callToAction':
       return <CallToActionBlock block={block} copy={copy.callToAction} />;
-    case 'featureGrid':
-      return <FeatureGridBlock block={block} />;
     case 'imageText':
       return <ImageTextBlock block={block} copy={copy.imageText} />;
     case 'richText':
       return <RichTextBlock block={block} />;
-    case 'bentoGrid':
-      return <BentoGridBlock block={block} locale={locale} copy={copy.bento} />;
-    case 'statusBlock':
-      return <StatusBlock block={block} copy={copy.status} />;
     case 'techSection':
       return <TechSectionBlock block={block} />;
-    case 'skillset':
-      return <SkillsetBlock block={block} copy={copy.skillset} />;
-    case 'caseStudy':
-      return <CaseStudyBlock block={block} copy={copy.caseStudy} />;
     case 'timeline':
       return (
         <TimelineBlock
@@ -171,12 +141,6 @@ export function PreviewBlockRenderer({
           referencesAnchor={referencesAnchor}
         />
       );
-    case 'testimonial':
-      return <TestimonialBlock block={block} />;
-    case 'techRadar':
-      return <TechRadarBlock block={block} copy={copy.techRadar} />;
-    case 'architectureDiagram':
-      return <ArchitectureDiagramBlock block={block} copy={copy.architecture} />;
     case 'projectShowcase':
       // First page, no filter, no pagination (see the `projectListing` prop).
       return projectListing ? (
