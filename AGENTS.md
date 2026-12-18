@@ -561,15 +561,15 @@ Payload-MCP direkt auf Prod, **Gate 4** räumt die Alt-Blöcke ab (Drop-Migratio
 
 **Gate-2-Überblick (Details in den Unterabschnitten):**
 
-| Block / Fläche        | Komponente(n)                                                    | Client-Insel                       | Ohne JS                                                     |
-| --------------------- | ---------------------------------------------------------------- | ---------------------------------- | ----------------------------------------------------------- |
-| `planHero`            | `PlanHeroBlock`, `ui/RequestLine`                                | keine (Linie = CSS-Animation)      | vollständig, Linie statisch sichtbar                        |
-| `systemMap`           | `SystemMapBlock` + `systemMapLogic`, `layerHashStore`            | `SystemMapTabs` (Tablist, Hash)    | `<noscript><style>`: alle Panels untereinander              |
-| `tradeOffs`           | `TradeOffsBlock` + `tradeOffsLogic`                              | `TradeOffsSwitch` (Radiogruppe)    | `<noscript><style>`: Schalter weg, beide Ebenen gestapelt   |
-| `topicMatrix`         | `TopicMatrixBlock`                                               | keine                              | Server-Markup                                               |
-| `beyondWork`          | `BeyondWorkBlock`                                                | keine                              | Server-Markup                                               |
-| `timeline.references` | `TimelineBlock` + `timelineLogic`                                | `TimelineRail` (Alt-Beam bis G4)   | Referenzen Server-Markup; Beam fehlt                        |
-| Header/Drawer/Footer  | `Header`, `DesktopNav`, `MobileNavPortal`, `Footer`, `navLinkState` | Header/Drawer/Palette           | Desktop-Nav ab `nav-desktop` als Links; Drawer braucht JS   |
+| Block / Fläche        | Komponente(n)                                                       | Client-Insel                     | Ohne JS                                                   |
+| --------------------- | ------------------------------------------------------------------- | -------------------------------- | --------------------------------------------------------- |
+| `planHero`            | `PlanHeroBlock`, `ui/RequestLine`                                   | keine (Linie = CSS-Animation)    | vollständig, Linie statisch sichtbar                      |
+| `systemMap`           | `SystemMapBlock` + `systemMapLogic`, `layerHashStore`               | `SystemMapTabs` (Tablist, Hash)  | `<noscript><style>`: alle Panels untereinander            |
+| `tradeOffs`           | `TradeOffsBlock` + `tradeOffsLogic`                                 | `TradeOffsSwitch` (Radiogruppe)  | `<noscript><style>`: Schalter weg, beide Ebenen gestapelt |
+| `topicMatrix`         | `TopicMatrixBlock`                                                  | keine                            | Server-Markup                                             |
+| `beyondWork`          | `BeyondWorkBlock`                                                   | keine                            | Server-Markup                                             |
+| `timeline.references` | `TimelineBlock` + `timelineLogic`                                   | `TimelineRail` (Alt-Beam bis G4) | Referenzen Server-Markup; Beam fehlt                      |
+| Header/Drawer/Footer  | `Header`, `DesktopNav`, `MobileNavPortal`, `Footer`, `navLinkState` | Header/Drawer/Palette            | Desktop-Nav ab `nav-desktop` als Links; Drawer braucht JS |
 
 Muster, die für alle Blöcke gelten: synchrone Prop-Renderer `({ block, locale, copy })`, Copy nur aus Bundles (nie Literale),
 Zustand mit Wechsel = gestapelte Grid-Zelle mit `invisible` (CLS 0 beim Umschalten), No-JS-Fallback per `<noscript><style>` und
@@ -809,7 +809,7 @@ nie in der Sitemap).
   `buildCaseStudiesJsonLd` (`WebPage` + `ItemList` für `case-studies`) ist entfernt — die Route rendert nie mehr.
 - **`StaticNotFoundChrome`** verlinkt das neue Modell (Labels dort sind die dokumentierte Literal-Ausnahme; an die
   Haupt-Navigation angleichen, wenn die sich ändert).
-- **Gate 4 muss prüfen:** (a) das Fragment `#references` im **Browser** (Location mit Fragment, Scroll-Ziel), nicht nur per
+- **Nach dem Merge/Deploy prüfen** (Legacy-301 sind dann live; spätestens Gate 4): (a) das Fragment `#references` im **Browser** (Location mit Fragment, Scroll-Ziel), nicht nur per
   curl; (b) Edge-Verhalten der 301: die Content-Response-Rule cacht `lt 400`, also auch 301 auf `/de|/en/…` (1 d) — gewollt,
   aber nach dem Deploy messen; (c) **einmaliger Purge** der sechs Alt-URLs (`/de|/en` × `case-studies`, `leadership`,
   `tech-radar`) direkt nach dem Deploy: der Deploy-Purge leitet seine Liste aus der Sitemap ab und kennt sie nicht mehr, alte
@@ -1938,7 +1938,7 @@ Vor jedem Commit wird diese Datei auf Aktualität geprüft und bei Bedarf ergän
 - **[Brand/Mark] `MarkArtwork.paint()` emittierte `var(--mark-m-left)` für Gradient-Stop 0, CSS deklariert aber `--mark-m-left-0`** (Gate 1, Task 4, vorbestehend auf `main`). Eine nicht deklarierte Custom Property ist „invalid at computed-value time" → Stop 0 ungesetzt = schwarz → sichtbarer Schwarz→Farbe-Verlauf auf M/O. Fix: Array-Slots bekommen den Index-Suffix. `brand.int.spec.ts` prüft jetzt, dass **jede** im gerenderten Mark referenzierte `var(--mark-*)` in `globals.css` deklariert ist (rot ohne Fix).
 - **[Fonts/CLS] Schibsted mit `display: 'swap'` ließ das Hero-`h1` beim Font-Wechsel umbrechen** (Gate 1, Task 2). Gemessen non-caret CLS 0.011 (`/de` 1280) und 0.044 (`/en` 375). Fix: `display: 'optional'` + metrische Fallback-Faces (`Atkinson … Fallback`) und `TypingHeading` wartet per `document.fonts.load(...)` statt `check()`. `size-adjust` des Text-Fallbacks war empfindlich: 98.7 % ergab 0.0054 (Umbruch der Hero-Lead), 99.5–101.5 % jeweils 0 — nach Änderungen an Copy/Breite neu messen. **Nachmessung 18.12.2026:** die Hero-Lead (Alt-`HeroBlock`, reiner Atkinson-Body) kippt zwischen 99,375 % (`/en` 375: 0,00779) und 99,4375 % (0); die Plankopf-Fixture bräuchte ≤ 99,375 % → Trade-off, Wert bleibt 100 % (Tabelle unter „Fonts“). Ergebnis kalt/gedrosselt: non-caret CLS 0.0000 auf `/de` + `/en` bei 375/768/1280.
 - **[Storybook/Farbmathe] `ctx.fillStyle = css` schluckt ungültige Farben still** (Gate 1, Task 8): ein Tippfehler im Token blieb auf dem Vorwert (`#000`), `rgba(0,0,0,0)` wurde zu `{0,0,0}` und die Kontrastzeile sah plausibel aus. `parseColorWith(ctx, css)` prüft jetzt mit zwei Sentinel-Farben (`#ffffff`/`#000000`) und gibt bei ungültig **oder** Alpha ≠ 255 `null` zurück; die Colors-Story zeigt dann „⚠ nicht auflösbar" (Icon + Text). Absichtlich nicht gegen `paper` komponiert: ein transparenter Token heißt fast immer „Token fehlt", und eine berechnete Farbe würde das als plausiblen Wert tarnen. Chromium normalisiert `oklch()`/`color(srgb …)` über denselben Weg korrekt. Der CSS-Build minifiziert `900ms` zu `.9s` — die Motion-Story rechnet zurück.
-- **[Migration] `add_plankopf_blocks` kam churn-frei aus `migrate:create`** (Gate 1, Task 7: nur neue Tabellen/Enums, keine `*_icon_name`-Drops) — die Prüfung bleibt trotzdem Pflicht (Snapshot-Diff gegen den Vorgänger, Enum-Zählung vor/nach up/down/up, Drift-Check mit `< /dev/null`). Auf der Test-DB wurden 12 286 `*_icon_name`-Werte nie berührt; Prod-Daten beweist das nicht, deshalb Deploy erst nach Gate 4.
+- **[Migration] `add_plankopf_blocks` kam churn-frei aus `migrate:create`** (Gate 1, Task 7: nur neue Tabellen/Enums, keine `*_icon_name`-Drops) — die Prüfung bleibt trotzdem Pflicht (Snapshot-Diff gegen den Vorgänger, Enum-Zählung vor/nach up/down/up, Drift-Check mit `< /dev/null`). Auf der Test-DB wurden 12 286 `*_icon_name`-Werte nie berührt; Prod-Daten beweist das nicht. Die Migration läuft mit dem Merge/Deploy (Freigabe 18.12.2026, siehe „Merge/Deploy“) — danach das up-Ergebnis in Prod prüfen: `payload_migrations`-Zeile vorhanden, `pg_enum`-Zählung der `*_icon_name`-Enums unverändert, Drift-Check „No schema changes detected".
 - **[Tailwind/Fonts] `font-heading` war seit dem Rebrand ein stiller No-op** (gefunden 18.12.2026, Gate 2 Task 10). Tailwind v4 erzeugt
   `font-<name>` nur für Tokens im `@theme`-Namespace; `--font-heading`/`--font-body` liegen absichtlich im `body`-Scope. Folge: weder im
   Storybook- noch im Next-Build gab es eine `.font-heading`-Regel, alles außer `h1`–`h6` lief in Atkinson. Erkannt an
@@ -1959,7 +1959,8 @@ Vor jedem Commit wird diese Datei auf Aktualität geprüft und bei Bedarf ergän
 - **[Lint] `npm run lint:fix` formatiert zwei Fremddateien um** — `src/migrations/20261211_235026_payload_beta13_api_key_indexes.ts` und `src/app/(payload)/admin/importMap.js` (82 vorbestehende Prettier-Fehler auf `main`, generierter Payload-Code, nicht Teil des Redesign-Branches). Nach **jedem** `lint:fix` per `git checkout -- <dateien>` zurücksetzen und nie mitcommitten; `npm run lint` meldet dann genau diese 82 Fehler in genau diesen 2 Dateien (`git diff origin/main` auf beide: leer). Nicht durch Umformatieren „lösen" — der Generator überschreibt sie beim nächsten Lauf ohnehin.
   **Segfault:** `npm run lint`/`lint:fix` brach am 18.12.2026 zweimal mit `Segmentation fault` (Exit 139, ohne Befund) ab — auch
   nach `rm -rf src/public/storybook`. Mit `NODE_OPTIONS=--max-old-space-size=8192 npx eslint` lief es durch (82 bekannte Fehler).
-  Ein Exit 139 ist kein „Lint grün“; im Zweifel mit mehr Heap wiederholen.
+  Ein Exit 139 ist kein „Lint grün“; im Zweifel mit mehr Heap wiederholen. CI (`.github/workflows/ci.yml`) kann denselben
+  Absturz treffen.
 
 ## CMS-Linkfelder: Scheme-Allowlist (10.11.2026)
 
@@ -2901,8 +2902,7 @@ Vier parallele Reviews (Security, UI/UX, Prod-Content, Code) — hier nur, was C
 - **DE-Palette war leer:** die `commandItems.*`-Zeilen lagen in `values` statt `text` (Reader liest `text`). Nur
   die Listen-Keys `blocks.hero.stackItems`/`metrics` nutzen `values`.
 - **CI:** `.github/workflows/ci.yml` (lint, tsc, migrate auf Wegwerf-Postgres, vitest).
-- **Weiterhin offen:** `/og`-Rate-Limit (Cloudflare-Regel), Compose-Härtung (`cap_drop`, `no-new-privileges`;
-  braucht Startfähigkeitsbeweis mit dem Docker-Sidecar), Purge-Queue wird erst beim nächsten Layout-Render geleert
+- **Weiterhin offen:** `/og`-Rate-Limit (Cloudflare-Regel), Purge-Queue wird erst beim nächsten Layout-Render geleert
   (Design-Frage), Case-Study-/Page-Block-Texte (Rollenformel, Zeugnis-Zitat, Cloudflare im Datenschutz) per MCP.
 
 ## Content-Backups (`backup/`)
