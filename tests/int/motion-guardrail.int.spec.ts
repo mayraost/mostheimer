@@ -74,7 +74,7 @@ describe('MOTION_BOOTSTRAP (Gate 2 braucht ihn)', () => {
   });
 
   it('motionEnabled() bleibt exportiert', () => {
-    const hook = readFileSync(path.join(ROOT, 'src/hooks/useScrollReveal.ts'), 'utf8');
+    const hook = readFileSync(path.join(ROOT, 'src/lib/motion.ts'), 'utf8');
     expect(hook).toMatch(/export function motionEnabled/);
   });
 });

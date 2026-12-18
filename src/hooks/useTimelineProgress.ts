@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { motionEnabled } from '@/hooks/useScrollReveal';
+import { motionEnabled } from '@/lib/motion';
 
 /**
  * Scroll-linked rail progress for the career timeline (spec §2.5).

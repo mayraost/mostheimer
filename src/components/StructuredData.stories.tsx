@@ -46,8 +46,7 @@ function JsonView({ data }: { data: JsonLdObject }) {
   );
 }
 
-const DESCRIPTION =
-  'Web & Application Architect: komponierbare Systeme mit Next.js, Payload und Postgres.';
+const DESCRIPTION = 'Senior FullStack Engineer: Web-Plattformen mit Next.js, Payload und Postgres.';
 const DATE_MODIFIED = '2026-11-13T09:30:00.000Z';
 
 const meta = {

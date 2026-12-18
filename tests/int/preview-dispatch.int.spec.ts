@@ -213,8 +213,8 @@ describe('Plankopf-Fixtures', () => {
 
   it('Leitplanken: Rollenzeile, Headline und verbotene Wörter', () => {
     const text = JSON.stringify(plankopfPages);
-    expect(text).toContain('Specialist FullStack TypeScript · Teammanagerin');
-    expect(text).toContain('Specialist FullStack TypeScript · Team Manager');
+    expect(text).toContain('Senior FullStack Engineer · Teammanagerin');
+    expect(text).toContain('Senior FullStack Engineer · Team Manager');
     expect(text).toContain('Gute Architektur merkt man im dritten Jahr.');
     expect(text).toContain('Good architecture shows in year three.');
     expect(text).not.toMatch(/team lead|hire me|freelance|\btrans\b/i);

@@ -42,7 +42,7 @@ export const LLMS_PAGE_SLUGS = [
 
 export const LLMS_TXT = `# Mayra Ostheimer
 
-> Personal website of Mayra Ostheimer — Senior Fullstack Developer & Web/Application Architect — published in
+> Personal website of Mayra Ostheimer — Senior FullStack Engineer & Team Manager — published in
 > German (\`/de\`) and English (\`/en\`). Six content pages plus the legal pages,
 > mirrored per locale with per-page canonicals and hreflang alternates.
 

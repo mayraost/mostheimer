@@ -649,15 +649,16 @@ Light-first: `:root, .light` = **Tag** (Default), `.dark` = **Nachtausgabe**. Ra
 ### Motion-Regel
 
 - **Dekorative Animationen sind entfernt** (Gate 1, Task 3): Reveal, Spotlight, Decode-Keyframes, Scroll-Progress,
-  Puls/Glint/Flow. `ScrollProgressBar` rendert `null`; `[data-reveal]`/`[data-decode]`/`[data-scroll-progress]`
-  und `--mouse-x/--mouse-y`-CSS gibt es nicht mehr (die Hooks setzen die Attribute noch, ohne CSS wirkungslos — Rauschen bis Gate 4).
+  Puls/Glint/Flow. Seit der Aufräum-Runde 18.12.2026 sind auch die toten Module **gelöscht**: `ScrollProgressBar`, `Decode`,
+  `MotionWrappers` (`RevealGrid`/`SpotlightGrid`), `useScrollReveal`, `useBentoSpotlight` (samt Stories); `[data-reveal]`,
+  `[data-decode]`, `[data-scroll-progress]`, `--mouse-x/--mouse-y` gibt es nirgends mehr. Neue Motion-Hooks nie wieder darauf aufbauen.
 - **Guardrail unverändert:** `MOTION_BOOTSTRAP` setzt `html.motion-assets` bzw. `no-animations`; `motionEnabled()`
-  (`src/hooks/useScrollReveal.ts`) ist die einzige Motion-Entscheidung; `body.no-animations` und
+  (`src/lib/motion.ts`, client-sicher, ohne Imports) ist die einzige Motion-Entscheidung; `body.no-animations` und
   `prefers-reduced-motion` schalten Transitions/Animationen hart ab.
 - **Einzige erlaubte Zeichen-Animation ab Gate 2:** die Anfrage-Linie, einmalig, `stroke-dashoffset`, Dauer
   `--motion-draw: 900ms` (`:root`). Sonst keine dekorative Motion.
 - **Bleibt bis zu einer eigenen Aufräum-Runde** (bewusst nicht entfernt): `TimelineRail`-Beam (JS-Scroll, `scaleY(var(--rail-progress))`),
-  Theme-Transition (`body` 0.3 s), `Decode`-Count-Up (JS), `TypingHeading` (Hero-Tippen, statischer Caret).
+  Theme-Transition (`body` 0.3 s), `TypingHeading` (Hero-Tippen, statischer Caret).
 
 ### Monogramm
 
@@ -786,8 +787,26 @@ Seiten `architecture` (id 17), `principles` (id 18) angelegt; `career` (Timeline
 (`identity`-Adresse geleert = OpSec). Alt-Seiten `case-studies`/`tech-radar`/`leadership` gelöscht (Backup `backup/2026-12-17/pages/`). Einmaliger Edge-Purge lief;
 Legacy-301 verifiziert (inkl. `#references` im Browser). **MCP-Fallen (gemessen):** `updateGlobal` mit `select` → TypeError „reading 'title'“ (ohne `select`);
 `translations`-Write braucht je Locale die Pflichtgruppen (`common` + `copy` genügten, Rest blieb erhalten); `copy` ist ein Array **pro Locale**, kein `{de,en}`-Objekt;
-`findDocuments` adressiert die Collection über `slug`. Bewusst offen: Lockup-Subline/`chrome.brandClaim`/`ogCard`/`llms.txt` tragen noch „Web & Application Architect“
-(Entscheidung der Userin), Ortsnamen in `backup/2026-12-17/` und der Seed-Migration `20261108_150000` (append-only).
+`findDocuments` adressiert die Collection über `slug`. Rollenname seit 18.12.2026 **überall „Senior FullStack Engineer“** (Lockup-Subline `SENIOR FULLSTACK ENGINEER`, `chrome.brandClaim`/`roleBadge`,
+`seo.*`, `ogCard`, `llms.txt`, JSON-LD; Rollenzeile `Senior FullStack Engineer · Teammanagerin`/`· Team Manager`; Registry-Seeds in `COPY_KEYS` gleich;
+DE+EN-`translations` per MCP umgestellt). Bewusst offen: Ortsnamen in `backup/2026-12-17/` und der Seed-Migration `20261108_150000` (append-only).
+
+### Seiten-Inhalte ohne Duplicate Content (18.12.2026)
+
+Die Startseite ist **Teaser**, jede Unterseite bringt eigenen, tieferen Inhalt — nie denselben Block zweimal:
+
+| Seite | Blöcke (Prod, DE+EN) |
+| ----- | -------------------- |
+| `home` | `planHero`, `systemMap` (1 Beleg je Schicht), `tradeOffs` (**1** Paar), `beyondWork`, `callToAction` → `/contact` (kein `topicMatrix`) |
+| `architecture` | `systemMap` (längere Summaries, **3** Belege je Schicht), `techSection` „Wie die Karte zu lesen ist“, `callToAction` → `/principles` |
+| `principles` | `tradeOffs` (**5** Paare), `techSection` „Wie ich ein Team führe“, `callToAction` → `/contact` |
+| `contact` | `topicMatrix` (ausgeschrieben), `techSection` „Was eine gute erste Nachricht enthält“, `techSection` Kanäle |
+| `career` | `timeline` mit `references` |
+
+Regel: neuer Inhalt auf einer Unterseite darf Home-Texte nicht wortgleich wiederholen; Home verweist, die Unterseite vertieft.
+Belege der Systemkarte nur aus prüfbaren Site-Fakten (nichts behaupten, was nicht verifiziert ist — z. B. keine Aussagen zu DB-Rechten auf Prod).
+Die drei neu geschriebenen Abwägungen (Eigenbau/Zukauf, Flexibel/Eindeutig, Aktuell/Reproduzierbar, Messen/Vermuten, Automatisch/Geprüft — drei davon neu) und der
+Team-Text sind aus den Projektregeln abgeleitet: **von der Userin gegenzulesen**.
 
 ### Gate-3-Runbook (Historie — am 18.12.2026 ausgeführt, siehe „Gate 3 (erledigt)“)
 
@@ -2240,7 +2259,8 @@ und Settings als eigene Zeilen unter der Nav-Liste, abgetrennt mit `border-t`.
 > **Stand 17.12.2026 (Plankopf Gate 1):** Die dekorative Schicht (Reveal, Spotlight, Decode-Keyframes,
 > Scroll-Progress, Puls, Glint) ist **entfernt**; maßgeblich ist „Redesign Plankopf → Motion-Regel". Gültig
 > bleiben hier der Motion-Guardrail (`motionEnabled()`, `motion-assets`/`no-animations`), `tabular-nums`
-> bei Zahlen und die CLS-Regeln. Die Datei-Tabelle unten beschreibt den Stand VOR Gate 1.
+> bei Zahlen und die CLS-Regeln. Die Datei-Tabelle unten beschreibt den Stand VOR Gate 1; `useScrollReveal`, `useBentoSpotlight`,
+> `MotionWrappers`, `Decode`, `ScrollProgressBar` sind seit 18.12.2026 gelöscht, `motionEnabled()` liegt in `src/lib/motion.ts`.
 
 Umsetzung der Spec „High-Performance Scroll Animations". Leitregel: **nur
 `transform`/`opacity`**, kein Scroll-Jacking, CLS = 0.
@@ -2285,8 +2305,7 @@ Nie `opacity:0` als CSS-Default auf Reveal-Ziele schreiben.
 
 - ~~Header-Kompression `h-16 → h-14`~~ — **entfernt** (Gate 2 Task 9): die sticky Leiste liegt im
   Normalfluss, jede Höhenänderung schiebt den Inhalt (gemessen bis 0.025). Header-Höhe bleibt fest.
-- `Decode` bei Zahlen: `font-variant-numeric: tabular-nums` ist Pflicht, sonst
-  zittert die Breite beim Hochzählen.
+- Zahlen, die sich ändern, brauchen `font-variant-numeric: tabular-nums`, sonst zittert die Breite.
 - Spotlight/Glint färben nur `border-color`/`background` — keine Boxänderung.
 
 ### Wording/Content
@@ -2368,9 +2387,9 @@ Ein Inline-SVG kann keine Tailwind-Klassen auf `fill` anwenden. Brücke sind die
 
 ### Boxmaße messen, nicht raten
 
-Die Subline (Atkinson Hyperlegible Mono 600, `SUBLINE_WEIGHT`) ist im Header-Lockup **796 Units**
-(`SUBLINE_INK.header`), im Display-Lockup 530 breit; die Wortmarke (Schibsted Grotesk) misst
-`WORDMARK_INK = 625`. Eine hartkodierte Box schnitt die Subline früher ab (`"WEB & APPLICATION A"`).
+Die Subline (Atkinson Hyperlegible Mono 600, `SUBLINE_WEIGHT`) ist im Header-Lockup **744 Units**
+(`SUBLINE_INK.header`), im Display-Lockup 496 breit (Text `SUBLINE.text` = `SENIOR FULLSTACK ENGINEER`, linear aus der Zeichenzahl gerechnet, nicht im Browser nachgemessen — bei Textwechsel neu messen); die Wortmarke (Schibsted Grotesk) misst
+`WORDMARK_INK = 625`. Eine hartkodierte Box schnitt die Subline früher ab (`"WEB & APPLICATION A"`, alter Text).
 `LOCKUP_BOX` leitet Breite/Höhe aus diesen gemessenen Konstanten (max aus Wortmarke und Subline)
 
 - Padding ab, `MARK_TOP_PAD` (12) gibt dem Reticle Luft, und

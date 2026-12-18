@@ -252,9 +252,8 @@ export const personIdentity: PersonIdentity = {
   addressCountry: 'DE',
   sameAs: ['https://github.com/mayraost', 'https://www.linkedin.com/in/mayraostheimer'],
   knowsLanguage: ['de', 'en'],
-  jobTitle: 'Senior Fullstack Developer',
-  description:
-    'Web & Application Architect: komponierbare Systeme mit Next.js, Payload und Postgres.',
+  jobTitle: 'Senior FullStack Engineer',
+  description: 'Senior FullStack Engineer: Web-Plattformen mit Next.js, Payload und Postgres.',
   worksFor: 'valantic DXA',
   contactType: 'professional',
   localePath: '/de',

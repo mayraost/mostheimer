@@ -128,7 +128,7 @@ export interface OgCardProps {
    * outside any React request context and cannot await the CMS.
    */
   wordmark: string[];
-  /** Subline under the wordmark (`seo.ogSubtitle`, e.g. "Web & Application Architect"). */
+  /** Subline under the wordmark (`seo.ogSubtitle`, e.g. "Senior FullStack Engineer"). */
   tagline?: string;
 }
 

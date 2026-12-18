@@ -60,7 +60,7 @@ export type TranslationVars = Record<string, string>;
  */
 export const COPY_KEYS = {
   // -- Chrome (header, drawer, footer, page header) ---------------------------
-  'chrome.brandClaim': 'Web & Application Architect',
+  'chrome.brandClaim': 'Senior FullStack Engineer',
   'chrome.skipToContent': 'Skip to content',
   'chrome.homeAria': 'home',
   'chrome.languageSwitchAria': 'Switch language to {language}',
@@ -70,11 +70,11 @@ export const COPY_KEYS = {
   // OpSec: no concrete place name in fallbacks — only "outside Hamburg" (DE
   // „vor den Toren Hamburgs“). These two deliberately differ from the 2026-11-08
   // seed migration; Gate 3 replaces the CMS rows via MCP.
-  'chrome.drawerStatus': 'Outside Hamburg · DE',
+  'chrome.drawerStatus': 'Outside Hamburg',
   'chrome.footerNavAria': 'Footer',
-  'chrome.footerCredits': 'Next.js 16 / Payload 4 / Postgres',
-  'chrome.roleBadge': 'web & application architect',
-  'chrome.levelBadge': 'Senior-Level FullStack',
+  'chrome.footerCredits': 'Next.js 16 / Payload 4 / Postgres / Storybook 11',
+  'chrome.roleBadge': 'senior fullstack engineer',
+  'chrome.levelBadge': 'Team Manager',
   'chrome.modeBadge': 'remote · DE',
   'chrome.locationBadge': 'Outside Hamburg',
   'chrome.portraitMonogram': 'MO',
@@ -197,17 +197,17 @@ export const COPY_KEYS = {
   'routes.project.metaSuffix': 'Project',
 
   // -- SEO / metadata (layout, manifest, OG card) ----------------------------
-  'seo.title': 'Mayra Ostheimer — Web & Application Architect',
+  'seo.title': 'Mayra Ostheimer — Senior FullStack Engineer',
   'seo.description':
-    'Mayra Ostheimer — Web & Application Architect und Senior-Level FullStack Engineer. Composable Architekturen, Next.js/Payload, Team- & Projektleitung für produktionsreife Systeme.',
-  'seo.ogSubtitle': 'Web & Application Architect',
-  'seo.manifestName': 'Mayra Ostheimer — Web & Application Architect',
+    'Mayra Ostheimer builds web platforms in TypeScript, edge to database—so teams still enjoy working on them long after launch. Senior FullStack Engineer and Team Manager at valantic DXA.',
+  'seo.ogSubtitle': 'Senior FullStack Engineer',
+  'seo.manifestName': 'Mayra Ostheimer — Senior FullStack Engineer',
   'seo.manifestShortName': 'Mayra Ostheimer',
   'seo.manifestDescription':
-    'Senior Fullstack Developer und Web-Application-Architekt. Composable Architekturen, TypeScript, React und Next.js.',
-  'seo.personJobTitle': 'Senior Fullstack Developer',
+    'Web platforms in TypeScript, edge to database. System map, principles and career.',
+  'seo.personJobTitle': 'Senior FullStack Engineer',
   'seo.personDescription':
-    'Senior Fullstack Developer für resiliente Web- und Anwendungsarchitekturen: Next.js, React, TypeScript, Payload CMS und Pimcore im Enterprise-Umfeld.',
+    'Senior FullStack Engineer and Team Manager: web platforms in TypeScript, Next.js, React and Payload CMS, edge to database.',
   'seo.worksFor': 'valantic DXA',
   'seo.contactType': 'personal',
 
@@ -348,7 +348,7 @@ export function interpolate(template: string, vars?: TranslationVars): string {
  * migration wrote, so a fresh database renders the real copy either way.
  *
  * @example
- * getTranslation(t, 'chrome.brandClaim');                       // 'Web & Application Architect'
+ * getTranslation(t, 'chrome.brandClaim');                       // 'Senior FullStack Engineer'
  * getTranslation(t, 'chrome.languageSwitchAria', { language }); // 'Switch language to Deutsch'
  */
 export function getTranslation(
