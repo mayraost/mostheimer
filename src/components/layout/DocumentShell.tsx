@@ -32,6 +32,20 @@ export const THEME_BOOTSTRAP = `(function(){try{var s=localStorage.getItem('them
  */
 export const MOTION_BOOTSTRAP = `(function(){try{var r=document.documentElement;var s=localStorage.getItem('animations');var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;var off=s==='off'||(s!=='on'&&reduce);r.classList.toggle('motion-assets',!off);if(off){(function apply(){var b=document.body;if(!b){document.addEventListener('DOMContentLoaded',apply,{once:true});return;}b.classList.add('no-animations');})();}}catch(e){}})();`;
 
+/**
+ * Pre-hydration font-size bootstrap: `html.large-font` (root 18px) BEFORE the
+ * first paint.
+ *
+ * Without it the class only arrived with `SettingsProvider`'s mount effect, so a
+ * visitor with a stored large font got the whole page laid out at 16px first and
+ * re-flowed one frame later (measured in the standalone build: CLS 0.28 at
+ * 375px, 0.09 at 1280px on `/de`). Same localStorage key and value as the
+ * provider (`fontSize` = `'large'`); anything else (missing, `normal`, garbage,
+ * storage blocked) leaves the default size. The provider applies the identical
+ * decision after mount, so its toggle is a no-op and nothing shifts.
+ */
+export const FONT_SIZE_BOOTSTRAP = `(function(){try{if(localStorage.getItem('fontSize')==='large'){document.documentElement.classList.add('large-font');}}catch(e){}})();`;
+
 function SkipLink({ label }: { label: string }) {
   return (
     <a
@@ -65,13 +79,17 @@ export function DocumentShell({
   children: ReactNode;
 }) {
   return (
-    <html lang={locale} className="light">
+    // `suppressHydrationWarning`: the bootstraps below mutate the <html> class
+    // (theme, `large-font`, `motion-assets`) before hydration on purpose.
+    <html lang={locale} className="light" suppressHydrationWarning>
       {/* App-Router-Dokument: die Bootstrap-Scripts müssen vor jedem von Next
           injizierten Script im <head> stehen (Consent Mode: Reihenfolge ist
           sicherheitsrelevant). Kein next/head (Pages-Router-API). */}
       {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
+        {/* Stored large font size before the first paint (zero CLS). */}
+        <script dangerouslySetInnerHTML={{ __html: FONT_SIZE_BOOTSTRAP }} />
         {/* Motion guardrail before the first paint: a stored "animations off"
             or an OS reduce-motion preference must never flash an animation. */}
         <script dangerouslySetInnerHTML={{ __html: MOTION_BOOTSTRAP }} />

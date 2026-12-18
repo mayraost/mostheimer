@@ -42,7 +42,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Sticky Site-Header mit Brand-Lockup, Desktop-Navigation, ⌘K-Palette und Sprachwechsel. Ab `xl` stehen die vier Themen und — hinter einer Haarlinie abgesetzt — „Austausch“ (erkannt am Ziel `/<locale>/contact`, nicht an der Position) in der Leiste, dazu Theme und Settings inline; darunter liegt alles im Burger-Drawer (`MobileNavPortal`). Aktiver Menüpunkt: `aria-current="page"`, 2px `signal`-Unterstreichung und Halbfett. Der Header komprimiert ab 24px Scroll (`data-header-compact`) — das ist Scroll-Verhalten, kein Story-Arg.',
+          'Sticky Site-Header mit Brand-Lockup, Desktop-Navigation, ⌘K-Palette und Sprachwechsel. Ab `xl` stehen die vier Themen und — hinter einer Haarlinie abgesetzt — „Austausch“ (erkannt am Ziel `/<locale>/contact`, nicht an der Position) in der Leiste, dazu Theme und Settings inline; darunter liegt alles im Burger-Drawer (`MobileNavPortal`). Aktiver Menüpunkt: `aria-current="page"`, 2px `signal`-Unterstreichung und Halbfett. Feste Höhe je Breakpoint (64px / ab `lg` 88px), kein Scroll-Kompaktmodus (verursachte CLS).',
       },
     },
   },

@@ -291,6 +291,58 @@ describe('THEME_BOOTSTRAP', () => {
   });
 });
 
+describe('FONT_SIZE_BOOTSTRAP (large-font vor dem ersten Paint)', () => {
+  const source = readFileSync(path.join(ROOT, 'src/components/layout/DocumentShell.tsx'), 'utf8');
+  const provider = readFileSync(path.join(ROOT, 'src/components/SettingsProvider.tsx'), 'utf8');
+  const script = /export const FONT_SIZE_BOOTSTRAP = `([^`]*)`/.exec(source)?.[1] ?? '';
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    localStorage.clear();
+    document.documentElement.className = '';
+  });
+
+  function run(): string[] {
+    new Function(script)();
+    return Array.from(document.documentElement.classList);
+  }
+
+  it('liest denselben Schlüssel/Wert wie der SettingsProvider', () => {
+    expect(script).toContain("localStorage.getItem('fontSize')==='large'");
+    expect(provider).toContain("localStorage.getItem('fontSize')");
+    expect(provider).toContain("root.classList.toggle('large-font', fontSize === 'large')");
+  });
+
+  it('setzt html.large-font nur bei gespeichertem large', () => {
+    expect(run()).toEqual([]);
+    localStorage.setItem('fontSize', 'normal');
+    expect(run()).toEqual([]);
+    localStorage.setItem('fontSize', 'huge');
+    expect(run()).toEqual([]);
+    localStorage.setItem('fontSize', 'large');
+    expect(run()).toEqual(['large-font']);
+  });
+
+  it('wirft nicht, wenn localStorage gesperrt ist', () => {
+    vi.stubGlobal('localStorage', {
+      getItem: () => {
+        throw new Error('blocked');
+      },
+    });
+    expect(() => run()).not.toThrow();
+    expect(document.documentElement.classList.contains('large-font')).toBe(false);
+  });
+
+  it('läuft im <head> direkt nach dem Theme-Bootstrap (vor dem ersten Paint)', () => {
+    const head = /<head>([\s\S]*?)<\/head>/.exec(source)?.[1] ?? '';
+    const theme = head.indexOf('__html: THEME_BOOTSTRAP');
+    const font = head.indexOf('__html: FONT_SIZE_BOOTSTRAP');
+    expect(theme).toBeGreaterThan(-1);
+    expect(font).toBeGreaterThan(theme);
+    expect(source).toMatch(/<html[^>]*suppressHydrationWarning/);
+  });
+});
+
 describe('Fokus-Abstand', () => {
   /** Rekursiv alle .ts/.tsx unter src/, ohne Stories und Build-Artefakte. */
   function sourceFiles(dir: string): string[] {

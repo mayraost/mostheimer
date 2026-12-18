@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useSettings } from './SettingsProvider';
 import { useTranslations } from './TranslationsProvider';
 import { Moon, Sun, SunMoon, Settings, Menu } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { LogoLockupMark } from './brand/LogoLockupMark';
 import { CommandPalette } from './ui/CommandPalette';
 import { ScrollProgressBar } from './ui/ScrollProgressBar';
@@ -50,34 +50,17 @@ export function Header({
   const { theme, currentTheme, setTheme } = useSettings();
   const translations = useTranslations();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [compact, setCompact] = useState(false);
   const pathname = usePathname();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
-  /**
-   * Header compression (§2.2): past 24px the bar switches to the denser
-   * backdrop. Only a boolean flips (twice per page visit at most) — the height
-   * reduction is a CSS class on the inner row, and the row height is reserved
-   * by the sticky layout, so nothing below the header shifts. The listener is
-   * passive and rAF-coalesced.
+  /*
+   * No scroll compression (removed Gate 2, Task 9): the former compact mode
+   * shrank the sticky bar 64/88 → 56px past 24px scroll. A sticky header still
+   * takes part in normal flow, so the whole page moved up with it (measured in
+   * the standalone build: CLS 0.0089 at 375px, 0.0250 at 1280px per scroll
+   * past the threshold) and the 84px lockup overflowed the 56px bar. The bar
+   * now keeps one height: flat `paper` with the `line` hairline.
    */
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      setCompact(window.scrollY > 24);
-    };
-    const onScroll = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, []);
 
   /**
    * The dialog lifecycle lives in the portal (`MobileNavPortal`); the header
@@ -106,29 +89,21 @@ export function Header({
   const languageSwitchLabel = copy.languageSwitchAria.replaceAll('{language}', copy.languageName);
 
   const iconButtonClass =
-    'flex h-11 w-11 items-center justify-center border border-line bg-sheet text-slate transition-colors hover:border-line-2 hover:text-ink';
+    'flex h-11 w-11 items-center justify-center border border-line-2 bg-sheet text-slate transition-colors hover:border-ink hover:text-ink';
 
   return (
-    <header
-      data-header-compact={compact ? 'true' : 'false'}
-      className="header-rule sticky top-0 z-50 border-b border-line bg-paper transition-[border-color] duration-260 ease-out-quart"
-    >
+    <header className="sticky top-0 z-50 border-b border-line bg-paper">
       <ScrollProgressBar />
       <div
         className={[
           // Same content width as the Plankopf blocks (`max-w-[80rem]` inside
           // the `px-4 md:px-8` of <main>): 80rem + 2 × 2rem padding.
           'mx-auto flex w-full max-w-[84rem] items-center justify-between gap-3 px-4 md:px-8',
-          // Height is a real layout property, so it may NOT animate: the row
-          // snaps between its states. The page content is laid out below the
-          // sticky header in normal flow, so a shorter bar never moves it
-          // (CLS stays 0) — only the header's own density changes.
-          //
-          // The bar is sized by the LOCKUP, not by the icons: type at 96/300
+          // One fixed height per breakpoint (no scroll state, see above). The bar is sized by the LOCKUP, not by the icons: type at 96/300
           // of the mark only reaches readable sizes once the lockup gets real
           // height. Mobile 64px → 48px lockup (wordmark ~14px); `lg` 88px →
           // 84px lockup (wordmark ~22px, subline ~9px).
-          compact ? 'h-14' : 'h-16 lg:h-[88px]',
+          'h-16 lg:h-[88px]',
         ].join(' ')}
       >
         {/*
@@ -177,7 +152,7 @@ export function Header({
           {/* Language toggle */}
           <Link
             href={languageSwitchHref}
-            className="mono-label flex h-11 min-w-11 items-center justify-center border border-line bg-sheet px-2 text-slate transition-colors hover:border-line-2 hover:text-ink"
+            className="mono-label flex h-11 min-w-11 items-center justify-center border border-line-2 bg-sheet px-2 text-slate transition-colors hover:border-ink hover:text-ink"
             hrefLang={targetLocale}
             title={languageSwitchLabel}
           >
