@@ -2,7 +2,11 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+import type { Page } from '@/payload-types';
+import { PreviewLive } from '@/components/preview/PreviewLive';
+import { previewCopyByLocale } from '@/stories/fixtures/features';
 
 import type { FrontendLocale } from '@/cms/cache/frontend/routes';
 import { needsPageTitleHeading } from '@/components/layout/PageTitleHeader';
@@ -16,6 +20,11 @@ import { contactPage, plankopfPages, plankopfPageTitles } from '@/stories/fixtur
  * (`PageTitleHeader`, dieselbe Komponente wie die öffentliche Seite). Kein DB,
  * kein Netz: reines Server-Rendering.
  */
+
+// Live-Preview ohne Admin: der Hook liefert einfach die Initialdaten zurück.
+vi.mock('@payloadcms/live-preview-react', () => ({
+  useLivePreview: <T>({ initialData }: { initialData: T }) => ({ data: initialData }),
+}));
 
 const LOCALES: FrontendLocale[] = ['de', 'en'];
 const ROOT = resolve(process.cwd());
@@ -102,6 +111,8 @@ describe('Kontaktseite: nur Attrappen-Kontaktdaten', () => {
     expect(text).toContain('mail@example.com');
     expect(text).toContain('Musterstraße 1, 00000 Musterstadt');
     expect(text).not.toMatch(/hire me|freelance/i);
+    // Keine erfundenen Service-Zusagen (Antwortzeiten) in Fixtures.
+    expect(text).not.toMatch(/werktag|working day|innerhalb von|within \w+ (hours|days)/i);
   });
 });
 
@@ -128,5 +139,36 @@ describe('Composition-Stories', () => {
       // Keine Sprach-Duplikate als eigene Exports.
       expect(source, file).not.toMatch(/export const (De|En)\b/);
     }
+  });
+});
+
+describe('PreviewLive: dieselbe H1-Regel wie die öffentliche Seite', () => {
+  function renderPreview(
+    layout: NonNullable<Page['layout']>,
+    title: string,
+    locale: FrontendLocale,
+  ) {
+    const initialPage = { id: 1, title, slug: 'x', layout } as unknown as Page;
+    return renderToStaticMarkup(
+      createElement(PreviewLive, {
+        initialPage,
+        serverURL: 'http://localhost',
+        copy: previewCopyByLocale[locale],
+        locale,
+      }),
+    );
+  }
+
+  it.each(LOCALES)('%s: Unterseite ohne Einstiegsblock → Seitentitel als einzige H1', (locale) => {
+    const title = plankopfPageTitles.architecture[locale];
+    const html = renderPreview(plankopfPages.architecture[locale], title, locale);
+    expect(h1Count(html)).toBe(1);
+    expect(html).toContain(`>${title}</h1>`);
+  });
+
+  it.each(LOCALES)('%s: Startseite mit planHero → kein zusätzlicher Titel', (locale) => {
+    const html = renderPreview(plankopfPages.start[locale], 'Home', locale);
+    expect(h1Count(html)).toBe(1);
+    expect(html).not.toContain('>Home</h1>');
   });
 });

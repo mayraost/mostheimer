@@ -51,6 +51,7 @@ import type { FrontendLocale } from '@/cms/cache/frontend/routes';
 import { PreviewBlockRenderer } from './PreviewBlocks';
 import { isRepeatedSystemMap } from '@/components/blocks/systemMapLogic';
 import { referencesAnchorIndex } from '@/components/blocks/timelineLogic';
+import { PageTitleHeader, needsPageTitleHeading } from '@/components/layout/PageTitleHeader';
 import type { PreviewCopy, PreviewVariant } from './PreviewBlocks';
 
 /**
@@ -94,6 +95,9 @@ export function PreviewLive({
 
   return (
     <article className="max-w-6xl mx-auto w-full">
+      {/* Same rule as the public route: the page title is the H1 only when no
+          block carries its own (`hero`, `planHero`). */}
+      {data.title && needsPageTitleHeading(layout) && <PageTitleHeader title={data.title} />}
       {layout.map((block, index) => {
         // Only the first systemMap renders (unique `layer-<key>` deep-link IDs).
         if (isRepeatedSystemMap(layout, index)) return null;

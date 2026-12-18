@@ -529,7 +529,7 @@ export const contactChannelsBlock = {
     id: 'ts-contact-de',
     sectionLabel: 'Kanäle',
     heading: 'So erreichst Du mich',
-    body: 'Am schnellsten per E-Mail. Ich antworte in der Regel innerhalb von zwei Werktagen.',
+    body: 'Platzhalter: Hier steht im CMS, über welche Kanäle ein Gespräch beginnen kann.',
     keyFacts: [
       { id: 'ts-contact-de-1', label: 'E-Mail', value: 'mail@example.com' },
       { id: 'ts-contact-de-2', label: 'Telefon', value: '+49 000 0000000' },
@@ -541,7 +541,7 @@ export const contactChannelsBlock = {
     id: 'ts-contact-en',
     sectionLabel: 'Channels',
     heading: 'How to reach me',
-    body: 'Email is the fastest way. I usually reply within two working days.',
+    body: 'Placeholder: the CMS states here which channels a conversation can start on.',
     keyFacts: [
       { id: 'ts-contact-en-1', label: 'Email', value: 'mail@example.com' },
       { id: 'ts-contact-en-2', label: 'Phone', value: '+49 000 0000000' },
