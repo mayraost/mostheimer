@@ -66,14 +66,62 @@ describe('PlanHeroBlock: Struktur', () => {
     const described = (nav?.getAttribute('aria-describedby') ?? '')
       .split(' ')
       .map((id) => doc.getElementById(id)?.textContent);
-    expect(described).toEqual([
+    expect(described).toEqual([mockCopy.de.planHero.layerIndexHint]);
+    // Bedeutung der Anfrage-Linie erreicht Hilfstechnik genau einmal: als Name der Liste.
+    expect(nav?.querySelector('ol')?.getAttribute('aria-label')).toBe(
       mockCopy.de.planHero.requestLineLabel,
-      mockCopy.de.planHero.layerIndexHint,
-    ]);
+    );
+    const accessible = [...doc.querySelectorAll('[aria-label]')].filter(
+      (el) => el.getAttribute('aria-label') === mockCopy.de.planHero.requestLineLabel,
+    );
+    expect(accessible.length).toBe(1);
+    // Die sichtbare Beschriftung steht nur in der aria-hidden-Zeichnung.
+    const visible = [...doc.querySelectorAll('p')].filter(
+      (el) => el.textContent === mockCopy.de.planHero.requestLineLabel,
+    );
+    expect(visible.every((el) => el.closest('[aria-hidden="true"]'))).toBe(true);
     const line = doc.querySelector('line.request-line-draw');
     expect(line?.getAttribute('pathLength') ?? line?.getAttribute('pathlength')).toBe('1');
-    expect(line?.closest('svg')?.getAttribute('aria-hidden')).toBe('true');
-    expect(doc.querySelectorAll('svg:not([aria-hidden="true"])').length).toBe(0);
+    expect(line?.closest('[aria-hidden="true"]')).not.toBeNull();
+    expect(
+      [...doc.querySelectorAll('svg')].every((svg) => svg.closest('[aria-hidden="true"]')),
+    ).toBe(true);
+  });
+
+  it.each([
+    ['ohne Porträt', planHeroNoPortrait.de],
+    ['mit Porträt', planHeroWithPortrait.de],
+  ] as const)(
+    '%s: Zeichnung oberhalb der Falz ohne Links/nav/Tab-Stopps, Index im Band',
+    (_, block) => {
+      const doc = render(block);
+      const above = doc.querySelector('[data-plan-hero="above-fold"]');
+      const band = doc.querySelector('[data-plan-hero="band"]');
+      expect(above?.querySelectorAll('a[href*="#layer-"]').length).toBe(0);
+      expect(above?.querySelectorAll('nav').length).toBe(0);
+      const cut = above?.querySelector('[data-plan-hero="cut"]');
+      expect(cut?.getAttribute('aria-hidden')).toBe('true');
+      expect(cut?.querySelectorAll('a, button, [tabindex]').length).toBe(0);
+      // Zeichnung zeigt die vier Schichtnamen (dekorativ).
+      for (const key of LAYER_KEYS) {
+        expect(cut?.textContent).toContain(mockCopy.de.planHero.layerNames[key]);
+      }
+      expect(band?.querySelectorAll('nav').length).toBe(1);
+      expect(band?.querySelectorAll('a[href*="#layer-"]').length).toBe(LAYER_KEYS.length);
+    },
+  );
+
+  it('Band mit Index wird auch ohne Bandtext und Porträt gerendert; Spalten je Zustand', () => {
+    const bare = render({ ...planHeroNoPortrait.de, bandText: null });
+    expect(count(bare, '[data-plan-hero="band"] nav')).toBe(1);
+    const noPhoto = render(planHeroNoPortrait.de);
+    expect(
+      noPhoto.querySelector('[data-plan-hero="band"] nav')?.parentElement?.className,
+    ).toContain('lg:col-start-9');
+    const withPhoto = render(planHeroWithPortrait.de);
+    const wrapper = withPhoto.querySelector('[data-plan-hero="band"] nav')?.parentElement;
+    expect(wrapper?.className).toContain('lg:col-start-7');
+    expect(wrapper?.firstElementChild?.textContent).toContain('Ich mag Systeme');
   });
 
   it('Plankopf: <dl> mit je dt/dd-Paar, Daten in font-mono', () => {
@@ -175,7 +223,7 @@ describe('PlanHeroBlock: Struktur', () => {
     });
     expect(count(doc, 'dl')).toBe(0);
     expect(count(doc, 'figure')).toBe(0);
-    expect(count(doc, '[data-plan-hero="band"]')).toBe(0);
+    expect(count(doc, '[data-plan-hero="band"] nav')).toBe(1);
     const empty = [...doc.querySelectorAll('p, a, dt, dd, h1, figcaption')].filter(
       (el) => !el.textContent?.trim(),
     );

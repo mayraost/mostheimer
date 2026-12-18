@@ -39,21 +39,117 @@ function objectPosition(image: Media): string {
     : DEFAULT_OBJECT_POSITION;
 }
 
+/** Horizontale Lage der Anfrage-Linie in der Schnitt-Zeichnung (wie im Konzept-Mockup, 300/400). */
+const LINE_X = '75%';
+
+/**
+ * Schnitt durch die vier Schichten — reine Zeichnung (`aria-hidden`): keine
+ * Links, keine Tab-Stopps. Die Navigation steht als Schicht-Index im Band.
+ *
+ * Geometrie aus dem Konzept-Mockup: gestrichelte Oberkante, Haarlinien in
+ * Tinte zwischen den Schichten, Bauteil-Rechtecke in App und Core, schraffiertes
+ * Fundament mit 2-px-Tintenlinie, die Anfrage-Linie (`signal`) läuft senkrecht
+ * bis zur Mitte der Datenschicht. Feste Zeilenhöhe in rem (`h-14`) → die
+ * Linie endet ohne Messen auf dem letzten Knoten, `large-font` skaliert mit.
+ */
+function CutDrawing({
+  hatchId,
+  layerNames,
+  requestLineLabel,
+}: {
+  hatchId: string;
+  layerNames: PlanHeroCopy['layerNames'];
+  requestLineLabel: string;
+}) {
+  return (
+    <div aria-hidden="true" data-plan-hero="cut" className="relative select-none">
+      {/* Beschriftung der Linie, links neben ihr (bricht um statt zu überlaufen). */}
+      <p
+        className="pb-2 text-right font-mono text-sm text-slate"
+        style={{ paddingRight: `calc(100% - ${LINE_X} + 0.75rem)` }}
+      >
+        {requestLineLabel}
+      </p>
+
+      <div className="border-t border-dashed border-line-2">
+        {LAYER_KEYS.map((key, index) => {
+          const isData = key === 'data';
+          return (
+            <div
+              key={key}
+              className={`relative h-14 ${isData ? 'border-b-2 border-ink' : 'border-b border-ink/60'}`}
+            >
+              {isData && (
+                <svg
+                  className="absolute inset-0 h-full w-full text-ink"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <defs>
+                    <pattern
+                      id={hatchId}
+                      width="7"
+                      height="7"
+                      patternUnits="userSpaceOnUse"
+                      patternTransform="rotate(45)"
+                    >
+                      <line x1="0" y1="0" x2="0" y2="7" stroke="currentColor" strokeOpacity="0.3" />
+                    </pattern>
+                  </defs>
+                  <rect width="100%" height="100%" fill={`url(#${hatchId})`} />
+                </svg>
+              )}
+              {key === 'app' && (
+                <>
+                  <span className="absolute inset-y-3 left-[55%] w-[10%] border border-ink" />
+                  <span className="absolute inset-y-3 left-[82.5%] w-[10%] border border-ink" />
+                </>
+              )}
+              {key === 'core' && (
+                <span className="absolute inset-y-2.5 left-[55%] grid w-[37.5%] grid-cols-3 border border-ink">
+                  <span className="border-r border-ink/50" />
+                  <span className="border-r border-ink/50" />
+                  <span />
+                </span>
+              )}
+              <span className="relative flex h-full items-center">
+                <span className="bg-paper pr-2 font-heading text-lg font-semibold text-ink">
+                  {layerNames[key]}
+                </span>
+              </span>
+              <RequestNode
+                filled={index === LAYER_KEYS.length - 1}
+                className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2"
+                style={{ left: LINE_X }}
+              />
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Linie: von der Oberkante der Zeichnung bis zur Mitte der Datenschicht. */}
+      <div className="absolute top-0 bottom-7 w-0.5 -translate-x-1/2" style={{ left: LINE_X }}>
+        <RequestLine className="left-0" />
+      </div>
+    </div>
+  );
+}
+
 /**
  * Plankopf-Einstieg (`/de`, `/en`).
  *
  * Oberhalb der Falz: Rollenzeile → `h1` → Subline → CTAs → Verfügbarkeit
- * (links) und Plankopf + Schicht-Index mit Anfrage-Linie (rechts). Dieser Teil
- * hängt NICHT vom Porträt ab — mit und ohne Foto ist er Byte für Byte gleich,
- * es gibt keine Layout-Verzweigung oberhalb der Falz.
+ * (links) und Plankopf + Schnitt-Zeichnung mit Anfrage-Linie (rechts, rein
+ * dekorativ). Dieser Teil hängt NICHT vom Porträt ab — mit und ohne Foto ist er
+ * Byte für Byte gleich, es gibt keine Layout-Verzweigung oberhalb der Falz.
  *
- * Unter der Falz: Übergangsband. Ohne Porträt steht der Bandtext in Spalte
- * 1–7; mit Porträt nimmt das Bild Spalte 1–5 (4:5, Höhe vor dem Laden fest),
- * der Text rückt nach 7–12. Ohne `portrait.image` wird das Bild-Element gar
- * nicht gerendert.
+ * Unter der Falz: Übergangsband. Ohne Porträt Bandtext in Spalte 1–7 und
+ * Schicht-Index in 9–12; mit Porträt nimmt das Bild Spalte 1–5 (4:5, Höhe vor
+ * dem Laden fest), Text und Index stapeln sich in 7–12. Ohne `portrait.image`
+ * wird das Bild-Element gar nicht gerendert.
  *
- * Der Schicht-Index existiert genau EINMAL (oberhalb der Falz, mit der
- * Anfrage-Linie): ein Link-Satz, eine Navigation-Landmark.
+ * Der Schicht-Index (Links in die Systemkarte) existiert genau EINMAL, im Band:
+ * eine Navigation-Landmark, ein Link-Satz. Die Zeichnung oben ist `aria-hidden`.
  *
  * Synchroner Prop-Renderer: rendert aus dem Server-Dispatcher und aus
  * `PreviewBlocks` (Live-Preview, Storybook).
@@ -70,7 +166,6 @@ export function PlanHeroBlock({
   const idBase = `plan-hero-${block.id ?? 'block'}`;
   const ids = {
     index: `${idBase}-index`,
-    request: `${idBase}-request`,
     hint: `${idBase}-hint`,
   };
 
@@ -92,6 +187,52 @@ export function PlanHeroBlock({
     .split(/\n\s*\n/)
     .map((paragraph) => paragraph.trim())
     .filter(Boolean);
+
+  const bandText =
+    bandParagraphs.length > 0 ? (
+      <div className="flex flex-col gap-5">
+        {bandParagraphs.map((paragraph, index) =>
+          index === 0 ? (
+            <p
+              key={index}
+              className="max-w-[40ch] font-heading text-2xl leading-snug font-semibold tracking-[-0.01em] text-ink lg:text-3xl"
+            >
+              {paragraph}
+            </p>
+          ) : (
+            <p key={index} className="max-w-[56ch] text-ink">
+              {paragraph}
+            </p>
+          ),
+        )}
+      </div>
+    ) : null;
+
+  // Der EINE Schicht-Index (echte Navigation in die Systemkarte). Die
+  // Anfrage-Linie oben ist Zeichnung (aria-hidden); ihre Bedeutung erreicht
+  // Hilfstechnik hier einmal, als Name der Liste.
+  const layerIndex = (
+    <nav aria-labelledby={ids.index} aria-describedby={ids.hint}>
+      <p id={ids.index} className="border-t-2 border-ink pt-2 font-heading font-bold text-ink">
+        {copy.layerIndexLabel}
+      </p>
+      <ol aria-label={copy.requestLineLabel} className="mt-1 border-b-2 border-ink">
+        {LAYER_KEYS.map((key) => (
+          <li key={key} className="border-b border-line last:border-b-0">
+            <Link
+              href={layerHref(locale, key)}
+              className="flex min-h-12 items-center py-2 font-heading text-lg font-semibold text-ink no-underline hover:text-sea hover:underline"
+            >
+              {copy.layerNames[key]}
+            </Link>
+          </li>
+        ))}
+      </ol>
+      <p id={ids.hint} className="mt-3 text-sm text-slate">
+        {copy.layerIndexHint}
+      </p>
+    </nav>
+  );
 
   return (
     <section lang={locale} className="w-full bg-paper text-ink">
@@ -155,87 +296,47 @@ export function PlanHeroBlock({
               </div>
             )}
 
-            <nav aria-labelledby={ids.index} aria-describedby={`${ids.request} ${ids.hint}`}>
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t-2 border-ink pt-2">
-                <p id={ids.index} className="font-heading font-bold text-ink">
-                  {copy.layerIndexLabel}
-                </p>
-                <p id={ids.request} className="font-mono text-sm text-slate">
-                  {copy.requestLineLabel}
-                </p>
-              </div>
-
-              <div className="relative">
-                <RequestLine className="right-6" />
-                <ol className="border-b-2 border-ink">
-                  {LAYER_KEYS.map((key, index) => (
-                    <li key={key} className="relative border-b border-line last:border-b-0">
-                      <Link
-                        href={layerHref(locale, key)}
-                        className="flex min-h-12 items-center py-2 pr-14 font-heading text-lg font-semibold text-ink no-underline hover:text-sea hover:underline"
-                      >
-                        {copy.layerNames[key]}
-                      </Link>
-                      <RequestNode
-                        filled={index === LAYER_KEYS.length - 1}
-                        className="absolute top-1/2 right-[calc(1.5rem-5px)] -translate-y-1/2"
-                      />
-                    </li>
-                  ))}
-                </ol>
-              </div>
-
-              <p id={ids.hint} className="mt-3 text-sm text-slate">
-                {copy.layerIndexHint}
-              </p>
-            </nav>
+            <CutDrawing
+              hatchId={`${idBase}-hatch`}
+              layerNames={copy.layerNames}
+              requestLineLabel={copy.requestLineLabel}
+            />
           </div>
         </div>
 
-        {/* ── Übergangsband unter der Falz ── */}
-        {(hasPortrait || bandParagraphs.length > 0) && (
-          <div
-            data-plan-hero="band"
-            className="grid grid-cols-1 gap-x-6 gap-y-8 border-t border-line pt-16 pb-24 lg:grid-cols-12 lg:pb-32"
-          >
-            {hasPortrait && image && imageSrc && (
-              <figure className="w-3/4 lg:col-span-5 lg:w-auto">
-                <div className="relative aspect-[4/5] w-full overflow-hidden border border-line bg-sea-wash">
-                  <Image
-                    src={imageSrc}
-                    alt={portraitAlt}
-                    fill
-                    sizes="(min-width: 1280px) 500px, (min-width: 1024px) 40vw, 75vw"
-                    className="object-cover"
-                    style={{ objectPosition: objectPosition(image) }}
-                  />
-                </div>
-                {caption && <figcaption className="mt-2 text-sm text-slate">{caption}</figcaption>}
-              </figure>
-            )}
-
-            {bandParagraphs.length > 0 && (
-              <div
-                className={`flex flex-col gap-5 ${hasPortrait ? 'lg:col-span-6 lg:col-start-7' : 'lg:col-span-7'}`}
-              >
-                {bandParagraphs.map((paragraph, index) =>
-                  index === 0 ? (
-                    <p
-                      key={index}
-                      className="max-w-[40ch] font-heading text-2xl leading-snug font-semibold tracking-[-0.01em] text-ink lg:text-3xl"
-                    >
-                      {paragraph}
-                    </p>
-                  ) : (
-                    <p key={index} className="max-w-[56ch] text-ink">
-                      {paragraph}
-                    </p>
-                  ),
-                )}
+        {/* ── Übergangsband unter der Falz: Text, Schicht-Index, optional Porträt ── */}
+        <div
+          data-plan-hero="band"
+          className="grid grid-cols-1 gap-x-6 gap-y-10 border-t border-line pt-16 pb-24 lg:grid-cols-12 lg:pb-32"
+        >
+          {hasPortrait && image && imageSrc && (
+            <figure className="w-3/4 lg:col-span-5 lg:w-auto">
+              <div className="relative aspect-[4/5] w-full overflow-hidden border border-line bg-sea-wash">
+                <Image
+                  src={imageSrc}
+                  alt={portraitAlt}
+                  fill
+                  sizes="(min-width: 1280px) 500px, (min-width: 1024px) 40vw, 75vw"
+                  className="object-cover"
+                  style={{ objectPosition: objectPosition(image) }}
+                />
               </div>
-            )}
-          </div>
-        )}
+              {caption && <figcaption className="mt-2 text-sm text-slate">{caption}</figcaption>}
+            </figure>
+          )}
+
+          {hasPortrait ? (
+            <div className="flex flex-col gap-10 lg:col-span-6 lg:col-start-7">
+              {bandText}
+              {layerIndex}
+            </div>
+          ) : (
+            <>
+              {bandText && <div className="lg:col-span-7">{bandText}</div>}
+              <div className="lg:col-span-4 lg:col-start-9">{layerIndex}</div>
+            </>
+          )}
+        </div>
       </div>
     </section>
   );

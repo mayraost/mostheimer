@@ -644,10 +644,13 @@ Regeneration: `npm run generate:icons`.
 - **Dispatcher:** `BlockRenderer` (`src/components/blocks.tsx`) und `PreviewBlocks.tsx` haben die fünf Cases, geben bis
   Gate 2 aber `null` zurück (`assertNever` und `block-dispatcher-parity` bleiben aktiv). Neuer Blocktyp = beide Dispatcher.
 - **`planHero` rendert (Gate 2, Task 2):** `src/components/blocks/PlanHeroBlock.tsx` (Props `block`, `locale`, `copy`).
-  Oberhalb der Falz (`data-plan-hero="above-fold"`) hängt NICHT vom Porträt ab (Test vergleicht das Markup). Der
-  Schicht-Index existiert **genau einmal** (rechts oberhalb der Falz, `<nav>`, Links `/{locale}/architecture#layer-<key>`) —
-  das Band darunter trägt nur Text + optionales Porträt (4:5, `next/image`, Fokus aus `focalX/Y`, sonst `50% 35%`).
-  Anfrage-Linie: `src/components/ui/RequestLine.tsx` (`<line y2="100%" pathLength="1">`, kein JS-Messen); die
+  Oberhalb der Falz (`data-plan-hero="above-fold"`) hängt NICHT vom Porträt ab (Test vergleicht das Markup); rechts
+  steht die **Schnitt-Zeichnung** (`data-plan-hero="cut"`, `aria-hidden`, keine Links/Tab-Stopps). Der Schicht-Index
+  (`<nav>`, Links `/{locale}/architecture#layer-<key>`) existiert **genau einmal, im Band**: ohne Porträt Text 1–7 +
+  Index 9–12, mit Porträt (4:5, `next/image`, Fokus aus `focalX/Y`, sonst `50% 35%`) Bild 1–5, Text+Index gestapelt
+  7–12. `requestLineLabel` erreicht Hilfstechnik einmal als `aria-label` der Index-Liste.
+  Anfrage-Linie: `src/components/ui/RequestLine.tsx` (`<line y2="100%" pathLength="1">`, kein JS-Messen; in
+  Chromium und Firefox geprüft); die
   Animation steht nur in `globals.css` unter `@media (prefers-reduced-motion: no-preference)` +
   `html.motion-assets:not(.no-animations) body:not(.no-animations)`. CTAs in `font-heading`: Schibsted ist `optional`
   (kein Swap), ein Atkinson-Swap des Primär-Labels verschob sonst den Sekundär-Link (gemessen 0.00002–0.00006).
