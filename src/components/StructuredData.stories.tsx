@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import type { FrontendLocale } from '@/cms/cache/frontend/frontendCache';
 import {
   buildCareerJsonLd,
-  buildCaseStudiesJsonLd,
   buildPerson,
   buildProfilePageJsonLd,
   buildProjectJsonLd,
@@ -16,7 +15,6 @@ import {
 } from './StructuredData';
 import {
   careerLayout,
-  caseStudyLayout,
   personIdentity,
   projectFull,
   projectMinimal,
@@ -191,26 +189,6 @@ export const Career: StoryObj<{ locale: FrontendLocale }> = {
         description: DESCRIPTION,
         dateModified: DATE_MODIFIED,
         layout: careerLayout,
-      })}
-    />
-  ),
-};
-
-/* ── Case Studies ──────────────────────────────────────────────────────── */
-
-export const CaseStudies: StoryObj<{ locale: FrontendLocale }> = {
-  name: 'Case Studies (ItemList)',
-  args: { locale: 'de' },
-  argTypes: { locale: { control: 'inline-radio', options: ['de', 'en'] } },
-  render: ({ locale }) => (
-    <JsonView
-      data={buildCaseStudiesJsonLd({
-        locale,
-        path: '/de/case-studies',
-        name: 'Case Studies',
-        description: DESCRIPTION,
-        dateModified: DATE_MODIFIED,
-        layout: caseStudyLayout,
       })}
     />
   ),

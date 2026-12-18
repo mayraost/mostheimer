@@ -29,12 +29,14 @@ import { LogoLockupMark } from '@/components/brand/LogoLockupMark';
  * Links are <Link> only to satisfy the ESLint rule; the markup stays plain
  * anchors (`<a href>`), so they also work without client JS.
  */
+// Plankopf route model. The retired slugs (`LEGACY_REDIRECTS`) are 301s and
+// must not be linked from here; final labels follow the main navigation.
 const NAV = [
   { key: 'home', href: '' },
+  { key: 'architecture', href: '/architecture' },
+  { key: 'principles', href: '/principles' },
   { key: 'career', href: '/career' },
-  { key: 'caseStudies', href: '/case-studies' },
-  { key: 'techRadar', href: '/tech-radar' },
-  { key: 'leadership', href: '/leadership' },
+  { key: 'projects', href: '/projects' },
   { key: 'contact', href: '/contact' },
 ] as const;
 
@@ -47,10 +49,10 @@ const COPY = {
   en: {
     nav: {
       home: 'Home',
+      architecture: 'System map',
+      principles: 'Principles',
       career: 'Career',
-      caseStudies: 'Case Studies',
-      techRadar: 'Tech Radar',
-      leadership: 'Leadership',
+      projects: 'Projects',
       contact: 'Contact',
     },
     legal: { imprint: 'Imprint', privacy: 'Privacy' },
@@ -65,10 +67,10 @@ const COPY = {
   de: {
     nav: {
       home: 'Start',
+      architecture: 'Systemkarte',
+      principles: 'Arbeitsweise',
       career: 'Werdegang',
-      caseStudies: 'Case Studies',
-      techRadar: 'Tech Radar',
-      leadership: 'Leadership',
+      projects: 'Projekte',
       contact: 'Kontakt',
     },
     legal: { imprint: 'Impressum', privacy: 'Datenschutz' },

@@ -8,6 +8,7 @@ import {
 } from '@/cms/cache/frontend/routes';
 import type { FrontendLocale } from '@/cms/cache/frontend/routes';
 import { markdownRoutePath, wantsMarkdown } from '@/lib/agentNegotiation';
+import { resolveLegacyRedirect } from '@/lib/legacyRedirects';
 import { publishedSlugStatus, publishedProjectStatus } from './proxy-slug-cache';
 
 const defaultLocale: FrontendLocale = 'en';
@@ -42,9 +43,12 @@ function isUnknownStaticChildRoute(slug: string): boolean {
 /**
  * Proxy responsibilities — and only these:
  *
- * 1. locale redirect for unprefixed paths (`/career` → `/de/career`),
- * 2. forward `x-pathname` (a layout cannot read the pathname),
- * 3. set the HTTP status for an unknown slug.
+ * 1. permanent redirect (301) of the retired Plankopf slugs
+ *    (`LEGACY_REDIRECTS`: `/de/case-studies` → `/de/career#references`), FIRST,
+ *    before locale handling, the Markdown rewrite and the slug check,
+ * 2. locale redirect for unprefixed paths (`/career` → `/de/career`),
+ * 3. forward `x-pathname` (a layout cannot read the pathname),
+ * 4. set the HTTP status for an unknown slug.
  *
  * Rendering stays untouched: the request goes through the normal render path
  * (`[locale]/[[...slug]]/page.tsx` throws `notFound()`, the segment's
@@ -81,6 +85,20 @@ export async function proxy(request: NextRequest) {
     pathname.startsWith('/storybook/')
   ) {
     return NextResponse.next();
+  }
+
+  // Retired pages (`LEGACY_REDIRECTS`): ONE permanent hop, before anything else
+  // can answer — otherwise the slug check would 404 a deleted page, a still
+  // existing CMS page would render with 200, or the Markdown rewrite would serve
+  // the old content. Locale-less paths go straight to the negotiated locale
+  // (`/case-studies` → `/de/career#references`), never via `/de/case-studies`.
+  // 301 (not 307/308): the move is permanent and the method is always GET.
+  const legacy = resolveLegacyRedirect(
+    `${pathname}${request.nextUrl.search}`,
+    detectLocale(request),
+  );
+  if (legacy) {
+    return NextResponse.redirect(new URL(legacy.destination, request.nextUrl.origin), 301);
   }
 
   // Is a supported locale already in the path?

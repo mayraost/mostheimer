@@ -732,6 +732,42 @@ Regeneration: `npm run generate:icons`.
   Gate 2/4 abgelöst; bis dahin sehen sie auf dem hellen Plankopf-Grund wie Alt-Design aus. `translations.settings.dark` heißt als CMS-Default
   noch „Dark" (Schema-Default → Gate 3 per MCP).
 
+### Routenmodell Plankopf (Gate 2, Task 7)
+
+Seiten: `home`, `architecture` (Systemkarte), `principles` (Arbeitsweise), `career` (Werdegang, `#references`), `projects`,
+`contact`, Recht `impressum`/`privacy`. `/about` bleibt der `beforeFiles`-Rewrite auf `/:locale/career` (200, kein Redirect,
+nie in der Sitemap).
+
+- **`LEGACY_REDIRECTS`** (`src/lib/legacyRedirects.ts`, client-sicher, **ohne Imports**, die **einzige** Tabelle):
+  `case-studies → career#references`, `leadership → principles`, `tech-radar → architecture`. `resolveLegacyRedirect(path,
+  fallbackLocale?)` behält das Locale-Präfix, ignoriert Trailing-Slashes, hängt Query **vor** das Fragment
+  (`/de/case-studies?a=1` → `/de/career?a=1#references`) und matcht nur den exakten Ein-Segment-Slug. Ein Ziel darf nie
+  wieder ein Key sein (Test). Neuer Alt-Slug = Eintrag hier, sonst nichts.
+- **Proxy-Reihenfolge (`src/proxy.ts`):** (1) Skip `/admin|/api|/_next|/og|/storybook`, (2) **Legacy-301** — vor
+  Locale-Redirect, Dotted-Path-404, Markdown-Rewrite und Slug-Check; locale-lose Pfade (`/case-studies`) gehen mit der
+  Accept-Language-Entscheidung **direkt** auf `/de/career#references` (eine Stufe, kein Umweg über `/de/case-studies`),
+  (3) Locale-Redirect 307, (4) lokalisierte Behandlung (Markdown-Rewrite, `imprint` 308, Projekt-/Slug-Snapshot). **301,
+  nicht 307/308.** Der Slug-Cache wird für Alt-Slugs nie gefragt — sonst gäbe es 404 (Seite gelöscht) oder 200 (Seite noch da).
+  Trailing-Slash: Next selbst (und am Edge Cloudflare) antwortet `/de/leadership/` vorher mit 308 → `/de/leadership` → 301
+  (Standalone gemessen); die Slash-Toleranz im Resolver ist nur Absicherung.
+- **Markdown-Route** (`/api/agent/markdown/…`) antwortet für Alt-Pfade **selbst** mit demselben 301 (`Location` = öffentliche
+  Seiten-URL, `Vary: Accept`): die Cloudflare-URL-Rewrite-Rule schreibt Markdown-Requests am Edge direkt auf die API-Route um,
+  der Proxy (Skip `/api`) sieht sie dort nie.
+- **Sitemap, Route-/Purge-Registry (`registerPageSlugs`, `edgePurgePathsForTag`, `cms:pages:<alt>` → `[]`), `llms.txt`:**
+  Alt-Slugs erscheinen nirgends als eigene URL, auch solange die CMS-Seite noch existiert (Gate 3/4 räumt sie auf). Der
+  `llms.txt`-Seitenindex ist fest (`LLMS_PAGE_SLUGS`); neue Seiten kommen in Sitemap/Registry automatisch aus dem CMS-Read.
+  Tests: `tests/int/legacy-redirects.int.spec.ts` (Tabelle, Auflösung, echte `NextRequest`s gegen `proxy()` mit gemocktem
+  Slug-Cache) und `tests/int/route-index.int.spec.ts` (Sitemap, `llms.txt`, Registry, Markdown-301).
+- **JSON-LD:** `career` → `ProfilePage`, `architecture`/`principles`/`contact` → schlanke `WebPage` (Default-Zweig).
+  `buildCaseStudiesJsonLd` (`WebPage` + `ItemList` für `case-studies`) ist entfernt — die Route rendert nie mehr.
+- **`StaticNotFoundChrome`** verlinkt das neue Modell (Labels dort sind die dokumentierte Literal-Ausnahme; an die
+  Haupt-Navigation angleichen, wenn die sich ändert).
+- **Gate 4 muss prüfen:** (a) das Fragment `#references` im **Browser** (Location mit Fragment, Scroll-Ziel), nicht nur per
+  curl; (b) Edge-Verhalten der 301: die Content-Response-Rule cacht `lt 400`, also auch 301 auf `/de|/en/…` (1 d) — gewollt,
+  aber nach dem Deploy messen; (c) **einmaliger Purge** der sechs Alt-URLs (`/de|/en` × `case-studies`, `leadership`,
+  `tech-radar`) direkt nach dem Deploy: der Deploy-Purge leitet seine Liste aus der Sitemap ab und kennt sie nicht mehr, alte
+  200-Objekte blieben sonst bis zu 1 d (plus SWR) am Edge; (d) Markdown-Request auf einen Alt-Pfad durch den Edge (301).
+
 ### Phase-2-Vorbereitung
 
 `decisions` (Entscheidungs-Collection) importiert `LAYER_KEYS`/`LAYER_SELECT_OPTIONS` aus `src/lib/layers.ts`. Kein Code dafür in Gate 1.
@@ -1772,7 +1808,7 @@ Vor jedem Commit wird diese Datei auf Aktualität geprüft und bei Bedarf ergän
 - **[ESLint/FlatConfig Overrides]** Spätere Entries in `eslint.config.mjs` gewinnen per-File: `files: ['src/migrations/**']` → `unused-imports/no-unused-vars: 'off'` für Payload-Codegen-Hook-Signaturen (`payload/req/db` ungebraucht). Override VOR dem globalen Plugin-Block wird stillschweigend von dessen Regel-Definition zugeschlagen (21 Warnings blieben) — Exemption gehört ans Array-Ende.
 - **[Next-16/Metadata-File-Conventions]** `opengraph-image.tsx` (und alle Metadata-Dateikonventionen) sind im optionalen Catch-All `[locale]/[[...slug]]` NICHT colocierbar — Build bricht mit `Optional catch-all must be the last part of the URL` (die interne Metadata-Route `opengraph-image-<hash>` wird als Kind-Segment hinter den optionalen Catch-All gehängt; verifiziert 16.4.5). Per-Page-OG-Images stattdessen: explizite `openGraph.images` in `generateMetadata` → dedizierte Route `/og` (src/app/og/route.tsx; Query-Params t/s/loc, searchParams = on-demand ƒ). Zwei Folge-Constraints: (a) der Proxy (src/proxy.ts) redirectet `/og` sonst ins Locale-Format (307 für OG-Crawler) — exakt `/og` in die Skip-Liste (matcher skipped nur `_next`/`admin`/`api`/dot-Paths); (b) die `/og`-Route legitimiert die API-Route-Ausnahme (PNG-Byte-Response für externe OG-Fetcher, kein Write, daher keine Server Action). Zusätzlich: `src/public` ist im Dev-Server NICHT erreichbar (Docker kopiert es erst in den Runner unter /app/public) — statische Text-Assets wie `llms.txt` gehören als Route-Handler (`src/app/llms.txt/route.ts`, default-cached ○, kein DB-Read, Konstante in `src/cms/aeo/llmsTxt.ts`).
 - **[Turbopack/Stale-Cache]** `Error: Cannot find module '@tailwindcss/turbopack'` beim Build, obwohl das Package installiert ist (npm ls sauber) → Stale-Turbopack-Build-Cache aus der Phase VOR `npm ci`/Node-Modules-Wechsel (Worktree über hart kopiertes node_modules, Concurrent-Prune am Main). Fix: `rm -rf .next` vor Dep-Debugging (verifiziert 03.11.2026).
-- **[AEO/SEO-Schema]** JSON-LD- und Metadata-Layer (04.11.2026, Branch `feat/seo-schema-lighthouse`): `Person` (`src/components/StructuredData.tsx`) trägt `jobTitle` (Senior Fullstack Developer), `description`, `sameAs` (GitHub + LinkedIn), `email`/`telephone` (plain — NICHT `mailto:` in `contactPoint.email`, schema.org erwartet die nackte Adresse), `address`, `worksFor` (valantic DXA), `knowsLanguage`; bewusst KEIN `image`, `seeks` oder Verfügbarkeits-Claim. Per-Page-Aufbau: home → `WebSite` + `Person`-Graph; career → `ProfilePage` mit `Person.hasOccupation` aus den Timeline-Einträgen (`parsePeriod` versteht `09/2024`, `Seit 09/2024 – Heute`, `2012 – 2014`; offene Enden liefern nur `startDate`, unklare Strings gar nichts); case-studies → `WebPage` + `ItemList` aus den `caseStudy`-Blöcken; tech-radar/leadership/contact → schlanke `WebPage` (contact zusätzlich mit `Person`-Kontaktknoten); alle übrigen (privacy/imprint) neutraler `WebPage`. Metadaten: `pages` hat KEIN description-Feld → `derivePageDescription` (`src/cms/aeo/pageMetadata.ts`) leitet pro Seite aus dem ersten Block mit ≥ 40 Zeichen ab (hero.subheading → statusBlock.description → techSection.body → caseStudy → lexical richText), kürzt auf ~155 Zeichen an einer Wortgrenze; Seiten ohne verwertbaren Text erben die Layout-Default-Description (kein leeres Tag). `title: { absolute }` verhindert doppelte Brand-Suffixe; `alternates.languages` enthält `x-default` → `/de` (Primäraudienz) — `x-default` IST in Next 16 als `UnmatchedLang` im Metadata-Typ verifiziert (`node_modules/next/dist/lib/metadata/types/alternative-urls-types.d.ts`), die frühere held-back-Notiz war ein false negative. `llms.txt` listet die acht aktuellen Slugs statt der gelöschten (skills/tech-stack/engineering/ai-projects/off-screen/track-record).
+- **[AEO/SEO-Schema]** JSON-LD- und Metadata-Layer (04.11.2026, Branch `feat/seo-schema-lighthouse`): `Person` (`src/components/StructuredData.tsx`) trägt `jobTitle` (Senior Fullstack Developer), `description`, `sameAs` (GitHub + LinkedIn), `email`/`telephone` (plain — NICHT `mailto:` in `contactPoint.email`, schema.org erwartet die nackte Adresse), `address`, `worksFor` (valantic DXA), `knowsLanguage`; bewusst KEIN `image`, `seeks` oder Verfügbarkeits-Claim. Per-Page-Aufbau: home → `WebSite` + `Person`-Graph; career → `ProfilePage` mit `Person.hasOccupation` aus den Timeline-Einträgen (`parsePeriod` versteht `09/2024`, `Seit 09/2024 – Heute`, `2012 – 2014`; offene Enden liefern nur `startDate`, unklare Strings gar nichts); case-studies → `WebPage` + `ItemList` aus den `caseStudy`-Blöcken (**entfernt** Gate 2 Task 7: Route ist ein 301); tech-radar/leadership/contact → schlanke `WebPage` (heute: architecture/principles/contact, siehe „Routenmodell Plankopf“) (contact zusätzlich mit `Person`-Kontaktknoten); alle übrigen (privacy/imprint) neutraler `WebPage`. Metadaten: `pages` hat KEIN description-Feld → `derivePageDescription` (`src/cms/aeo/pageMetadata.ts`) leitet pro Seite aus dem ersten Block mit ≥ 40 Zeichen ab (hero.subheading → statusBlock.description → techSection.body → caseStudy → lexical richText), kürzt auf ~155 Zeichen an einer Wortgrenze; Seiten ohne verwertbaren Text erben die Layout-Default-Description (kein leeres Tag). `title: { absolute }` verhindert doppelte Brand-Suffixe; `alternates.languages` enthält `x-default` → `/de` (Primäraudienz) — `x-default` IST in Next 16 als `UnmatchedLang` im Metadata-Typ verifiziert (`node_modules/next/dist/lib/metadata/types/alternative-urls-types.d.ts`), die frühere held-back-Notiz war ein false negative. `llms.txt` listet die acht aktuellen Slugs statt der gelöschten (skills/tech-stack/engineering/ai-projects/off-screen/track-record) — seit Gate 2 Task 7 `LLMS_PAGE_SLUGS` (home, architecture, principles, career, projects, contact, impressum, privacy).
 - **[Perf/CLS] Hero-Typing-Animation = CLS-Treiber** (04.11.2026, Lighthouse-Snapshot: Performance 85, alle anderen Metriken 100): `TypingHeading` tippte den LCP-Text zeichenweise und ließ die `h1` zeilenweise wachsen — der komplette Content darunter wurde mitgeschoben (gemessen 0.257 Layout-Shift bei 1280×900, ~1/3 Viewport). Fix: Der Wrapper reserviert die **Endhöhe** des Textes an einer unsichtbaren Volltext-Kopie (`ResizeObserver` + `document.fonts.ready` für Resize/Font-Swap) und die Animation läuft darin als reiner Paint-Effekt ohne Reflow; bis zur Messung `min-height: 1em`. Verifiziert im Kontrollharness: 0.115 → 0.000, identische Endhöhe. Merke: Tipp-/Reveal-Animationen auf mehrzeiligen Headings immer gegen die finale Geometrie klemmen.
 
 - **[Perf/CLS] Verbleibender CLS auf `/de` + `/en` = Font-Swap der Hero-Subheadline, NICHT die Typing-Animation** (05.11.2026, Lighthouse mobil). Die H1-Höhenreservierung funktioniert (verifiziert: H1-Höhe konstant 166 px, während der Text von 205 → 297 Zeichen wächst — **keine** Reflow-Bewegung). Der Shift kommt eine Ebene tiefer: `p.mb-8` (Hero-Subheadline, `text-base`) wird zunächst mit `"Space Grotesk Fallback"` gemessen und bricht nach dem Laden der Web-Font auf eine Zeile mehr um.
@@ -1940,7 +1976,7 @@ kommen.**
 - `src/components/navLinkState.ts` entscheidet für Drawer **und** Footer:
   Locale-Root (`/de`) matcht **exakt** (sonst leuchtet „Startseite" auf jeder
   Unterseite), Unterseiten matchen exakt oder als Pfad-Präfix
-  (`/de/leadership/2025` → Leadership bleibt aktiv), Trailing-Slash/Query/Hash
+  (`/de/principles/2025` → Arbeitsweise bleibt aktiv), Trailing-Slash/Query/Hash
   werden ignoriert, `#anchor` und `http(s)://`/`mailto:` sind **nie** aktiv.
 - Der sichtbare Zustand (Rail + `bg-primary-muted` + `// now` im Drawer,
   Akzenttext + Punkt im Footer; Alt-Klassen noch `emerald-*`, Gate 2/4 ersetzt sie) ist reine Deko; die Information für
@@ -2654,6 +2690,9 @@ und `/openapi.json`. Der Status bleibt 404, der Body erklärt den Fehler.
 **About:** `/about` ist ein `beforeFiles`-Rewrite auf `/:locale/career` (200,
 gleicher Inhalt, Career bleibt canonical). Kein Redirect, damit Trust-Anchor-
 Prüfungen eine echte Seite sehen.
+
+**Alt-Slugs** (`case-studies`, `leadership`, `tech-radar`): 301 im Proxy **und** in der
+Markdown-Route (Edge-Rewrite umgeht den Proxy) — siehe „Routenmodell Plankopf“.
 
 **Wichtig:** Die Payload-REST-Endpunkte (`/api/pages`, `/api/projects`,
 `/api/projectTags`, `/api/media`, `/api/globals/*`) sind anonym lesbar; Writes und

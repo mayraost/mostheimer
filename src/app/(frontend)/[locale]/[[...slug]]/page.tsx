@@ -20,7 +20,6 @@ import {
   JsonLdScript,
   SITE_KEYWORDS,
   buildCareerJsonLd,
-  buildCaseStudiesJsonLd,
   buildProfilePageJsonLd,
   buildSiteJsonLd,
   buildProjectListingJsonLd,
@@ -41,9 +40,10 @@ import { toProjectView } from '@/components/projects/projectView';
  * About-me-like slugs render as ProfilePage JSON-LD; the homepage itself is a
  * WebSite candidate, not a ProfilePage. All other slugs get their node from
  * `buildPageJsonLd` (career → ProfilePage with `hasOccupation` from the
- * timeline, case studies → WebPage + ItemList, tech-radar/leadership/contact →
- * slim WebPage). Unknown slugs get a neutral WebPage node, never an invented
- * `@type`.
+ * timeline; architecture/principles/contact → slim WebPage). Unknown slugs get
+ * a neutral WebPage node, never an invented `@type`. The retired slugs
+ * (`LEGACY_REDIRECTS`: case-studies, leadership, tech-radar) never render
+ * here — the Proxy answers them with a 301.
  */
 const PROFILE_PAGE_SLUGS = new Set(['about', 'about-me', 'ueber-mich', 'ueber']);
 
@@ -195,17 +195,6 @@ function buildPageJsonLd(
     });
   }
 
-  if (slug === 'case-studies') {
-    return buildCaseStudiesJsonLd({
-      locale,
-      path,
-      name: page.title,
-      description,
-      dateModified: page.updatedAt ?? null,
-      layout: page.layout ?? [],
-    });
-  }
-
   return buildWebPageJsonLd({
     person,
     locale,
@@ -324,8 +313,8 @@ export default async function Page({ params, searchParams }: PageProps<'/[locale
           );
         })();
 
-  // Semantic <h1> guarantee: case-studies / tech-radar / career have no block
-  // that emits one. The title renders as h1 only when no hero block exists,
+  // Semantic <h1> guarantee: pages without a hero block (e.g. career) have no
+  // block that emits one. The title renders as h1 only when no hero block exists,
   // since the hero already emits its own (one h1 per page).
   //
   // Hero variant: only the homepage keeps the full hero (4-metric strip). Every

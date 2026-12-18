@@ -301,26 +301,3 @@ export const careerLayout = [
     ],
   },
 ] satisfies PageBlock[];
-
-/** Case-Studies-Seite: `client` wird `name`, `context` die Beschreibung. */
-export const caseStudyLayout = [
-  {
-    id: 'case-1',
-    blockType: 'caseStudy',
-    client: 'BORA',
-    period: '2019 – 2024',
-    role: 'Frontend Architect',
-    context:
-      'Produktkonfigurator mit hoher Lastspitze: Inhalte, Preise und Varianten mussten ohne Neubau konsistent bleiben.',
-    link: 'https://www.bora.com',
-    linkLabel: 'bora.com',
-  },
-  {
-    id: 'case-2',
-    blockType: 'caseStudy',
-    client: 'Allianz',
-    period: '2014 – 2019',
-    role: 'Software Engineer',
-    context: 'Beratungsstrecke mit mehreren Schritten und klaren Abbruchpfaden.',
-  },
-] satisfies PageBlock[];
