@@ -30,7 +30,10 @@ export function StatusBlock({
           />
 
           <div className="flex flex-col gap-6 p-5 lg:flex-row lg:items-center lg:gap-8 lg:p-6">
-            <div className="flex items-center gap-3 lg:border-r lg:border-border lg:pr-8">
+            {/* `lg:max-w-[40%]` + `min-w-0`: eine lange Badge-Zeile darf die Spalte nicht
+                auf volle Breite ziehen (1024 px: Beschreibung sonst ~170 px, Liste lief
+                aus der Karte; gemessen 18.12.2026). */}
+            <div className="flex min-w-0 items-center gap-3 lg:max-w-[40%] lg:border-r lg:border-border lg:pr-8">
               <GaugeRing
                 value={stableGaugeValue(block.title ?? 'status', 74, 98)}
                 label={copy.gaugeLabel || undefined}
@@ -43,7 +46,7 @@ export function StatusBlock({
                     {block.badgeLabel}
                   </p>
                 )}
-                <p className="mt-1 font-heading text-base font-semibold leading-snug tracking-tight text-foreground">
+                <p className="mt-1 font-heading text-base font-semibold leading-snug tracking-tight break-words hyphens-auto text-foreground">
                   {block.title}
                 </p>
               </div>
