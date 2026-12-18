@@ -78,18 +78,6 @@ const CSP_ENFORCE = [
   'upgrade-insecure-requests',
 ].join('; ');
 
-// Only lists the stricter directives, so reports show what would have to change
-// if 'unsafe-inline' were dropped. The Google origins stay allowed here too,
-// otherwise the probe would report GTM noise instead of the real
-// unsafe-inline target. No report-to endpoint on purpose.
-const CSP_REPORT_ONLY = [
-  `script-src 'self' ${GOOGLE_SCRIPT_SRC}`,
-  `connect-src 'self' ${GOOGLE_CONNECT_SRC}`,
-  `img-src 'self' data: blob: ${GOOGLE_IMG_SRC}`,
-  `frame-src 'self' ${GOOGLE_SCRIPT_SRC}`,
-  "style-src 'self'",
-].join('; ');
-
 // Deny everything the app does not use.
 const PERMISSIONS_POLICY = [
   'camera=()',
@@ -267,7 +255,6 @@ const nextConfig: NextConfig = {
         { key: 'Permissions-Policy', value: PERMISSIONS_POLICY },
         { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
         { key: 'Content-Security-Policy', value: CSP_ENFORCE },
-        { key: 'Content-Security-Policy-Report-Only', value: CSP_REPORT_ONLY },
       ],
     },
     {
