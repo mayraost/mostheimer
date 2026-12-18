@@ -169,9 +169,7 @@ export function PreviewBlockRenderer({
           copy={copy.projectShowcase}
         />
       ) : null;
-    // Plankopf blocks: copy (`copy.planHero` …) and fixtures are in place, the
-    // components follow in Gate 2. Each task replaces ITS `null` here AND in
-    // `components/blocks.tsx`.
+    // Plankopf blocks: components follow in Gate 2 (see `components/blocks.tsx`).
     case 'planHero':
       return null;
     case 'systemMap':

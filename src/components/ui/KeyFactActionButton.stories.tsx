@@ -64,7 +64,7 @@ export const UnknownHost: StoryObj<typeof meta> = {
 
 export const PlainText: StoryObj<typeof meta> = {
   name: 'Reiner Text → keine Aktion',
-  args: { value: 'Kiebitzreihe · Schleswig-Holstein' },
+  args: { value: 'Vor den Toren Hamburgs' },
   render: (args) => (
     <div className="flex flex-col gap-3">
       <div className="rounded-[6px] border border-dashed border-border-strong p-4">
@@ -87,7 +87,7 @@ export const AllVariants: StoryObj = {
       <KeyFact label="GitHub" value="github.com/mayraost" />
       <KeyFact label="LinkedIn" value="linkedin.com/in/mayra-ostheimer" />
       <KeyFact label="Host" value="example.dev/@mayra" />
-      <KeyFact label="Ort" value="Kiebitzreihe · Schleswig-Holstein" />
+      <KeyFact label="Ort" value="Vor den Toren Hamburgs" />
     </div>
   ),
 };

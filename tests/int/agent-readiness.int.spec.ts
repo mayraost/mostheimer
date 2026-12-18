@@ -26,7 +26,7 @@ const identity: PersonIdentity = {
   telephone: '+49 176 63787951',
   streetAddress: 'Ringstraße 60',
   postalCode: '25368',
-  addressLocality: 'Kiebitzreihe',
+  addressLocality: 'Beispielstadt',
   addressCountry: 'DE',
   sameAs: ['https://github.com/mayraost'],
   knowsLanguage: ['de', 'en'],

@@ -47,7 +47,7 @@ export const De: Story = {
 export const En: Story = {
   args: {
     block: bentoGridFull,
-    copy: mockCopy.de.bento,
+    copy: mockCopy.en.bento,
     locale: 'en',
   },
 };
@@ -92,15 +92,15 @@ export const AllVariants: Story = {
     block: bentoGridFull,
     copy: mockCopy.de.bento,
   },
-  render: ({ block, copy }) => (
+  render: ({ block }) => (
     <div className="flex flex-col gap-12">
       <div>
         <p className="mono-label mb-3 text-muted-foreground">locale = de (#architektur)</p>
-        <BentoGridBlock block={block} copy={copy} locale="de" />
+        <BentoGridBlock block={block} copy={mockCopy.de.bento} locale="de" />
       </div>
       <div>
         <p className="mono-label mb-3 text-muted-foreground">locale = en (#architecture)</p>
-        <BentoGridBlock block={block} copy={copy} locale="en" />
+        <BentoGridBlock block={block} copy={mockCopy.en.bento} locale="en" />
       </div>
     </div>
   ),

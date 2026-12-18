@@ -11,7 +11,7 @@ import type { FrontendLocale } from '@/cms/cache/frontend/routes';
  *
  * ENTWURF, KEIN PRODUKTIONS-CONTENT: Die Texte stammen aus dem Konzept v2 bzw.
  * sind Platzhalter im selben Ton. Der echte Content entsteht in Gate 3 über den
- * Payload-MCP. Die Zeiträume der Referenzen sind Platzhalter. Leitplanken:
+ * Payload-MCP. Die Zeiträume der Referenzen sind bewusst `20XX – 20XX`. Leitplanken:
  * kein Ortsname außer „vor den Toren Hamburgs“, keine Kontaktdaten, kein
  * Foto (das Porträt ist eine neutrale Fläche), Anrede „Du“, deutsche Rolle
  * immer „Teammanagerin“.
@@ -140,89 +140,62 @@ export const planHeroWithPortrait = {
 /* ── systemMap ─────────────────────────────────────────────────────────── */
 
 /**
- * Alle vier Schichten in der Reihenfolge der Anfrage (`LAYER_KEYS`), je bis zu
- * drei Belege von dieser Website. Messwerte aus der Projektdoku; keine Hosts,
- * IPs oder internen Namen.
+ * Alle vier Schichten in der Reihenfolge der Anfrage (`LAYER_KEYS`), je ein
+ * Beleg von dieser Website. Die Belegsätze stammen wörtlich aus dem Konzept v2
+ * (Messwerte aus der Projektdoku); Titel und Zusammenfassung benennen nur, was
+ * im Projekt dokumentiert ist. Storybook ist öffentlich: nichts Unbelegtes,
+ * keine Hosts, IPs oder internen Namen.
  */
 export const systemMapBlock = {
   de: {
     blockType: 'systemMap',
     id: 'sm-de',
     heading: 'Systemkarte',
-    intro:
-      'Vier Schichten, eine Anfrage. Zu jeder Schicht steht ein Beleg, den diese Website selbst liefert.',
+    intro: 'Vier Schichten, eine Anfrage. Zu jeder Schicht steht ein Beleg von dieser Website.',
     layers: [
       {
         id: 'sm-de-edge',
         layer: 'edge',
-        title: 'Was am Rand entschieden wird',
-        summary:
-          'Cache, Routing und Perimeter. Der Rand beantwortet, was er allein beantworten kann, und reicht nur den Rest weiter.',
+        title: 'Cache · Routing · Perimeter',
+        summary: 'Cache, Routing und Perimeter vor der Anwendung.',
         evidence: [
           {
             id: 'sm-de-edge-1',
             text: 'Jede CMS-Änderung purgt gezielt. Fehlerseiten landen nie im Cache.',
-          },
-          {
-            id: 'sm-de-edge-2',
-            text: 'Statische Assets werden nie gepurgt. Fällt der Server aus, bleibt die Seite gestylt.',
-          },
-          {
-            id: 'sm-de-edge-3',
-            text: 'Die Sprachweiche läuft am Rand, ohne Umweg über den Server.',
           },
         ],
       },
       {
         id: 'sm-de-app',
         layer: 'app',
-        title: 'Wo Anfragen zu Seiten werden',
-        summary:
-          'Next.js rendert Server Components und entscheidet früh, was überhaupt gerendert werden muss.',
+        title: 'Next.js · Server Components',
+        summary: 'Die Anwendung rendert Seiten auf dem Server.',
         evidence: [
           {
             id: 'sm-de-app-1',
             text: 'Der Status 404 steht fest, bevor gerendert wird. Slug-Prüfung p50 9,5 ms.',
-          },
-          {
-            id: 'sm-de-app-2',
-            text: 'Mutationen laufen zuerst als Server Action, nicht als API-Route.',
           },
         ],
       },
       {
         id: 'sm-de-core',
         layer: 'core',
-        title: 'Wo der Inhalt wohnt',
-        summary:
-          'Payload hält das Content-Modell. Was dort nicht validiert, kommt nicht bis zur Seite.',
+        title: 'Payload · Content-Modell',
+        summary: 'Das Content-Modell liegt in Payload CMS.',
         evidence: [
           {
             id: 'sm-de-core-1',
             text: 'Inhalte haben genau einen Schreibweg, durch dieselben Hooks wie die Redaktion.',
-          },
-          {
-            id: 'sm-de-core-2',
-            text: 'Ein Linkfeld akzeptiert nur Schemata aus einer Positivliste.',
-          },
-          {
-            id: 'sm-de-core-3',
-            text: 'Neue Nutzer starten als Redakteur. Admin ist ein eigenes Recht.',
           },
         ],
       },
       {
         id: 'sm-de-data',
         layer: 'data',
-        title: 'Was bleibt, wenn alles andere geht',
-        summary:
-          'PostgreSQL hält den Zustand, Kubernetes die Laufzeit. Alles darüber darf neu starten.',
+        title: 'PostgreSQL · Zustand',
+        summary: 'Der Zustand liegt in PostgreSQL.',
         evidence: [
           { id: 'sm-de-data-1', text: 'Kein Secret im Image, geprüft nach jedem Deploy.' },
-          {
-            id: 'sm-de-data-2',
-            text: 'Jede Migration läuft vorwärts und rückwärts, bevor sie live geht.',
-          },
         ],
       },
     ],
@@ -231,70 +204,51 @@ export const systemMapBlock = {
     blockType: 'systemMap',
     id: 'sm-en',
     heading: 'System map',
-    intro:
-      'Four layers, one request. Each layer comes with one piece of evidence this site delivers itself.',
+    intro: 'Four layers, one request. Each layer comes with one piece of evidence from this site.',
     layers: [
       {
         id: 'sm-en-edge',
         layer: 'edge',
-        title: 'What gets decided at the edge',
-        summary:
-          'Cache, routing and perimeter. The edge answers what it can answer alone and passes on only the rest.',
+        title: 'Cache · Routing · Perimeter',
+        summary: 'Cache, routing and perimeter in front of the application.',
         evidence: [
           {
             id: 'sm-en-edge-1',
             text: 'Every CMS change purges precisely. Error pages never reach the cache.',
-          },
-          {
-            id: 'sm-en-edge-2',
-            text: 'Static assets are never purged. If the server goes down, the page stays styled.',
-          },
-          {
-            id: 'sm-en-edge-3',
-            text: 'The language switch runs at the edge, without a trip to the server.',
           },
         ],
       },
       {
         id: 'sm-en-app',
         layer: 'app',
-        title: 'Where requests become pages',
-        summary: 'Next.js renders server components and decides early what needs rendering at all.',
+        title: 'Next.js · Server Components',
+        summary: 'The application renders pages on the server.',
         evidence: [
           {
             id: 'sm-en-app-1',
             text: 'The 404 status is fixed before anything renders. Slug check p50 9.5 ms.',
           },
-          { id: 'sm-en-app-2', text: 'Mutations start as a server action, not as an API route.' },
         ],
       },
       {
         id: 'sm-en-core',
         layer: 'core',
-        title: 'Where the content lives',
-        summary:
-          'Payload holds the content model. Whatever fails validation there never reaches a page.',
+        title: 'Payload · Content model',
+        summary: 'The content model lives in Payload CMS.',
         evidence: [
           {
             id: 'sm-en-core-1',
             text: 'Content has exactly one write path, through the same hooks the editors use.',
           },
-          { id: 'sm-en-core-2', text: 'A link field accepts only schemes from an allowlist.' },
-          { id: 'sm-en-core-3', text: 'New users start as editors. Admin is a right of its own.' },
         ],
       },
       {
         id: 'sm-en-data',
         layer: 'data',
-        title: 'What remains when everything else goes',
-        summary:
-          'PostgreSQL holds the state, Kubernetes the runtime. Everything above may restart.',
+        title: 'PostgreSQL · State',
+        summary: 'The state lives in PostgreSQL.',
         evidence: [
           { id: 'sm-en-data-1', text: 'No secret in the image, checked after every deploy.' },
-          {
-            id: 'sm-en-data-2',
-            text: 'Every migration runs forwards and backwards before it goes live.',
-          },
         ],
       },
     ],
@@ -562,64 +516,98 @@ export const topicMatrixShortBlock = {
 /* ── timeline (Werdegang mit Referenzen) ───────────────────────────────── */
 
 /**
- * Eine Station mit drei Referenzen als Kontext-Marker. hoerzu.de trägt den
- * abgestimmten Beschreibungssatz und zwei Schicht-Marker; BORA und Allianz
- * bleiben bei Name und Zeitraum (Satz und Marker sind optional und nur mit
- * Freigabe zu füllen). Die Zeiträume sind Platzhalter.
+ * Eine Station mit drei Referenzen. Nur hoerzu.de trägt den abgestimmten
+ * Beschreibungssatz; BORA und Allianz bleiben bei Name und Zeitraum. Die
+ * Zeiträume sind sichtbar neutral (`20XX – 20XX`), Schicht-Marker gibt es für
+ * die echten Namen nicht (nur mit Freigabe zu füllen) — den Marker-Zustand
+ * zeigt {@link timelineReferenceMarkersBlock} mit einem generischen Eintrag.
  */
+const careerEntry = {
+  de: {
+    id: 'tl-de-1',
+    period: 'Seit 09/2024 – Heute',
+    company: 'valantic DXA',
+    role: 'Specialist FullStack TypeScript · Teammanagerin',
+    highlights:
+      'Als Specialist entscheide ich, wo welche Logik wohnt.\n\nAls Teammanagerin sorge ich für Zeit, Werkzeuge und klare Regeln im Team.',
+  },
+  en: {
+    id: 'tl-en-1',
+    period: 'Since 09/2024 – today',
+    company: 'valantic DXA',
+    role: 'Specialist FullStack TypeScript · Team Manager',
+    highlights:
+      'As a specialist I decide where which logic lives.\n\nAs team manager I make sure the team has time, tooling and clear rules.',
+  },
+} satisfies ByLocale<NonNullable<TimelineBlockData['entries']>[number]>;
+
 export const careerTimelineBlock = {
   de: {
     blockType: 'timeline',
     id: 'tl-de',
     heading: 'Werdegang',
-    entries: [
-      {
-        id: 'tl-de-1',
-        period: 'Seit 09/2024 – Heute',
-        company: 'valantic DXA',
-        role: 'Specialist FullStack TypeScript · Teammanagerin',
-        highlights:
-          'Architektur und Betrieb von Web-Plattformen mit Next.js und Payload.\n\nStandards, Werkzeuge und Review-Kultur für das Team.',
-      },
-    ],
+    entries: [careerEntry.de],
     referencesHeading: 'Referenzen',
     references: [
       {
         id: 'tl-de-r1',
         name: 'hoerzu.de',
-        period: '2021 – 2024',
+        period: '20XX – 20XX',
         description: 'Technische Hauptverantwortung, Weiterentwicklung und Wartung.',
-        layers: ['app', 'core'],
       },
-      { id: 'tl-de-r2', name: 'BORA', period: '2019 – 2021' },
-      { id: 'tl-de-r3', name: 'Allianz', period: '2017 – 2019' },
+      { id: 'tl-de-r2', name: 'BORA', period: '20XX – 20XX' },
+      { id: 'tl-de-r3', name: 'Allianz', period: '20XX – 20XX' },
     ],
   },
   en: {
     blockType: 'timeline',
     id: 'tl-en',
     heading: 'Career',
-    entries: [
-      {
-        id: 'tl-en-1',
-        period: 'Since 09/2024 – today',
-        company: 'valantic DXA',
-        role: 'Specialist FullStack TypeScript · Team Manager',
-        highlights:
-          'Architecture and operation of web platforms built on Next.js and Payload.\n\nStandards, tooling and review culture for the team.',
-      },
-    ],
+    entries: [careerEntry.en],
     referencesHeading: 'References',
     references: [
       {
         id: 'tl-en-r1',
         name: 'hoerzu.de',
-        period: '2021 – 2024',
-        description: 'Technical lead, further development and maintenance.',
-        layers: ['app', 'core'],
+        period: '20XX – 20XX',
+        description: 'Technical ownership, further development and maintenance.',
       },
-      { id: 'tl-en-r2', name: 'BORA', period: '2019 – 2021' },
-      { id: 'tl-en-r3', name: 'Allianz', period: '2017 – 2019' },
+      { id: 'tl-en-r2', name: 'BORA', period: '20XX – 20XX' },
+      { id: 'tl-en-r3', name: 'Allianz', period: '20XX – 20XX' },
+    ],
+  },
+} satisfies ByLocale<TimelineBlockData>;
+
+/**
+ * Nur für die Marker-Story der Timeline, NICHT Teil der Seiten-Kompositionen:
+ * eine ausdrücklich generische Beispiel-Referenz mit Satz und allen vier
+ * Schicht-Markern, damit der Marker-Zustand ohne echte Kundennamen prüfbar ist.
+ */
+export const timelineReferenceMarkersBlock = {
+  de: {
+    ...careerTimelineBlock.de,
+    id: 'tl-markers-de',
+    references: [
+      {
+        id: 'tl-markers-de-r1',
+        name: 'Beispiel-Referenz',
+        period: '20XX – 20XX',
+        description: 'Ein Beispielsatz zur Rolle in dieser Referenz.',
+        layers: ['edge', 'app', 'core', 'data'],
+      },
+    ],
+  },
+  en: {
+    ...careerTimelineBlock.en,
+    id: 'tl-markers-en',
+    references: [
+      {
+        id: 'tl-markers-en-r1',
+        name: 'Example reference',
+        period: '20XX – 20XX',
+        description: 'An example sentence about the role on this reference.',
+        layers: ['edge', 'app', 'core', 'data'],
+      },
     ],
   },
 } satisfies ByLocale<TimelineBlockData>;

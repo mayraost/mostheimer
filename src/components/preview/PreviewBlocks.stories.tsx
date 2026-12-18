@@ -11,6 +11,7 @@ import {
 } from '@/stories/fixtures/blocksA';
 import {
   previewCopy,
+  previewCopyByLocale,
   previewProjectListing,
   projectShowcaseBlock,
 } from '@/stories/fixtures/features';
@@ -75,7 +76,7 @@ export const BentoGrid: Story = {
 /** Dieselben Karten auf `en`: der Zähler heißt „Pillar" statt „Säule". */
 export const BentoGridEn: Story = {
   name: 'Bento-Grid (en)',
-  args: { block: bentoGridFull, locale: 'en', variant: 'compact', copy: previewCopy },
+  args: { block: bentoGridFull, locale: 'en', variant: 'compact', copy: previewCopyByLocale.en },
 };
 
 /** Skillset-Karten mit Highlight-Karte. */

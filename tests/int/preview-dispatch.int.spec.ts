@@ -7,11 +7,13 @@ import { PreviewBlockRenderer } from '@/components/preview/PreviewBlocks';
 import type { PreviewVariant } from '@/components/preview/PreviewBlocks';
 import type { FrontendLocale } from '@/cms/cache/frontend/routes';
 import { LAYER_KEYS } from '@/lib/layers';
+import { COPY_KEYS } from '@/lib/translations';
 import { bentoGridFull } from '@/stories/fixtures/blocksA';
 import { previewCopyByLocale } from '@/stories/fixtures/features';
 import {
   plankopfPages,
   systemMapBlock,
+  timelineReferenceMarkersBlock,
   type SystemMapBlockData,
 } from '@/stories/fixtures/plankopf';
 import { mockCopy } from '@/stories/mockTranslations';
@@ -51,9 +53,24 @@ describe('PreviewBlockRenderer: variant und locale sind unabhängig', () => {
     expect(html).not.toContain('id="architecture"');
   });
 
-  it('Plankopf-Blöcke rendern bis zu ihrem Task nichts (kein Crash)', () => {
-    for (const locale of LOCALES) {
-      for (const block of plankopfPages.start[locale]) {
+  /**
+   * Plankopf-Blöcke, deren Komponente noch fehlt: der Dispatcher gibt `null`
+   * zurück, also leeres Markup. Jeder Task (2–6) nimmt SEINEN Blocktyp hier
+   * heraus; danach muss der Block sichtbar rendern (Markup nicht leer).
+   */
+  const STILL_NULL = new Set<string>([
+    'planHero',
+    'systemMap',
+    'tradeOffs',
+    'beyondWork',
+    'topicMatrix',
+  ]);
+
+  it.each(LOCALES)(
+    '%s: Plankopf-Blöcke rendern leer, solange sie keine Komponente haben',
+    (locale) => {
+      const blocks = [...plankopfPages.start[locale], ...plankopfPages.startWithPortrait[locale]];
+      for (const block of blocks) {
         const html = renderToStaticMarkup(
           createElement(PreviewBlockRenderer, {
             block,
@@ -62,10 +79,11 @@ describe('PreviewBlockRenderer: variant und locale sind unabhängig', () => {
             copy: previewCopyByLocale[locale],
           }),
         );
-        expect(typeof html).toBe('string');
+        if (STILL_NULL.has(block.blockType)) expect(html, block.blockType).toBe('');
+        else expect(html, block.blockType).not.toBe('');
       }
-    }
-  });
+    },
+  );
 });
 
 describe('Preview-Copy', () => {
@@ -88,11 +106,14 @@ describe('Preview-Copy', () => {
     expect(strings.every((text) => text.trim().length > 0)).toBe(true);
   });
 
-  it.each(LOCALES)('%s: Schichtnamen liegen für alle LAYER_KEYS vor', (locale) => {
-    const { layerNames: planNames } = mockCopy[locale].planHero;
-    const { layerNames: mapNames } = mockCopy[locale].systemMap;
-    expect(Object.keys(planNames).sort()).toEqual([...LAYER_KEYS].sort());
-    expect(planNames).toEqual(mapNames);
+  it.each(LOCALES)('%s: Schichtnamen decken alle LAYER_KEYS und folgen der Registry', (locale) => {
+    // Die Namen sind Eigennamen der Schichten und in beiden Sprachen gleich;
+    // maßgeblich ist die Registry (`layers.<key>.name`), nicht der Mock selbst.
+    const registry = Object.fromEntries(
+      LAYER_KEYS.map((key) => [key, COPY_KEYS[`layers.${key}.name`]]),
+    );
+    expect(mockCopy[locale].planHero.layerNames).toEqual(registry);
+    expect(mockCopy[locale].systemMap.layerNames).toEqual(registry);
   });
 
   it.each(LOCALES)('%s: Timeline-Copy trägt Referenzen- und Marker-Label', (locale) => {
@@ -179,7 +200,31 @@ describe('Plankopf-Fixtures', () => {
         const ref = byName.get(name);
         expect(ref?.period).toBeTruthy();
         expect(ref?.description).toBeUndefined();
-        expect(ref?.layers).toBeUndefined();
+      }
+      // Echte Namen tragen keine erfundenen Schicht-Marker, Zeiträume sind neutral.
+      for (const ref of timeline.references ?? []) {
+        expect(ref.layers).toBeUndefined();
+        expect(ref.period).toBe('20XX – 20XX');
+      }
+    }
+  });
+
+  it('Marker-Fixture: eine generische Beispiel-Referenz, nicht in den Seiten', () => {
+    for (const locale of LOCALES) {
+      const refs = timelineReferenceMarkersBlock[locale].references ?? [];
+      expect(refs).toHaveLength(1);
+      expect(refs[0]?.layers).toEqual([...LAYER_KEYS]);
+      expect(JSON.stringify(plankopfPages)).not.toContain(timelineReferenceMarkersBlock[locale].id);
+    }
+    expect(timelineReferenceMarkersBlock.de.references?.[0]?.name).toBe('Beispiel-Referenz');
+  });
+
+  it('Systemkarte: genau ein dokumentierter Beleg je Schicht, keine Fremdbehauptungen', () => {
+    for (const locale of LOCALES) {
+      const text = JSON.stringify(systemMapBlock[locale]);
+      expect(text).not.toMatch(/kubernetes|vorwärts und rückwärts|forwards and backwards/i);
+      for (const row of systemMapBlock[locale].layers ?? []) {
+        expect(row.evidence).toHaveLength(1);
       }
     }
   });
@@ -190,6 +235,6 @@ describe('Plankopf-Fixtures', () => {
     expect(text).toContain('Specialist FullStack TypeScript · Team Manager');
     expect(text).toContain('Gute Architektur merkt man im dritten Jahr.');
     expect(text).toContain('Good architecture shows in year three.');
-    expect(text).not.toMatch(/team lead|hire me|freelance|\btrans\b/i);
+    expect(text).not.toMatch(/team lead|hire me|freelance|\btrans\b|kiebitz/i);
   });
 });

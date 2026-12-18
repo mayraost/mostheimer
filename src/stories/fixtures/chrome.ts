@@ -43,7 +43,7 @@ export const chromeCopyDe: ChromeCopy = {
   languageName: 'Englisch (EN)',
   languageSwitchAria: 'Sprache wechseln zu {language}',
   closeMenu: 'Menü schließen',
-  drawerStatus: 'Kiebitzreihe · DE',
+  drawerStatus: 'Vor den Toren Hamburgs · DE',
   currentPage: 'Aktuelle Seite',
 };
 
@@ -52,7 +52,7 @@ export const chromeCopyEn: ChromeCopy = {
   languageName: 'Deutsch (DE)',
   languageSwitchAria: 'Switch language to {language}',
   closeMenu: 'Close menu',
-  drawerStatus: 'Kiebitzreihe · DE',
+  drawerStatus: 'Outside Hamburg · DE',
   currentPage: 'Current page',
 };
 
