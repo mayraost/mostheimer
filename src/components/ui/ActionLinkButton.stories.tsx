@@ -65,7 +65,7 @@ export const Variants: StoryObj = {
         mail@example.com
       </ActionLinkButton>
       <ActionLinkButton
-        href="tel:+4917663787951"
+        href="tel:+490000000000"
         icon={<Phone className={ICON} aria-hidden="true" />}
       >
         {getLegacyCopy(mockTranslations, 'contactActions.callLabel')}
@@ -90,7 +90,7 @@ export const WithoutIcon: StoryObj = {
   name: 'Ohne Icon',
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
-      <ActionLinkButton href="tel:+4917663787951">
+      <ActionLinkButton href="tel:+490000000000">
         {getLegacyCopy(mockTranslations, 'contactActions.callLabel')}
       </ActionLinkButton>
       <ActionLinkButton href="/de/contact" className="border-primary text-primary">
@@ -131,7 +131,7 @@ export const ClassConstants: StoryObj = {
             <Mail className={ICON} aria-hidden="true" />
             mail@example.com
           </a>
-          <a href="tel:+4917663787951" className={actionButtonClass}>
+          <a href="tel:+490000000000" className={actionButtonClass}>
             <Phone className={ICON} aria-hidden="true" />
             {getLegacyCopy(mockTranslations, 'contactActions.callLabel')}
           </a>

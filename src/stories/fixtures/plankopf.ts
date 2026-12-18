@@ -11,10 +11,10 @@ import type { FrontendLocale } from '@/cms/cache/frontend/routes';
  *
  * ENTWURF, KEIN PRODUKTIONS-CONTENT: Die Texte stammen aus dem Konzept v2 bzw.
  * sind Platzhalter im selben Ton. Der echte Content entsteht in Gate 3 über den
- * Payload-MCP. Die Zeiträume der Referenzen sind bewusst `20XX – 20XX`. Leitplanken:
- * kein Ortsname außer „vor den Toren Hamburgs“, keine Kontaktdaten, kein
- * Foto (das Porträt ist eine neutrale Fläche), Anrede „Du“, deutsche Rolle
- * immer „Teammanagerin“.
+ * Payload-MCP. Die Zeiträume der Referenzen sind bewusst `20XX – 20XX`. Leitplanken
+ * (gelten für diese Fixtures, nicht für den späteren CMS-Content): kein Ortsname
+ * außer „vor den Toren Hamburgs“, keine Kontaktdaten, kein Foto (das Porträt
+ * ist eine neutrale Fläche), Anrede „Du“, deutsche Rolle immer „Teammanagerin“.
  *
  * Typen kommen aus `Page['layout']` (kein `any`, kein Neudeklarieren): ein
  * Schema-Change bricht hier im Build statt still an der Komponente vorbei zu

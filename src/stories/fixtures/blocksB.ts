@@ -445,8 +445,8 @@ export const techSectionDefault = {
   heading: 'Caching ohne Redeploy',
   body: 'Die öffentlichen Routen werden statisch gerendert und über Cache-Tags invalidiert. Ein Publish im CMS stößt die Invalidierung im selben Request an, der den Datensatz schreibt — es gibt keinen zweiten Pfad, der „irgendwann" aufräumt.\n\nLange TTLs sind dadurch reine Ausfall-Resistenz: Wenn der Origin-Container fehlt, liefert der Edge weiter aus. Korrektheit kommt aus dem Flush, nicht aus der Frist.',
   keyFacts: [
-    { id: 'kf-1', label: 'E-Mail', value: 'kontakt@mostheimer.de' },
-    { id: 'kf-2', label: 'Telefon', value: '+49 151 2345678' },
+    { id: 'kf-1', label: 'E-Mail', value: 'mail@example.com' },
+    { id: 'kf-2', label: 'Telefon', value: '+49 000 0000000' },
     { id: 'kf-3', label: 'Profile', value: 'github.com/mayraost · linkedin.com/in/mayraost' },
     { id: 'kf-4', label: 'Caching', value: 'Cloudflare Edge' },
   ],

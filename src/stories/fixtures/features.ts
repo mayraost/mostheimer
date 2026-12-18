@@ -251,8 +251,8 @@ export const previewPageProjects = {
 export const personIdentity: PersonIdentity = {
   siteName: 'Mayra Ostheimer',
   personName: 'Mayra Ostheimer',
-  email: 'hallo@mostheimer.de',
-  telephone: '+49 151 0000000',
+  email: 'mail@example.com',
+  telephone: '+49 000 0000000',
   streetAddress: 'Musterweg 1',
   postalCode: '12345',
   addressLocality: 'Musterstadt',
