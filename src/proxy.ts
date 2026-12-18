@@ -98,7 +98,22 @@ export async function proxy(request: NextRequest) {
     detectLocale(request),
   );
   if (legacy) {
-    return NextResponse.redirect(new URL(legacy.destination, request.nextUrl.origin), 301);
+    const response = NextResponse.redirect(
+      new URL(legacy.destination, request.nextUrl.origin),
+      301,
+    );
+    // A locale-less hop depends on Accept-Language. Cloudflare ignores `Vary`,
+    // so a cached 301 would freeze the first visitor's language for everyone —
+    // never cacheable. Locale-prefixed hops are language-independent and stay
+    // cacheable (no extra header).
+    const hasLocalePrefix = FRONTEND_LOCALES.some(
+      (candidate) => pathname === `/${candidate}` || pathname.startsWith(`/${candidate}/`),
+    );
+    if (!hasLocalePrefix) {
+      response.headers.set('Cache-Control', 'private, no-store');
+      response.headers.append('Vary', 'Accept-Language');
+    }
+    return response;
   }
 
   // Is a supported locale already in the path?

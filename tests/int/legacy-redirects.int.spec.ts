@@ -141,6 +141,27 @@ describe('proxy: legacy paths answer 301 before any other decision', () => {
     expect(slugStatus).not.toHaveBeenCalled();
   });
 
+  it('locale-less 301 is never cacheable (the target locale is negotiated)', async () => {
+    for (const [path, headers] of [
+      ['/case-studies', { 'accept-language': 'de-DE,de;q=0.9' }],
+      ['/tech-radar/?a=1', {}],
+    ] as const) {
+      const response = await proxy(request(path, headers));
+      expect(response.status, path).toBe(301);
+      expect(response.headers.get('cache-control'), path).toBe('private, no-store');
+      expect(response.headers.get('vary'), path).toContain('Accept-Language');
+    }
+  });
+
+  it('locale-prefixed 301 stays cacheable (no private/no-store, no Accept-Language vary)', async () => {
+    for (const path of ['/de/case-studies', '/en/leadership/']) {
+      const response = await proxy(request(path, { 'accept-language': 'de' }));
+      expect(response.status, path).toBe(301);
+      expect(response.headers.get('cache-control') ?? '', path).not.toMatch(/private|no-store/);
+      expect(response.headers.get('vary') ?? '', path).not.toMatch(/accept-language/i);
+    }
+  });
+
   it('the redirect target itself is not redirected again', async () => {
     for (const path of ['/de/career', '/en/principles', '/de/architecture']) {
       const response = await proxy(request(path));
