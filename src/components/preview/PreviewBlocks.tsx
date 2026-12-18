@@ -52,6 +52,8 @@ import type { ArchitectureCopy } from '@/components/blocks/ArchitectureDiagramBl
 import { ProjectShowcaseBlock } from '@/components/blocks/ProjectShowcaseBlock';
 import { PlanHeroBlock } from '@/components/blocks/PlanHeroBlock';
 import { SystemMapBlock } from '@/components/blocks/SystemMapBlock';
+import { TopicMatrixBlock } from '@/components/blocks/TopicMatrixBlock';
+import { TradeOffsBlock } from '@/components/blocks/TradeOffsBlock';
 import type {
   ProjectShowcaseCopy,
   ProjectShowcaseView,
@@ -177,11 +179,11 @@ export function PreviewBlockRenderer({
     case 'systemMap':
       return <SystemMapBlock block={block} locale={locale} copy={copy.systemMap} />;
     case 'tradeOffs':
-      return null;
+      return <TradeOffsBlock block={block} locale={locale} copy={copy.tradeOffs} />;
     case 'beyondWork':
       return null;
     case 'topicMatrix':
-      return null;
+      return <TopicMatrixBlock block={block} locale={locale} copy={copy.topicMatrix} />;
     default:
       return assertNever(block);
   }

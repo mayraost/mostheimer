@@ -17,6 +17,8 @@ import { ArchitectureDiagramBlock } from './blocks/ArchitectureDiagramBlock';
 import { ProjectShowcaseBlock } from './blocks/ProjectShowcaseBlock';
 import { PlanHeroBlock } from './blocks/PlanHeroBlock';
 import { SystemMapBlock } from './blocks/SystemMapBlock';
+import { TopicMatrixBlock } from './blocks/TopicMatrixBlock';
+import { TradeOffsBlock } from './blocks/TradeOffsBlock';
 import type { ProjectShowcaseView } from './blocks/ProjectShowcaseBlock';
 import { getCachedSiteSettings } from '@/cms/cache/frontend/queries';
 import {
@@ -31,6 +33,8 @@ import {
   loadProjectShowcaseCopy,
   loadPlanHeroCopy,
   loadSystemMapCopy,
+  loadTopicMatrixCopy,
+  loadTradeOffsCopy,
 } from '@/lib/translationBundles.server';
 import { getCachedTranslation } from '@/lib/translations.server';
 import type { FrontendLocale } from '@/cms/cache/frontend/routes';
@@ -173,11 +177,15 @@ export async function BlockRenderer({
         <SystemMapBlock block={block} locale={locale} copy={await loadSystemMapCopy(locale)} />
       );
     case 'tradeOffs':
-      return null;
+      return (
+        <TradeOffsBlock block={block} locale={locale} copy={await loadTradeOffsCopy(locale)} />
+      );
     case 'beyondWork':
       return null;
     case 'topicMatrix':
-      return null;
+      return (
+        <TopicMatrixBlock block={block} locale={locale} copy={await loadTopicMatrixCopy(locale)} />
+      );
 
     default:
       return assertNever(block);

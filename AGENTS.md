@@ -641,8 +641,8 @@ Regeneration: `npm run generate:icons`.
 | `topicMatrix`         | Gesprächs-/Nicht-Themen                                                   | `offered`, `notOffered`                                                                               |
 | `timeline.references` | Referenzen je Timeline-Block (Name, Zeitraum, Beschreibung, Schichten)    | `referencesHeading`, `references[]` (`maxRows: 8`)                                                    |
 
-- **Dispatcher:** `BlockRenderer` (`src/components/blocks.tsx`) und `PreviewBlocks.tsx` haben die fünf Cases, geben bis
-  Gate 2 aber `null` zurück (`assertNever` und `block-dispatcher-parity` bleiben aktiv). Neuer Blocktyp = beide Dispatcher.
+- **Dispatcher:** `BlockRenderer` (`src/components/blocks.tsx`) und `PreviewBlocks.tsx` haben die fünf Cases; noch
+  ohne Komponente gibt nur `beyondWork` `null` zurück (`assertNever` und `block-dispatcher-parity` bleiben aktiv). Neuer Blocktyp = beide Dispatcher.
 - **`planHero` rendert (Gate 2, Task 2):** `src/components/blocks/PlanHeroBlock.tsx` (Props `block`, `locale`, `copy`).
   Oberhalb der Falz (`data-plan-hero="above-fold"`) hängt NICHT vom Porträt ab (Test vergleicht das Markup); rechts
   steht die **Schnitt-Zeichnung** (`data-plan-hero="cut"`, `aria-hidden`, keine Links/Tab-Stopps). Der Schicht-Index
@@ -665,6 +665,24 @@ Regeneration: `npm run generate:icons`.
   rendert pro Seite nur die **erste** Systemkarte (`isRepeatedSystemMap` in `[[...slug]]/page.tsx`, `PreviewLive`,
   `PageComposition`). Ohne JS zeigt ein `<noscript><style>` alle Panels untereinander. **Restrisiko:** Lädt JS, scheitert
   aber die Hydration, greift der `<noscript>`-Fallback nicht und nur die erste Schicht bleibt sichtbar (Tabs ohne Funktion).
+- **`tradeOffs` rendert (Gate 2, Task 4):** `TradeOffsBlock.tsx` (Prop-Renderer) + Client-Insel `TradeOffsSwitch.tsx`, Logik
+  in `tradeOffsLogic.ts` (`TRADE_OFF_LEVELS = ['code','team']`, `nextLevelIndex`, `toTradeOffPairViews`). Wortpaar als `h3`
+  (`poleA`, `aria-hidden`-Maßlinie aus CSS-Haarlinie + zwei Endstrichen in `line-2`, `sr-only` „ — “, `poleB`); passt es
+  nicht in eine Zeile, bricht der zweite Pol um (Flex-Wrap) statt Wörter zu zerhacken. **EIN** Schalter je Block schaltet
+  alle Paare. **Muster = WAI-ARIA Radiogruppe, nicht Tablist:** der Schalter ist eine Einstellung, die viele Stellen
+  zugleich umschaltet, ohne eigenes Panel je Option (Tablist verlangt Tab ↔ Panel 1:1). Roving `tabindex`, Pfeile/Home/End
+  bewegen Fokus **und** Auswahl. Aktiv = `aria-checked` + 2-px-**Tinte**-Linie (gleiches Gewicht in beiden Zuständen) — **nie `signal`** (kein aktiver
+  Menüpunkt). Zustand lebt nur im Client (`useState`, SSR = „Im Code“), keine URL. Beide Ebenen eines Paars gestapelt in
+  einer Grid-Zelle (inaktiv `invisible`) → Wechsel ohne CLS (gemessen 0 Shifts). Jede Ebene trägt ihren Namen (mono,
+  `sea`), damit der No-JS-Stapel lesbar bleibt; `<noscript><style>` (`TRADE_OFFS_NOSCRIPT_CSS`) blendet den Schalter aus.
+- **`topicMatrix` rendert (Gate 2, Task 4):** `TopicMatrixBlock.tsx`, reiner Server-Renderer ohne Client-JS. Zwei `ul`
+  unter je einem `h3` (`aria-labelledby`), ab `lg` Spalten 1–6 / 8–12, mobil gestapelt; leere Spalte entfällt, beide leer →
+  kein Block. „Nicht im Angebot“ nie nur über Farbe: eigene Überschrift, durchgestrichenes Planwerk-Kästchen je Eintrag
+  (`aria-hidden`, `slate`), gestrichelte Linien. CTA (`topicMatrixCta`) nur bei Label **und** `safeHrefOrNull`-Link, als
+  sekundärer `sea`-Unterstrich-Link (44 px).
+- **Storybook-`large-font` ist kein Komponenten-CLS:** der Decorator setzt `html.large-font` per `useEffect` nach dem
+  ersten Paint → kalte Load-Shifts bis ~0.19 auch bei Blöcken ohne Client-JS (TopicMatrix), warm schwankend. In Prod setzt
+  der Bootstrap die Klasse vor dem Paint. Umschalt-CLS immer getrennt vom Load messen.
 - **Schicht-Konstante `src/lib/layers.ts`:** `LAYER_KEYS = ['edge','app','core','data']`, `LayerKey`, `isLayerKey`,
   `LAYER_ORDER`, `LAYER_SELECT_OPTIONS` (Admin-Labels, keine Public-Copy). Client-sicher, **ohne Imports**. `systemMap.layers`,
   `timeline.references[].layers` und (Phase 2) die `decisions`-Collection importieren dieselbe Konstante — nie eine zweite Liste anlegen.
