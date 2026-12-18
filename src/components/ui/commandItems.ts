@@ -20,8 +20,10 @@ import type { TranslationSource } from '@/lib/translations';
  * languages (a German visitor may type "about"), which is why the CMS field is
  * a free-text list.
  *
- * Anchors (`#architektur` / `#architecture`) only exist on the home page and
- * follow the locale (see BentoGridBlock); hence the anchor lives here.
+ * Anchors are locale-dependent; if an entry needs one, it lives here. The former
+ * home-page section entries (`#architektur`, `#architektur-schaubild`) are gone:
+ * the Plankopf home no longer renders those anchors, and a palette entry that
+ * scrolls nowhere is worse than none.
  */
 
 type CommandItemDefinition = Omit<CommandItem, 'label' | 'keywords'> & {
@@ -48,18 +50,6 @@ export const COMMAND_ITEM_DEFINITIONS: readonly CommandItemDefinition[] = [
   { id: 'contact', href: '/contact', group: 'pages' },
   { id: 'impressum', href: '/impressum', group: 'pages' },
   { id: 'settings', href: '/settings', group: 'pages' },
-  {
-    id: 'architektur',
-    href: '',
-    anchor: { de: '#architektur', en: '#architecture' },
-    group: 'sections',
-  },
-  {
-    id: 'schaubild',
-    href: '',
-    anchor: { de: '#architektur-schaubild', en: '#architektur-schaubild' },
-    group: 'sections',
-  },
 ];
 
 /**
