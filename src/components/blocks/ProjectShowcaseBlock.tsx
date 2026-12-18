@@ -1,10 +1,10 @@
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import type { Page } from '@/payload-types';
 import { BentoTile, Chip, CornerTicks, Eyebrow, StatusDot } from '../ui/industrial';
 import { buildListingHref, pageWindow } from '@/cms/cache/frontend/routes';
-import type { ProjectImage, ProjectImageSlot } from '../projects/pickImage';
+import { ProjectTeaser, TEASER_IMAGE_SIZES } from '../projects/ProjectTeaser';
+import type { ProjectTeaserCopy } from '../projects/ProjectTeaser';
 import type {
   ProjectKind,
   ProjectShowcaseItem,
@@ -53,6 +53,8 @@ export type ProjectShowcaseCopy = {
   filterEmpty: string;
   filterResultCountSingular: string;
   filterResultCountPlural: string;
+  /** Labels of the drawn tile teaser (`blocks.projectTeaser.*`). */
+  teaser: ProjectTeaserCopy;
 };
 
 /**
@@ -76,40 +78,6 @@ function countLabel(view: ProjectShowcaseView, copy: ProjectShowcaseCopy): strin
 }
 
 /**
- * Tile cover. `next/image` with explicit width/height and a `sizes` hint — no
- * `fill`, so the box is reserved before the image loads (no CLS). The seed for
- * `sizes` matches the grid: 1 column < 640px, 2 < 1024px, 3 above, and 2
- * columns for the featured tile.
- */
-function TileCover({
-  cover,
-  featured,
-  alt,
-}: {
-  cover: ProjectImage;
-  featured: boolean;
-  alt: string;
-}) {
-  const sizes = featured
-    ? '(min-width: 1024px) 66vw, (min-width: 640px) 100vw, 100vw'
-    : '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw';
-  const slot: ProjectImageSlot = featured ? 'tileWide' : 'tile';
-  return (
-    <Image
-      src={cover.url}
-      alt={alt}
-      width={cover.width}
-      height={cover.height}
-      sizes={sizes}
-      data-image-slot={slot}
-      className="h-auto w-full object-cover"
-      // The tile is below the fold on most listings: let the browser decide.
-      loading="lazy"
-    />
-  );
-}
-
-/**
  * One project tile.
  *
  * LINK CONTRACT (a11y + crawlers): ONE primary link per tile, the title inside
@@ -119,7 +87,15 @@ function TileCover({
  * elements are invalid HTML and break the tab order. They sit above the overlay
  * via `relative z-10`.
  */
-function ShowcaseTile({ item, copy }: { item: ProjectShowcaseItem; copy: ProjectShowcaseCopy }) {
+function ShowcaseTile({
+  item,
+  locale,
+  copy,
+}: {
+  item: ProjectShowcaseItem;
+  locale: string;
+  copy: ProjectShowcaseCopy;
+}) {
   return (
     <BentoTile
       as="li"
@@ -134,16 +110,22 @@ function ShowcaseTile({ item, copy }: { item: ProjectShowcaseItem; copy: Project
     >
       <CornerTicks className={item.featured ? 'text-sea' : undefined} />
 
-      {item.cover ? (
-        <div className="relative overflow-hidden border-b border-line">
-          <TileCover cover={item.cover} featured={item.featured} alt={item.cover.alt} />
-        </div>
-      ) : (
-        // No renderable upload → the tile keeps its 16:9 box and simply has no
-        // image band. Nothing is announced here; the title link below is the
-        // tile's content.
-        <div className="aspect-video border-b border-line bg-sea-wash" aria-hidden="true" />
-      )}
+      {/* Drawn teaser (aspect box, format picked by container width, SSR-final geometry). With an upload the
+          base image sits in the plate; without one the sheet sets the title.
+          Its SVG layers are aria-hidden — the title link below names the tile. */}
+      <div className="border-b border-line">
+        <ProjectTeaser
+          id={item.id}
+          slug={item.slug}
+          title={item.title}
+          kindLabel={copy.kindLabels[item.kind]}
+          stack={item.stack}
+          image={item.cover}
+          locale={locale}
+          copy={copy.teaser}
+          sizes={item.featured ? TEASER_IMAGE_SIZES.featuredTile : TEASER_IMAGE_SIZES.tile}
+        />
+      </div>
 
       <div className="relative flex flex-1 flex-col p-5">
         <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -521,7 +503,12 @@ export function ProjectShowcaseBlock({
         ) : (
           <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {view.items.map((item) => (
-              <ShowcaseTile key={item.id ?? item.slug} item={item} copy={copy} />
+              <ShowcaseTile
+                key={item.id ?? item.slug}
+                item={item}
+                locale={view.locale}
+                copy={copy}
+              />
             ))}
           </ul>
         )}

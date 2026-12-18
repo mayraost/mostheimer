@@ -78,6 +78,7 @@ describe('pickProjectImage', () => {
       width: 768,
       height: 432,
       alt: 'cover',
+      position: '50% 50%',
     });
     // No variant → original, still a path.
     expect(pickProjectImage(media, 'hero')?.url).toBe('/api/media/file/cover.png');

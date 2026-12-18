@@ -21,7 +21,24 @@ const VARIANT_NAME: Record<ProjectImageSlot, 'tile' | 'tileWide' | 'hero'> = {
  * A renderable image: same-origin PATH plus the intrinsic size `next/image`
  * needs. Always a path (never the absolute Payload URL) — see `mediaSrc`.
  */
-export type ProjectImage = { url: string; width: number; height: number; alt: string };
+export type ProjectImage = {
+  url: string;
+  width: number;
+  height: number;
+  alt: string;
+  /**
+   * CSS `object-position` from the media focal point (`focalX`/`focalY`,
+   * percent). The teaser crops the image into its plate, so the focal point
+   * decides which part stays visible. Default: centre.
+   */
+  position: string;
+};
+
+/** Focal percentage → clamped CSS percentage; non-numbers fall back to 50 %. */
+function focal(value: number | null | undefined): number {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return 50;
+  return Math.min(100, Math.max(0, Math.round(value)));
+}
 
 /** Fallback box when neither the variant nor the original reports a size. */
 const FALLBACK_SIZE = { width: 1280, height: 720 } as const;
@@ -53,5 +70,6 @@ export function pickProjectImage(
     width: variant?.width ?? media.width ?? FALLBACK_SIZE.width,
     height: variant?.height ?? media.height ?? FALLBACK_SIZE.height,
     alt: media.alt ?? '',
+    position: `${focal(media.focalX)}% ${focal(media.focalY)}%`,
   };
 }

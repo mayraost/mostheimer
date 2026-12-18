@@ -31,11 +31,12 @@ export type ProjectShowcaseBlockData = Extract<
  * servierbaren URL-String — die Tiles zeigen also ein echtes Bild statt eines
  * kaputten `<img>`.
  */
-const PLACEHOLDER_COVER: ProjectImage = {
+export const PLACEHOLDER_COVER: ProjectImage = {
   url: coverAsset.src,
   width: coverAsset.width,
   height: coverAsset.height,
   alt: 'Platzhalter-Cover',
+  position: '50% 50%',
 };
 
 /* ── Timeline ───────────────────────────────────────────────────────────── */
@@ -302,6 +303,7 @@ export const showcaseViewDefault = {
   totalDocs: 14,
   totalPages: 3,
   currentPage: 1,
+  locale: 'de',
   tags: SHOWCASE_TAGS,
   activeTag: null,
 } satisfies ProjectShowcaseView;
@@ -312,6 +314,7 @@ export const showcaseViewSinglePage = {
   totalDocs: 3,
   totalPages: 1,
   currentPage: 1,
+  locale: 'de',
   tags: SHOWCASE_TAGS,
   activeTag: null,
 } satisfies ProjectShowcaseView;
@@ -322,6 +325,7 @@ export const showcaseViewManyPages = {
   totalDocs: 72,
   totalPages: 12,
   currentPage: 5,
+  locale: 'de',
   tags: SHOWCASE_TAGS,
   activeTag: null,
 } satisfies ProjectShowcaseView;
@@ -332,6 +336,7 @@ export const showcaseViewFilteredEmpty = {
   totalDocs: 14,
   totalPages: 1,
   currentPage: 1,
+  locale: 'de',
   tags: SHOWCASE_TAGS,
   activeTag: 'infra',
 } satisfies ProjectShowcaseView;
@@ -342,16 +347,18 @@ export const showcaseViewEmpty = {
   totalDocs: 0,
   totalPages: 0,
   currentPage: 1,
+  locale: 'de',
   tags: [],
   activeTag: null,
 } satisfies ProjectShowcaseView;
 
-/** Alle Tiles ohne Cover: der 16:9-Platzhalterband ersetzt das Bild. */
+/** Alle Tiles ohne Cover: jeder Teaser zeichnet die typografische Planfläche. */
 export const showcaseViewNoCovers = {
   items: SHOWCASE_ITEMS.map((item) => ({ ...item, cover: null })),
   totalDocs: SHOWCASE_ITEMS.length,
   totalPages: 1,
   currentPage: 1,
+  locale: 'de',
   tags: SHOWCASE_TAGS,
   activeTag: null,
 } satisfies ProjectShowcaseView;

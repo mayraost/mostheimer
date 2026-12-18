@@ -10,6 +10,7 @@ import type { TimelineCopy } from '@/components/blocks/TimelineBlock';
 import type { CtaCopy } from '@/components/blocks/CallToActionBlock';
 import type { ProjectShowcaseCopy } from '@/components/blocks/ProjectShowcaseBlock';
 import type { ProjectDetailCopy } from '@/components/projects/ProjectDetail';
+import type { ProjectTeaserCopy } from '@/components/projects/ProjectTeaser';
 import type { PreviewCopy } from '@/components/preview/PreviewBlocks';
 
 /**
@@ -317,6 +318,42 @@ export async function loadCtaCopy(locale: FrontendLocale): Promise<CtaCopy> {
 }
 
 /**
+ * Labels of the drawn project teaser (`blocks.projectTeaser.*`) — shared by the
+ * listing tiles and the detail hero, so both sheets read the same.
+ */
+export async function loadProjectTeaserCopy(locale: FrontendLocale): Promise<ProjectTeaserCopy> {
+  const [
+    sheetLabel,
+    titleLabel,
+    kindLabel,
+    stackLabel,
+    scaleLabel,
+    scaleValue,
+    planLabel,
+    noImageLabel,
+  ] = await Promise.all([
+    getCachedTranslation(locale, 'blocks.projectTeaser.sheetLabel'),
+    getCachedTranslation(locale, 'blocks.projectTeaser.titleLabel'),
+    getCachedTranslation(locale, 'blocks.projectTeaser.kindLabel'),
+    getCachedTranslation(locale, 'blocks.projectTeaser.stackLabel'),
+    getCachedTranslation(locale, 'blocks.projectTeaser.scaleLabel'),
+    getCachedTranslation(locale, 'blocks.projectTeaser.scaleValue'),
+    getCachedTranslation(locale, 'blocks.projectTeaser.planLabel'),
+    getCachedTranslation(locale, 'blocks.projectTeaser.noImageLabel'),
+  ]);
+  return {
+    sheetLabel,
+    titleLabel,
+    kindLabel,
+    stackLabel,
+    scaleLabel,
+    scaleValue,
+    planLabel,
+    noImageLabel,
+  };
+}
+
+/**
  * Project-showcase listing copy (`blocks.projectShowcase.*`): tiles, filter row,
  * pagination, empty and count labels.
  *
@@ -398,6 +435,7 @@ export async function loadProjectShowcaseCopy(
     filterEmpty,
     filterResultCountSingular,
     filterResultCountPlural,
+    teaser: await loadProjectTeaserCopy(locale),
   };
 }
 
@@ -415,7 +453,6 @@ export async function loadProjectDetailCopy(locale: FrontendLocale): Promise<Pro
     githubCta,
     storybookCta,
     backToList,
-    noCover,
     empty,
     newTabHint,
     kindExperiment,
@@ -433,7 +470,6 @@ export async function loadProjectDetailCopy(locale: FrontendLocale): Promise<Pro
     getCachedTranslation(locale, 'routes.project.githubCta'),
     getCachedTranslation(locale, 'routes.project.storybookCta'),
     getCachedTranslation(locale, 'routes.project.backToList'),
-    getCachedTranslation(locale, 'routes.project.noCover'),
     getCachedTranslation(locale, 'routes.project.empty'),
     getCachedTranslation(locale, 'blocks.projectShowcase.newTabHint'),
     getCachedTranslation(locale, 'blocks.projectShowcase.kindExperiment'),
@@ -452,10 +488,10 @@ export async function loadProjectDetailCopy(locale: FrontendLocale): Promise<Pro
     githubCta,
     storybookCta,
     backToList,
-    noCover,
     empty,
     newTabHint,
     kindLabels: { experiment: kindExperiment, tool: kindTool, product: kindProduct },
+    teaser: await loadProjectTeaserCopy(locale),
   };
 }
 

@@ -180,6 +180,16 @@ export const COPY_KEYS = {
   'blocks.projectShowcase.filterResultCount': '{count} project',
   'blocks.projectShowcase.filterResultCountPlural': '{count} projects',
 
+  // -- Project teaser (drawn tile/hero sheet, `ProjectTeaser`) -----------------
+  'blocks.projectTeaser.sheetLabel': 'Sheet',
+  'blocks.projectTeaser.titleLabel': 'Title',
+  'blocks.projectTeaser.kindLabel': 'Type',
+  'blocks.projectTeaser.stackLabel': 'Parts list',
+  'blocks.projectTeaser.scaleLabel': 'Scale',
+  'blocks.projectTeaser.scaleValue': '1:1',
+  'blocks.projectTeaser.planLabel': 'Plan view',
+  'blocks.projectTeaser.noImageLabel': 'No illustration',
+
   // -- Project detail route ----------------------------------------------------
   'routes.project.eyebrow': 'case study',
   'routes.project.contextLabel': 'Context',
@@ -192,7 +202,6 @@ export const COPY_KEYS = {
   'routes.project.githubCta': 'View source on GitHub',
   'routes.project.storybookCta': 'Component documentation',
   'routes.project.backToList': 'All projects',
-  'routes.project.noCover': '[ screenshot ]',
   'routes.project.empty': 'This project is being documented.',
   'routes.project.metaSuffix': 'Project',
 

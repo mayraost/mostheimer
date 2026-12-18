@@ -631,15 +631,16 @@ Light-first: `:root, .light` = **Tag** (Default), `.dark` = **Nachtausgabe**. Ra
   Dieselben Namen nutzt `scripts/generate-404-critical-css.ts` (404-Chrome). Legacy-Aliase `--font-averia`/`--font-geist-mono` zeigen auf die neuen Stacks.
 - **`size-adjust` des Text-Fallbacks ist ein Trade-off bis Gate 4** (gemessen 18.12.2026, kalt + gedrosselt, Schibsted blockiert):
 
-  | Wert | Alt-Hero live (`/de`,`/en` × 375/768/1280, Standalone) | Plankopf-Fixture (6 Kompositionen × DE/EN × 375–1920, Storybook) |
-  | ---- | ------------------------------------------------------ | ----------------------------------------------------------------- |
-  | 98,75–99,375 % | `/en` 375: non-caret CLS **0,00779** (Hero-Lead bricht um) | 98,75 %: 0 in 48/48; 99,375 %: Architecture EN wie unten |
-  | 99,4375 % | 0 | Architecture EN 768/1280/1920: 0,0174/0,0063/0,0028 |
-  | 99,5 / 100 % | 0 | dieselben 3 Zellen > 0, Rest 0 |
+  | Wert           | Alt-Hero live (`/de`,`/en` × 375/768/1280, Standalone)     | Plankopf-Fixture (6 Kompositionen × DE/EN × 375–1920, Storybook) |
+  | -------------- | ---------------------------------------------------------- | ---------------------------------------------------------------- |
+  | 98,75–99,375 % | `/en` 375: non-caret CLS **0,00779** (Hero-Lead bricht um) | 98,75 %: 0 in 48/48; 99,375 %: Architecture EN wie unten         |
+  | 99,4375 %      | 0                                                          | Architecture EN 768/1280/1920: 0,0174/0,0063/0,0028              |
+  | 99,5 / 100 %   | 0                                                          | dieselben 3 Zellen > 0, Rest 0                                   |
 
   Die Fenster überschneiden sich nicht. Gewählt: **100 %** (Live-Startseite bei 0, Gate-1-Mitte). Mit Gate 4 fällt der Alt-Hero weg →
   mit echter Gate-3-Copy neu messen, 98,75 % ist der Kandidat. Eine Umbruchzählung (Fallback vs. Webfont) ersetzt keine CLS-Messung:
   98,75 % sah dort „besser“ aus (14 statt 43 Abweichungen), brach aber den Alt-Hero.
+
 - **Body 18 px** (`body { font-size: 1.125rem; line-height: 1.6 }` bei 16-px-Root); `html.large-font` setzt den Root auf 18 px → Body ≈ 20,25 px.
 - **Warum `display: 'optional'` für Schibsted:** Zero-CLS. Mit `swap` brach das Hero-`h1` nach dem Font-Wechsel um
   (gemessen non-caret CLS 0.011 `/de` 1280, 0.044 `/en` 375). Mit `optional` + Fallback-Faces: 0.0000 (kalter Cache, gedrosselt,
@@ -671,14 +672,14 @@ Regeneration: `npm run generate:icons`.
 
 ### Neue Blöcke (Schema Gate 1, UI Gate 2)
 
-| Slug                  | Zweck                                                                     | Felder (Kern)                                                                                         |
-| --------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `planHero`            | Plankopf-Startblock mit Anfrage-Linie und Schicht-Index                   | `roleLine`, `heading`, `subline`, CTAs, `availability`, `planHeader`, `bandText`, `portrait` (+`alt`) |
-| `systemMap`           | vier Schichten mit Belegen von dieser Site                                | `layers` (`layer` ∈ Schicht-Konstante, `evidence`)                                                    |
-| `tradeOffs`           | Abwägungen Code/Team mit Position und „was mich umstimmt"                 | `pairs`                                                                                               |
-| `beyondWork`          | Ablauf Trigger → Bedingung → Aktion (+ Fallback), Prinzipien              | `flow`, `principles`                                                                                  |
-| `topicMatrix`         | Gesprächs-/Nicht-Themen                                                   | `offered`, `notOffered`                                                                               |
-| `timeline.references` | Referenzen je Timeline-Block (Name, Zeitraum, Beschreibung, Schichten)    | `referencesHeading`, `references[]` (`maxRows: 8`)                                                    |
+| Slug                  | Zweck                                                                  | Felder (Kern)                                                                                         |
+| --------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `planHero`            | Plankopf-Startblock mit Anfrage-Linie und Schicht-Index                | `roleLine`, `heading`, `subline`, CTAs, `availability`, `planHeader`, `bandText`, `portrait` (+`alt`) |
+| `systemMap`           | vier Schichten mit Belegen von dieser Site                             | `layers` (`layer` ∈ Schicht-Konstante, `evidence`)                                                    |
+| `tradeOffs`           | Abwägungen Code/Team mit Position und „was mich umstimmt"              | `pairs`                                                                                               |
+| `beyondWork`          | Ablauf Trigger → Bedingung → Aktion (+ Fallback), Prinzipien           | `flow`, `principles`                                                                                  |
+| `topicMatrix`         | Gesprächs-/Nicht-Themen                                                | `offered`, `notOffered`                                                                               |
+| `timeline.references` | Referenzen je Timeline-Block (Name, Zeitraum, Beschreibung, Schichten) | `referencesHeading`, `references[]` (`maxRows: 8`)                                                    |
 
 - **Dispatcher:** `BlockRenderer` (`src/components/blocks.tsx`) und `PreviewBlocks.tsx` rendern alle fünf Plankopf-Blöcke
   (seit Task 5 gibt keiner mehr `null` zurück; `preview-dispatch.int.spec.ts` prüft, dass jeder Block der Startseite
@@ -795,13 +796,13 @@ DE+EN-`translations` per MCP umgestellt). Bewusst offen: Ortsnamen in `backup/20
 
 Die Startseite ist **Teaser**, jede Unterseite bringt eigenen, tieferen Inhalt — nie denselben Block zweimal:
 
-| Seite | Blöcke (Prod, DE+EN) |
-| ----- | -------------------- |
-| `home` | `planHero`, `systemMap` (1 Beleg je Schicht), `tradeOffs` (**1** Paar), `beyondWork`, `callToAction` → `/contact` (kein `topicMatrix`) |
-| `architecture` | `systemMap` (längere Summaries, **3** Belege je Schicht), `techSection` „Wie die Karte zu lesen ist“, `callToAction` → `/principles` |
-| `principles` | `tradeOffs` (**5** Paare), `techSection` „Wie ich ein Team führe“, `callToAction` → `/contact` |
-| `contact` | `topicMatrix` (ausgeschrieben), `techSection` „Was eine gute erste Nachricht enthält“, `techSection` Kanäle |
-| `career` | `timeline` mit `references` |
+| Seite          | Blöcke (Prod, DE+EN)                                                                                                                   |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `home`         | `planHero`, `systemMap` (1 Beleg je Schicht), `tradeOffs` (**1** Paar), `beyondWork`, `callToAction` → `/contact` (kein `topicMatrix`) |
+| `architecture` | `systemMap` (längere Summaries, **3** Belege je Schicht), `techSection` „Wie die Karte zu lesen ist“, `callToAction` → `/principles`   |
+| `principles`   | `tradeOffs` (**5** Paare), `techSection` „Wie ich ein Team führe“, `callToAction` → `/contact`                                         |
+| `contact`      | `topicMatrix` (ausgeschrieben), `techSection` „Was eine gute erste Nachricht enthält“, `techSection` Kanäle                            |
+| `career`       | `timeline` mit `references`                                                                                                            |
 
 Regel: neuer Inhalt auf einer Unterseite darf Home-Texte nicht wortgleich wiederholen; Home verweist, die Unterseite vertieft.
 Belege der Systemkarte nur aus prüfbaren Site-Fakten (nichts behaupten, was nicht verifiziert ist — z. B. keine Aussagen zu DB-Rechten auf Prod).
@@ -832,7 +833,7 @@ nie in der Sitemap).
 
 - **`LEGACY_REDIRECTS`** (`src/lib/legacyRedirects.ts`, client-sicher, **ohne Imports**, die **einzige** Tabelle):
   `case-studies → career#references`, `leadership → principles`, `tech-radar → architecture`. `resolveLegacyRedirect(path,
-  fallbackLocale?)` behält das Locale-Präfix, ignoriert Trailing-Slashes, hängt Query **vor** das Fragment
+fallbackLocale?)` behält das Locale-Präfix, ignoriert Trailing-Slashes, hängt Query **vor** das Fragment
   (`/de/case-studies?a=1` → `/de/career?a=1#references`) und matcht nur den exakten Ein-Segment-Slug. Ein Ziel darf nie
   wieder ein Key sein (Test). Neuer Alt-Slug = Eintrag hier, sonst nichts.
 - **Proxy-Reihenfolge (`src/proxy.ts`):** (1) Skip `/admin|/api|/_next|/og|/storybook`, (2) **Legacy-301** — vor
@@ -2001,7 +2002,7 @@ Vor jedem Commit wird diese Datei auf Aktualität geprüft und bei Bedarf ergän
   Alt-`StatusBlock` ab `lg` mit 170-px-Beschreibungsstreifen (lange Badge-Zeile, jetzt `lg:max-w-[40%]`). **Offen, vorbestehend:**
   Atkinson-Swap-CLS 0,0177 auf `/de/projects/<slug>` 768 px und 0,0172 auf `/de/projects` 768 px + large-font (Lead `text-lg`
   bricht im Fallback eine Zeile mehr; kein `size-adjust`-Wert 98,75–102 % hält beide Zellen bei 0) — braucht Höhenreservierung, nicht Kalibrierung.
-- **[Lighthouse/Best Practices 77] Zwei Abzüge, beide nicht im Seitencode** (18.12.2026, lokal mit `lighthouse@13.8.0` aufgeschlüsselt: `npx lighthouse@13.8.0 <url> --only-categories=best-practices`, `CHROME_PATH=/usr/local/bin/chromium`, Chrome-Flags `--headless=new --no-sandbox`; Details per `node -e` aus der JSON-Ausgabe, Audits `inspector-issues` und `deprecations`). (1) `inspector-issues` (CSP): der Report-Only-Header. Erst fehlte GTM im `script-src` (Fix in #156), danach meldete er jedes Inline-Skript/-Style — also genau seinen Zweck. Ohne Report-Endpoint nutzlos in Prod → Header entfernt, Enforce-CSP unverändert. (2) `deprecations` („StorageType.persistent is deprecated“) kommt aus Cloudflares injiziertem `/cdn-cgi/challenge-platform/scripts/precursor/main.js` (Snippet `__CF$cv$params` am Body-Ende). Gemessen **nicht** abschaltbar über `bot_management.enable_js` (war schon `false`), `browser_check` oder `security_level` (je getestet, danach zurückgesetzt) — Free-Plan, kein Zone-Schalter bekannt. Folge: Best Practices bleibt bei ca. 92 statt 100; kein Code-Fix möglich.
+- **[Lighthouse/Best Practices 77] Zwei Abzüge, keiner im Seitencode** (18.12.2026, lokal mit `lighthouse@13.8.0` aufgeschlüsselt: `npx lighthouse@13.8.0 <url> --only-categories=best-practices`, `CHROME_PATH=/usr/local/bin/chromium`, Chrome-Flags `--headless=new --no-sandbox`; Details per `node -e` aus der JSON-Ausgabe, Audits `inspector-issues` und `deprecations`). (1) `inspector-issues` (CSP): der Report-Only-Header. Erst fehlte GTM im `script-src` (Fix in #156), danach meldete er jedes Inline-Skript/-Style — also genau seinen Zweck. Ohne Report-Endpoint nutzlos in Prod → Header entfernt, Enforce-CSP unverändert. (2) `deprecations` („StorageType.persistent is deprecated“) kommt aus Cloudflares injiziertem `/cdn-cgi/challenge-platform/scripts/precursor/main.js` (Snippet `__CF$cv$params` am Body-Ende). **Behoben 19.12.2026 (Best Practices 81 → 100):** das Skript gehört zu Cloudflares **Precursor**, nicht zu JS Detections. Die API meldete `default_mode: "off"` und injizierte trotzdem. Wirkungslos waren `bot_management.enable_js=false`, `fight_mode`, `bot_preference_sync_enabled`, `browser_check`, `security_level`, `privacy_pass`. Wirksam: einmal explizit `PUT /zones/<id>/precursor` mit `{"default_mode":"off"}` (Feld heißt `default_mode`, `mode` scheitert mit 400). Danach auf allen Seiten kein `challenge-platform` mehr, Lighthouse 100. Kann nach Cloudflare-Änderungen wiederkommen → `curl -s "<url>?cb=$RANDOM" | grep -c challenge-platform`, ggf. denselben PUT wiederholen. Skill: `cloudflare-precursor-script`.
 - **[Lint] Generierte Payload-Dateien sind in `eslint.config.mjs` ignoriert** (18.12.2026) — `src/app/(payload)/admin/importMap.js` und `src/migrations/20261211_235026_payload_beta13_api_key_indexes.ts` trugen 82 Prettier-Fehler (Generator formatiert ohne Semikolons) und hielten CI (`verify`, Step Lint) seit dem 17.12. rot. Das Format gehört dem Generator, nicht uns: **nie** umformatieren, nie per `lint:fix` anfassen lassen; neue generierte Dateien mit abweichendem Format ebenfalls in `globalIgnores` aufnehmen. `npm run lint` ist damit lokal und in CI grün. Ein einmaliger `Segmentation fault` (Exit 139) am 18.12.2026 war kein Befund — Exit 139 ist kein „Lint grün“, im Zweifel mit `NODE_OPTIONS=--max-old-space-size=8192` wiederholen.
 
 ## CMS-Linkfelder: Scheme-Allowlist (10.11.2026)
@@ -2658,12 +2659,12 @@ wieder her, zweiter `up()` ist ein No-op.
 
 ### Datenmodell
 
-| Objekt                               | Rolle                                                                                                                                                                                                                                                                                                                                    |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Collection `projects`                | Ein Projekt = ein Dokument. Drafts/Versionen, Live Preview, `wordingBeforeValidate`, `protectedAuthorshipFields()`, Cover (`tile`/`tileWide`/`hero`-Varianten), `tags` (Relationship), `stack`, `kind`, `githubUrl`, `liveUrl`, `featured`, `order`, Case-Study-Felder (context/approach/learnings/outcome), alles Text-Feld `localized` |
-| Collection `projectTags`             | `slug` (unique) + lokalisiertes `label`. Bewusst eine Collection statt `select`-Enum: neue Tags ohne Migration, URL-stabile Slugs, immer gleiche Schreibweise                                                                                                                                                                            |
-| Block `projectShowcase`              | Wird auf der CMS-Seite `projects` platziert, rendert Raster + Tag-Filter + Pagination. **Nur der ERSTE Block rendert** — ein zweiter würde `?page=`, das Pagination-Landmark und das `ItemList` verdoppeln                                                                                                                               |
-| Route `/[locale]/projects/[project]` | Detailseite, `◐` Partial Prerender                                                                                                                                                                                                                                                                                                       |
+| Objekt                               | Rolle                                                                                                                                                                                                                                                                                                                                                                                                |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Collection `projects`                | Ein Projekt = ein Dokument. Drafts/Versionen, Live Preview, `wordingBeforeValidate`, `protectedAuthorshipFields()`, Cover **optional** (`tile`/`tileWide`/`hero`-Varianten, Basisbild des Teasers, siehe „Projekt-Teaser“), `tags` (Relationship), `stack`, `kind`, `githubUrl`, `liveUrl`, `featured`, `order`, Case-Study-Felder (context/approach/learnings/outcome), alles Text-Feld `localized` |
+| Collection `projectTags`             | `slug` (unique) + lokalisiertes `label`. Bewusst eine Collection statt `select`-Enum: neue Tags ohne Migration, URL-stabile Slugs, immer gleiche Schreibweise                                                                                                                                                                                                                                        |
+| Block `projectShowcase`              | Wird auf der CMS-Seite `projects` platziert, rendert Raster + Tag-Filter + Pagination. **Nur der ERSTE Block rendert** — ein zweiter würde `?page=`, das Pagination-Landmark und das `ItemList` verdoppeln                                                                                                                                                                                           |
+| Route `/[locale]/projects/[project]` | Detailseite, `◐` Partial Prerender                                                                                                                                                                                                                                                                                                                                                                   |
 
 ### Vierte Navigationsfläche: Command-Palette (09.11.2026)
 
@@ -2732,6 +2733,45 @@ Position: direkt nach dem Case-Studies-Eintrag, damit Menü und Palette dieselbe
 - **[Prozess] Verifizierte Zahlen vor dem Schreiben prüfen.** Zwei Copy-Pässe lieferten abweichende Werte (Dashboard-Karten 79 vs. 155 → real 149; „43 PRs über 9 Repos" → real 8 Repos). Jede Zahl in Case-Study-Texten braucht eine Quelle; das Evidence-Log liegt in `/tmp/opencode/project-copy-final.md`.
 - **[Marken-/Positionierungs-Wording] „Projects" ist als Selbstbezeichnung unerwünscht.** Die Projekte entstehen MIT KI-Unterstützung, werden aber an professionellen Standards gemessen (Regelwerk im Repo, Gates vor jedem Merge, automatisierter Audit über den erzeugten Code, Incidents werden diagnostiziert und behoben). Copy formuliert entsprechend — nie als „schnell, niemand prüft".
 - **[Bilder/next/image] Absolute Media-URLs aus Payload → `400 "url" parameter is not allowed`, ALLE CMS-Bilder leer** (11.11.2026, Prod `/de/projects`). Seit dem `serverURL`-Fix (CSRF-Allowlist, 10.11.2026) liefert Payload `media.url` und jede Variante **absolut** (`https://mostheimer.de/api/media/file/…`). `next/image` klassifiziert das als **remote**; ohne `images.remotePatterns` antwortet der Optimizer `/_next/image` mit 400 und 30 Byte Body — die Dateien selbst sind intakt (`/api/media/file/…` → 200 `image/png`). Fix: `mediaSrc()` (`src/lib/mediaSrc.ts`) reduziert eigene Upload-URLs (`/api/media/file/`, `/media/`) auf den **Pfad**; angewendet in `pickImage.ts` (Showcase + Detail-Hero), `ImageTextBlock`, `HeroBlock`. Bewusst **kein** `remotePatterns`: der Optimizer würde sich selbst per Netz abfragen und auf jeder anderen Origin (dev `localhost:3000`, Preview-Host) brechen. Merke: Bei „Bilder fehlen, Datei ist aber 200" zuerst `/_next/image?url=…` direkt prüfen — der 400 kommt vom Optimizer, nicht vom Upload.
+
+## Projekt-Teaser (18.12.2026)
+
+Listing-Kacheln und Detail-Hero zeigen kein fertiges Cover mehr, sondern ein **im Browser gezeichnetes Planblatt**
+(`src/components/projects/ProjectTeaser.tsx`, Logik import-frei in `teaserLayout.ts`): Rahmen, Mittellinien, Maßketten,
+Passkreuz, Stückliste (`stack`) und Schriftfeld (Blatt `P-<id> · DE|EN`, Benennung, Art, Maßstab). Das CMS-Cover ist nur
+noch das **Basisbild** im Planfeld (`next/image`, `mediaSrc()`, `object-position` aus dem Fokuspunkt `focalX/focalY`).
+Ohne Cover zeichnet die Plate eine Schraffur + den Titel typografisch (`data-teaser-variant="type"`). Theme = Palette-Klassen
+(`stroke-line`, `fill-sheet`, `text-slate` …) → Tag/Nachtausgabe ohne Extra-Code; Sprache = Copy + Locale-Code im Schriftfeld.
+
+- **Container Queries, nie Viewport-Queries.** Der Teaser ist der benannte Container `@container/project-teaser`
+  (`container-type: inline-size`). Drei Formate liegen alle im SSR-Markup, CSS wählt das sichtbare:
+  `compact` < 22rem, `tile` 22–56rem, `hero` ≥ 56rem (`TEASER_BREAKPOINTS`). Die Box hat eine feste Aspect-Ratio
+  (`aspect-video`, ab 56rem `aspect-[12/5]`), Höhe hängt nie vom Inhalt ab → CLS 0. Derselbe Aufruf passt in Kachel,
+  Featured-Kachel und Detail-Hero — **keine** Format-Props. Schrift skaliert über `clamp(…, <n>cqi, …)`.
+- Klassen wie `@[22rem]/project-teaser:hidden` müssen **literal** im Quelltext stehen (Tailwind scannt Text); der Test
+  vergleicht sie mit `TEASER_BREAKPOINTS`. Schwelle ändern = beide Stellen.
+- Linien: SVG mit festem viewBox + `preserveAspectRatio="none"`, deshalb `vectorEffect="non-scaling-stroke"` **an jedem
+  Element** (wird von `<g>` nicht vererbt). Texte sind HTML-Overlays in %-Boxen (`toBox`), nicht `<text>` — sonst
+  verzerren sie mit dem viewBox.
+- Ein **einziges** `<img>` für alle drei Formate (Position per CSS-Variablen `--teaser-<format>-l/t/w/h`) → kein
+  doppelter Download. `sizes` aus `TEASER_IMAGE_SIZES` (tile/featuredTile/hero); der Hero ist `priority`.
+- Alle Overlays `aria-hidden`; der zugängliche Name bleibt der Link-Titel in der Kachel bzw. die H1 der Detailseite,
+  das Bild behält sein Media-`alt`.
+- **`coverImage` ist optional** (Admin-Feld ohne `required`). **Keine Migration nötig:** `projects.cover_image_id` und
+  `_projects_v.version_cover_image_id` waren wegen Drafts schon nullable (`migrate:create … < /dev/null` → „No schema
+  changes detected“). `routes.project.noCover` ist entfernt (der Teaser ersetzt den Platzhalter).
+- **Copy-Keys** (`COPY_KEYS`, EN-Seed; DE per Payload-MCP): `blocks.projectTeaser.sheetLabel` Sheet/Blatt,
+  `titleLabel` Title/Benennung, `kindLabel` Type/Art, `stackLabel` Parts list/Stückliste, `scaleLabel` Scale/Maßstab,
+  `scaleValue` 1:1, `planLabel` Plan view/Draufsicht, `noImageLabel` No illustration/Ohne Abbildung.
+  Loader `loadProjectTeaserCopy`, hängt als `copy.teaser` an Showcase- und Detail-Copy.
+- Lokal fehlen die Upload-Dateien (`/api/media/file/*` → 500/404) — für Browserchecks Testbilder nach
+  `.next/standalone/public/media/` legen (jeder Build löscht sie). Storybook-Asset-Importe sind unter Vitest leere
+  Strings → Tests setzen ein echtes Fixture-Bild ein.
+- Gemessen (Standalone, Chromium, 18.12.2026, 72 Läufe: Listing DE/EN + 4 Detailseiten × Tag/Nachtausgabe ×
+  375/768/1280/1920 + large-font 375/1280): non-caret CLS 0, axe 0 (12 Läufe @1280), kein Overflow der Teaser-Box,
+  Format je Breite: 341 px compact, 398 px tile, 806 px tile (Featured), 1214 px hero; mit large-font kippt die
+  398-px-Kachel auf compact (Container-`rem` = Root-Größe — gewollt, größere Schrift = weniger Dichte).
+  JS/CSS-Delta `/de/projects` und Detail je +3,4 KB (+0,46 %, 14 Chunks wie vorher).
 
 ## Storybook (Stand 13.11.2026)
 

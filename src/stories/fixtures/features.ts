@@ -29,6 +29,7 @@ type ProjectShowcaseBlockData = Extract<PageBlock, { blockType: 'projectShowcase
 
 /** Vollständiges Projekt: Cover, Stack, Tags, alle vier Sektionen, drei Links. */
 export const projectFull = {
+  locale: 'de',
   id: 42,
   slug: 'internal-dashboard',
   title: 'Internal Dashboard',
@@ -42,12 +43,14 @@ export const projectFull = {
     width: 1600,
     height: 900,
     alt: 'Dashboard-Cover mit Deployment-Liste',
+    position: '50% 50%',
   },
   cover: {
     url: '/media/placeholder.png',
     width: 1200,
     height: 675,
     alt: 'Dashboard-Kachel',
+    position: '50% 50%',
   },
   stack: ['TypeScript', 'Next.js 16', 'Payload 4', 'Postgres 17', 'Cloudflare'],
   tags: [
@@ -80,8 +83,9 @@ export const projectNoLinks = {
   storybookUrl: null,
 } satisfies ProjectView;
 
-/** Minimalfall: nur `context`, kein Cover, keine Links, keine Tags. */
+/** Minimalfall: nur `context`, kein Cover (typografischer Teaser), keine Links, keine Tags. */
 export const projectMinimal = {
+  locale: 'de',
   id: null,
   slug: 'halloween-counter',
   title: 'Halloween Counter',
@@ -103,7 +107,7 @@ export const projectMinimal = {
   updatedAt: null,
 } satisfies ProjectView;
 
-/** Kein Cover und keine Sektion: der Renderer zeigt `noCover` + `empty`. */
+/** Kein Cover und keine Sektion: typografischer Teaser + `empty`. */
 export const projectEmpty = {
   ...projectMinimal,
   slug: 'placeholder-404',
@@ -125,10 +129,10 @@ export const projectDetailCopyEn: ProjectDetailCopy = {
   githubCta: 'View code',
   storybookCta: 'Component docs',
   backToList: 'Back to overview',
-  noCover: 'No cover',
   empty: 'No text has been added to this project yet.',
   newTabHint: 'opens in a new tab',
   kindLabels: { experiment: 'Experiment', tool: 'Tool', product: 'Product' },
+  teaser: mockCopy.en.projectDetail.teaser,
 };
 
 /* ── Projects: Listing-View (Live-Preview) ─────────────────────────────── */
@@ -151,6 +155,7 @@ function toListingItem(project: ProjectView, featured: boolean): ProjectShowcase
 }
 
 export const previewProjectListing: ProjectShowcaseView = {
+  locale: 'de',
   items: [toListingItem(projectFull, true), toListingItem(projectMinimal, false)],
   totalDocs: 2,
   totalPages: 1,

@@ -30,7 +30,11 @@ export type ProjectShowcaseItem = {
   /** Link target of the detail route (locale-prefixed, absolute path). */
   href: string;
   featured: boolean;
-  /** Cover in the tile crop; `null` when the upload has no renderable URL. */
+  /**
+   * Base image of the teaser (tile crop, `tileWide` for featured tiles);
+   * `null` without an upload — `coverImage` is optional, the teaser then draws
+   * its typographic plate.
+   */
   cover: ProjectImage | null;
   stack: string[];
   liveUrl: string | null;
@@ -79,7 +83,8 @@ export function toShowcaseItem(
     kind: toProjectKind(project.kind),
     href: projectPath(locale, slug),
     featured: Boolean(project.featured),
-    cover: pickProjectImage(project.coverImage, 'tile'),
+    // Featured tiles span two columns → the wider crop feeds the teaser plate.
+    cover: pickProjectImage(project.coverImage, project.featured ? 'tileWide' : 'tile'),
     stack: (project.stack ?? []).map((entry) => entry.trim()).filter(Boolean),
     liveUrl: safeUrl(project.liveUrl),
     githubUrl: safeUrl(project.githubUrl),
@@ -133,6 +138,8 @@ export function resolveActiveTag(
  * the request state the chrome needs.
  */
 export type ProjectShowcaseView = {
+  /** Locale of the rendered listing — the teaser prints it and picks copy. */
+  locale: FrontendLocale;
   items: ProjectShowcaseItem[];
   /** Published projects in the whole (unfiltered) set. */
   totalDocs: number;
@@ -150,6 +157,7 @@ export function toShowcaseView(
   tags: readonly ProjectShowcaseTag[],
 ): ProjectShowcaseView {
   return {
+    locale,
     items: listing.docs.flatMap((doc) => {
       const item = toShowcaseItem(doc, locale);
       return item ? [item] : [];

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { ProjectShowcaseBlock } from './ProjectShowcaseBlock';
 import { mockCopy } from '@/stories/mockTranslations';
+import { compositionLocale } from '@/stories/compositions/compositionLocale';
 import {
   projectShowcaseBlock,
   showcaseViewDefault,
@@ -47,6 +48,18 @@ const meta = {
     copy: { control: false },
     basePath: { control: 'text' },
   },
+  // Sprache aus dem Toolbar-Global: Copy, Linkziele und Teaser-Locale folgen ihr.
+  render: (args, { globals }) => {
+    const locale = compositionLocale(globals);
+    return (
+      <ProjectShowcaseBlock
+        {...args}
+        view={{ ...args.view, locale }}
+        basePath={`/${locale}/projects`}
+        copy={mockCopy[locale].projectShowcase}
+      />
+    );
+  },
 } satisfies Meta<typeof ProjectShowcaseBlock>;
 
 export default meta;
@@ -56,9 +69,9 @@ type Story = StoryObj<typeof meta>;
 /** Deutsche Listing-Seite, Seite 1 von 3, alle Tag-Chips inaktiv. */
 export const Default: Story = {};
 
-/** Englische Listing-Route: dieselben Daten, `basePath` steuert die Linkziele. */
+/** Englische Listing-Route (Toolbar-Global `locale: en`): Copy, Linkziele, Teaser. */
 export const En: Story = {
-  args: { basePath: '/en/projects' },
+  globals: { locale: 'en' },
 };
 
 /** Eine Seite: die Pagination fehlt komplett (`totalPages <= 1`). */
@@ -97,7 +110,7 @@ export const WithoutFilter: Story = {
   args: { block: { ...projectShowcaseBlock, showFilter: false } },
 };
 
-/** Keine Cover: das 16:9-Band bleibt als Platzhalter, die Titel-Links tragen den Inhalt. */
+/** Keine Cover: jede Kachel zeichnet die typografische Planfläche des Teasers. */
 export const NoCovers: Story = {
   args: { view: showcaseViewNoCovers },
 };

@@ -122,10 +122,11 @@ export const Projects: CollectionConfig = {
       name: 'coverImage',
       type: 'upload',
       relationTo: 'media',
-      required: true,
+      // Optional since the drawn teaser (`ProjectTeaser`): without an upload the
+      // tile and the detail hero set a typographic plate instead of a crop.
       admin: {
         description:
-          'Tile-Preview (16:9 — Varianten tile / tileWide / hero); Alt-Text ist im Media-Dokument Pflicht',
+          'Optional: Basisbild des gezeichneten Teasers (Kachel + Detail-Hero, Varianten tile / tileWide / hero; Fokuspunkt bestimmt den Ausschnitt). Ohne Bild zeichnet der Teaser eine typografische Fläche. Alt-Text ist im Media-Dokument Pflicht.',
       },
     },
     { name: 'gallery', type: 'upload', relationTo: 'media', hasMany: true },

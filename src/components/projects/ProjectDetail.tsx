@@ -1,10 +1,11 @@
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { RichText as LexicalRichText } from '@payloadcms/richtext-lexical/react';
 import { safeLinkConverters } from '@/lib/richTextConverters';
 import { BentoTile, CardHeader, Chip, CornerTicks, Eyebrow } from '../ui/industrial';
 import { ProjectChip, ProjectExternalLink } from './chips';
+import { ProjectTeaser, TEASER_IMAGE_SIZES } from './ProjectTeaser';
+import type { ProjectTeaserCopy } from './ProjectTeaser';
 import type { ProjectSectionKey, ProjectView } from './projectView';
 import { hasSection } from './projectView';
 import type { ProjectKind } from './showcaseView';
@@ -29,10 +30,11 @@ export type ProjectDetailCopy = {
   /** Optional third link: component documentation (Storybook). */
   storybookCta: string;
   backToList: string;
-  noCover: string;
   empty: string;
   newTabHint: string;
   kindLabels: Record<ProjectKind, string>;
+  /** Labels of the drawn hero teaser (`blocks.projectTeaser.*`). */
+  teaser: ProjectTeaserCopy;
 };
 
 /** Section order of the case study (§ 5: context → approach → learnings → outcome). */
@@ -168,23 +170,22 @@ export function ProjectDetail({
       </header>
 
       <div className="mt-6">
-        {project.hero ? (
-          <BentoTile className="p-0">
-            <Image
-              src={project.hero.url}
-              alt={project.hero.alt}
-              width={project.hero.width}
-              height={project.hero.height}
-              sizes="(min-width: 1024px) 1000px, 100vw"
-              priority
-              className="h-auto w-full object-cover"
-            />
-          </BentoTile>
-        ) : (
-          <BentoTile className="flex aspect-[12/5] items-center justify-center">
-            <span className="mono-label text-slate">{copy.noCover}</span>
-          </BentoTile>
-        )}
+        <BentoTile className="p-0">
+          {/* Drawn sheet (container-driven: 12:5 hero format from 56rem width); the `hero` crop (or the typographic plate
+              without upload) is its LCP candidate → `priority`. */}
+          <ProjectTeaser
+            id={project.id}
+            slug={project.slug}
+            title={project.title}
+            kindLabel={copy.kindLabels[project.kind]}
+            stack={project.stack}
+            image={project.hero}
+            locale={project.locale}
+            copy={copy.teaser}
+            sizes={TEASER_IMAGE_SIZES.hero}
+            priority
+          />
+        </BentoTile>
       </div>
 
       {sections.length === 0 ? (

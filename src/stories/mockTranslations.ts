@@ -1,6 +1,7 @@
 import type { Translation } from '@/payload-types';
 import type { ProjectKind } from '@/components/projects/showcaseView';
 import type { PreviewCopy } from '@/components/preview/PreviewBlocks';
+import type { ProjectTeaserCopy } from '@/components/projects/ProjectTeaser';
 import type { LayerNames } from '@/lib/layers';
 import type { FrontendLocale } from '@/cms/cache/frontend/routes';
 
@@ -218,6 +219,30 @@ const kindLabelsEn: Record<ProjectKind, string> = {
   product: 'Product',
 };
 
+/** Zeichnungs-Labels des Projekt-Teasers (DE-Entwurf für `blocks.projectTeaser.*`). */
+const teaserDe: ProjectTeaserCopy = {
+  sheetLabel: 'Blatt',
+  titleLabel: 'Benennung',
+  kindLabel: 'Art',
+  stackLabel: 'Stückliste',
+  scaleLabel: 'Maßstab',
+  scaleValue: '1:1',
+  planLabel: 'Draufsicht',
+  noImageLabel: 'Ohne Abbildung',
+};
+
+/** EN = Registry-Seeds (`blocks.projectTeaser.*`). */
+const teaserEn: ProjectTeaserCopy = {
+  sheetLabel: 'Sheet',
+  titleLabel: 'Title',
+  kindLabel: 'Type',
+  stackLabel: 'Parts list',
+  scaleLabel: 'Scale',
+  scaleValue: '1:1',
+  planLabel: 'Plan view',
+  noImageLabel: 'No illustration',
+};
+
 const mockCopyDe: MockBlockCopy = {
   hero: {
     roleBadge: 'web & application architect',
@@ -269,6 +294,7 @@ const mockCopyDe: MockBlockCopy = {
     filterAll: 'Alle',
     filterEmpty: 'Kein Projekt mit diesem Tag.',
     filterResultCountSingular: 'Projekt',
+    teaser: teaserDe,
     filterResultCountPlural: 'Projekte',
   },
   projectDetail: {
@@ -283,10 +309,10 @@ const mockCopyDe: MockBlockCopy = {
     githubCta: 'Code ansehen',
     storybookCta: 'Komponenten-Doku',
     backToList: 'Zurück zur Übersicht',
-    noCover: 'Kein Cover',
     empty: 'Für dieses Projekt ist noch kein Text hinterlegt.',
     newTabHint: 'öffnet in neuem Tab',
     kindLabels,
+    teaser: teaserDe,
   },
   planHero: {
     layerNames,
@@ -374,6 +400,7 @@ const mockCopyEn: MockBlockCopy = {
     filterAll: 'All',
     filterEmpty: 'No projects with this tag yet.',
     filterResultCountSingular: '{count} project',
+    teaser: teaserEn,
     filterResultCountPlural: '{count} projects',
   },
   projectDetail: {
@@ -388,10 +415,10 @@ const mockCopyEn: MockBlockCopy = {
     githubCta: 'View source on GitHub',
     storybookCta: 'Component documentation',
     backToList: 'All projects',
-    noCover: '[ screenshot ]',
     empty: 'This project is being documented.',
     newTabHint: '(opens in a new tab)',
     kindLabels: kindLabelsEn,
+    teaser: teaserEn,
   },
   planHero: {
     layerNames,
