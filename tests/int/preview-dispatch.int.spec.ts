@@ -58,13 +58,7 @@ describe('PreviewBlockRenderer: variant und locale sind unabhängig', () => {
    * zurück, also leeres Markup. Jeder Task (2–6) nimmt SEINEN Blocktyp hier
    * heraus; danach muss der Block sichtbar rendern (Markup nicht leer).
    */
-  const STILL_NULL = new Set<string>([
-    'planHero',
-    'systemMap',
-    'tradeOffs',
-    'beyondWork',
-    'topicMatrix',
-  ]);
+  const STILL_NULL = new Set<string>(['systemMap', 'tradeOffs', 'beyondWork', 'topicMatrix']);
 
   it.each(LOCALES)(
     '%s: Plankopf-Blöcke rendern leer, solange sie keine Komponente haben',

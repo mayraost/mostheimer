@@ -50,6 +50,7 @@ import type { TechRadarCopy } from '@/components/blocks/TechRadarBlock';
 import { ArchitectureDiagramBlock } from '@/components/blocks/ArchitectureDiagramBlock';
 import type { ArchitectureCopy } from '@/components/blocks/ArchitectureDiagramBlock';
 import { ProjectShowcaseBlock } from '@/components/blocks/ProjectShowcaseBlock';
+import { PlanHeroBlock } from '@/components/blocks/PlanHeroBlock';
 import type {
   ProjectShowcaseCopy,
   ProjectShowcaseView,
@@ -171,7 +172,7 @@ export function PreviewBlockRenderer({
       ) : null;
     // Plankopf blocks: components follow in Gate 2 (see `components/blocks.tsx`).
     case 'planHero':
-      return null;
+      return <PlanHeroBlock block={block} locale={locale} copy={copy.planHero} />;
     case 'systemMap':
       return null;
     case 'tradeOffs':

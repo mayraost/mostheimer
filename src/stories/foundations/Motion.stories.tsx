@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { motionEnabled } from '@/hooks/useScrollReveal';
+import { useState } from 'react';
+import { RequestLine, RequestNode } from '@/components/ui/RequestLine';
 import { useRootClassSnapshot } from './useRootClassSnapshot';
 
 /**
@@ -33,6 +35,7 @@ function readGuardrail(container: HTMLDivElement): string {
 function MotionGuardrail() {
   const [ref, snapshot] = useRootClassSnapshot(readGuardrail);
   const [state, draw] = snapshot ? snapshot.split('|') : ['…', '…'];
+  const [replay, setReplay] = useState(0);
 
   return (
     <div ref={ref} className="flex flex-col gap-6">
@@ -44,17 +47,34 @@ function MotionGuardrail() {
       </dl>
 
       <figure className="flex max-w-xl flex-col gap-3 border border-line bg-sheet p-6">
-        {/* Platzhalter für die Anfrage-Linie (Gate 2): hier der statische
-            Endzustand, so wie ihn auch „Motion aus“ zeigt. Farbe `signal`
-            (Tonnenrot): die Anfrage-Linie ist eine der drei erlaubten Stellen. */}
-        <svg viewBox="0 0 400 40" className="h-10 w-full" aria-hidden="true">
-          <line x1="8" y1="20" x2="392" y2="20" className="stroke-signal" strokeWidth="2" />
-          <circle cx="392" cy="20" r="4" className="fill-signal" />
-        </svg>
+        {/* Die echte Anfrage-Linie (`components/ui/RequestLine.tsx`), wie im
+            PlanHero-Index: vier Schichten, ein Knoten je Schicht, der letzte
+            gefüllt. Neu abspielen = neu mounten (`key`). */}
+        <div key={replay} className="relative h-48 w-24" data-testid="request-line-demo">
+          <RequestLine className="left-[11px]" />
+          {[0, 1, 2, 3].map((index) => (
+            <RequestNode
+              key={index}
+              filled={index === 3}
+              className="absolute left-[6px] -translate-y-1/2"
+              style={{ top: `${12.5 + index * 25}%` }}
+            />
+          ))}
+        </div>
         <figcaption className="text-sm text-muted-foreground">
-          Platzhalter: Anfrage-Linie im Endzustand. Gate 2 ersetzt ihn durch die echte
-          Zeichen-Animation (einmalig, {draw}); bei Motion aus bleibt genau dieses Bild stehen.
+          {state === 'an'
+            ? `Motion an: die Linie zeichnet sich einmalig (${draw}). „Neu abspielen“ mountet sie neu.`
+            : 'Motion aus: die Linie steht statisch und voll sichtbar, ohne Animation.'}
         </figcaption>
+        {state === 'an' && (
+          <button
+            type="button"
+            onClick={() => setReplay((value) => value + 1)}
+            className="inline-flex min-h-11 w-fit items-center border border-ink px-4 font-semibold text-ink"
+          >
+            Neu abspielen
+          </button>
+        )}
       </figure>
     </div>
   );

@@ -257,6 +257,27 @@ body {
   --motion-draw: 900ms;
 }
 
+/* Anfrage-Linie (`components/ui/RequestLine.tsx`): einmalige Zeichen-Animation
+   über `stroke-dashoffset` (pathLength="1" → keine JS-Messung). Gilt NUR unter
+   html.motion-assets, nie unter no-animations (html oder body) und nie bei
+   prefers-reduced-motion. Ohne diese Regel ist die Linie voll sichtbar
+   (kein Dash-Muster). Animiert keine Box → kein CLS. */
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-assets:not(.no-animations) body:not(.no-animations) .request-line-draw {
+    stroke-dasharray: 1;
+    animation: request-line-draw var(--motion-draw) cubic-bezier(0.3, 0, 0.2, 1) 200ms both;
+  }
+}
+
+@keyframes request-line-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 :root,
 .light,
 .dark {

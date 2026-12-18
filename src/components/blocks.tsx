@@ -15,6 +15,7 @@ import { TestimonialBlock } from './blocks/TestimonialBlock';
 import { TechRadarBlock } from './blocks/TechRadarBlock';
 import { ArchitectureDiagramBlock } from './blocks/ArchitectureDiagramBlock';
 import { ProjectShowcaseBlock } from './blocks/ProjectShowcaseBlock';
+import { PlanHeroBlock } from './blocks/PlanHeroBlock';
 import type { ProjectShowcaseView } from './blocks/ProjectShowcaseBlock';
 import { getCachedSiteSettings } from '@/cms/cache/frontend/queries';
 import {
@@ -27,6 +28,7 @@ import {
   loadTechRadarCopy,
   loadTimelineCopy,
   loadProjectShowcaseCopy,
+  loadPlanHeroCopy,
 } from '@/lib/translationBundles.server';
 import { getCachedTranslation } from '@/lib/translations.server';
 import type { FrontendLocale } from '@/cms/cache/frontend/routes';
@@ -163,7 +165,7 @@ export async function BlockRenderer({
     // `loadPreviewCopy`. Not called here yet: a read whose result is discarded
     // is a cache hit for nothing on every page that holds the block.
     case 'planHero':
-      return null;
+      return <PlanHeroBlock block={block} locale={locale} copy={await loadPlanHeroCopy(locale)} />;
     case 'systemMap':
       return null;
     case 'tradeOffs':
