@@ -7,6 +7,7 @@ import { BlockRenderer } from '@/components/blocks';
 import { isRepeatedSystemMap } from '@/components/blocks/systemMapLogic';
 import { referencesAnchorIndex } from '@/components/blocks/timelineLogic';
 import { HeroBlock } from '@/components/blocks/HeroBlock';
+import { PageTitleHeader, needsPageTitleHeading } from '@/components/layout/PageTitleHeader';
 import { envConfig } from '@/envConfig';
 import {
   getCachedPageBySlug,
@@ -338,13 +339,9 @@ export default async function Page({ params, searchParams }: PageProps<'/[locale
     <>
       <JsonLdScript data={jsonLd} />
       <article className="mx-auto w-full max-w-6xl">
-        {heroIndex === -1 && (
-          <header className="mb-8 border-b border-line pb-6 pt-6 lg:pt-10">
-            <h1 className="font-heading text-4xl font-bold tracking-[-0.03em] text-ink lg:text-5xl">
-              {page.title}
-            </h1>
-          </header>
-        )}
+        {/* Seitentitel nur ohne eigenen Einstiegsblock: `planHero` trägt die
+            H1 der Startseite selbst (sonst zwei H1). */}
+        {needsPageTitleHeading(layout) && <PageTitleHeader title={page.title} />}
         {layout.map((block, index: number) =>
           // Only the first `systemMap` renders: its panel IDs (`layer-<key>`)
           // are the deep-link targets and must be unique on the page.
