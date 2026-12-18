@@ -103,6 +103,7 @@ describe('layers', () => {
     for (const key of LAYER_KEYS) {
       expect(planHero.layerNames[key]).toBe(`layers.${key}.name`);
       expect(systemMap.layerNames[key]).toBe(`layers.${key}.name`);
+      expect(timeline.layerNames[key]).toBe(`layers.${key}.name`);
     }
   });
 });

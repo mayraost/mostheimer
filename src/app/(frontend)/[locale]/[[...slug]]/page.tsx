@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { connection } from 'next/server';
 import { BlockRenderer } from '@/components/blocks';
 import { isRepeatedSystemMap } from '@/components/blocks/systemMapLogic';
+import { referencesAnchorIndex } from '@/components/blocks/timelineLogic';
 import { HeroBlock } from '@/components/blocks/HeroBlock';
 import { envConfig } from '@/envConfig';
 import {
@@ -334,6 +335,8 @@ export default async function Page({ params, searchParams }: PageProps<'/[locale
   const layout = page.layout ?? [];
   const isHome = slug === 'home';
   const heroIndex = layout.findIndex((block) => block.blockType === 'hero');
+  // `#references` (Ziel des 301 von `/case-studies`): genau ein Block pro Seite.
+  const referencesIndex = referencesAnchorIndex(layout);
   const heroVariant: 'home' | 'compact' = isHome ? 'home' : 'compact';
   // Breadcrumb eyebrow for subpage heroes: `Start // Werdegang`. The leading
   // label is CMS copy (`chrome.breadcrumbHome`), the page title is CMS content.
@@ -369,6 +372,7 @@ export default async function Page({ params, searchParams }: PageProps<'/[locale
               key={index}
               block={block}
               locale={locale}
+              referencesAnchor={index === referencesIndex}
               // Only the first `projectShowcase` renders (design § 3): two listings
               // would duplicate the `?page=` set, the pagination landmark and
               // the `ItemList`. Later copies render nothing.

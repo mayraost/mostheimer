@@ -50,6 +50,7 @@ import { PREVIEW_DEPTH } from '@/cms/preview/constants';
 import type { FrontendLocale } from '@/cms/cache/frontend/routes';
 import { PreviewBlockRenderer } from './PreviewBlocks';
 import { isRepeatedSystemMap } from '@/components/blocks/systemMapLogic';
+import { referencesAnchorIndex } from '@/components/blocks/timelineLogic';
 import type { PreviewCopy, PreviewVariant } from './PreviewBlocks';
 
 /**
@@ -85,14 +86,17 @@ export function PreviewLive({
     depth: PREVIEW_DEPTH,
   });
 
+  // Merged form data can carry half-added blocks without `blockType`: filter
+  // them out BEFORE choosing the `#references` block, so the anchor index and
+  // the rendered list refer to the same blocks.
+  const layout = (data.layout ?? []).filter(isRenderableBlock);
+  const referencesIndex = referencesAnchorIndex(layout);
+
   return (
     <article className="max-w-6xl mx-auto w-full">
-      {data.layout?.map((block, index) => {
-        // Merged documents are form data: a block that is still being added can
-        // arrive without `blockType`. Skip it instead of crashing the frame.
-        if (!isRenderableBlock(block)) return null;
+      {layout.map((block, index) => {
         // Only the first systemMap renders (unique `layer-<key>` deep-link IDs).
-        if (isRepeatedSystemMap(data.layout ?? [], index)) return null;
+        if (isRepeatedSystemMap(layout, index)) return null;
         return (
           <PreviewBlockRenderer
             key={block.id ?? index}
@@ -100,6 +104,7 @@ export function PreviewLive({
             locale={locale}
             variant={variant}
             copy={copy}
+            referencesAnchor={index === referencesIndex}
           />
         );
       })}

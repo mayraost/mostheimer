@@ -271,6 +271,7 @@ const mockCopyDe: MockBlockCopy = {
     emptyPeriod: 'Zeitraum folgt',
     referencesLabel: 'Referenzen',
     layerMarkerLabel: 'Berührte Schichten',
+    layerNames,
   },
   techRadar: {
     tierCore: 'Core',
@@ -415,6 +416,7 @@ const mockCopyEn: MockBlockCopy = {
     emptyPeriod: '—',
     referencesLabel: 'References',
     layerMarkerLabel: 'Layers touched',
+    layerNames,
   },
   techRadar: {
     tierCore: 'core',

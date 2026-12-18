@@ -64,8 +64,8 @@ import { PROJECT_SHOWCASE_SLUG } from '@/cms/cache/frontend/routes';
 import type { FrontendLocale } from '@/cms/cache/frontend/routes';
 import { assertNever } from '@/lib/assertNever';
 // Types only (erased at build time): the Plankopf copy types live next to their
-// loaders, so the components that arrive in Gate 2 re-export them instead of
-// declaring a second shape.
+// loaders; the block components re-export them instead of declaring a second
+// shape.
 import type {
   BeyondWorkCopy,
   PlanHeroCopy,
@@ -90,8 +90,8 @@ export type PreviewCopy = {
   imageText: { eyebrow: string; imagePlaceholder: string };
   projectShowcase: ProjectShowcaseCopy;
   projectDetail: ProjectDetailCopy;
-  // Plankopf blocks (Gate 2). The timeline's `referencesLabel` /
-  // `layerMarkerLabel` already travel inside `timeline` (`TimelineCopy`).
+  // Plankopf blocks (Gate 2). The timeline's `referencesLabel`,
+  // `layerMarkerLabel` and `layerNames` travel inside `timeline` (`TimelineCopy`).
   planHero: PlanHeroCopy;
   systemMap: SystemMapCopy;
   tradeOffs: TradeOffsCopy;
@@ -108,6 +108,7 @@ export function PreviewBlockRenderer({
   variant,
   copy,
   projectListing,
+  referencesAnchor = false,
 }: {
   block: PreviewBlock;
   /**
@@ -133,6 +134,11 @@ export function PreviewBlockRenderer({
    * renders nothing at all (never an invented page).
    */
   projectListing?: ProjectShowcaseView;
+  /**
+   * Trägt dieser Block den Seitenanker `#references`? Nur für `timeline`;
+   * die Layout-Schleife entscheidet per `referencesAnchorIndex`.
+   */
+  referencesAnchor?: boolean;
 }) {
   switch (block.blockType) {
     case 'hero':
@@ -157,7 +163,14 @@ export function PreviewBlockRenderer({
     case 'caseStudy':
       return <CaseStudyBlock block={block} copy={copy.caseStudy} />;
     case 'timeline':
-      return <TimelineBlock block={block} copy={copy.timeline} />;
+      return (
+        <TimelineBlock
+          block={block}
+          locale={locale}
+          copy={copy.timeline}
+          referencesAnchor={referencesAnchor}
+        />
+      );
     case 'testimonial':
       return <TestimonialBlock block={block} />;
     case 'techRadar':

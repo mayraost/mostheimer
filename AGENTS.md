@@ -690,6 +690,24 @@ Regeneration: `npm run generate:icons`.
   Rückfall immer ↓ und **gestrichelt** (Kasten ebenfalls) — Linienart statt Farbe. **Genau ein** Passkreuz (`sea`) an der
   Ecke des ersten Kastens. Kein `signal`, keine Animation. Prinzipien (max 4, `slice`) als `ul` mit `border-t border-line`,
   ab `lg` eine Zeile (`grid-flow-col auto-cols-fr`), dann optionale Schlusszeile. Kein Schema und keine Prinzipien → kein Block.
+- **`timeline.references` rendert (Gate 2, Task 6):** `TimelineBlock.tsx` (Props `block`, `locale`, `copy`, `referencesAnchor`),
+  Logik in `timelineLogic.ts` (`toReferenceViews`, `hasReferences`, `referencesAnchorIndex`, `layerMarkerHref`,
+  `REFERENCES_ANCHOR_ID`). Unter der Maßkette ein `<section data-timeline="references">` mit `referencesHeading` (Fallback
+  `copy.referencesLabel`) und je Referenz einem Einzeiler: Name (`font-heading`), Zeitraum (`font-mono`), optional Satz und
+  Schicht-Marker (`next/link` auf `/{locale}/architecture#layer-<key>`, Text aus `copy.layerNames`, `min-h-11`,
+  `LAYER_ORDER`-sortiert, Liste per `aria-labelledby` an `layerMarkerLabel`). **NDA-Fallback:** leere Beschreibung/Schichten
+  erzeugen kein Element; Zeilen ohne Namen fallen weg. **`TimelineCopy.layerNames`** (über `loadTimelineCopy` →
+  `loadLayerNames`, wie PlanHero/SystemMap) — keine zweite Layer-Liste.
+  **`#references` (Ziel des 301 von `/case-studies`) gibt es pro Seite genau einmal:** die Layout-Schleifen
+  (`[[...slug]]/page.tsx`, `PreviewLive` — dort nach dem Filtern nicht renderbarer Blöcke —, `PageComposition`) rechnen
+  `referencesAnchorIndex(layout)` (erster Timeline-Block mit mindestens einer renderbaren Referenz) und reichen
+  `referencesAnchor={index === referencesIndex}` durch `BlockRenderer`/`PreviewBlockRenderer`. Neue Layout-Schleife →
+  dasselbe Muster, sonst fehlt der Anker oder er doppelt sich (`timeline-references.int.spec.tsx` prüft die drei Schleifen).
+  Anker-Abstand: `html { scroll-padding-top: 6rem }` (globals.css) **addiert sich** zu `scroll-margin-top` — ein
+  zusätzliches `scroll-mt-24` ergab gemessen 192 px statt 96 px. Deshalb nur `lg:scroll-mt-4` (Header `h-16` = 64 px →
+  96 px Abstand; ab `lg` `lg:h-[88px]` → 112 px). **Ändert sich die Header-Höhe, den Anker-Abstand mitziehen.** (`SystemMapTabs`
+  hat noch `scroll-mt-24` zusätzlich → 192 px; nicht Teil von Task 6.) Timeline/Rail sind auf Plankopf-Tokens umgestellt (quadratische Planmarker, `bg-sheet`-Flächen,
+  Rail `line-2`, Beam flach `sea` und jetzt auch ab `md` auf der Rail-Achse); der JS-Beam bleibt bis Gate 4.
 - **Storybook-`large-font` ist kein Komponenten-CLS:** der Decorator setzt `html.large-font` per `useEffect` nach dem
   ersten Paint → kalte Load-Shifts bis ~0.19 auch bei Blöcken ohne Client-JS (TopicMatrix), warm schwankend. In Prod setzt
   der Bootstrap die Klasse vor dem Paint. Umschalt-CLS immer getrennt vom Load messen.

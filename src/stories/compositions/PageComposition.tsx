@@ -1,6 +1,7 @@
 import type { Page } from '@/payload-types';
 import { PreviewBlockRenderer } from '@/components/preview/PreviewBlocks';
 import { isRepeatedSystemMap } from '@/components/blocks/systemMapLogic';
+import { referencesAnchorIndex } from '@/components/blocks/timelineLogic';
 import type { PreviewCopy } from '@/components/preview/PreviewBlocks';
 import type { ProjectShowcaseView } from '@/components/blocks/ProjectShowcaseBlock';
 import type { FrontendLocale } from '@/cms/cache/frontend/routes';
@@ -49,6 +50,8 @@ export function PageComposition({
   copy = previewCopyByLocale[locale],
   projectListing,
 }: PageCompositionProps) {
+  // Wie die öffentliche Seite: genau ein Block trägt `#references`.
+  const referencesIndex = referencesAnchorIndex(blocks);
   return (
     <article className="mx-auto w-full max-w-6xl">
       {blocks.map((block, index) =>
@@ -61,6 +64,7 @@ export function PageComposition({
             variant={variant}
             copy={copy}
             projectListing={projectListing}
+            referencesAnchor={index === referencesIndex}
           />
         ),
       )}

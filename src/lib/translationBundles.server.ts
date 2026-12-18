@@ -254,17 +254,31 @@ export async function loadCaseStudyCopy(locale: FrontendLocale): Promise<CaseStu
   };
 }
 
-/** Timeline shell copy (`blocks.timeline.*`). */
+/** Timeline shell copy (`blocks.timeline.*` + layer names for the markers). */
 export async function loadTimelineCopy(locale: FrontendLocale): Promise<TimelineCopy> {
-  const [stationSingular, stationPlural, emptyPeriod, referencesLabel, layerMarkerLabel] =
-    await Promise.all([
-      getCachedTranslation(locale, 'blocks.timeline.stationSingular'),
-      getCachedTranslation(locale, 'blocks.timeline.stationPlural'),
-      getCachedTranslation(locale, 'blocks.timeline.emptyPeriod'),
-      getCachedTranslation(locale, 'blocks.timeline.referencesLabel'),
-      getCachedTranslation(locale, 'blocks.timeline.layerMarkerLabel'),
-    ]);
-  return { stationSingular, stationPlural, emptyPeriod, referencesLabel, layerMarkerLabel };
+  const [
+    stationSingular,
+    stationPlural,
+    emptyPeriod,
+    referencesLabel,
+    layerMarkerLabel,
+    layerNames,
+  ] = await Promise.all([
+    getCachedTranslation(locale, 'blocks.timeline.stationSingular'),
+    getCachedTranslation(locale, 'blocks.timeline.stationPlural'),
+    getCachedTranslation(locale, 'blocks.timeline.emptyPeriod'),
+    getCachedTranslation(locale, 'blocks.timeline.referencesLabel'),
+    getCachedTranslation(locale, 'blocks.timeline.layerMarkerLabel'),
+    loadLayerNames(locale),
+  ]);
+  return {
+    stationSingular,
+    stationPlural,
+    emptyPeriod,
+    referencesLabel,
+    layerMarkerLabel,
+    layerNames,
+  };
 }
 
 async function loadLayerNames(locale: FrontendLocale): Promise<LayerNames> {

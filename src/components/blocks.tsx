@@ -76,6 +76,7 @@ export async function BlockRenderer({
   locale,
   heroCopy,
   request,
+  referencesAnchor = false,
 }: {
   block: PageBlock;
   locale: FrontendLocale;
@@ -87,6 +88,12 @@ export async function BlockRenderer({
    * listing (first page, no filter) — the live preview uses that path.
    */
   request?: BlockRequestData;
+  /**
+   * Trägt dieser Block den Seitenanker `#references`? Nur für `timeline`;
+   * die Seiten-Schleife entscheidet per `referencesAnchorIndex` (pro Seite
+   * genau ein Block).
+   */
+  referencesAnchor?: boolean;
 }) {
   switch (block.blockType) {
     case 'hero':
@@ -104,7 +111,14 @@ export async function BlockRenderer({
       return <CaseStudyBlock block={block} copy={await loadCaseStudyCopy(locale)} />;
 
     case 'timeline':
-      return <TimelineBlock block={block} copy={await loadTimelineCopy(locale)} />;
+      return (
+        <TimelineBlock
+          block={block}
+          locale={locale}
+          copy={await loadTimelineCopy(locale)}
+          referencesAnchor={referencesAnchor}
+        />
+      );
 
     case 'techRadar':
       return <TechRadarBlock block={block} copy={await loadTechRadarCopy(locale)} />;

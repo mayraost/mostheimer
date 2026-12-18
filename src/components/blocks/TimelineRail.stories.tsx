@@ -16,21 +16,19 @@ import { TimelineRail } from './TimelineRail';
 
 function Station({ period, title }: { period: string; title: string }) {
   return (
-    <li data-station data-reveal="" className="relative pb-4 pl-7 last:pb-0 md:pl-0">
+    <li data-station className="relative pb-4 pl-7 last:pb-0 md:pl-0">
       <span
         aria-hidden="true"
         className="absolute left-0 top-5 flex h-3.5 w-3.5 items-center justify-center md:left-[140px]"
       >
-        <span className="h-3.5 w-3.5 rounded-full border border-primary/60 bg-background" />
-        <span className="absolute h-1.5 w-1.5 rounded-full bg-primary shadow-[0_0_10px_rgba(16,185,129,0.8)]" />
+        <span className="h-3.5 w-3.5 border border-ink bg-paper" />
+        <span className="absolute h-1.5 w-1.5 bg-sea" />
       </span>
       <div className="hidden shrink-0 pt-4 pr-4 md:block md:w-[148px] md:text-right">
-        <p className="mono-label leading-relaxed text-muted-foreground">{period}</p>
+        <p className="mono-label leading-relaxed text-slate">{period}</p>
       </div>
-      <div className="rounded-[6px] border border-border bg-surface p-4 md:ml-4">
-        <h3 className="font-heading text-lg font-semibold tracking-tight text-foreground">
-          {title}
-        </h3>
+      <div className="border border-line bg-sheet p-4 md:ml-4">
+        <h3 className="font-heading text-lg font-semibold tracking-tight text-ink">{title}</h3>
       </div>
     </li>
   );
@@ -68,9 +66,9 @@ export const Default: Story = {
   render: ({ className }) => (
     <TimelineRail className={className}>
       <Station period="Seit 09/2024" title="valantic DXA" />
-      <Station period="2021 – 2024" title="hoerzu.de" />
-      <Station period="2019 – 2021" title="BORA" />
-      <Station period="2017 – 2019" title="Agentur Nordlicht" />
+      <Station period="20XX – 20XX" title="Station 02" />
+      <Station period="20XX – 20XX" title="Station 03" />
+      <Station period="20XX – 20XX" title="Station 04" />
     </TimelineRail>
   ),
 };
@@ -80,7 +78,7 @@ export const Empty: Story = {
   render: ({ className }) => (
     <div className="flex flex-col gap-3">
       <TimelineRail className={className}>{null}</TimelineRail>
-      <p className="mono-label text-muted-foreground">
+      <p className="mono-label text-slate">
         Keine Stationen: Basislinie und Beam haben keine Höhe, es bleibt eine leere Fläche.
       </p>
     </div>
@@ -111,7 +109,7 @@ export const WithClassName: Story = {
   render: ({ className }) => (
     <TimelineRail className={className}>
       <Station period="Seit 09/2024" title="valantic DXA" />
-      <Station period="2021 – 2024" title="hoerzu.de" />
+      <Station period="20XX – 20XX" title="Station 02" />
     </TimelineRail>
   ),
 };
