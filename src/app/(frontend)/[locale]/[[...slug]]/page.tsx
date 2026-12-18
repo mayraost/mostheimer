@@ -4,6 +4,7 @@ import type { Page as CmsPage } from '@/payload-types';
 import { notFound } from 'next/navigation';
 import { connection } from 'next/server';
 import { BlockRenderer } from '@/components/blocks';
+import { isRepeatedSystemMap } from '@/components/blocks/systemMapLogic';
 import { HeroBlock } from '@/components/blocks/HeroBlock';
 import { envConfig } from '@/envConfig';
 import {
@@ -353,7 +354,9 @@ export default async function Page({ params, searchParams }: PageProps<'/[locale
           </header>
         )}
         {layout.map((block, index: number) =>
-          block.blockType === 'hero' ? (
+          // Only the first `systemMap` renders: its panel IDs (`layer-<key>`)
+          // are the deep-link targets and must be unique on the page.
+          isRepeatedSystemMap(layout, index) ? null : block.blockType === 'hero' ? (
             <HeroBlock
               key={index}
               block={block}

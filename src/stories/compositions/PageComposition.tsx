@@ -1,5 +1,6 @@
 import type { Page } from '@/payload-types';
 import { PreviewBlockRenderer } from '@/components/preview/PreviewBlocks';
+import { isRepeatedSystemMap } from '@/components/blocks/systemMapLogic';
 import type { PreviewCopy } from '@/components/preview/PreviewBlocks';
 import type { ProjectShowcaseView } from '@/components/blocks/ProjectShowcaseBlock';
 import type { FrontendLocale } from '@/cms/cache/frontend/routes';
@@ -50,16 +51,19 @@ export function PageComposition({
 }: PageCompositionProps) {
   return (
     <article className="mx-auto w-full max-w-6xl">
-      {blocks.map((block, index) => (
-        <PreviewBlockRenderer
-          key={block.id ?? index}
-          block={block}
-          locale={locale}
-          variant={variant}
-          copy={copy}
-          projectListing={projectListing}
-        />
-      ))}
+      {blocks.map((block, index) =>
+        // Wie die öffentliche Seite: nur die erste Systemkarte rendert.
+        isRepeatedSystemMap(blocks, index) ? null : (
+          <PreviewBlockRenderer
+            key={block.id ?? index}
+            block={block}
+            locale={locale}
+            variant={variant}
+            copy={copy}
+            projectListing={projectListing}
+          />
+        ),
+      )}
     </article>
   );
 }

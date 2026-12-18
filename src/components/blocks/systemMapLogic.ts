@@ -83,3 +83,20 @@ export function layerFromHash(hash: string): LayerKey | null {
   const key = match?.[1];
   return isLayerKey(key) ? key : null;
 }
+
+/**
+ * Nur die ERSTE Systemkarte einer Seite rendert (Muster wie `projectShowcase`):
+ * die Panel-IDs `layer-<key>` sind der Deep-Link-Vertrag und dürfen pro Seite
+ * nur einmal existieren. Die Dispatcher sehen nur EINEN Block, deshalb prüfen
+ * die Layout-Schleifen (öffentliche Seite, Live-Preview, Storybook-Komposition)
+ * mit dieser Funktion.
+ */
+export function isRepeatedSystemMap(
+  layout: readonly { blockType?: string | null }[],
+  index: number,
+): boolean {
+  return (
+    layout[index]?.blockType === 'systemMap' &&
+    layout.findIndex((entry) => entry.blockType === 'systemMap') < index
+  );
+}

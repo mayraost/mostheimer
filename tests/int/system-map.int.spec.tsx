@@ -1,10 +1,12 @@
 import { act, createElement } from 'react';
-import { hydrateRoot } from 'react-dom/client';
+import { hydrateRoot, type Root } from 'react-dom/client';
 import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { SystemMapBlock, SYSTEM_MAP_NOSCRIPT_CSS } from '@/components/blocks/SystemMapBlock';
+import { PageComposition } from '@/stories/compositions/PageComposition';
 import {
+  isRepeatedSystemMap,
   layerFromHash,
   nextLayerIndex,
   toLayerViews,
@@ -206,7 +208,11 @@ describe('SystemMapBlock: Hydration', () => {
     actFlag.IS_REACT_ACT_ENVIRONMENT = previousActFlag;
   });
 
+  const roots: Root[] = [];
   afterEach(() => {
+    act(() => {
+      for (const root of roots.splice(0)) root.unmount();
+    });
     window.history.replaceState(null, '', window.location.pathname);
     document.body.innerHTML = '';
   });
@@ -219,9 +225,11 @@ describe('SystemMapBlock: Hydration', () => {
     const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
     const recoverable: unknown[] = [];
     await act(async () => {
-      hydrateRoot(container, element(systemMapBlock.de), {
-        onRecoverableError: (error) => recoverable.push(error),
-      });
+      roots.push(
+        hydrateRoot(container, element(systemMapBlock.de), {
+          onRecoverableError: (error) => recoverable.push(error),
+        }),
+      );
     });
     const logged = errors.mock.calls.map((call) => String(call[0]));
     errors.mockRestore();
@@ -268,5 +276,107 @@ describe('SystemMapBlock: Hydration', () => {
     });
     expect(selected(container)).toEqual(['layer-data-tab']);
     expect(container.querySelector('#layer-data-tab')?.getAttribute('tabindex')).toBe('0');
+  });
+
+  it('Klick schreibt #layer-<key> per replaceState: kein History-Eintrag, kein hashchange', async () => {
+    const { container } = await hydrate('');
+    const historyLength = window.history.length;
+    const hashchange = vi.fn();
+    window.addEventListener('hashchange', hashchange);
+    await act(async () => {
+      container.querySelector<HTMLButtonElement>('#layer-app-tab')?.click();
+    });
+    window.removeEventListener('hashchange', hashchange);
+    expect(window.location.hash).toBe('#layer-app');
+    expect(window.history.length).toBe(historyLength);
+    expect(hashchange).not.toHaveBeenCalled();
+    expect(selected(container)).toEqual(['layer-app-tab']);
+    // Tastatur schreibt ebenso (und der Store bleibt konsistent).
+    container.querySelector<HTMLButtonElement>('#layer-app-tab')?.focus();
+    await act(async () => {
+      document.activeElement?.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'End', bubbles: true }),
+      );
+    });
+    expect(window.location.hash).toBe('#layer-data');
+    expect(selected(container)).toEqual(['layer-data-tab']);
+  });
+
+  it('popstate (Zurück/Vor ohne hashchange) wählt die Schicht', async () => {
+    const { container } = await hydrate('');
+    await act(async () => {
+      window.history.replaceState(null, '', `${window.location.pathname}#layer-core`);
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    expect(selected(container)).toEqual(['layer-core-tab']);
+  });
+
+  it('Navigation API currententrychange (Next-pushState auf derselben Seite) wählt die Schicht', async () => {
+    const target = new EventTarget();
+    Object.defineProperty(window, 'navigation', { value: target, configurable: true });
+    try {
+      const { container } = await hydrate('');
+      await act(async () => {
+        window.history.pushState(null, '', `${window.location.pathname}#layer-data`);
+        target.dispatchEvent(new Event('currententrychange'));
+      });
+      expect(selected(container)).toEqual(['layer-data-tab']);
+    } finally {
+      Reflect.deleteProperty(window, 'navigation');
+    }
+  });
+
+  it('Fokus im alten Panel wandert bei Hash-Wechsel auf den neuen Tab', async () => {
+    const { container } = await hydrate('');
+    container.querySelector<HTMLElement>('#layer-edge')?.focus();
+    expect(document.activeElement?.id).toBe('layer-edge');
+    await act(async () => {
+      window.history.replaceState(null, '', `${window.location.pathname}#layer-core`);
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+    expect(document.activeElement?.id).toBe('layer-core-tab');
+  });
+
+  it('Fokus außerhalb der Karte bleibt beim Hash-Wechsel, wo er ist', async () => {
+    const { container } = await hydrate('');
+    const outside = document.createElement('button');
+    document.body.appendChild(outside);
+    outside.focus();
+    await act(async () => {
+      window.history.replaceState(null, '', `${window.location.pathname}#layer-core`);
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+    expect(selected(container)).toEqual(['layer-core-tab']);
+    expect(document.activeElement).toBe(outside);
+  });
+});
+
+describe('Nur die erste Systemkarte pro Seite', () => {
+  it('isRepeatedSystemMap', () => {
+    const layout = [
+      { blockType: 'planHero' },
+      { blockType: 'systemMap' },
+      { blockType: 'tradeOffs' },
+      { blockType: 'systemMap' },
+    ];
+    expect(layout.map((_, index) => isRepeatedSystemMap(layout, index))).toEqual([
+      false,
+      false,
+      false,
+      true,
+    ]);
+  });
+
+  it('Komposition mit zwei Systemkarten rendert die Deep-Link-IDs genau einmal', () => {
+    const html = renderToStaticMarkup(
+      createElement(PageComposition, {
+        blocks: [systemMapBlock.de, { ...systemMapBlock.de, id: 'sm-de-2' }],
+        variant: 'compact',
+        locale: 'de',
+      }),
+    );
+    const doc = new DOMParser().parseFromString(`<body>${html}</body>`, 'text/html');
+    for (const key of LAYER_KEYS) expect(doc.querySelectorAll(`#layer-${key}`).length).toBe(1);
+    expect(doc.querySelectorAll('[role="tablist"]').length).toBe(1);
   });
 });

@@ -49,6 +49,7 @@ import type { Page } from '@/payload-types';
 import { PREVIEW_DEPTH } from '@/cms/preview/constants';
 import type { FrontendLocale } from '@/cms/cache/frontend/routes';
 import { PreviewBlockRenderer } from './PreviewBlocks';
+import { isRepeatedSystemMap } from '@/components/blocks/systemMapLogic';
 import type { PreviewCopy, PreviewVariant } from './PreviewBlocks';
 
 /**
@@ -90,6 +91,8 @@ export function PreviewLive({
         // Merged documents are form data: a block that is still being added can
         // arrive without `blockType`. Skip it instead of crashing the frame.
         if (!isRenderableBlock(block)) return null;
+        // Only the first systemMap renders (unique `layer-<key>` deep-link IDs).
+        if (isRepeatedSystemMap(data.layout ?? [], index)) return null;
         return (
           <PreviewBlockRenderer
             key={block.id ?? index}

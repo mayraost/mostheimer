@@ -1,6 +1,12 @@
 'use client';
 
-import { useRef, useState, useSyncExternalStore, type KeyboardEvent } from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useSyncExternalStore,
+  type KeyboardEvent,
+} from 'react';
 import type { SystemMapCopy } from '@/lib/translationBundles.server';
 import type { LayerKey } from '@/lib/layers';
 import {
@@ -9,23 +15,12 @@ import {
   nextLayerIndex,
   type SystemMapLayerView,
 } from '@/components/blocks/systemMapLogic';
-
-/* ── Hash als externer Store ──────────────────────────────────────────────
- * Der Server kennt den Hash nicht (Snapshot ''), also ist die SSR-Schicht die
- * erste. Nach der Hydration liefert der Client-Snapshot den echten Hash und
- * React rendert einmal nach — ohne Hydration-Mismatch und ohne setState im
- * Effect. Weil alle Panels in EINER Grid-Zelle liegen, ist das reiner
- * Sichtbarkeitswechsel: kein Layout-Sprung.
- */
-function subscribeHash(onChange: () => void): () => void {
-  window.addEventListener('hashchange', onChange);
-  return () => window.removeEventListener('hashchange', onChange);
-}
-const getHash = (): string => window.location.hash;
-const getServerHash = (): string => '';
-
-/** Manuelle Wahl (Klick/Tastatur) und der Hash, der dabei galt. */
-type ManualChoice = { key: LayerKey; hash: string };
+import {
+  getLayerHash,
+  getServerLayerHash,
+  subscribeLayerHash,
+  writeLayerHash,
+} from '@/components/blocks/layerHashStore';
 
 export type SystemMapTabsProps = {
   layers: SystemMapLayerView[];
@@ -50,22 +45,60 @@ export type SystemMapTabsProps = {
  * der No-JS-Fallback per CSS nicht zurücknehmen.
  */
 export function SystemMapTabs({ layers, copy, labelledBy, idBase }: SystemMapTabsProps) {
-  const hash = useSyncExternalStore(subscribeHash, getHash, getServerHash);
-  const [manual, setManual] = useState<ManualChoice | null>(null);
+  const hash = useSyncExternalStore(subscribeLayerHash, getLayerHash, getServerLayerHash);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const panelsRef = useRef<HTMLDivElement | null>(null);
+  /** Wechsel kommt von Klick/Tastatur (nicht von einer Navigation). */
+  const userSelection = useRef(false);
+  const previousKey = useRef<LayerKey | null>(null);
 
   const keys = layers.map((layer) => layer.key);
   const fromHash = layerFromHash(hash);
-  // Eine Hash-Änderung NACH der manuellen Wahl gewinnt (Deep-Link-Klick).
-  const wanted = manual && manual.hash === hash ? manual.key : (fromHash ?? manual?.key ?? keys[0]);
-  const activeKey = wanted && keys.includes(wanted) ? wanted : keys[0];
+  const activeKey = fromHash && keys.includes(fromHash) ? fromHash : keys[0];
+  const activeIndex = keys.indexOf(activeKey);
   const hintId = `${idBase}-hint`;
+
+  // Navigation hat die Schicht gewechselt (Deep Link, Zurück/Vor): stand der
+  // Fokus im bisherigen Panel oder auf einem Tab, wandert er auf den neuen
+  // aktiven Tab — sonst verlöre er sich beim Unsichtbarwerden im <body> bzw.
+  // bliebe auf einem nicht gewählten Tab (roving tabindex bricht). Layout-Effect: läuft, bevor der
+  // Browser den Fokus des versteckten Panels aufräumt.
+  useLayoutEffect(() => {
+    const previous = previousKey.current;
+    previousKey.current = activeKey;
+    if (previous === null || previous === activeKey || userSelection.current) return;
+    const focused = document.activeElement;
+    const oldPanel = panelsRef.current?.querySelector(`#${layerPanelId(previous)}`);
+    const onTab = tabRefs.current.some((tab) => tab !== null && tab === focused);
+    if (oldPanel?.contains(focused) || onTab) tabRefs.current[activeIndex]?.focus();
+  }, [activeKey, activeIndex]);
+
+  // Navigation hat gewechselt und das Panel liegt außerhalb des Viewports
+  // (z. B. Zurück, nachdem Next nach oben gescrollt hat): Panel ins Bild holen.
+  // Bei eigener Auswahl nie scrollen.
+  useEffect(() => {
+    if (userSelection.current) {
+      userSelection.current = false;
+      return;
+    }
+    if (!fromHash) return;
+    const frame = requestAnimationFrame(() => {
+      const panel = document.getElementById(layerPanelId(fromHash));
+      const rect = panel?.getBoundingClientRect();
+      if (panel && rect && (rect.top < 0 || rect.top > window.innerHeight * 0.8)) {
+        panel.scrollIntoView({ block: 'start' });
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [hash, fromHash]);
 
   function select(index: number, focus: boolean) {
     const layer = layers[index];
     if (!layer) return;
-    setManual({ key: layer.key, hash });
     if (focus) tabRefs.current[index]?.focus();
+    if (layer.key === activeKey) return;
+    userSelection.current = true;
+    writeLayerHash(layer.key);
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
@@ -120,7 +153,11 @@ export function SystemMapTabs({ layers, copy, labelledBy, idBase }: SystemMapTab
         </p>
       </div>
 
-      <div data-sm="panels" className="grid grid-cols-1 gap-y-10 lg:col-span-7 lg:col-start-6">
+      <div
+        ref={panelsRef}
+        data-sm="panels"
+        className="grid grid-cols-1 gap-y-10 lg:col-span-7 lg:col-start-6"
+      >
         {layers.map((layer, index) => {
           const active = layer.key === activeKey;
           const evidenceId = `${idBase}-${layer.key}-evidence`;

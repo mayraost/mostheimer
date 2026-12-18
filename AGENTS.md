@@ -655,6 +655,16 @@ Regeneration: `npm run generate:icons`.
   `html.motion-assets:not(.no-animations) body:not(.no-animations)`. CTAs in `font-heading`: Schibsted ist `optional`
   (kein Swap), ein Atkinson-Swap des Primär-Labels verschob sonst den Sekundär-Link (gemessen 0.00002–0.00006).
   Storybook emuliert `display: optional` als `swap` — kalte Story-Messungen zeigen dort diesen Rest, warm 0.
+- **`systemMap` rendert (Gate 2, Task 3):** `SystemMapBlock.tsx` (Prop-Renderer) + Client-Insel `SystemMapTabs.tsx`,
+  Logik in `systemMapLogic.ts` (`nextLayerIndex`, `toLayerViews` nach `LAYER_ORDER`, `isRepeatedSystemMap`), Hash-Store
+  `layerHashStore.ts`. Der URL-Hash `#layer-<key>` ist die **einzige** Quelle der aktiven Schicht: Klick/Tastatur schreiben
+  ihn per `replaceState` (kein History-Eintrag, kein Scroll); der Store hört auf `hashchange`, `popstate` **und** die
+  Navigation API `currententrychange` — `next/link` auf einen anderen Hash derselben Seite ruft nur `pushState` (kein
+  `hashchange`), ohne diesen Listener blieb im Standalone-Test die alte Schicht stehen. Panels liegen gestapelt in einer
+  Grid-Zelle (inaktiv `invisible`, kein `inert`) → Wechsel ohne CLS. Panel-IDs `layer-<key>` sind Deep-Link-Ziele, deshalb
+  rendert pro Seite nur die **erste** Systemkarte (`isRepeatedSystemMap` in `[[...slug]]/page.tsx`, `PreviewLive`,
+  `PageComposition`). Ohne JS zeigt ein `<noscript><style>` alle Panels untereinander. **Restrisiko:** Lädt JS, scheitert
+  aber die Hydration, greift der `<noscript>`-Fallback nicht und nur die erste Schicht bleibt sichtbar (Tabs ohne Funktion).
 - **Schicht-Konstante `src/lib/layers.ts`:** `LAYER_KEYS = ['edge','app','core','data']`, `LayerKey`, `isLayerKey`,
   `LAYER_ORDER`, `LAYER_SELECT_OPTIONS` (Admin-Labels, keine Public-Copy). Client-sicher, **ohne Imports**. `systemMap.layers`,
   `timeline.references[].layers` und (Phase 2) die `decisions`-Collection importieren dieselbe Konstante — nie eine zweite Liste anlegen.
