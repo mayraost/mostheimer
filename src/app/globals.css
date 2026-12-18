@@ -4,6 +4,25 @@
    dem OS-`prefers-color-scheme`; die Seite ist Light-first. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Header-Desktopzeile (Navigation inline, kein Burger): ab `xl`, mit
+   `html.large-font` erst ab 90rem. Media-Queries rechnen rem mit 16 px, nicht mit
+   der 18-px-Root von large-font — deshalb eine eigene Schwelle. Gemessen
+   18.12.2026 (Nav in Schibsted): 1280 px + large-font braucht die Zeile DE 1264 /
+   EN 1239 px bei 1208 px Platz, Labels brachen zweizeilig; 1440 px: 1368 px Platz.
+   `large-font` setzt FONT_SIZE_BOOTSTRAP vor dem ersten Paint → kein Sprung. */
+@custom-variant nav-desktop {
+  @media (width >= 80rem) {
+    html:not(.large-font) & {
+      @slot;
+    }
+  }
+  @media (width >= 90rem) {
+    html.large-font & {
+      @slot;
+    }
+  }
+}
+
 /**
  * ─── Design System: Plankopf (Light-first, „Tag“ / „Nachtausgabe“) ──────────
  *

@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { compile } from '@tailwindcss/node';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
@@ -158,10 +159,55 @@ describe('DesktopNav (header bar)', () => {
 describe('Header wiring (one focusable copy per breakpoint)', () => {
   const header = readFileSync(resolve(__dirname, '../../src/components/Header.tsx'), 'utf8');
 
-  it('shows the desktop bar from xl and the burger only below it', () => {
-    expect(header).toMatch(/<DesktopNav[\s\S]*?className="ml-auto hidden xl:block"/);
-    expect(header).toContain('${iconButtonClass} xl:hidden');
-    expect(header).toContain('className="hidden items-center gap-2 xl:flex"');
+  it('shows the desktop bar from `nav-desktop` and the burger only below it', () => {
+    expect(header).toMatch(/<DesktopNav[\s\S]*?className="ml-auto hidden nav-desktop:block"/);
+    expect(header).toContain('${iconButtonClass} nav-desktop:hidden');
+    expect(header).toContain('className="hidden items-center gap-2 nav-desktop:flex"');
+    expect(header).not.toMatch(/\bxl:(block|flex|hidden)\b/);
+  });
+
+  it('`nav-desktop` = xl, mit large-font erst ab 90rem (Schibsted-Nav passt sonst nicht)', async () => {
+    // Gemessen 18.12.2026, 1280 px + large-font, Schibsted: Zeile braucht DE 1264 px /
+    // EN 1239 px, verfügbar 1208 px → „Tech-Radar“/„Case Studies“ brachen zweizeilig um.
+    // Bei 1440 px + large-font: verfügbar 1368 px.
+    const globals = readFileSync(resolve(__dirname, '../../src/app/globals.css'), 'utf8');
+    const compiler = await compile(globals, {
+      base: resolve(__dirname, '../../src/app'),
+      onDependency: () => undefined,
+    });
+    const out = compiler.build(['nav-desktop:block']).replace(/\s+/g, ' ');
+    expect(out).toMatch(
+      /@media \(width >= 80rem\) \{ html:not\(\.large-font\) \.nav-desktop\\:block \{ display: block; \} \}/,
+    );
+    expect(out).toMatch(
+      /@media \(width >= 90rem\) \{ html\.large-font \.nav-desktop\\:block \{ display: block; \} \}/,
+    );
+  });
+
+  it('lets the lockup yield before the controls leave the viewport (320 px, large-font)', () => {
+    // Gemessen 18.12.2026: 320 px + large-font → Lockup 147 px (46vw) + Controls 167 px
+    // + Padding/Gap → Burger endete bei 345 px, 25 px außerhalb. Der Lockup muss
+    // schrumpfen können (min-w-0 am Link, max-w-full am SVG), die Controls nicht.
+    expect(header).toMatch(
+      /<Link href=\{`\/\$\{locale\}`\} className="group flex min-w-0 items-center gap-3">/,
+    );
+    expect(header).toMatch(/<LogoLockupMark[\s\S]*?className="[^"]*\bmax-w-full\b[^"]*"/);
+    expect(header).not.toContain('max-w-[46vw]');
+    expect(header).toContain('className="flex shrink-0 items-center gap-2"');
+  });
+});
+
+describe('Drawer: aktiver Eintrag bleibt lesbar', () => {
+  const drawer = readFileSync(
+    resolve(__dirname, '../../src/components/MobileNavPortal.tsx'),
+    'utf8',
+  );
+
+  it('bricht den „// aktuelle Seite“-Marker um, statt das Label abzuschneiden', () => {
+    // Gemessen 18.12.2026: 320 px + large-font → „Startseite“ auf 14 px gekürzt („H…“),
+    // weil der Marker shrink-0 neben einem `truncate`-Label stand.
+    expect(drawer).not.toMatch(/className="truncate">\{item\.label\}/);
+    expect(drawer).toContain('className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1"');
   });
 });
 

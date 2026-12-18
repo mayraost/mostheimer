@@ -113,7 +113,7 @@ export function Header({
          * and the SVG itself is decorative (`aria-hidden`) so the name is not
          * announced twice.
          */}
-        <Link href={`/${locale}`} className="group flex items-center gap-3">
+        <Link href={`/${locale}`} className="group flex min-w-0 items-center gap-3">
           {/*
            * The lockup carries its own breakpoint: mark + wordmark below `lg`,
            * plus the `// WEB & APPLICATION ARCHITECT` subline from `lg` up.
@@ -123,7 +123,7 @@ export function Header({
            */}
           <LogoLockupMark
             title=""
-            className="h-10 w-auto max-w-[46vw] shrink text-ink transition-opacity group-hover:opacity-80 lg:h-[84px] lg:max-w-none lg:shrink-0"
+            className="h-10 w-auto max-w-full shrink text-ink transition-opacity group-hover:opacity-80 lg:h-[84px] lg:max-w-none lg:shrink-0"
           />
           <span className="sr-only">
             {brandName} — {copy.homeAria}
@@ -133,7 +133,7 @@ export function Header({
         {/*
          * Desktop navigation (four topics + set-apart „Austausch“). Below the
          * breakpoint the same links live in the burger drawer; `hidden`/
-         * `xl:block` (not CSS order) keeps exactly one copy focusable. The
+         * `nav-desktop:block` (= `xl`, with large-font from 90rem; not CSS order) keeps exactly one copy focusable. The
          * active entry comes from `usePathname()`, which is resolved during SSR,
          * so the bar is painted in its final state — no client jump.
          */}
@@ -142,10 +142,13 @@ export function Header({
           locale={locale}
           pathname={pathname}
           label={translations.common.menu}
-          className="ml-auto hidden xl:block"
+          className="ml-auto hidden nav-desktop:block"
         />
 
-        <div className="flex items-center gap-2">
+        {/* `shrink-0` + `min-w-0` am Lockup-Link: wird es eng (320 px + large-font,
+            gemessen 18.12.2026), gibt der Lockup nach, nicht der Burger (endete vorher
+            bei 345 px, 25 px außerhalb des Viewports). */}
+        <div className="flex shrink-0 items-center gap-2">
           {/* Command palette (⌘K / Ctrl+K) */}
           <CommandPalette locale={locale} items={commandItems} />
 
@@ -170,10 +173,10 @@ export function Header({
            * palette and the language switch the bar needs ~1.1k px (measured:
            * 1205 px before trimming, 960 px available at 1024), so `xl` (1280,
            * 1216 px content) is the first width where the row fits, also with
-           * `large-font`. Hidden with `hidden`/`xl:flex`, not CSS order, so
+           * `large-font`. Hidden with `hidden`/`nav-desktop:flex`, not CSS order, so
            * only one of the two copies is ever focusable.
            */}
-          <div className="hidden items-center gap-2 xl:flex">
+          <div className="hidden items-center gap-2 nav-desktop:flex">
             <button
               onClick={handleThemeToggle}
               className={iconButtonClass}
@@ -200,7 +203,7 @@ export function Header({
           <button
             ref={menuButtonRef}
             onClick={() => setIsSidebarOpen(true)}
-            className={`${iconButtonClass} xl:hidden`}
+            className={`${iconButtonClass} nav-desktop:hidden`}
             aria-label={translations.common.menu}
             aria-expanded={isSidebarOpen}
             aria-controls="site-menu-drawer"

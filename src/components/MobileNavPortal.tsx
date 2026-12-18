@@ -36,7 +36,7 @@ type NavLink = {
  * would override the CSS `overflow-x: clip`.
  *
  * Below `xl` the drawer owns the navigation, the theme toggle and the settings
- * link (from `xl` the header shows them inline; the burger is `xl:hidden`, so
+ * link (from `xl` the header shows them inline; the burger is `nav-desktop:hidden` (= `xl`, large-font 90rem), so
  * the drawer is simply never opened there). Theme/settings are passed in as
  * props (`themeIcon`/`onThemeToggle`/`settingsHref`) because the theme state
  * lives in `SettingsProvider` and the links need the locale.
@@ -259,8 +259,10 @@ export function MobileNavPortal({
                       rel={item.newTab ? 'noopener noreferrer' : undefined}
                       tabIndex={open ? undefined : -1}
                     >
-                      <span className="flex min-w-0 items-center gap-2">
-                        <span className="truncate">{item.label}</span>
+                      {/* flex-wrap statt `truncate`: bei 320 px + large-font rutscht der
+                          Marker in die zweite Zeile, das Label bleibt ganz (gemessen 18.12.2026). */}
+                      <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+                        <span className="min-w-0">{item.label}</span>
                         {active && currentPageLabel ? (
                           // Visible marker only; `aria-current` already
                           // announces the state, so it is hidden from AT.
