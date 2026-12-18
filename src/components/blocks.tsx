@@ -16,6 +16,7 @@ import { TechRadarBlock } from './blocks/TechRadarBlock';
 import { ArchitectureDiagramBlock } from './blocks/ArchitectureDiagramBlock';
 import { ProjectShowcaseBlock } from './blocks/ProjectShowcaseBlock';
 import { PlanHeroBlock } from './blocks/PlanHeroBlock';
+import { SystemMapBlock } from './blocks/SystemMapBlock';
 import type { ProjectShowcaseView } from './blocks/ProjectShowcaseBlock';
 import { getCachedSiteSettings } from '@/cms/cache/frontend/queries';
 import {
@@ -29,6 +30,7 @@ import {
   loadTimelineCopy,
   loadProjectShowcaseCopy,
   loadPlanHeroCopy,
+  loadSystemMapCopy,
 } from '@/lib/translationBundles.server';
 import { getCachedTranslation } from '@/lib/translations.server';
 import type { FrontendLocale } from '@/cms/cache/frontend/routes';
@@ -167,7 +169,9 @@ export async function BlockRenderer({
     case 'planHero':
       return <PlanHeroBlock block={block} locale={locale} copy={await loadPlanHeroCopy(locale)} />;
     case 'systemMap':
-      return null;
+      return (
+        <SystemMapBlock block={block} locale={locale} copy={await loadSystemMapCopy(locale)} />
+      );
     case 'tradeOffs':
       return null;
     case 'beyondWork':

@@ -51,6 +51,7 @@ import { ArchitectureDiagramBlock } from '@/components/blocks/ArchitectureDiagra
 import type { ArchitectureCopy } from '@/components/blocks/ArchitectureDiagramBlock';
 import { ProjectShowcaseBlock } from '@/components/blocks/ProjectShowcaseBlock';
 import { PlanHeroBlock } from '@/components/blocks/PlanHeroBlock';
+import { SystemMapBlock } from '@/components/blocks/SystemMapBlock';
 import type {
   ProjectShowcaseCopy,
   ProjectShowcaseView,
@@ -174,7 +175,7 @@ export function PreviewBlockRenderer({
     case 'planHero':
       return <PlanHeroBlock block={block} locale={locale} copy={copy.planHero} />;
     case 'systemMap':
-      return null;
+      return <SystemMapBlock block={block} locale={locale} copy={copy.systemMap} />;
     case 'tradeOffs':
       return null;
     case 'beyondWork':
