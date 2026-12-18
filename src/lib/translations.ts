@@ -80,6 +80,18 @@ export const COPY_KEYS = {
   'chrome.docsLabel': 'Developers',
   'chrome.mcpLabel': 'MCP',
 
+  // -- Command palette (Plankopf pages) --------------------------------------
+  // Entries of the new route model. Unlike the older `commandItems.<id>.*`
+  // rows they have a registry seed, so the palette keeps them before Gate 3
+  // writes the DE rows (an entry without a label is dropped silently).
+  // `keywords` are comma-separated search synonyms and may mix languages.
+  'commandItems.architecture.label': 'System map',
+  'commandItems.architecture.keywords':
+    'architecture, systemkarte, layers, schichten, edge, app, core, data',
+  'commandItems.principles.label': 'Principles',
+  'commandItems.principles.keywords':
+    'arbeitsweise, trade-offs, abwägungen, leadership, team, how I work',
+
   // -- Settings --------------------------------------------------------------
   'settings.eyebrow': 'settings',
 
@@ -270,8 +282,8 @@ export type TranslationKey = keyof typeof COPY_KEYS;
  *
  * Lists cannot be a plain string row, so they are declared separately and read
  * with {@link getTranslationList}. `commandItems.*` are addressed per entry id
- * at runtime (`commandItems.<id>.label`), which is why the two command-palette
- * addresses are not enumerated here.
+ * at runtime (`commandItems.<id>.label`); only the Plankopf entries carry a
+ * string seed in `COPY_KEYS` (see {@link commandItemCopy}).
  */
 export const COPY_LIST_KEYS = {
   /** Stack chips of the hero (`Node 26` …). */
@@ -435,8 +447,16 @@ export function commandItemCopy(
   id: string,
 ): { label: string; keywords: string[] | null } {
   const rows = toRowMap(source);
-  const label = (rows.get(`commandItems.${id}.label`)?.text ?? '').trim();
-  const keywords = (rows.get(`commandItems.${id}.keywords`)?.text ?? '')
+  // CMS row first; a registry seed (only declared for the Plankopf entries)
+  // keeps an entry alive on a database without the row.
+  const read = (field: 'label' | 'keywords'): string => {
+    const key = `commandItems.${id}.${field}`;
+    const fromCms = (rows.get(key)?.text ?? '').trim();
+    if (fromCms) return fromCms;
+    return key in COPY_KEYS ? COPY_KEYS[key as TranslationKey] : '';
+  };
+  const label = read('label');
+  const keywords = read('keywords')
     .split(',')
     .map((term) => term.trim())
     .filter(Boolean);

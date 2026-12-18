@@ -10,6 +10,7 @@ import { LogoLockupMark } from './brand/LogoLockupMark';
 import { CommandPalette } from './ui/CommandPalette';
 import { ScrollProgressBar } from './ui/ScrollProgressBar';
 import { MobileNavPortal } from './MobileNavPortal';
+import { DesktopNav } from './DesktopNav';
 import type { CommandItem } from './ui/CommandPalette';
 
 type NavLink = {
@@ -98,24 +99,26 @@ export function Header({
     ? pathname.replace(new RegExp(`^/${locale}(?=/|$)`), `/${targetLocale}`)
     : `/${targetLocale}`;
 
-  // A11y: the visible two-letter label must be contained in the accessible name
-  // (axe `label-content-name-mismatch`), so the full language name goes into
-  // aria-label alongside it. Both the name and the sentence come from the CMS;
+  // A11y: the visible two-letter label must START the accessible name (axe
+  // `label-content-name-mismatch`), so the full sentence follows it as sr-only
+  // text inside the link (see below) instead of replacing it via aria-label. Both the name and the sentence come from the CMS;
   // `{language}` is substituted here because the target depends on the route.
   const languageSwitchLabel = copy.languageSwitchAria.replaceAll('{language}', copy.languageName);
 
   const iconButtonClass =
-    'flex h-11 w-11 items-center justify-center rounded-[6px] border border-border bg-surface-raised/60 text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground lg:h-9 lg:w-9';
+    'flex h-11 w-11 items-center justify-center border border-line bg-sheet text-slate transition-colors hover:border-line-2 hover:text-ink';
 
   return (
     <header
       data-header-compact={compact ? 'true' : 'false'}
-      className="header-rule sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-xl transition-[background-color,border-color] duration-260 ease-out-quart"
+      className="header-rule sticky top-0 z-50 border-b border-line bg-paper transition-[border-color] duration-260 ease-out-quart"
     >
       <ScrollProgressBar />
       <div
         className={[
-          'mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 md:px-8',
+          // Same content width as the Plankopf blocks (`max-w-[80rem]` inside
+          // the `px-4 md:px-8` of <main>): 80rem + 2 × 2rem padding.
+          'mx-auto flex w-full max-w-[84rem] items-center justify-between gap-3 px-4 md:px-8',
           // Height is a real layout property, so it may NOT animate: the row
           // snaps between its states. The page content is laid out below the
           // sticky header in normal flow, so a shorter bar never moves it
@@ -145,13 +148,27 @@ export function Header({
            */}
           <LogoLockupMark
             title=""
-            className="h-10 w-auto max-w-[46vw] shrink text-foreground transition-opacity group-hover:opacity-80 lg:h-[84px] lg:max-w-none lg:shrink-0"
+            className="h-10 w-auto max-w-[46vw] shrink text-ink transition-opacity group-hover:opacity-80 lg:h-[84px] lg:max-w-none lg:shrink-0"
           />
-          <span className="mono-label hidden text-primary lg:inline">{'//'} dev</span>
           <span className="sr-only">
             {brandName} — {copy.homeAria}
           </span>
         </Link>
+
+        {/*
+         * Desktop navigation (four topics + set-apart „Austausch“). Below the
+         * breakpoint the same links live in the burger drawer; `hidden`/
+         * `xl:block` (not CSS order) keeps exactly one copy focusable. The
+         * active entry comes from `usePathname()`, which is resolved during SSR,
+         * so the bar is painted in its final state — no client jump.
+         */}
+        <DesktopNav
+          links={navLinks ?? []}
+          locale={locale}
+          pathname={pathname}
+          label={translations.common.menu}
+          className="ml-auto hidden xl:block"
+        />
 
         <div className="flex items-center gap-2">
           {/* Command palette (⌘K / Ctrl+K) */}
@@ -160,20 +177,28 @@ export function Header({
           {/* Language toggle */}
           <Link
             href={languageSwitchHref}
-            className="mono-label flex h-11 min-w-11 items-center justify-center rounded-[6px] border border-border bg-surface-raised/60 px-2 text-muted-foreground transition-colors hover:border-secondary hover:text-secondary lg:h-9 lg:min-w-9"
-            aria-label={languageSwitchLabel}
+            className="mono-label flex h-11 min-w-11 items-center justify-center border border-line bg-sheet px-2 text-slate transition-colors hover:border-line-2 hover:text-ink"
+            hrefLang={targetLocale}
             title={languageSwitchLabel}
           >
+            {/* Name = visible code first, then the sentence (axe 4.14
+                `label-content-name-mismatch` wants the visible text at the
+                START of the name; an `aria-label` that merely contains it
+                somewhere fails). */}
             {targetLocale}
+            <span className="sr-only"> {languageSwitchLabel}</span>
           </Link>
 
           {/*
-           * Theme + settings live in the mobile drawer below `lg` (see
-           * MobileNavPortal) to keep the header row from overflowing on small
-           * screens; desktop keeps them inline. Hidden with `hidden`/`lg:flex`,
-           * not CSS order, so only one of the two is ever focusable.
+           * Theme + settings (like the navigation) live in the drawer below
+           * `xl` (see MobileNavPortal): with four topics, „Austausch“, the
+           * palette and the language switch the bar needs ~1.1k px (measured:
+           * 1205 px before trimming, 960 px available at 1024), so `xl` (1280,
+           * 1216 px content) is the first width where the row fits, also with
+           * `large-font`. Hidden with `hidden`/`xl:flex`, not CSS order, so
+           * only one of the two copies is ever focusable.
            */}
-          <div className="hidden items-center gap-2 lg:flex">
+          <div className="hidden items-center gap-2 xl:flex">
             <button
               onClick={handleThemeToggle}
               className={iconButtonClass}
@@ -182,8 +207,8 @@ export function Header({
               type="button"
             >
               {theme === 'system' && <SunMoon className="h-4 w-4" />}
-              {theme === 'light' && <Sun className="h-4 w-4 text-warning" />}
-              {theme === 'dark' && <Moon className="h-4 w-4 text-primary" />}
+              {theme === 'light' && <Sun className="h-4 w-4" />}
+              {theme === 'dark' && <Moon className="h-4 w-4" />}
             </button>
 
             <Link
@@ -200,7 +225,7 @@ export function Header({
           <button
             ref={menuButtonRef}
             onClick={() => setIsSidebarOpen(true)}
-            className="flex h-11 w-11 items-center justify-center rounded-[6px] border border-primary/60 bg-primary-muted text-primary transition-colors hover:border-primary hover:text-primary-hover lg:h-9 lg:w-9"
+            className={`${iconButtonClass} xl:hidden`}
             aria-label={translations.common.menu}
             aria-expanded={isSidebarOpen}
             aria-controls="site-menu-drawer"
@@ -232,9 +257,9 @@ export function Header({
           theme === 'system' ? (
             <SunMoon className="h-4 w-4" />
           ) : theme === 'light' ? (
-            <Sun className="h-4 w-4 text-warning" />
+            <Sun className="h-4 w-4" />
           ) : (
-            <Moon className="h-4 w-4 text-primary" />
+            <Moon className="h-4 w-4" />
           )
         }
         onThemeToggle={handleThemeToggle}

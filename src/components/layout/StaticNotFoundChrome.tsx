@@ -71,7 +71,7 @@ const COPY = {
       principles: 'Arbeitsweise',
       career: 'Werdegang',
       projects: 'Projekte',
-      contact: 'Kontakt',
+      contact: 'Austausch',
     },
     legal: { imprint: 'Impressum', privacy: 'Datenschutz' },
     navLabel: 'Hauptnavigation',

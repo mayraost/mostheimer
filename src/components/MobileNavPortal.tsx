@@ -35,10 +35,11 @@ type NavLink = {
  * and the scroll position restored — never write `overflow: 'unset'`, which
  * would override the CSS `overflow-x: clip`.
  *
- * The drawer owns the theme toggle and the settings link below `lg`. They are
- * passed in as props (`themeIcon`/`onThemeToggle`/`settingsHref`) because the
- * theme state lives in `SettingsProvider` and the links need the locale.
- * Desktop keeps both in the header; the drawer is simply never opened there.
+ * Below `xl` the drawer owns the navigation, the theme toggle and the settings
+ * link (from `xl` the header shows them inline; the burger is `xl:hidden`, so
+ * the drawer is simply never opened there). Theme/settings are passed in as
+ * props (`themeIcon`/`onThemeToggle`/`settingsHref`) because the theme state
+ * lives in `SettingsProvider` and the links need the locale.
  */
 export function MobileNavPortal({
   open,
@@ -59,7 +60,7 @@ export function MobileNavPortal({
   navLinks: NavLink[];
   title: string;
   closeLabel: string;
-  /** Marker text of the active entry (translations `chrome.currentPage`). */
+  /** Visible marker of the active entry (translations `chrome.currentPage`). */
   currentPageLabel: string;
   statusLabel: string;
   settingsHref: string;
@@ -171,14 +172,21 @@ export function MobileNavPortal({
 
   return createPortal(
     <div
-      className={`fixed inset-0 z-[100] overflow-hidden transition-[visibility] ${
-        open ? 'visible' : 'invisible pointer-events-none'
+      /*
+       * The visibility transition only exists on the CLOSED state: it keeps the
+       * drawer visible while it slides out. On open it must switch instantly —
+       * a hidden→visible transition still reports `hidden` at its start, so the
+       * close button was not focusable in the focus frame and focus fell back
+       * to <body> (measured in Chromium, 18.12.2026).
+       */
+      className={`fixed inset-0 z-[100] overflow-hidden ${
+        open ? 'visible' : 'invisible pointer-events-none transition-[visibility] duration-300'
       }`}
       aria-hidden={!open}
     >
       {/* Backdrop across the whole viewport */}
       <div
-        className={`absolute inset-0 bg-background/75 backdrop-blur-sm transition-opacity duration-200 ${
+        className={`absolute inset-0 bg-paper/90 transition-opacity duration-200 ${
           open ? 'touch-none opacity-100' : 'pointer-events-none opacity-0'
         }`}
         onClick={onClose}
@@ -192,18 +200,18 @@ export function MobileNavPortal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="site-menu-title"
-        className={`absolute top-0 right-0 flex h-[100dvh] max-h-[100dvh] w-[85%] max-w-sm flex-col border-l border-border bg-surface transition-transform duration-300 ${
+        className={`absolute top-0 right-0 flex h-[100dvh] max-h-[100dvh] w-[85%] max-w-sm flex-col border-l border-line-2 bg-sheet transition-transform duration-300 ${
           open ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
-        <div className="flex h-16 shrink-0 items-center justify-between border-b border-border px-4">
-          <span id="site-menu-title" className="mono-label text-primary">
+        <div className="flex h-16 shrink-0 items-center justify-between border-b border-line px-4">
+          <span id="site-menu-title" className="mono-label text-sea">
             &gt;_ {title}
           </span>
           <button
             ref={closeButtonRef}
             onClick={onClose}
-            className="flex h-11 w-11 items-center justify-center rounded-[6px] border border-border bg-surface-raised/60 text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
+            className="flex h-11 w-11 items-center justify-center border border-line bg-sheet text-slate transition-colors hover:border-line-2 hover:text-ink"
             aria-label={closeLabel}
             type="button"
             tabIndex={open ? undefined : -1}
@@ -232,16 +240,18 @@ export function MobileNavPortal({
                     <Link
                       href={href as string | UrlObject}
                       /*
-                       * Active state is a real signal, not a hover tint: emerald
-                       * rail on the left, filled surface, full-contrast label and
-                       * an emerald index chip. `aria-current="page"` is the only
-                       * thing assistive tech reads — the colour is decoration.
+                       * Active state (Plankopf: `signal` only for the active
+                       * menu entry): a 2px `signal` rail on the left, semibold
+                       * label and the copy-driven „current page“ marker — the
+                       * rail is not the only cue. `aria-current="page"` is what
+                       * assistive tech reads. The rail is always reserved
+                       * (transparent when inactive), so nothing reflows.
                        */
                       className={[
-                        'group relative flex items-center justify-between rounded-[6px] border px-3 py-3 text-base font-medium transition-colors',
+                        'group relative flex min-h-11 items-center justify-between border-l-2 px-3 py-3 font-heading text-base transition-colors',
                         active
-                          ? 'border-primary/50 bg-primary-muted text-foreground'
-                          : 'border-transparent text-foreground hover:border-border hover:bg-surface-raised',
+                          ? 'border-signal font-semibold text-ink'
+                          : 'border-transparent font-normal text-ink hover:bg-sea-wash',
                       ].join(' ')}
                       aria-current={active ? 'page' : undefined}
                       onClick={onClose}
@@ -249,30 +259,20 @@ export function MobileNavPortal({
                       rel={item.newTab ? 'noopener noreferrer' : undefined}
                       tabIndex={open ? undefined : -1}
                     >
-                      {active && (
-                        <span
-                          aria-hidden="true"
-                          className="absolute top-2 bottom-2 left-0 w-[2px] rounded-full bg-primary"
-                        />
-                      )}
                       <span className="flex min-w-0 items-center gap-2">
                         <span className="truncate">{item.label}</span>
-                        {active && (
-                          <span
-                            className="mono-label shrink-0 text-primary"
-                            aria-hidden="true"
-                            title={currentPageLabel}
-                          >
-                            {'//'} now
+                        {active && currentPageLabel ? (
+                          // Visible marker only; `aria-current` already
+                          // announces the state, so it is hidden from AT.
+                          <span className="mono-label shrink-0 text-signal" aria-hidden="true">
+                            {'//'} {currentPageLabel}
                           </span>
-                        )}
+                        ) : null}
                       </span>
                       <span
                         className={[
                           'mono-label shrink-0 transition-colors',
-                          active
-                            ? 'text-primary'
-                            : 'text-muted-foreground group-hover:text-primary',
+                          active ? 'text-ink' : 'text-slate group-hover:text-ink',
                         ].join(' ')}
                       >
                         {String(index + 1).padStart(2, '0')}
@@ -289,10 +289,10 @@ export function MobileNavPortal({
            * the 44px touch targets hold and a text label stays visible — the
            * icon-only buttons in the header are desktop-only.
            */}
-          <div className="mt-2 flex flex-col gap-2 border-t border-border pt-2">
+          <div className="mt-2 flex flex-col gap-2 border-t border-line pt-2">
             <button
               onClick={onThemeToggle}
-              className="mono-label flex min-h-11 items-center justify-between gap-3 rounded-[6px] border border-transparent px-3 py-3 text-left text-muted-foreground transition-colors hover:border-border hover:bg-surface-raised hover:text-foreground"
+              className="mono-label flex min-h-11 items-center justify-between gap-3 px-3 py-3 text-left text-slate transition-colors hover:bg-sea-wash hover:text-ink"
               aria-label={themeLabel}
               title={themeLabel}
               type="button"
@@ -303,7 +303,7 @@ export function MobileNavPortal({
             </button>
             <Link
               href={settingsHref}
-              className="mono-label flex min-h-11 items-center justify-between gap-3 rounded-[6px] border border-transparent px-3 py-3 text-muted-foreground transition-colors hover:border-border hover:bg-surface-raised hover:text-foreground"
+              className="mono-label flex min-h-11 items-center justify-between gap-3 px-3 py-3 text-slate transition-colors hover:bg-sea-wash hover:text-ink"
               aria-label={settingsLabel}
               title={settingsLabel}
               onClick={onClose}
@@ -315,9 +315,12 @@ export function MobileNavPortal({
           </div>
         </nav>
 
-        <div className="shrink-0 border-t border-border p-4">
-          <p className="mono-label text-muted-foreground">
-            <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-primary align-middle" />
+        <div className="shrink-0 border-t border-line p-4">
+          <p className="mono-label text-slate">
+            <span
+              aria-hidden="true"
+              className="mr-2 inline-block h-1.5 w-1.5 bg-sea align-middle"
+            />
             {statusLabel}
           </p>
         </div>

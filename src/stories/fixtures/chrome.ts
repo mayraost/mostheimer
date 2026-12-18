@@ -62,18 +62,27 @@ export const brandFixture = {
   claim: 'Web & Application Architect',
 } as const;
 
-/** Navigation (DE) — dieselben Ziele wie im `navigation`-Global. */
+/**
+ * Navigation (DE) — Plankopf-Routenmodell, wie Gate 3 das `navigation`-Global
+ * pflegt: Start + vier Themen + „Austausch“. Die Desktop-Leiste lässt „Start“
+ * weg (das Lockup ist der Home-Link) und setzt „Austausch“ über den Zielpfad
+ * `/de/contact` ab — nicht über die Position. Der Drawer zeigt alle Einträge.
+ */
 export const navFixture: ChromeNavLink[] = [
-  { id: 'nav-home', label: 'Startseite', link: '/de' },
-  { id: 'nav-leadership', label: 'Leadership', link: '/de/leadership' },
+  { id: 'nav-home', label: 'Start', link: '/de' },
+  { id: 'nav-architecture', label: 'Systemkarte', link: '/de/architecture' },
+  { id: 'nav-principles', label: 'Arbeitsweise', link: '/de/principles' },
+  { id: 'nav-career', label: 'Werdegang', link: '/de/career' },
   { id: 'nav-projects', label: 'Projekte', link: '/de/projects' },
-  { id: 'nav-contact', label: 'Kontakt', link: '/de/contact' },
+  { id: 'nav-contact', label: 'Austausch', link: '/de/contact' },
 ];
 
 /** Navigation (EN) — gleiche Slugs, englische Labels. */
 export const navFixtureEn: ChromeNavLink[] = [
   { id: 'nav-home', label: 'Home', link: '/en' },
-  { id: 'nav-leadership', label: 'Leadership', link: '/en/leadership' },
+  { id: 'nav-architecture', label: 'System map', link: '/en/architecture' },
+  { id: 'nav-principles', label: 'Principles', link: '/en/principles' },
+  { id: 'nav-career', label: 'Career', link: '/en/career' },
   { id: 'nav-projects', label: 'Projects', link: '/en/projects' },
   { id: 'nav-contact', label: 'Contact', link: '/en/contact' },
 ];
@@ -88,16 +97,28 @@ export const unsafeNavLink: ChromeNavLink = {
   link: 'javascript:alert(1)',
 };
 
-/** Command-Palette-Einträge (`src/components/ui/commandItems.ts`-Form). */
+/**
+ * Command-Palette-Einträge (`src/components/ui/commandItems.ts`-Form, DE) in
+ * Menü-Reihenfolge: Start, Systemkarte, Arbeitsweise, Werdegang, Projekte,
+ * Austausch, dann Rechtliches/Einstellungen und die Abschnitte der Startseite.
+ */
 export const commandItemsFixture: CommandItem[] = [
-  { id: 'home', label: 'Startseite', href: '/', group: 'pages', keywords: ['home', 'start'] },
+  { id: 'home', label: 'Start', href: '', group: 'pages', keywords: ['home', 'start'] },
   {
-    id: 'leadership',
-    label: 'Leadership',
-    href: '/leadership',
+    id: 'architecture',
+    label: 'Systemkarte',
+    href: '/architecture',
     group: 'pages',
-    keywords: ['führung', 'team'],
+    keywords: ['architecture', 'schichten', 'layers'],
   },
+  {
+    id: 'principles',
+    label: 'Arbeitsweise',
+    href: '/principles',
+    group: 'pages',
+    keywords: ['principles', 'abwägungen', 'team'],
+  },
+  { id: 'career', label: 'Werdegang', href: '/career', group: 'pages', keywords: ['career'] },
   {
     id: 'projects',
     label: 'Projekte',
@@ -105,14 +126,34 @@ export const commandItemsFixture: CommandItem[] = [
     group: 'pages',
     keywords: ['projects', 'arbeiten'],
   },
-  { id: 'contact', label: 'Kontakt', href: '/contact', group: 'pages', keywords: ['contact'] },
   {
-    id: 'architecture',
+    id: 'contact',
+    label: 'Austausch',
+    href: '/contact',
+    group: 'pages',
+    keywords: ['contact', 'kontakt'],
+  },
+  { id: 'impressum', label: 'Impressum', href: '/impressum', group: 'pages' },
+  { id: 'settings', label: 'Einstellungen', href: '/settings', group: 'pages' },
+  {
+    id: 'architektur',
     label: 'Architektur',
     href: '#architektur',
     group: 'sections',
     keywords: ['architecture', 'aufbau'],
   },
+];
+
+/** Command-Palette-Einträge (EN), gleiche Struktur. */
+export const commandItemsFixtureEn: CommandItem[] = [
+  { id: 'home', label: 'Home', href: '', group: 'pages', keywords: ['start'] },
+  { id: 'architecture', label: 'System map', href: '/architecture', group: 'pages' },
+  { id: 'principles', label: 'Principles', href: '/principles', group: 'pages' },
+  { id: 'career', label: 'Career', href: '/career', group: 'pages' },
+  { id: 'projects', label: 'Projects', href: '/projects', group: 'pages' },
+  { id: 'contact', label: 'Contact', href: '/contact', group: 'pages' },
+  { id: 'impressum', label: 'Legal notice', href: '/impressum', group: 'pages' },
+  { id: 'settings', label: 'Settings', href: '/settings', group: 'pages' },
 ];
 
 /** Cookie-Einstellungen (EN) — Footer-Link-Label + Consent-Texte. */

@@ -1973,22 +1973,36 @@ kommen.**
 
 ### Aktive Seite im Menü — `isActiveNavLink()` ist die einzige Regel
 
-- `src/components/navLinkState.ts` entscheidet für Drawer **und** Footer:
+- `src/components/navLinkState.ts` entscheidet für Desktop-Leiste, Drawer **und** Footer:
   Locale-Root (`/de`) matcht **exakt** (sonst leuchtet „Startseite" auf jeder
   Unterseite), Unterseiten matchen exakt oder als Pfad-Präfix
   (`/de/principles/2025` → Arbeitsweise bleibt aktiv), Trailing-Slash/Query/Hash
   werden ignoriert, `#anchor` und `http(s)://`/`mailto:` sind **nie** aktiv.
-- Der sichtbare Zustand (Rail + `bg-primary-muted` + `// now` im Drawer,
-  Akzenttext + Punkt im Footer; Alt-Klassen noch `emerald-*`, Gate 2/4 ersetzt sie) ist reine Deko; die Information für
-  Screenreader ist `aria-current="page"`. **Beides setzen** — nur Farbe ist buggy.
+- **Aktivzustand = Tonnenrot (`signal`), nie nur Farbe** (Plankopf Gate 2, Task 8):
+  Desktop-Leiste und Footer 2 px `signal`-Unterstreichung (`border-b-2`, inaktiv
+  `border-transparent` → Slot reserviert) **plus** `font-semibold`; Drawer 2 px
+  `signal`-Leiste links (`border-l-2`) plus Halbfett plus Marker `// {chrome.currentPage}`
+  (Copy, kein Literal — das frühere hartkodierte `// now` ist weg); Palette `signal`-Leiste +
+  `sea-wash`-Tönung + Halbfett + Enter-Glyph. Die Information für Screenreader ist
+  `aria-current="page"` (Palette: `aria-selected`). **Beides setzen** — nur Farbe ist buggy.
+  Die Desktop-Leiste reserviert die Halbfett-Breite über eine unsichtbare Kopie des Labels
+  (kein Wackeln beim Seitenwechsel).
+- **„Austausch“ wird am Ziel erkannt, nicht an der Position:** `splitHeaderNavLinks()`
+  (`navLinkState.ts`) trennt die `headerLinks` in Themen und den Link auf
+  `/<locale>/contact` (abgesetzte Gruppe rechts, Haarlinie `border-l border-line`, kein
+  Pill). Locale-Root (`/de`) fällt in der Desktop-Leiste weg (das Lockup ist der Home-Link),
+  unsichere Ziele fallen weg, nur der erste Kontakt-Link zählt. Alte/fehlende CMS-Zeilen
+  ergeben weniger Einträge, nie ein leeres Element; ganz ohne Links rendert `DesktopNav`
+  gar kein `<nav>`. Test: `tests/int/navigation.int.spec.tsx`.
 - Der **Footer ist eine Server Component**: kein `usePathname()`. Er nutzt
   `getPathname()` (`src/components/serverPathname.ts` → `x-pathname` aus dem
   Proxy, dieselbe Quelle wie die not-found-Boundaries). Der Footer nicht in
   eine Client-Component umwandeln, nur um einen aktiven Zustand zu bekommen —
   das zieht `ConsentSettingsLink` mit ins Browser-Bundle.
-- Es gibt **keine** Desktop-Nav in der Kopfzeile (nur Logo, Suche, Sprache,
-  Theme, Settings, Burger) — die Punkte in der Kopfzeile sind bewusst keine
-  Seitenlinks und dürfen nicht als Navigation markiert werden.
+- **Desktop-Navigation ab `xl`** (`src/components/DesktopNav.tsx`, reiner
+  Prop-Renderer, Pfad kommt aus `usePathname()` des Headers — wird im SSR aufgelöst,
+  kein Client-Sprung). Landmark-Name = `translations.common.menu` (wie der Drawer;
+  beide sind nie gleichzeitig sichtbar).
 
 ### Bento-„Säulen sehen komisch aus, wenn inaktiv" — zwei unabhängige Ursachen
 
@@ -2036,7 +2050,8 @@ vorherigen Build. Tests: `tests/int/nav-state.int.spec.ts` (10 Fälle, ohne DB).
 - **Anchor-IDs sind locale-abhängig:** die Architektur-Sektion (`BentoGridBlock`) rendert
   `id="architektur"` (de) bzw. `id="architecture"` (en). Der Hero-CTA muss dazu passen —
   im CMS ist `en/home → hero.ctaLink = "#architecture"`, `de/home = "#architektur"`. Die
-  Command-Palette zieht per `EN_LABELS[...].href` nach. **Nie einen deutschen Anchor in
+  Command-Palette zieht über `anchor: { de, en }` in `commandItems.ts` nach (`EN_LABELS` gibt es
+  nicht mehr). **Nie einen deutschen Anchor in
   EN-Content schreiben**: erloescht still (kein Scroll, kein Fehler).
 - **„Schön Klinik" ist vorerst aus allen Inhalten entfernt** (Case Study + Career-Timeline,
   beide Locales). BORA, Allianz und hoerzu.de bleiben. Bei Textänderungen an den
@@ -2047,15 +2062,16 @@ vorherigen Build. Tests: `tests/int/nav-state.int.spec.ts` (10 Fälle, ohne DB).
   `locale` als Prop — der
   Card-Header (`Säule 0X` / `Pillar 0X`) wurde vorher hart deutsch gerendert.
 
-## Header: Theme + Settings — Desktop inline, mobil im Burger-Menü (07.11.2026)
+## Header: Navigation, Theme + Settings — Desktop inline ab `xl`, darunter im Burger-Menü (07.11.2026, Grenze `xl` seit 18.12.2026)
 
-Der Header hat rechts fünf Bedienelemente (Suche, Sprache, Theme, Settings, Menü). Unterhalb
-`lg` gibt es die **Theme-Umschaltung und den Settings-Link nicht** — beide sitzen als eigene
-Zeilen am Ende des Burger-Drawers (`MobileNavPortal`), direkt unter der Nav-Liste, abgetrennt
-mit `border-t`.
+Der Header zeigt ab `xl` (1280 px): Lockup · vier Themen · Haarlinie · „Austausch“ · Suche ·
+Sprache · Theme · Settings. Unterhalb `xl` gibt es **Navigation, Theme-Umschaltung und
+Settings-Link nicht in der Leiste** — sie sitzen im Burger-Drawer (`MobileNavPortal`), Theme
+und Settings als eigene Zeilen unter der Nav-Liste, abgetrennt mit `border-t`.
 
-- **Sichtbarkeit über `hidden lg:flex`, nicht über CSS-Order.** Der Desktop-Block in
-  `Header.tsx` ist ein `<div className="hidden items-center gap-2 lg:flex">`; der Drawer
+- **Sichtbarkeit über `hidden xl:flex`/`hidden xl:block`/`xl:hidden`, nicht über CSS-Order.**
+  Der Desktop-Block in `Header.tsx` ist ein `<div className="hidden items-center gap-2 xl:flex">`,
+  die Leiste `DesktopNav … className="ml-auto hidden xl:block"`, der Burger `xl:hidden`; der Drawer
   rendert die beiden Zeilen unabhängig davon. Dadurch ist immer nur **eine** der beiden
   Kopien fokussierbar (kein doppelter Tab-Stop, kein doppelter Accessible Name).
 - **Der Drawer bekommt die Werte als Props** (`themeIcon`, `themeLabel`, `onThemeToggle`,
@@ -2066,11 +2082,33 @@ mit `border-t`.
   Label links, Icon rechts), damit das 44px-Touch-Target hält und „Theme"/„Settings" auch bei
   `large-font` verständlich bleibt. Verifiziert mit `large-font` + `light`: einzeilig, kein
   Umbruch, Drawer scrollt.
-- **`lg` (1024px) ist die Grenze, weil dort die Header-Zeile sonst bricht.** Bei 390 px
-  gemessen: Header-Zeile `scrollWidth === clientWidth`, keine Überläufe, fokussierbar sind
+- **`xl` (1280 px) ist die Grenze, nicht mehr `lg`** (Gate 2, Task 8, gemessen): die Zeile mit
+  Navigation braucht DE 1072 px (normal) bzw. 1167 px (`large-font`), EN 996/1081 px — bei
+  1024 px stehen nur 960 px Inhalt zur Verfügung, bei 1280 px 1216 px. Dafür wurden schon
+  gestrichen: das `// dev`-Label neben dem Lockup und das Wort „Suche“ im Paletten-Trigger
+  (erst ab `2xl`, `aria-label` unverändert). Die Header- und Footer-Breite ist jetzt
+  `max-w-[84rem]` (= 80rem Inhalt wie die Plankopf-Blöcke + 2 × 2rem Padding). Längere
+  CMS-Labels (Gate 3) → neu messen, bevor Gaps verkleinert werden. Bei 390 px: fokussierbar
   nur Suche, Sprache und Menü.
+- **Alle Header-Bedienelemente sind 44 px** (`h-11 w-11`, auch ab `xl`; früher `lg:h-9`).
+- **Bekannt, offen:** die Scroll-Kompression (`compact ? 'h-14' : 'h-16 lg:h-[88px]'`) setzt die
+  Zeile auch ab `lg` auf 56 px, während das Lockup `lg:h-[84px]` hoch bleibt (ragt über die
+  Leiste) und der Inhalt darunter um 32 px hochrutscht.
 - Der **MobileNavPortal-Prop-Vertrag ist erweitert** — wer den Drawer je von woanders
   rendert, muss die fünf neuen Props mitgeben (TypeScript erzwingt das).
+- **Drawer-Fokus fiel beim Öffnen auf `<body>`** (gemessen, Gate 2 Task 8): der Container
+  transitionierte `visibility` auch beim Öffnen, Chromium meldete das Ziel im ersten Frame noch
+  als `hidden` und verwarf `focus()`. Jetzt läuft die `visibility`-Transition nur im
+  geschlossenen Zustand (`open ? 'visible' : 'invisible … transition-[visibility]'`).
+- **Sprachumschalter:** sichtbarer Code (`de`/`en`) steht **am Anfang** des Accessible Name
+  (`sr-only`-Satz dahinter), kein `aria-label`. axe 4.14 (`label-content-name-mismatch`) verlangt
+  den sichtbaren Text am Namensanfang.
+- **Command-Palette-ARIA:** `listbox` → `group` (`aria-labelledby` Gruppentitel) → `option`;
+  keine `ul`/`li` im `listbox`, Leer-Zustand **außerhalb** des `listbox` (axe
+  `aria-required-children/parent`).
+- **CLS `large-font`:** `html.large-font` setzt erst der `SettingsProvider` nach der Hydration
+  (kein Bootstrap wie beim Theme) → ganzseitiger Shift 0.07–0.43 auf allen Breiten, unabhängig
+  von der Navigation. Ohne `large-font` misst die Leiste 0.0001–0.0002 (Standalone, kalt).
 
 ## Scroll-Animationen & Micro-Interactions (07.11.2026) — größtenteils abgelöst
 
@@ -2165,8 +2203,9 @@ Die Subline ist eine **dritte** Zeile. In einer 64-px-Bar landet sie rechnerisch
 bei **2 px** (gemessen: Subline 2.02 px, Wortmark 6.75 px) — das ist kein „etwas
 klein", sondern unlesbar. Deshalb:
 
-- **`lg`-Header ist `lg:h-20` (80 px)** statt `h-16`; der Lockup bekommt
-  `lg:h-[72px]`. Ergebnis bei 1280 px: Wortmark **16 px**, Subline **8.5 px**.
+- **`lg`-Header ist `lg:h-[88px]`** statt `h-16`; der Lockup bekommt
+  `lg:h-[84px]`. Ergebnis: Wortmark ~22 px, Subline ~9 px (Kommentar in `Header.tsx`).
+  Die Komposition wechselt weiter bei `lg`; die Desktop-**Navigation** erst bei `xl`.
 - Unter `lg`: nur Mark + Wortmark (`compact`-Komposition), keine Subline.
 - **Warum zwei SVGs statt CSS-Hide:** die Subline braucht eine _höhere_ Box. Ein
   `viewBox` ist ein Attribut, kein Style — keine Media-Query kann ihn tauschen,
@@ -2484,8 +2523,18 @@ wieder her, zweiter `up()` ist ein No-op.
 
 ### Vierte Navigationsfläche: Command-Palette (09.11.2026)
 
-Das Listing erscheint in ⌘K als Eintrag **`projects`** (`href: '/projects'`, Gruppe `pages`,
-Position direkt nach `case-studies`). Das war die letzte Fläche ohne den Eintrag — Drawer und
+> **Stand 18.12.2026 (Plankopf Gate 2, Task 8):** `COMMAND_ITEM_DEFINITIONS` in
+> `commandItems.ts` steht in Menü-Reihenfolge `home`, `architecture` (`/architecture`),
+> `principles` (`/principles`), `career`, `projects`, `contact`, `impressum`, `settings`, danach
+> die Startseiten-Abschnitte. `case-studies`, `tech-radar`, `leadership` sind **entfernt** (301 in
+> `LEGACY_REDIRECTS`; nie auf Legacy-Pfade verlinken — Soft-Navigation kann das Fragment
+> verlieren). **Neu:** `commandItemCopy` fällt auf einen `COPY_KEYS`-Seed zurück, wenn es einen
+> gibt (`commandItems.architecture.*`, `commandItems.principles.*`, EN) — die Einträge
+> verschwinden also nicht mehr still, solange Gate 3 die DE-Zeilen nicht geschrieben hat (DE
+> zeigt bis dahin EN). Alle anderen `commandItems.<id>.*` haben weiterhin keinen Seed. Der
+> Absatz unten zur „Seed-Migration“ ist Historie: neue Zeilen nur per Payload-MCP.
+
+Das Listing erscheint in ⌘K als Eintrag **`projects`** (`href: '/projects'`, Gruppe `pages`). Das war die letzte Fläche ohne den Eintrag — Drawer und
 Footer lesen das `navigation`-Global, die Palette dagegen `src/components/ui/commandItems.ts`
 (Struktur) + `translations.copy` (Label/Keywords).
 
