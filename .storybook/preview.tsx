@@ -16,18 +16,56 @@ const preview: Preview = {
   // Theme außen (Tokens + SettingsProvider), Layout innen.
   decorators: [withTheme, withTranslations, withAppShell],
 
-  initialGlobals: { theme: 'light' },
+  initialGlobals: { theme: 'light', locale: 'de', fontSize: 'normal', motion: 'on' },
 
   globalTypes: {
     theme: {
       description:
-        'Design-Tokens: Tag (:root/.light, Default) oder Nachtausgabe (.dark) auf <html>',
+        'Design-Tokens: Tag (:root/.light, Default), Nachtausgabe (.dark) oder System auf <html>',
       toolbar: {
         title: 'Theme',
         icon: 'circlehollow',
         items: [
           { value: 'light', title: 'Tag', icon: 'sun' },
           { value: 'dark', title: 'Nachtausgabe', icon: 'moon' },
+          { value: 'system', title: 'System', icon: 'browser' },
+        ],
+        dynamicTitle: true,
+      },
+    },
+    locale: {
+      description: 'Sprache: Translations-Context (withTranslations) und <html lang>',
+      toolbar: {
+        title: 'Locale',
+        icon: 'globe',
+        items: [
+          { value: 'de', title: 'de' },
+          { value: 'en', title: 'en' },
+        ],
+        dynamicTitle: true,
+      },
+    },
+    fontSize: {
+      description: 'Schriftgröße: normal oder html.large-font',
+      toolbar: {
+        title: 'Schrift',
+        icon: 'paragraph',
+        items: [
+          { value: 'normal', title: 'normal' },
+          { value: 'large', title: 'large-font' },
+        ],
+        dynamicTitle: true,
+      },
+    },
+    motion: {
+      description:
+        'Motion-Guardrail: an = html.motion-assets, aus = no-animations auf <html> und <body>',
+      toolbar: {
+        title: 'Motion',
+        icon: 'play',
+        items: [
+          { value: 'on', title: 'Motion an' },
+          { value: 'off', title: 'Motion aus' },
         ],
         dynamicTitle: true,
       },

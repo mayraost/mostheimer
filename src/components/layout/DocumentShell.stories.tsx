@@ -96,8 +96,8 @@ export const Bootstraps: Story = {
         <p className="mono-label text-primary">{'// theme-bootstrap'}</p>
         <p className="text-sm text-muted-foreground">
           Setzt <code className="font-mono">html.dark</code>/
-          <code className="font-mono">.light</code> vor dem ersten Paint — Default ist Dark, auch
-          bei hellem OS.
+          <code className="font-mono">.light</code> vor dem ersten Paint — Default ist Light
+          („Tag“), auch bei dunklem OS.
         </p>
         <pre className="overflow-x-auto rounded-[6px] border border-border bg-surface p-4 font-mono text-xs text-foreground">
           {THEME_BOOTSTRAP}

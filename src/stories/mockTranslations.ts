@@ -112,6 +112,90 @@ export const mockTranslations: Translation = {
 };
 
 /**
+ * Englisches Pendant für die Locale-Toolbar (`globals.locale = 'en'`).
+ * Gleiche Form wie {@link mockTranslations}; Block-Bundles (`mockCopy`) bleiben
+ * deutsch, bis die Plankopf-Blöcke in Gate 2 ihre EN-Fixtures bekommen.
+ */
+export const mockTranslationsEn: Translation = {
+  id: 2,
+  settings: {
+    title: 'Settings',
+    themeHeading: 'Appearance',
+    themeDescription: 'Dark, light or follow the system setting.',
+    fontSizeHeading: 'Font size',
+    fontSizeDescription: 'Larger text for better readability.',
+    animationsHeading: 'Animations',
+    animationsDescription: 'Reduce motion or turn it off completely.',
+  },
+  common: {
+    system: 'System',
+    light: 'Light',
+    dark: 'Dark',
+    normal: 'Normal',
+    large: 'Large',
+    on: 'On',
+    off: 'Off',
+    theme: 'Theme',
+    settingsButtonAria: 'Open settings',
+    menu: 'Menu',
+  },
+  commandPalette: {
+    triggerLabel: 'Search — open command palette',
+    triggerText: 'Search',
+    title: 'Command palette',
+    placeholder: 'Search pages or sections …',
+    searchLabel: 'Search',
+    resultsLabel: 'Results',
+    emptyLabel: 'No results.',
+    hintNavigate: 'navigate',
+    hintOpen: 'open',
+    resultCount: 'result',
+    resultCountPlural: 'results',
+    groupPages: 'Pages',
+    groupSections: 'Sections',
+  },
+  footer: {
+    rightsReserved: 'All rights reserved.',
+    eyebrow: '// site',
+  },
+  cookies: {
+    eyebrow: 'Consent',
+    title: 'Cookie settings',
+    description:
+      'We only use necessary cookies unless you explicitly allow more. You can change this at any time.',
+    privacyLabel: 'Privacy',
+    privacyLink: '/en/privacy',
+    necessaryLabel: 'Necessary',
+    necessaryDescription: 'Session, language and consent state. Always on.',
+    necessaryBadge: 'Required',
+    analyticsLabel: 'Analytics',
+    analyticsDescription: 'Anonymous reach measurement through the tag manager.',
+    marketingLabel: 'Marketing',
+    marketingDescription: 'Conversion measurement for campaigns.',
+    rejectAll: 'Only necessary',
+    saveSelection: 'Save selection',
+    acceptAll: 'Accept all',
+    settingsLink: 'Cookie settings',
+  },
+  clipboard: {
+    copyLabel: 'Copy email',
+    copiedMessage: 'Email address copied',
+    failedMessage: 'Copy failed',
+    copiedInline: '[ COPIED // 200 OK ]',
+  },
+  contactActions: {
+    callLabel: 'Call',
+    githubLabel: 'GitHub',
+    linkedinLabel: 'LinkedIn',
+    newTabHint: 'opens in a new tab',
+  },
+  copy: [
+    { key: 'chrome.brandClaim', text: 'Web & Application Architect' },
+    { key: 'chrome.footerCredits', text: 'Next.js 16 / Payload 4 / Postgres' },
+  ],
+};
+
+/**
  * Copy-Bundles der Content-Blöcke (`blocks.*`). Die Blöcke sind reine
  * Renderer und bekommen ihre Labels als Prop — die Stories reichen dieses
  * Objekt durch.
