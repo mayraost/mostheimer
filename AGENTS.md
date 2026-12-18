@@ -778,6 +778,26 @@ Regeneration: `npm run generate:icons`.
   Die bleibenden Komponenten (Header, Footer, Drawer, Palette, Consent, Projekte, TechSection, CTA, ImageText, 404/Status-Screens …) sind
   seit Gate 2 Task 9 auf Plankopf-Tokens; Reste stehen nur noch in den Altblöcken (Guard + Allowlist unten). `translations.settings.dark`
   heißt als CMS-Default noch „Dark" (Schema-Default → Gate 3 per MCP).
+- **Offen bis Gate 4 — Raster 80rem vs. Hülle 72rem:** die Plankopf-Blöcke nutzen `max-w-[80rem]`, die Seitenhüllen
+  (`[[...slug]]/page.tsx`, `PreviewLive.tsx`, `PageComposition.tsx`) bleiben `max-w-6xl` (72rem) → das Raster wird gekappt; der
+  Header ist 80rem breit, linke Kanten fluchten ab ~1344 px nicht. Konsistent falsch, kein CLS. Gate 4 hebt die Hülle zusammen mit
+  dem Abräumen der Alt-Blöcke an (die brauchen heute die 72rem).
+
+### Gate-3-Runbook (direkt nach Merge/Deploy, in dieser Reihenfolge)
+
+Mit dem Deploy greifen die Legacy-301 sofort, `architecture`/`principles` existieren auf Prod aber noch nicht —
+`/leadership` → `/principles` und `/tech-radar` → `/architecture` enden bis zum Write in **404** (nie gecacht: `no-store`).
+Das Fenster klein halten:
+
+1. **Sofort** per `payload-prod`-MCP die Seiten `architecture` und `principles` anlegen — **beide Locales**, `_status: 'published'`,
+   `draft: false`; danach je Locale re-read (`_status` gilt pro Locale).
+2. `career`: `timeline.references` (+ `referencesHeading`) setzen (vollständigen Datensatz lesen → ändern → komplett zurückschreiben).
+3. `navigation`: `headerLinks`/`footerLinks` auf das neue Modell (ganzes Array schreiben, Zeilenzahl per Re-Read prüfen).
+4. **`home`: `hero` im selben Write durch `planHero` ersetzen — nie beide im Layout** (beide tragen eine H1 → zwei H1).
+5. **Einmaliger Purge** (ein Request, Content-Zone): die sechs Alt-URLs (`/de|/en` × `case-studies`, `leadership`, `tech-radar`)
+   plus `/de`, `/en`, auf beiden Content-Hosts.
+6. Messen: `curl -sI https://mostheimer.de/de/leadership` → `301` + `Location: …/de/principles`; Ziel → `200`; dazu `cf-cache-status`
+   (erst `MISS`, dann `HIT`). Locale-los (`/leadership`) → `301` mit `cache-control: private, no-store`. Danach `#references` im Browser.
 
 ### Routenmodell Plankopf (Gate 2, Task 7)
 
@@ -792,7 +812,9 @@ nie in der Sitemap).
   wieder ein Key sein (Test). Neuer Alt-Slug = Eintrag hier, sonst nichts.
 - **Proxy-Reihenfolge (`src/proxy.ts`):** (1) Skip `/admin|/api|/_next|/og|/storybook`, (2) **Legacy-301** — vor
   Locale-Redirect, Dotted-Path-404, Markdown-Rewrite und Slug-Check; locale-lose Pfade (`/case-studies`) gehen mit der
-  Accept-Language-Entscheidung **direkt** auf `/de/career#references` (eine Stufe, kein Umweg über `/de/case-studies`),
+  Accept-Language-Entscheidung **direkt** auf `/de/career#references` (eine Stufe, kein Umweg über `/de/case-studies`);
+  dieser locale-lose 301 trägt `Cache-Control: private, no-store` + `Vary: Accept-Language` (Cloudflare ignoriert `Vary` —
+  ein gecachter 301 würde die Sprache des ersten Besuchers einfrieren), locale-präfigierte 301 bleiben ohne Zusatz cachebar,
   (3) Locale-Redirect 307, (4) lokalisierte Behandlung (Markdown-Rewrite, `imprint` 308, Projekt-/Slug-Snapshot). **301,
   nicht 307/308.** Der Slug-Cache wird für Alt-Slugs nie gefragt — sonst gäbe es 404 (Seite gelöscht) oder 200 (Seite noch da).
   Trailing-Slash: Next selbst (und am Edge Cloudflare) antwortet `/de/leadership/` vorher mit 308 → `/de/leadership` → 301
