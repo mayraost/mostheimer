@@ -79,10 +79,18 @@ body {
  * `scripts/generate-404-critical-css.ts` (404-Chrome) mitverwendet.
  * Atkinson Hyperlegible Next (Text) ≈ Arial, Atkinson Hyperlegible Mono ≈
  * Courier New. */
+/* size-adjust des Text-Fallbacks, gemessen 18.12.2026 (Gate 2, Task 10) mit
+   echter Plankopf-Copy, nachdem `.font-heading` wirklich Schibsted setzt:
+   2000 Atkinson-Textelemente (6 Kompositionen × DE/EN × 375/768/1280/1920 × normal/large-font),
+   Zeilenzahl Fallback vs. Webfont. 100 %: 43 Umbrüche abweichend (u. a.
+   DE-Band-Absatz 3 → 4 Zeilen ab 768 px, +28,8 px); 98,5–99 %: 14 (Minimum,
+   Rest sind Texte mit gegenläufiger Tendenz); 97 %: 33; 101 %: 47. Die alte
+   Gate-1-Grenze (98,7 % brach die Hero-Lead) maß Rollenzeile/CTAs in
+   Atkinson, die laut Design Schibsted sind. */
 @font-face {
   font-family: 'Atkinson Hyperlegible Next Fallback';
   src: local('Arial'), local('Helvetica Neue'), local('Liberation Sans');
-  size-adjust: 100%; /* gemessen: 98.7 % ergibt /en 375 CLS 0.0054 (Umbruch), 99.5–101.5 % jeweils 0 */
+  size-adjust: 98.75%; /* Messung siehe Kommentar oberhalb */
   ascent-override: 99.29%;
   descent-override: 32.42%;
   line-gap-override: 0%;
@@ -482,6 +490,21 @@ body {
       transparent 1px
     );
   background-size: 48px 48px;
+}
+
+/* Font-Rollen als Utilities. Tailwind erzeugt `font-<name>` nur für Tokens im
+   `@theme`-Namespace; `--font-heading`/`--font-body` liegen bewusst im
+   `body`-Scope (siehe Font-Stack oben) und fehlen dort. Ohne diese zwei
+   Utilities war `.font-heading` ein stiller No-op: CTAs, Band-Lead, Nav-Labels
+   u. a. liefen in Atkinson statt Schibsted (gemessen 18.12.2026, Gate 2 Task 10).
+   `font-mono` kommt aus Tailwinds Default-Theme und löst ebenfalls auf den
+   `body`-Stack auf. */
+@utility font-heading {
+  font-family: var(--font-heading);
+}
+
+@utility font-body {
+  font-family: var(--font-body);
 }
 
 /* Mono label (Badges, Metadaten, Timestamps, Metrics) */

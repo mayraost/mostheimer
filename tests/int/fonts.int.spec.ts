@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 
+import { compile } from '@tailwindcss/node';
 import { describe, expect, it } from 'vitest';
 
 /**
@@ -69,6 +70,20 @@ describe('font stack tokens (src/app/globals.css)', () => {
     expect(body).toMatch(/--font-heading:\s*var\(--font-schibsted-stack\)/);
     expect(body).toMatch(/--font-body:\s*var\(--font-atkinson-stack\)/);
     expect(body).toMatch(/--font-mono:\s*var\(--font-atkinson-mono-stack\)/);
+  });
+
+  it('erzeugt echte font-heading/font-body/font-mono-Utilities (kein stiller No-op)', async () => {
+    // Tailwind erzeugt `font-<name>` nur für `@theme`-Tokens; die Rollen liegen
+    // im body-Scope. Ohne `@utility font-heading` lief alles mit dieser Klasse
+    // außer h1–h6 in Atkinson (gemessen 18.12.2026).
+    const compiler = await compile(css, {
+      base: path.join(ROOT, 'src/app'),
+      onDependency: () => undefined,
+    });
+    const out = compiler.build(['font-heading', 'font-body', 'font-mono']);
+    expect(out).toMatch(/\.font-heading\s*\{\s*font-family:\s*var\(--font-heading\)/);
+    expect(out).toMatch(/\.font-body\s*\{\s*font-family:\s*var\(--font-body\)/);
+    expect(out).toMatch(/\.font-mono\s*\{\s*font-family:\s*var\(--font-mono\)/);
   });
 
   it('never references the next/font variables from :root (invalid at computed-value time)', () => {
