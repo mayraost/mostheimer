@@ -17,6 +17,7 @@ import {
   type SystemMapBlockData,
 } from '@/stories/fixtures/plankopf';
 import { mockCopy } from '@/stories/mockTranslations';
+import { containsForbiddenPlace } from './forbiddenPlaces';
 
 /**
  * `variant` (Hero-Look) und `locale` (Sprache) sind getrennte Props des
@@ -221,6 +222,7 @@ describe('Plankopf-Fixtures', () => {
     expect(text).toContain('Specialist FullStack TypeScript · Team Manager');
     expect(text).toContain('Gute Architektur merkt man im dritten Jahr.');
     expect(text).toContain('Good architecture shows in year three.');
-    expect(text).not.toMatch(/team lead|hire me|freelance|\btrans\b|kiebitz/i);
+    expect(text).not.toMatch(/team lead|hire me|freelance|\btrans\b/i);
+    expect(containsForbiddenPlace(text)).toBe(false);
   });
 });
