@@ -79,18 +79,25 @@ body {
  * `scripts/generate-404-critical-css.ts` (404-Chrome) mitverwendet.
  * Atkinson Hyperlegible Next (Text) ≈ Arial, Atkinson Hyperlegible Mono ≈
  * Courier New. */
-/* size-adjust des Text-Fallbacks, gemessen 18.12.2026 (Gate 2, Task 10) mit
-   echter Plankopf-Copy, nachdem `.font-heading` wirklich Schibsted setzt:
-   2000 Atkinson-Textelemente (6 Kompositionen × DE/EN × 375/768/1280/1920 × normal/large-font),
-   Zeilenzahl Fallback vs. Webfont. 100 %: 43 Umbrüche abweichend (u. a.
-   DE-Band-Absatz 3 → 4 Zeilen ab 768 px, +28,8 px); 98,5–99 %: 14 (Minimum,
-   Rest sind Texte mit gegenläufiger Tendenz); 97 %: 33; 101 %: 47. Die alte
-   Gate-1-Grenze (98,7 % brach die Hero-Lead) maß Rollenzeile/CTAs in
-   Atkinson, die laut Design Schibsted sind. */
+/* size-adjust des Text-Fallbacks: 100 % (Gate-1-Wert, Fenster 99,5–101,5 %).
+   Nachgemessen 18.12.2026 (Gate 2, Task 10), Standalone, kalt + gedrosselt
+   (150 ms, 200 KB/s, CPU ×4), 3 Läufe je Zelle, lokale Alt-Inhalte:
+   Die Alt-Hero-Lead (`HeroBlock`, reiner Body-Text in Atkinson, kein
+   font-heading) bricht `/en` 375 px bei ≤ 99,375 % um → non-caret CLS
+   0,00779 (CTA- und Stack-Zeile verschoben); ab 99,4375 % überall 0
+   (`/de`,`/en` × 375/768/1280).
+   Gegenläufig die Plankopf-Fixture (Storybook, Schibsted blockiert =
+   `optional`-Erstbesuch, gedrosselt): `Compositions/Architecture` EN, Intro
+   der Systemkarte (`text-lg`, max. 42rem) bricht ab ≥ 99,375 % eine Zeile
+   später um → CLS 0,0174 (768) / 0,0063 (1280) / 0,0028 (1920); bei
+   98,75 % alle 48 Zellen 0. Die Fenster überschneiden sich nicht.
+   Entscheidung: 100 % hält die LIVE-Startseite bei 0; Plankopf geht erst
+   mit Gate 4 live (dann ohne Alt-Hero) → dort mit echter Gate-3-Copy neu
+   kalibrieren (98,75 % ist der Kandidat). */
 @font-face {
   font-family: 'Atkinson Hyperlegible Next Fallback';
   src: local('Arial'), local('Helvetica Neue'), local('Liberation Sans');
-  size-adjust: 98.75%; /* Messung siehe Kommentar oberhalb */
+  size-adjust: 100%; /* Messung siehe Kommentar oberhalb */
   ascent-override: 99.29%;
   descent-override: 32.42%;
   line-gap-override: 0%;
