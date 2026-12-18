@@ -28,7 +28,7 @@ export function ImageTextBlock({
         <div className="grid grid-cols-1 gap-2 md:grid-cols-2 md:items-stretch">
           <div
             className={[
-              'relative min-h-[240px] overflow-hidden rounded-[6px] border border-border bg-surface',
+              'relative min-h-[240px] overflow-hidden border border-line bg-sheet',
               isImageRight ? 'md:order-2' : 'md:order-1',
             ].join(' ')}
           >
@@ -40,26 +40,22 @@ export function ImageTextBlock({
                 className="object-cover"
               />
             ) : (
-              <div className="dot-grid flex h-full min-h-[240px] items-center justify-center">
+              <div className="flex h-full min-h-[240px] items-center justify-center bg-sea-wash">
                 {copy.imagePlaceholder && (
-                  <span className="mono-label text-muted-foreground">{copy.imagePlaceholder}</span>
+                  <span className="mono-label text-slate">{copy.imagePlaceholder}</span>
                 )}
               </div>
             )}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 rounded-[6px] ring-1 ring-inset ring-white/10"
-            />
           </div>
 
           <div
             className={[
-              'rounded-[6px] border border-border bg-surface p-5 lg:p-8',
+              'border border-line bg-sheet p-5 lg:p-8',
               isImageRight ? 'md:order-1' : 'md:order-2',
             ].join(' ')}
           >
             <CardHeader label={copy.eyebrow || undefined} tone="secondary" />
-            <h2 className="mb-4 font-heading text-2xl font-bold tracking-[-0.02em] text-foreground lg:text-3xl">
+            <h2 className="mb-4 font-heading text-2xl font-bold tracking-[-0.02em] text-ink lg:text-3xl">
               {block.heading}
             </h2>
             {block.text && (

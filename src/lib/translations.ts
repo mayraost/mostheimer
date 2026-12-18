@@ -67,18 +67,33 @@ export const COPY_KEYS = {
   'chrome.languageName': 'English (EN)',
   'chrome.closeMenu': 'Close menu',
   'chrome.currentPage': 'Current page',
-  'chrome.drawerStatus': 'Kiebitzreihe · DE',
+  // OpSec: no concrete place name in fallbacks — only "outside Hamburg" (DE
+  // „vor den Toren Hamburgs“). These two deliberately differ from the 2026-11-08
+  // seed migration; Gate 3 replaces the CMS rows via MCP.
+  'chrome.drawerStatus': 'Outside Hamburg · DE',
   'chrome.footerNavAria': 'Footer',
   'chrome.footerCredits': 'Next.js 16 / Payload 4 / Postgres',
   'chrome.roleBadge': 'web & application architect',
   'chrome.levelBadge': 'Senior-Level FullStack',
   'chrome.modeBadge': 'remote · DE',
-  'chrome.locationBadge': 'Kiebitzreihe · Hamburg area',
+  'chrome.locationBadge': 'Outside Hamburg',
   'chrome.portraitMonogram': 'MO',
   'chrome.breadcrumbHome': 'Home',
   'chrome.notFoundCode': 'HTTP 404 · Not Found',
   'chrome.docsLabel': 'Developers',
   'chrome.mcpLabel': 'MCP',
+
+  // -- Command palette (Plankopf pages) --------------------------------------
+  // Entries of the new route model. Unlike the older `commandItems.<id>.*`
+  // rows they have a registry seed, so the palette keeps them before Gate 3
+  // writes the DE rows (an entry without a label is dropped silently).
+  // `keywords` are comma-separated search synonyms and may mix languages.
+  'commandItems.architecture.label': 'System map',
+  'commandItems.architecture.keywords':
+    'architecture, systemkarte, layers, schichten, edge, app, core, data',
+  'commandItems.principles.label': 'Principles',
+  'commandItems.principles.keywords':
+    'arbeitsweise, trade-offs, abwägungen, leadership, team, how I work',
 
   // -- Settings --------------------------------------------------------------
   'settings.eyebrow': 'settings',
@@ -102,6 +117,45 @@ export const COPY_KEYS = {
   'blocks.timeline.stationSingular': 'station',
   'blocks.timeline.stationPlural': 'stations',
   'blocks.timeline.emptyPeriod': '—',
+  'blocks.timeline.referencesLabel': 'References',
+  'blocks.timeline.layerMarkerLabel': 'Layers touched',
+
+  // -- Layers (shared by plan hero, system map, markers) ---------------------
+  'layers.edge.name': 'Edge',
+  'layers.app.name': 'App / BFF',
+  'layers.core.name': 'Core / CMS',
+  'layers.data.name': 'Data / State',
+
+  // -- Plan hero -------------------------------------------------------------
+  'blocks.planHero.layerIndexLabel': 'Layers',
+  'blocks.planHero.layerIndexHint': 'Four layers, one request. Each one links to its evidence.',
+  'blocks.planHero.planHeaderLabel': 'Plan header',
+  'blocks.planHero.requestLineLabel': 'One request, top to bottom',
+
+  // -- System map ------------------------------------------------------------
+  'blocks.systemMap.layerLabel': 'Layer',
+  'blocks.systemMap.evidenceLabel': 'Evidence from this site',
+  'blocks.systemMap.keyboardHint': 'Arrow keys switch layers.',
+  'blocks.systemMap.listLabel': 'All layers',
+
+  // -- Trade-offs ------------------------------------------------------------
+  'blocks.tradeOffs.levelGroupLabel': 'Perspective',
+  'blocks.tradeOffs.levelCode': 'In code',
+  'blocks.tradeOffs.levelTeam': 'In the team',
+  'blocks.tradeOffs.stanceLabel': 'Position',
+  'blocks.tradeOffs.changeMindLabel': 'What would change my mind',
+  'blocks.tradeOffs.pairLabel': 'Trade-off',
+
+  // -- Beyond work (trigger → condition → action, with fallback) -------------
+  'blocks.beyondWork.triggerLabel': 'Trigger',
+  'blocks.beyondWork.conditionLabel': 'Condition',
+  'blocks.beyondWork.actionLabel': 'Action',
+  'blocks.beyondWork.fallbackLabel': 'Fallback',
+  'blocks.beyondWork.flowLabel': 'Flow, left to right, with a fallback path',
+
+  // -- Topic matrix ----------------------------------------------------------
+  'blocks.topicMatrix.offeredLabel': 'Happy to talk about',
+  'blocks.topicMatrix.notOfferedLabel': 'Not on offer',
 
   // -- Tech radar ------------------------------------------------------------
   'blocks.techRadar.tierCore': 'core',
@@ -231,8 +285,8 @@ export type TranslationKey = keyof typeof COPY_KEYS;
  *
  * Lists cannot be a plain string row, so they are declared separately and read
  * with {@link getTranslationList}. `commandItems.*` are addressed per entry id
- * at runtime (`commandItems.<id>.label`), which is why the two command-palette
- * addresses are not enumerated here.
+ * at runtime (`commandItems.<id>.label`); only the Plankopf entries carry a
+ * string seed in `COPY_KEYS` (see {@link commandItemCopy}).
  */
 export const COPY_LIST_KEYS = {
   /** Stack chips of the hero (`Node 26` …). */
@@ -396,8 +450,16 @@ export function commandItemCopy(
   id: string,
 ): { label: string; keywords: string[] | null } {
   const rows = toRowMap(source);
-  const label = (rows.get(`commandItems.${id}.label`)?.text ?? '').trim();
-  const keywords = (rows.get(`commandItems.${id}.keywords`)?.text ?? '')
+  // CMS row first; a registry seed (only declared for the Plankopf entries)
+  // keeps an entry alive on a database without the row.
+  const read = (field: 'label' | 'keywords'): string => {
+    const key = `commandItems.${id}.${field}`;
+    const fromCms = (rows.get(key)?.text ?? '').trim();
+    if (fromCms) return fromCms;
+    return key in COPY_KEYS ? COPY_KEYS[key as TranslationKey] : '';
+  };
+  const label = read('label');
+  const keywords = read('keywords')
     .split(',')
     .map((term) => term.trim())
     .filter(Boolean);

@@ -1,10 +1,10 @@
 'use client';
 
 import type { Decorator } from '@storybook/nextjs-vite';
-import { useEffect } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import { SettingsProvider } from '@/components/SettingsProvider';
 import { TranslationsProvider } from '@/components/TranslationsProvider';
-import { mockTranslations } from '@/stories/mockTranslations';
+import { mockTranslations, mockTranslationsEn } from '@/stories/mockTranslations';
 
 /**
  * Globale Decorators — die EINE Stelle, an der Stories ihre Umgebung bekommen.
@@ -12,34 +12,98 @@ import { mockTranslations } from '@/stories/mockTranslations';
  *
  * Reihenfolge in `.storybook/preview.tsx`: [withTheme, withTranslations,
  * withAppShell] — Theme außen, Layout innen.
+ *
+ * Toolbar-Globals (Defaults in `preview.tsx`):
+ * - `theme`    `light` (Tag) | `dark` (Nachtausgabe) | `system`
+ * - `locale`   `de` | `en` → {@link withTranslations}
+ * - `fontSize` `normal` | `large` → `html.large-font`
+ * - `motion`   `on` | `off` → `html.motion-assets` bzw. `no-animations` auf
+ *              `<html>` UND `<body>` (dieselben Klassen wie `motionEnabled()`)
  */
 
 export type StoryTheme = 'dark' | 'light';
+export type StoryThemeChoice = StoryTheme | 'system';
+export type StoryFontSize = 'normal' | 'large';
+export type StoryMotion = 'on' | 'off';
+export type StoryLocale = 'de' | 'en';
+
+type StoryGlobals = {
+  theme?: string;
+  locale?: string;
+  fontSize?: string;
+  motion?: string;
+};
+
+const DARK_QUERY = '(prefers-color-scheme: dark)';
+
+/** OS-Farbschema als Store: `system` folgt einem Wechsel live (nicht nur beim Mount). */
+function subscribeColorScheme(onChange: () => void) {
+  const query = window.matchMedia(DARK_QUERY);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+}
+
+function useOsPrefersDark(): boolean {
+  return useSyncExternalStore(
+    subscribeColorScheme,
+    () => window.matchMedia(DARK_QUERY).matches,
+    () => false,
+  );
+}
+
+/** Schreibt einen `localStorage`-Wert nur, wenn er sich ändert (Render-Phase, idempotent). */
+function prime(key: string, value: string) {
+  if (typeof window !== 'undefined' && window.localStorage.getItem(key) !== value) {
+    window.localStorage.setItem(key, value);
+  }
+}
 
 /**
  * Theme-Scope.
  *
  * `SettingsProvider` ist die App-Wahrheit für Theme/Schriftgröße/Animationen
- * und setzt die Klasse auf `<html>`. Er liest die Wahl beim Mount aus
- * `localStorage` — deshalb primen wir den Wert hier (idempotent, in der
- * Render-Phase) und remounten den Provider über `key`, statt danach gegen ihn
- * anzukämpfen. Zusätzlich trägt der Wrapper die Klasse selbst: `.dark`/`.light`
- * sind normale Klassen-Selektoren, die Tokens gelten also schon beim ersten
- * Paint für den gesamten Story-Teilbaum.
+ * und setzt die Klassen auf `<html>` (+ `no-animations` auf `<body>`). Er liest
+ * die Wahl beim Mount aus `localStorage` — deshalb primen wir die drei Werte
+ * hier und remounten den Provider über `key`, statt danach gegen ihn
+ * anzukämpfen. Zusätzlich trägt der Wrapper die Theme-Klasse selbst:
+ * `.dark`/`.light` sind normale Klassen-Selektoren, die Tokens gelten also schon
+ * beim ersten Paint für den gesamten Story-Teilbaum.
  */
-function ThemeFrame({ theme, children }: { theme: StoryTheme; children: React.ReactNode }) {
-  if (typeof window !== 'undefined' && window.localStorage.getItem('theme') !== theme) {
-    window.localStorage.setItem('theme', theme);
-  }
+function ThemeFrame({
+  choice,
+  fontSize,
+  motion,
+  children,
+}: {
+  choice: StoryThemeChoice;
+  fontSize: StoryFontSize;
+  motion: StoryMotion;
+  children: React.ReactNode;
+}) {
+  prime('theme', choice);
+  prime('fontSize', fontSize);
+  prime('animations', motion);
+  const osDark = useOsPrefersDark();
+  const theme: StoryTheme = choice === 'system' ? (osDark ? 'dark' : 'light') : choice;
 
+  /**
+   * BEWUSST redundant zum `SettingsProvider`, der dieselben Klassen nach seinem
+   * Mount setzt: hier greifen sie schon im ersten Commit (kein Flackern beim
+   * Toolbar-Wechsel), und `system` folgt OS-Wechseln, auf die der Provider
+   * nicht hört. Beide schreiben dieselben Werte, es gibt keinen Konflikt.
+   */
   useEffect(() => {
     const root = document.documentElement;
     root.classList.remove('light', 'dark');
     root.classList.add(theme);
-  }, [theme]);
+    root.classList.toggle('large-font', fontSize === 'large');
+    root.classList.toggle('no-animations', motion === 'off');
+    root.classList.toggle('motion-assets', motion === 'on');
+    document.body.classList.toggle('no-animations', motion === 'off');
+  }, [theme, fontSize, motion]);
 
   return (
-    <SettingsProvider key={theme}>
+    <SettingsProvider key={`${choice}-${fontSize}-${motion}`}>
       <div className={`${theme} bg-background text-foreground font-body min-h-screen`}>
         {children}
       </div>
@@ -47,31 +111,52 @@ function ThemeFrame({ theme, children }: { theme: StoryTheme; children: React.Re
   );
 }
 
-/** Toolbar-Umschalter (`globals.theme`) → Design-Tokens. Default: dark. */
+/** Toolbar → Design-Tokens, Schriftgröße, Motion. Defaults: Tag, normal, an. */
 export const withTheme: Decorator = (Story, context) => {
-  const globals = context.globals as { theme?: string };
-  const theme: StoryTheme = globals.theme === 'light' ? 'light' : 'dark';
+  const globals = context.globals as StoryGlobals;
+  const choice: StoryThemeChoice =
+    globals.theme === 'dark' || globals.theme === 'system' ? globals.theme : 'light';
+  const fontSize: StoryFontSize = globals.fontSize === 'large' ? 'large' : 'normal';
+  const motion: StoryMotion = globals.motion === 'off' ? 'off' : 'on';
 
   return (
-    <ThemeFrame theme={theme}>
+    <ThemeFrame choice={choice} fontSize={fontSize} motion={motion}>
       <Story />
     </ThemeFrame>
   );
 };
 
+/** Setzt `<html lang>` passend zur Locale-Toolbar (Screenreader, Silbentrennung). */
+function LangSync({ locale }: { locale: StoryLocale }) {
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
+  return null;
+}
+
 /**
- * `TranslationsProvider` mit Fixture.
+ * `TranslationsProvider` mit Fixture, gespeist von der Locale-Toolbar.
  *
  * Pflicht für jede Komponente, die `useTranslations()`/`useTranslationsOrNull()`
  * nutzt (CopyButton, CookieConsent, Header, KeyFactActionButton, Settings-Seite
  * …). `useTranslations()` wirft ohne Provider — eine Story ohne diesen
  * Decorator crasht also sofort und sichtbar.
+ *
+ * Die Locale steuert nur den Context (`mockTranslations`/`mockTranslationsEn`)
+ * und `<html lang>`. Block-Copy (`mockCopy`) kommt weiter als Prop aus der
+ * Story — die englischen Block-Bundles folgen mit den Plankopf-Blöcken (Gate 2).
  */
-export const withTranslations: Decorator = (Story) => (
-  <TranslationsProvider translations={mockTranslations}>
-    <Story />
-  </TranslationsProvider>
-);
+export const withTranslations: Decorator = (Story, context) => {
+  const globals = context.globals as StoryGlobals;
+  const locale: StoryLocale = globals.locale === 'en' ? 'en' : 'de';
+
+  return (
+    <TranslationsProvider translations={locale === 'en' ? mockTranslationsEn : mockTranslations}>
+      <LangSync locale={locale} />
+      <Story />
+    </TranslationsProvider>
+  );
+};
 
 /**
  * Erlaubte `max-w-*`-Klassen als Literale: Tailwind v4 scannt Quelltext nach

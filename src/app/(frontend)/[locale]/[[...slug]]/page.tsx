@@ -4,7 +4,10 @@ import type { Page as CmsPage } from '@/payload-types';
 import { notFound } from 'next/navigation';
 import { connection } from 'next/server';
 import { BlockRenderer } from '@/components/blocks';
+import { isRepeatedSystemMap } from '@/components/blocks/systemMapLogic';
+import { referencesAnchorIndex } from '@/components/blocks/timelineLogic';
 import { HeroBlock } from '@/components/blocks/HeroBlock';
+import { PageTitleHeader, needsPageTitleHeading } from '@/components/layout/PageTitleHeader';
 import { envConfig } from '@/envConfig';
 import {
   getCachedPageBySlug,
@@ -18,7 +21,6 @@ import {
   JsonLdScript,
   SITE_KEYWORDS,
   buildCareerJsonLd,
-  buildCaseStudiesJsonLd,
   buildProfilePageJsonLd,
   buildSiteJsonLd,
   buildProjectListingJsonLd,
@@ -39,9 +41,10 @@ import { toProjectView } from '@/components/projects/projectView';
  * About-me-like slugs render as ProfilePage JSON-LD; the homepage itself is a
  * WebSite candidate, not a ProfilePage. All other slugs get their node from
  * `buildPageJsonLd` (career → ProfilePage with `hasOccupation` from the
- * timeline, case studies → WebPage + ItemList, tech-radar/leadership/contact →
- * slim WebPage). Unknown slugs get a neutral WebPage node, never an invented
- * `@type`.
+ * timeline; architecture/principles/contact → slim WebPage). Unknown slugs get
+ * a neutral WebPage node, never an invented `@type`. The retired slugs
+ * (`LEGACY_REDIRECTS`: case-studies, leadership, tech-radar) never render
+ * here — the Proxy answers them with a 301.
  */
 const PROFILE_PAGE_SLUGS = new Set(['about', 'about-me', 'ueber-mich', 'ueber']);
 
@@ -193,17 +196,6 @@ function buildPageJsonLd(
     });
   }
 
-  if (slug === 'case-studies') {
-    return buildCaseStudiesJsonLd({
-      locale,
-      path,
-      name: page.title,
-      description,
-      dateModified: page.updatedAt ?? null,
-      layout: page.layout ?? [],
-    });
-  }
-
   return buildWebPageJsonLd({
     person,
     locale,
@@ -322,8 +314,8 @@ export default async function Page({ params, searchParams }: PageProps<'/[locale
           );
         })();
 
-  // Semantic <h1> guarantee: case-studies / tech-radar / career have no block
-  // that emits one. The title renders as h1 only when no hero block exists,
+  // Semantic <h1> guarantee: pages without a hero block (e.g. career) have no
+  // block that emits one. The title renders as h1 only when no hero block exists,
   // since the hero already emits its own (one h1 per page).
   //
   // Hero variant: only the homepage keeps the full hero (4-metric strip). Every
@@ -333,6 +325,8 @@ export default async function Page({ params, searchParams }: PageProps<'/[locale
   const layout = page.layout ?? [];
   const isHome = slug === 'home';
   const heroIndex = layout.findIndex((block) => block.blockType === 'hero');
+  // `#references` (Ziel des 301 von `/case-studies`): genau ein Block pro Seite.
+  const referencesIndex = referencesAnchorIndex(layout);
   const heroVariant: 'home' | 'compact' = isHome ? 'home' : 'compact';
   // Breadcrumb eyebrow for subpage heroes: `Start // Werdegang`. The leading
   // label is CMS copy (`chrome.breadcrumbHome`), the page title is CMS content.
@@ -345,15 +339,13 @@ export default async function Page({ params, searchParams }: PageProps<'/[locale
     <>
       <JsonLdScript data={jsonLd} />
       <article className="mx-auto w-full max-w-6xl">
-        {heroIndex === -1 && (
-          <header className="mb-8 border-b border-border pb-6 pt-6 lg:pt-10">
-            <h1 className="font-heading text-4xl font-bold tracking-[-0.03em] text-foreground lg:text-5xl">
-              {page.title}
-            </h1>
-          </header>
-        )}
+        {/* Seitentitel nur ohne eigenen Einstiegsblock: `planHero` trägt die
+            H1 der Startseite selbst (sonst zwei H1). */}
+        {needsPageTitleHeading(layout) && <PageTitleHeader title={page.title} />}
         {layout.map((block, index: number) =>
-          block.blockType === 'hero' ? (
+          // Only the first `systemMap` renders: its panel IDs (`layer-<key>`)
+          // are the deep-link targets and must be unique on the page.
+          isRepeatedSystemMap(layout, index) ? null : block.blockType === 'hero' ? (
             <HeroBlock
               key={index}
               block={block}
@@ -366,6 +358,7 @@ export default async function Page({ params, searchParams }: PageProps<'/[locale
               key={index}
               block={block}
               locale={locale}
+              referencesAnchor={index === referencesIndex}
               // Only the first `projectShowcase` renders (design § 3): two listings
               // would duplicate the `?page=` set, the pagination landmark and
               // the `ItemList`. Later copies render nothing.

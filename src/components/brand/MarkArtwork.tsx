@@ -33,7 +33,10 @@ function paint(mode: MarkPaint, cssVar: string, slot: keyof MarkPalette, index: 
     const value = mode.palette[slot];
     return Array.isArray(value) ? (value as readonly string[])[index] : (value as string);
   }
-  return `var(--mark-${cssVar}${index === 0 ? '' : `-${index}`})`;
+  // Gradient slots (arrays) are declared as `--mark-<slot>-0..2`; single-colour
+  // slots as `--mark-<slot>`. Emitting `--mark-<slot>` for stop 0 of a gradient
+  // referenced an undeclared property, so that stop fell back to black.
+  return `var(--mark-${cssVar}${Array.isArray(MARK_PALETTE_DARK[slot]) ? `-${index}` : ''})`;
 }
 
 /**

@@ -8,16 +8,23 @@ import React from 'react';
  * Spec:
  * - ≥ 44 px tall (`min-h-11`) → touch-target rule on mobile;
  * - `whitespace-nowrap` + `shrink-0` icons → labels never wrap mid-word;
- * - fixed border + transparent→surface colours only, so hover/focus never
- *   change the box (no CLS), and the focus ring is drawn as an outline;
+ * - fixed 1px `line-2` border on a flat `sheet` surface, no radius; hover only
+ *   darkens the border to `ink`, so hover/focus never change the box (no CLS),
+ *   and the focus ring is drawn as an outline (2px `sea`, 3px outside);
  * - `mono-label` (uppercase mono) is the house style for chips.
  */
-export const actionButtonClass =
-  'mono-label inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-[6px] border border-border bg-surface-raised px-3 text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+export const actionButtonBaseClass =
+  'mono-label inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap border px-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-sea';
+
+/** Idle tone of the action chip; state variants (e.g. CopyButton "copied") swap it, never stack on it. */
+export const actionButtonToneClass = 'border-line-2 bg-sheet text-ink hover:border-ink';
+
+export const actionButtonClass = `${actionButtonBaseClass} ${actionButtonToneClass}`;
 
 /**
- * Precision CTA interaction (§3.3), shared by the hero and CTA buttons:
- * - hover: hairline sharpens to emerald + a 1px lift (`translate3d`),
+ * Legacy CTA interaction (§3.3) — only the old HeroBlock still uses it (Gate 4
+ * removes it together with the hero); Plankopf buttons have no lift/press:
+ * - hover: border/fill change + a 1px lift (`translate3d`),
  * - active: instant tactile press (`scale(.985)`, 80ms),
  * - the arrow child glides 3px in its direction via `group-hover:` on the
  *   caller (`.cta-arrow`).

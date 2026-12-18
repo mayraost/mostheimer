@@ -7,6 +7,7 @@ import type { Page } from '@/payload-types';
  * back to the layout's global site description. Rather than change the schema
  * (migration + admin UI), the description is taken from the first content-
  * bearing block: an intentional short summary (`hero.subheading`,
+ * `planHero.subline`, the `intro` of the Plankopf blocks,
  * `statusBlock.description`) wins, otherwise the first text block
  * (`techSection.body`, `caseStudy.context`, `richText`, `imageText.text`,
  * `callToAction.text`).
@@ -36,6 +37,13 @@ function blockText(block: PageBlock): string {
   switch (block.blockType) {
     case 'hero':
       return block.subheading ?? '';
+    case 'planHero':
+      return block.subline ?? '';
+    case 'systemMap':
+    case 'tradeOffs':
+    case 'beyondWork':
+    case 'topicMatrix':
+      return block.intro ?? '';
     case 'statusBlock':
       return block.description ?? '';
     case 'techSection':

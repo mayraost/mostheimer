@@ -24,8 +24,7 @@ type ArchPrinciple = NonNullable<ArchLayer['principles']>[number];
  *   Home/End jump to the ends; Enter/Space activates.
  * - The detail panel is a `tabpanel` labelled by the active tab and has
  *   `tabIndex={0}` so it can be scrolled by keyboard.
- * - Flow pulses animate transform/opacity only and stop under
- *   prefers-reduced-motion and body.no-animations.
+ * - The flow connector between layers is a static line; no pulse animation.
  */
 export type ArchitectureCopy = {
   defaultSectionLabel: string;
@@ -200,11 +199,7 @@ export function ArchitectureDiagramBlock({
                       className="pointer-events-none absolute left-8 top-full z-10 h-2 w-px -translate-x-1/2 overflow-hidden bg-border"
                     >
                       <span
-                        className={`block h-2 w-px ${
-                          selected
-                            ? 'bg-primary motion-safe:animate-[flow-pulse_1.8s_ease-in-out_infinite]'
-                            : 'bg-transparent'
-                        }`}
+                        className={`block h-2 w-px ${selected ? 'bg-primary' : 'bg-transparent'}`}
                       />
                     </span>
                   )}
@@ -242,7 +237,7 @@ export function ArchitectureDiagramBlock({
                     <span className="min-w-0">
                       <span className="flex items-center gap-2 font-heading text-base font-semibold tracking-tight text-foreground">
                         {layer.title}
-                        {selected && <StatusDot className="animate-status-pulse" />}
+                        {selected && <StatusDot />}
                       </span>
                       {layer.subtitle && (
                         <span className="mono-label mt-1 block text-muted-foreground">

@@ -18,9 +18,9 @@ describe('isSafeHref', () => {
     '../up',
     'https://mostheimer.de/de',
     'http://example.com/x?y=1#z',
-    'mailto:mail@mostheimer.de',
-    'tel:+4917663787951',
-    'tel:+49 (176) 63 78 79 51',
+    'mailto:mail@example.com',
+    'tel:+490000000000',
+    'tel:+49 (000) 0000000',
   ])('accepts legitimate editorial link %s', (value) => {
     expect(isSafeHref(value)).toBe(true);
   });

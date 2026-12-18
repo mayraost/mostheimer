@@ -26,25 +26,25 @@ import { compile, type CompileOptions } from '@tailwindcss/node';
  */
 const CRITICAL_404_SOURCE = [
   'flex inline-flex hidden block inline-block flex-col flex-wrap items-center justify-between',
-  'justify-center gap-1 gap-3 gap-6 gap-x-5 gap-y-2 flex-1 min-w-0 w-full',
-  'h-16 h-9 w-9 max-w-6xl max-w-lg min-h-page min-h-11 min-h-[50vh] mx-auto',
-  'px-4 px-6 py-4 py-8 p-8 pt-4 mb-3 mb-4 mb-8 mr-2 mt-auto mt-1 sticky top-0 z-50',
-  'border border-b border-t border-l border-border border-border-strong border-primary',
-  'rounded-[6px] rounded-[8px] rounded-lg rounded-full',
-  'bg-background/85 bg-surface bg-surface/40 bg-surface-raised bg-primary bg-primary-muted bg-error',
-  'text-base text-lg text-sm text-xs text-4xl font-bold font-semibold tracking-tight text-center',
-  'leading-relaxed text-foreground text-muted-foreground text-primary text-primary-foreground',
-  'text-error text-warning align-middle',
-  'h-1.5 w-1.5 h-4 w-4 h-5 w-5 backdrop-blur-xl transition-colors cursor-pointer',
-  'mono-label dot-grid sr-only',
-  'hover:text-primary hover:bg-primary-hover hover:border-primary',
+  'justify-center gap-1 gap-2 gap-3 gap-6 gap-x-3 gap-x-5 flex-1 min-w-0 w-full shrink-0',
+  'h-16 min-h-16 h-7 w-auto sm:h-8 max-w-6xl max-w-lg min-h-page min-h-11 min-h-[50vh] mx-auto',
+  'px-4 px-6 py-4 py-8 p-8 pt-4 mb-3 mb-4 mb-8 mt-auto sticky top-0 z-50',
+  // Plankopf palette only: flat surfaces, hairlines, no radius/blur/shadow.
+  'border border-b border-t border-line border-line-2 border-ink',
+  'bg-paper bg-sheet bg-sea-wash bg-ink bg-slate',
+  'text-base text-lg text-sm text-xs text-4xl font-bold font-semibold font-heading tracking-tight text-center',
+  'leading-relaxed text-ink text-slate text-sea text-paper text-signal',
+  'h-1.5 w-1.5 h-4 w-4 h-5 w-5 transition-colors cursor-pointer',
+  'mono-label sr-only lg:inline',
+  'hover:text-ink hover:border-ink hover:border-sea hover:bg-sea',
+  'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-sea',
   'md:px-8 md:flex-row md:items-center md:justify-between',
   'cursor-not-allowed pointer-events-none',
 ].join(' ');
 
 /**
  * next/font emits ONE hashed class per font family on <body>
- * (`._variable { --font-space-grotesk: ... }`). The names are BUILD-GENERATED,
+ * (`._variable { --font-schibsted: ... }`). The names are BUILD-GENERATED,
  * so they cannot be listed as Tailwind candidates (measured: `_variable` is
  * never emitted by `@source inline`, whatever the notation).
  *
@@ -52,7 +52,7 @@ const CRITICAL_404_SOURCE = [
  *  1. The global 404 keeps the real document shell (`<body class="<hash>_variable">`),
  *     so those declarations must be part of the critical stylesheet — otherwise
  *     the font tokens stay undefined and the page falls back to system fonts
- *     (measured: "Space Grotesk" missing, `document.fonts.check` false).
+ *     (measured: the web font missing, `document.fonts.check` false).
  *  2. `prebuild` runs BEFORE the build that creates the hashes, so the emitted
  *     CSS is not available yet (fresh checkout / `rm -rf .next`).
  *
@@ -66,21 +66,23 @@ export const CRITICAL_FONT_CLASS = 'critical-fonts';
 /**
  * Declares the font tokens AND the derived stacks on the element itself. The
  * globals.css body rule sets `--font-heading/--font-body/--font-mono` from
- * `--font-space-grotesk-stack`; in the error document there is no matching
+ * `--font-schibsted-stack` / `--font-atkinson-stack`; in the error document there is no matching
  * <body> class, so the stacks have to be repeated here — otherwise `font-heading`
  * resolves to the empty fallback (measured: h1 fell back to ui-sans-serif while
  * the raw next/font token was present).
  */
 const CRITICAL_FONT_RULES =
   '.critical-fonts{' +
-  '--font-space-grotesk:"Space Grotesk","Space Grotesk Fallback",ui-sans-serif;' +
-  '--font-jetbrains-mono:"JetBrains Mono","JetBrains Mono Fallback",ui-monospace;' +
-  '--font-space-grotesk-stack:var(--font-space-grotesk),ui-sans-serif,system-ui,sans-serif;' +
-  '--font-jetbrains-mono-stack:var(--font-jetbrains-mono),ui-monospace,SFMono-Regular,Menlo,monospace;' +
-  '--font-sans:var(--font-space-grotesk-stack);' +
-  '--font-heading:var(--font-space-grotesk-stack);' +
-  '--font-body:var(--font-space-grotesk-stack);' +
-  '--font-mono:var(--font-jetbrains-mono-stack);' +
+  '--font-schibsted:"Schibsted Grotesk","Schibsted Grotesk Fallback",ui-sans-serif;' +
+  '--font-atkinson:"Atkinson Hyperlegible Next","Atkinson Hyperlegible Next Fallback",ui-sans-serif;' +
+  '--font-atkinson-mono:"Atkinson Hyperlegible Mono","Atkinson Mono Fallback",ui-monospace;' +
+  '--font-schibsted-stack:var(--font-schibsted),ui-sans-serif,system-ui,sans-serif;' +
+  '--font-atkinson-stack:var(--font-atkinson),ui-sans-serif,system-ui,sans-serif;' +
+  '--font-atkinson-mono-stack:var(--font-atkinson-mono),ui-monospace,SFMono-Regular,Menlo,monospace;' +
+  '--font-sans:var(--font-atkinson-stack);' +
+  '--font-heading:var(--font-schibsted-stack);' +
+  '--font-body:var(--font-atkinson-stack);' +
+  '--font-mono:var(--font-atkinson-mono-stack);' +
   '--default-font-family:var(--font-body);' +
   '--default-mono-font-family:var(--font-mono);' +
   'font-family:var(--font-body);' +
@@ -105,7 +107,7 @@ function extractFontVariableRules(projectRoot: string): string {
       if (!entry.endsWith('.css')) continue;
       const content = readFileSync(full, 'utf8');
       for (const match of content.matchAll(
-        /(\.[A-Za-z0-9_-]+_variable\{[^}]*--font-(?:space-grotesk|jetbrains-mono)[^}]*\})/g,
+        /(\.[A-Za-z0-9_-]+_variable\{[^}]*--font-(?:schibsted|atkinson(?:-mono)?)[^}]*\})/g,
       )) {
         rules.set(match[1], match[1]);
       }
@@ -137,7 +139,7 @@ export async function buildCritical404Css(
     .filter(Boolean)
     .join('\n');
   // Font tokens without a fallback invalidate the whole declaration (Times).
-  // MEASURED: next/font only defines --font-space-grotesk after its own CSS is
+  // MEASURED: next/font only defines --font-schibsted after its own CSS is
   // applied; the global body rule otherwise wins with `--font-sans`. Hence the
   // fallback is appended here.
   const withFallbacks = css.replace(

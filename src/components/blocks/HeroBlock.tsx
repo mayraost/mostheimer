@@ -31,7 +31,7 @@ export type HeroCopy = {
 };
 
 /**
- * Hero: oversized Space Grotesk display, mono status chips (filled + outline),
+ * Hero: oversized Schibsted Grotesk display, mono status chips (filled + outline),
  * a dense CTA row (primary + ghost) and an optional portrait slot. The portrait
  * is a typographic placeholder on purpose — no stock photo — until a real image
  * is uploaded in the CMS.

@@ -5,7 +5,8 @@ import type { ProjectDetailCopy } from '@/components/projects/ProjectDetail';
 import type { ProjectView } from '@/components/projects/projectView';
 import type { ProjectShowcaseItem, ProjectShowcaseView } from '@/components/projects/showcaseView';
 import { getTranslation } from '@/lib/translations';
-import { mockCopy, mockTranslations } from '@/stories/mockTranslations';
+import { mockCopy, mockTranslations, mockTranslationsEn } from '@/stories/mockTranslations';
+import type { FrontendLocale } from '@/cms/cache/frontend/routes';
 import {
   bentoGridFull,
   callToActionPrimary,
@@ -170,19 +171,30 @@ export const previewProjectListing: ProjectShowcaseView = {
 /* ── Live-Preview: Copy + Seiten ───────────────────────────────────────── */
 
 /**
- * Alle Copy-Gruppen, die der Preview-Dispatcher braucht. `mockCopy` deckt die
- * Block-Bundles ab; `status` und `imageText` liegen nicht als Bundle vor und
- * kommen deshalb über den typisierten Reader aus der `COPY_KEYS`-Registry
- * (derselbe Seed, den die CMS-Migration schreibt).
+ * Alle Copy-Gruppen, die der Preview-Dispatcher braucht, je Locale. `mockCopy`
+ * deckt die Block-Bundles ab; `status` und `imageText` liegen nicht als Bundle
+ * vor und kommen deshalb über den typisierten Reader aus der `COPY_KEYS`-
+ * Registry (derselbe Seed, den die CMS-Migration schreibt).
  */
-export const previewCopy: PreviewCopy = {
-  ...mockCopy,
-  status: { gaugeLabel: getTranslation(mockTranslations, 'blocks.status.gaugeLabel') },
-  imageText: {
-    eyebrow: getTranslation(mockTranslations, 'blocks.imageText.eyebrow'),
-    imagePlaceholder: getTranslation(mockTranslations, 'blocks.imageText.imagePlaceholder'),
-  },
+function buildPreviewCopy(locale: FrontendLocale): PreviewCopy {
+  const translations = locale === 'en' ? mockTranslationsEn : mockTranslations;
+  return {
+    ...mockCopy[locale],
+    status: { gaugeLabel: getTranslation(translations, 'blocks.status.gaugeLabel') },
+    imageText: {
+      eyebrow: getTranslation(translations, 'blocks.imageText.eyebrow'),
+      imagePlaceholder: getTranslation(translations, 'blocks.imageText.imagePlaceholder'),
+    },
+  };
+}
+
+export const previewCopyByLocale: Record<FrontendLocale, PreviewCopy> = {
+  de: buildPreviewCopy('de'),
+  en: buildPreviewCopy('en'),
 };
+
+/** Deutsche Preview-Copy (Default aller bestehenden Stories). */
+export const previewCopy: PreviewCopy = previewCopyByLocale.de;
 
 /** Home-Draft mit den Blöcken, die im Admin-iframe live gemerged werden. */
 export const previewPageHome = {
@@ -239,8 +251,8 @@ export const previewPageProjects = {
 export const personIdentity: PersonIdentity = {
   siteName: 'Mayra Ostheimer',
   personName: 'Mayra Ostheimer',
-  email: 'hallo@mostheimer.de',
-  telephone: '+49 151 0000000',
+  email: 'mail@example.com',
+  telephone: '+49 000 0000000',
   streetAddress: 'Musterweg 1',
   postalCode: '12345',
   addressLocality: 'Musterstadt',
@@ -287,28 +299,5 @@ export const careerLayout = [
         role: 'Developer',
       },
     ],
-  },
-] satisfies PageBlock[];
-
-/** Case-Studies-Seite: `client` wird `name`, `context` die Beschreibung. */
-export const caseStudyLayout = [
-  {
-    id: 'case-1',
-    blockType: 'caseStudy',
-    client: 'BORA',
-    period: '2019 – 2024',
-    role: 'Frontend Architect',
-    context:
-      'Produktkonfigurator mit hoher Lastspitze: Inhalte, Preise und Varianten mussten ohne Neubau konsistent bleiben.',
-    link: 'https://www.bora.com',
-    linkLabel: 'bora.com',
-  },
-  {
-    id: 'case-2',
-    blockType: 'caseStudy',
-    client: 'Allianz',
-    period: '2014 – 2019',
-    role: 'Software Engineer',
-    context: 'Beratungsstrecke mit mehreren Schritten und klaren Abbruchpfaden.',
   },
 ] satisfies PageBlock[];

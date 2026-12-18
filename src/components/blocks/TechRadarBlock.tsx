@@ -79,7 +79,7 @@ export function TechRadarBlock({
           <div className="flex flex-wrap items-center gap-1.5">
             {copy.tierCore && <Chip variant="fill">{copy.tierCore}</Chip>}
             {copy.tierProven && <Chip variant="solid">{copy.tierProven}</Chip>}
-            {copy.tierFocus && <Chip variant="cyan">{copy.tierFocus}</Chip>}
+            {copy.tierFocus && <Chip variant="accent">{copy.tierFocus}</Chip>}
           </div>
         </div>
 

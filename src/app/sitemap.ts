@@ -4,6 +4,7 @@ import { envConfig } from '@/envConfig';
 import { getCachedAllPages, getCachedAllProjects } from '@/cms/cache/frontend/frontendCache';
 import { PROJECT_SHOWCASE_SLUG, normalizeRouteSlug, slugToPath } from '@/cms/cache/frontend/routes';
 import type { FrontendLocale } from '@/cms/cache/frontend/routes';
+import { isLegacyRedirectSlug } from '@/lib/legacyRedirects';
 
 // Pages come from the DB, which only exists at runtime (the Coolify build has
 // no DB). connection() aborts the build prerender so an empty DB fallback is
@@ -27,6 +28,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const sitemapEntries: MetadataRoute.Sitemap = [];
 
   docs.forEach((page) => {
+    // Retired slugs (`LEGACY_REDIRECTS`) answer 301 — never list them, even
+    // while the old CMS page still exists. `/about` is an alias of `career`
+    // (rewrite) and is never a page document, so it cannot appear here.
+    if (isLegacyRedirectSlug(page.slug)) return;
     const slugPath = slugToPath(page.slug);
     // `updatedAt` is document-wide, not per locale: both language variants
     // carry the same lastmod.

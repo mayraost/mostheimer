@@ -42,11 +42,11 @@ const meta = {
     skipToContent: 'Zum Inhalt springen',
     children: (
       <div className="mx-auto w-full max-w-6xl px-4 py-10 md:px-8">
-        <p className="mono-label text-primary">{'// app shell'}</p>
-        <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight text-foreground">
+        <p className="mono-label text-sea">{'// app shell'}</p>
+        <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight text-ink">
           Dokument-Rahmen
         </h1>
-        <p className="mt-3 max-w-prose text-base text-muted-foreground">
+        <p className="mt-3 max-w-prose text-base text-slate">
           Alles innerhalb von <code className="font-mono text-sm">&lt;body&gt;</code> kommt aus dem
           Layout: Skip-Link, Chrome und Seiteninhalt.
         </p>
@@ -93,25 +93,25 @@ export const Bootstraps: Story = {
   render: () => (
     <div className="flex flex-col gap-6">
       <section className="flex flex-col gap-2">
-        <p className="mono-label text-primary">{'// theme-bootstrap'}</p>
-        <p className="text-sm text-muted-foreground">
+        <p className="mono-label text-sea">{'// theme-bootstrap'}</p>
+        <p className="text-sm text-slate">
           Setzt <code className="font-mono">html.dark</code>/
-          <code className="font-mono">.light</code> vor dem ersten Paint — Default ist Dark, auch
-          bei hellem OS.
+          <code className="font-mono">.light</code> vor dem ersten Paint — Default ist Light
+          („Tag“), auch bei dunklem OS.
         </p>
-        <pre className="overflow-x-auto rounded-[6px] border border-border bg-surface p-4 font-mono text-xs text-foreground">
+        <pre className="overflow-x-auto border border-line bg-sheet p-4 font-mono text-xs text-ink">
           {THEME_BOOTSTRAP}
         </pre>
       </section>
 
       <section className="flex flex-col gap-2">
-        <p className="mono-label text-primary">{'// motion-bootstrap'}</p>
-        <p className="text-sm text-muted-foreground">
+        <p className="mono-label text-sea">{'// motion-bootstrap'}</p>
+        <p className="text-sm text-slate">
           Doppelter Guardrail: <code className="font-mono">html.motion-assets</code> scharf nur bei
           Animationen an, sonst <code className="font-mono">body.no-animations</code> (auch bei
           <code className="font-mono">prefers-reduced-motion: reduce</code>).
         </p>
-        <pre className="overflow-x-auto rounded-[6px] border border-border bg-surface p-4 font-mono text-xs text-foreground">
+        <pre className="overflow-x-auto border border-line bg-sheet p-4 font-mono text-xs text-ink">
           {MOTION_BOOTSTRAP}
         </pre>
       </section>

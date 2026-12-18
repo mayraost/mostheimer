@@ -38,7 +38,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     block: skillsetDefault,
-    copy: mockCopy.skillset,
+    copy: mockCopy.de.skillset,
   },
 };
 
@@ -50,7 +50,7 @@ export const WithoutHighlight: Story = {
       ...skillsetDefault,
       items: skillsetDefault.items.map((item) => ({ ...item, highlight: false })),
     },
-    copy: mockCopy.skillset,
+    copy: mockCopy.de.skillset,
   },
 };
 
@@ -59,7 +59,7 @@ export const WithoutIcons: Story = {
   name: 'Ohne Icons',
   args: {
     block: skillsetWithoutIcons,
-    copy: mockCopy.skillset,
+    copy: mockCopy.de.skillset,
   },
 };
 
@@ -68,7 +68,7 @@ export const WithoutCta: Story = {
   name: 'Ohne CTA',
   args: {
     block: skillsetWithoutCta,
-    copy: mockCopy.skillset,
+    copy: mockCopy.de.skillset,
   },
 };
 
@@ -77,7 +77,7 @@ export const Empty: Story = {
   name: 'Leer',
   args: {
     block: skillsetEmpty,
-    copy: mockCopy.skillset,
+    copy: mockCopy.de.skillset,
   },
 };
 
@@ -86,7 +86,7 @@ export const AllVariants: Story = {
   name: 'Alle Varianten',
   args: {
     block: skillsetDefault,
-    copy: mockCopy.skillset,
+    copy: mockCopy.de.skillset,
   },
   render: ({ copy }) => (
     <div className="flex flex-col gap-2">

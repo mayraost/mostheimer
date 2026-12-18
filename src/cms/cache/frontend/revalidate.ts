@@ -9,6 +9,7 @@ import {
   projectPath,
 } from './routes';
 import { normalizeSlug } from './utils';
+import { isLegacyRedirectSlug } from '@/lib/legacyRedirects';
 
 /**
  * On-demand cache invalidation (OSR) + Cloudflare edge purge.
@@ -114,7 +115,9 @@ export function registerPageSlugs(slugs: readonly string[]): void {
   const pages = registries().pages;
   for (const slug of slugs) {
     const normalized = normalizeSlug(slug);
-    if (normalized) pages.add(normalized);
+    // Retired slugs (`LEGACY_REDIRECTS`) are 301s, not content routes: never a
+    // purge target, even while the old CMS document still exists.
+    if (normalized && !isLegacyRedirectSlug(normalized)) pages.add(normalized);
   }
   for (const slug of LISTING_SLUGS) pages.add(slug);
 }
@@ -196,7 +199,9 @@ export function edgePurgePathsForTag(
   const routeSlugs = [
     'home',
     ...LISTING_SLUGS,
-    ...slugs.filter((slug) => slug !== 'home' && !LISTING_SLUGS.has(slug)),
+    ...slugs.filter(
+      (slug) => slug !== 'home' && !LISTING_SLUGS.has(slug) && !isLegacyRedirectSlug(slug),
+    ),
   ];
   const contentPaths = routeSlugs.flatMap((slug) =>
     FRONTEND_LOCALES.map((locale) => pagePath(locale, slug)),
@@ -213,6 +218,8 @@ export function edgePurgePathsForTag(
 
   if (tag.startsWith('cms:pages:')) {
     const slug = normalizeSlug(tag.slice('cms:pages:'.length));
+    // A save of a retired page changes nothing public: its URLs are 301s.
+    if (isLegacyRedirectSlug(slug)) return [];
     return FRONTEND_LOCALES.map((locale) => pagePath(locale, slug));
   }
 

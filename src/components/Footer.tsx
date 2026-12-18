@@ -5,6 +5,22 @@ import { safeHrefOrNull } from '@/lib/safeHref';
 import { getPathname } from '@/components/serverPathname';
 import type { Translation } from '@/payload-types';
 
+/**
+ * Footer link styling. Same active rule as the drawer and the desktop bar
+ * (`isActiveNavLink`); the active entry gets the Plankopf menu marker — a 2px
+ * `signal` underline plus `font-semibold` (not colour alone) and
+ * `aria-current="page"`. The underline slot is always reserved
+ * (`border-transparent`), so the active state never shifts the row.
+ */
+function footerLinkClass(active: boolean): string {
+  return [
+    'mono-label inline-flex min-h-11 items-center border-b-2 transition-colors',
+    active
+      ? 'border-signal font-semibold text-ink'
+      : 'border-transparent text-slate hover:text-ink',
+  ].join(' ');
+}
+
 export async function Footer({
   navLinks,
   cookieSettingsLabel,
@@ -53,19 +69,25 @@ export async function Footer({
   const pathname = await getPathname();
 
   return (
-    <footer className="mt-auto w-full border-t border-border bg-surface/40">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 md:flex-row md:items-center md:justify-between md:px-8">
+    <footer className="mt-auto w-full border-t border-line bg-sheet">
+      <div className="mx-auto flex w-full max-w-[84rem] flex-col gap-6 px-4 py-8 md:flex-row md:items-center md:justify-between md:px-8">
         <div className="flex items-center gap-3">
-          <span className="mono-label flex h-8 w-8 items-center justify-center rounded-[6px] border border-primary/40 bg-primary-muted text-primary">
+          <span
+            aria-hidden="true"
+            className="mono-label flex h-8 w-8 items-center justify-center border border-line bg-sea-wash text-sea"
+          >
             MO
           </span>
           <div>
-            <p className="font-heading text-base font-semibold tracking-tight text-foreground">
+            <p className="font-heading text-base font-semibold tracking-tight text-ink">
               {brandName}
             </p>
             {brandClaim ? (
-              <p className="mono-label text-muted-foreground">
-                <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-primary align-middle" />
+              <p className="mono-label text-slate">
+                <span
+                  aria-hidden="true"
+                  className="mr-2 inline-block h-1.5 w-1.5 bg-sea align-middle"
+                />
                 {brandClaim}
               </p>
             ) : null}
@@ -84,23 +106,9 @@ export async function Footer({
                     <li key={item.id || index}>
                       <Link
                         href={href as string}
-                        /*
-                         * Same active rule as the drawer (one source:
-                         * `isActiveNavLink`). The footer is a quiet surface, so the
-                         * signal is emerald text + a leading dot instead of a rail.
-                         */
-                        className={[
-                          'mono-label inline-flex min-h-11 items-center gap-1.5 transition-colors',
-                          active ? 'text-primary' : 'text-muted-foreground hover:text-primary',
-                        ].join(' ')}
+                        className={footerLinkClass(active)}
                         aria-current={active ? 'page' : undefined}
                       >
-                        {active && (
-                          <span
-                            aria-hidden="true"
-                            className="h-1.5 w-1.5 rounded-full bg-primary"
-                          />
-                        )}
                         {item.label}
                       </Link>
                     </li>
@@ -110,12 +118,7 @@ export async function Footer({
                 <li>
                   <Link
                     href={`${localePath}/docs`}
-                    className={[
-                      'mono-label inline-flex min-h-11 items-center gap-1.5 transition-colors',
-                      isActiveNavLink(`${localePath}/docs`, pathname)
-                        ? 'text-primary'
-                        : 'text-muted-foreground hover:text-primary',
-                    ].join(' ')}
+                    className={footerLinkClass(isActiveNavLink(`${localePath}/docs`, pathname))}
                     aria-current={
                       isActiveNavLink(`${localePath}/docs`, pathname) ? 'page' : undefined
                     }
@@ -128,12 +131,7 @@ export async function Footer({
                 <li>
                   <Link
                     href={`${localePath}/mcp`}
-                    className={[
-                      'mono-label inline-flex min-h-11 items-center gap-1.5 transition-colors',
-                      isActiveNavLink(`${localePath}/mcp`, pathname)
-                        ? 'text-primary'
-                        : 'text-muted-foreground hover:text-primary',
-                    ].join(' ')}
+                    className={footerLinkClass(isActiveNavLink(`${localePath}/mcp`, pathname))}
                     aria-current={
                       isActiveNavLink(`${localePath}/mcp`, pathname) ? 'page' : undefined
                     }
@@ -142,28 +140,32 @@ export async function Footer({
                   </Link>
                 </li>
               ) : null}
-              <li>
-                {/* Client-Komponente (der Footer ist eine Server-Komponente):
-                    oeffnet den Consent-Dialog ueber `CONSENT_OPEN_EVENT`. */}
-                <ConsentSettingsLink label={settingsLabel} />
-              </li>
+              {/* Client-Komponente (der Footer ist eine Server-Komponente):
+                  oeffnet den Consent-Dialog ueber `CONSENT_OPEN_EVENT`. Ohne
+                  Label kein Eintrag — ein Button ohne Namen ist nicht bedienbar
+                  (axe `button-name`, Story `MinimalCopy`). */}
+              {settingsLabel ? (
+                <li>
+                  <ConsentSettingsLink label={settingsLabel} className={footerLinkClass(false)} />
+                </li>
+              ) : null}
             </ul>
           </nav>
         )}
       </div>
-      <div className="border-t border-border">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-1 px-4 py-4 md:flex-row md:items-center md:justify-between md:px-8">
-          <p className="mono-label text-muted-foreground">
+      <div className="border-t border-line">
+        <div className="mx-auto flex w-full max-w-[84rem] flex-col gap-1 px-4 py-4 md:flex-row md:items-center md:justify-between md:px-8">
+          <p className="mono-label text-slate">
             {/* "© <year> <brand> · <rights>": the brand is data (site-settings),
                 the rights sentence is CMS copy. Empty parts are skipped. */}
             {['© ' + new Date().getFullYear(), brandName, rightsLabel].filter(Boolean).join(' · ')}
           </p>
           {credits ? (
-            <p className="mono-label text-muted-foreground">
+            <p className="mono-label text-slate">
               {credits.split('/').map((segment, index, all) => (
                 <span key={`${segment}-${index}`}>
                   {segment.trim()}
-                  {index < all.length - 1 && <span className="text-primary">{' / '}</span>}
+                  {index < all.length - 1 && <span className="text-sea">{' / '}</span>}
                 </span>
               ))}
             </p>

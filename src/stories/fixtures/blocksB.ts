@@ -445,8 +445,8 @@ export const techSectionDefault = {
   heading: 'Caching ohne Redeploy',
   body: 'Die öffentlichen Routen werden statisch gerendert und über Cache-Tags invalidiert. Ein Publish im CMS stößt die Invalidierung im selben Request an, der den Datensatz schreibt — es gibt keinen zweiten Pfad, der „irgendwann" aufräumt.\n\nLange TTLs sind dadurch reine Ausfall-Resistenz: Wenn der Origin-Container fehlt, liefert der Edge weiter aus. Korrektheit kommt aus dem Flush, nicht aus der Frist.',
   keyFacts: [
-    { id: 'kf-1', label: 'E-Mail', value: 'kontakt@mostheimer.de' },
-    { id: 'kf-2', label: 'Telefon', value: '+49 151 2345678' },
+    { id: 'kf-1', label: 'E-Mail', value: 'mail@example.com' },
+    { id: 'kf-2', label: 'Telefon', value: '+49 000 0000000' },
     { id: 'kf-3', label: 'Profile', value: 'github.com/mayraost · linkedin.com/in/mayraost' },
     { id: 'kf-4', label: 'Caching', value: 'Cloudflare Edge' },
   ],
@@ -465,7 +465,7 @@ export const techSectionLong = {
   heading: 'Anbieterkennzeichnung',
   body: 'Die folgenden Angaben gelten für alle Inhalte unter dieser Domain. Sie sind bewusst als Fließtext gepflegt und nicht als Tabelle, weil sich die rechtlichen Vorgaben zwischen den Fassungen ändern und die Redaktion sie ohne Schema-Änderung nachziehen können muss.\n\nVerantwortlich für den Inhalt ist die im Impressum genannte Person. Anfragen zu Inhalten richten Sie bitte an die dort hinterlegte Adresse; Anfragen zu technischen Themen an die E-Mail-Adresse im Kontaktbereich.\n\nAlle Kennzahlen in diesem Bereich stammen aus Messungen am Produktionssystem und werden bei Änderungen der Infrastruktur aktualisiert. Sie sind keine Zusicherung eines Service-Levels.\n\nFür externe Links übernehmen wir keine Haftung; zum Zeitpunkt der Verlinkung waren keine rechtswidrigen Inhalte erkennbar.',
   keyFacts: [
-    { id: 'kf-long-1', label: 'Anschrift', value: 'Kiebitzreihe, Schleswig-Holstein' },
+    { id: 'kf-long-1', label: 'Anschrift', value: 'Vor den Toren Hamburgs' },
     { id: 'kf-long-2', label: 'Registereintrag', value: 'nicht vorhanden' },
     { id: 'kf-long-3', label: 'Umsatzsteuer-ID', value: 'gemäß § 27 a UStG' },
   ],

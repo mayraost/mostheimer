@@ -8,9 +8,9 @@ import { useTranslations } from '../TranslationsProvider';
 export type CommandItem = {
   /** Stable id (page slug plus optional anchor). */
   id: string;
-  /** Display label, e.g. "Case Studies". */
+  /** Display label, e.g. "System map". */
   label: string;
-  /** Target path without locale, e.g. "/case-studies" or "#architektur". */
+  /** Target path without locale, e.g. "/architecture" or "#architektur". */
   href: string;
   /** Group in the result list. */
   group: string;
@@ -48,7 +48,7 @@ export function CommandPalette({ locale, items }: { locale: string; items: Comma
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
-  const listRef = useRef<HTMLUListElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<Element | null>(null);
 
   const close = useCallback(() => {
@@ -198,17 +198,20 @@ export function CommandPalette({ locale, items }: { locale: string; items: Comma
       <button
         type="button"
         onClick={openPalette}
-        className="mono-label group hidden h-9 items-center gap-2 rounded-[6px] border border-border bg-surface-raised/60 px-3 text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground md:inline-flex"
+        className="mono-label group hidden h-11 items-center gap-2 border border-line-2 bg-sheet px-3 text-slate transition-colors hover:border-ink hover:text-ink md:inline-flex"
         aria-label={t.triggerLabel}
         aria-haspopup="dialog"
       >
         <Search className="h-4 w-4" aria-hidden="true" />
-        <span className="hidden lg:inline">{t.triggerText}</span>
+        {/* The visible word only from `2xl`: at `xl` the header row also
+            carries the desktop navigation and needs the width. The accessible
+            name (`aria-label`) is the same at every size. */}
+        <span className="hidden 2xl:inline">{t.triggerText}</span>
         {/* The keycap is decoration: without `aria-hidden` the "K" becomes part
             of the button's accessible name ("SearchK — …"). */}
         <kbd
           aria-hidden="true"
-          className="ml-1 inline-flex items-center gap-0.5 rounded-[3px] border border-border-strong px-1 py-0.5 font-mono text-[10px] text-muted-foreground"
+          className="ml-1 inline-flex items-center gap-0.5 border border-line px-1 py-0.5 font-mono text-xs text-slate"
         >
           <Command className="h-2.5 w-2.5" aria-hidden="true" />K
         </kbd>
@@ -224,7 +227,7 @@ export function CommandPalette({ locale, items }: { locale: string; items: Comma
       <button
         type="button"
         onClick={openPalette}
-        className="flex h-11 w-11 items-center justify-center rounded-[6px] border border-border bg-surface-raised/60 text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground md:hidden"
+        className="flex h-11 w-11 items-center justify-center border border-line-2 bg-sheet text-slate transition-colors hover:border-ink hover:text-ink md:hidden"
         aria-label={t.triggerLabel}
         aria-haspopup="dialog"
       >
@@ -233,7 +236,7 @@ export function CommandPalette({ locale, items }: { locale: string; items: Comma
 
       {open && (
         <div
-          className="fixed inset-0 z-[80] flex items-start justify-center bg-background/80 p-4 backdrop-blur-sm sm:pt-[12vh]"
+          className="fixed inset-0 z-[80] flex items-start justify-center bg-paper/90 p-4 sm:pt-[12vh]"
           role="presentation"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) close();
@@ -245,14 +248,14 @@ export function CommandPalette({ locale, items }: { locale: string; items: Comma
             aria-modal="true"
             aria-labelledby="command-palette-title"
             onKeyDown={onListKeyDown}
-            className="w-full max-w-xl overflow-hidden rounded-[8px] border border-border-strong bg-surface shadow-[0_0_60px_-20px_rgba(16,185,129,0.5)]"
+            className="w-full max-w-xl border border-line-2 bg-sheet"
           >
             <h2 id="command-palette-title" className="sr-only">
               {t.title}
             </h2>
 
-            <div className="flex items-center gap-3 border-b border-border px-4">
-              <Search className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+            <div className="flex items-center gap-3 border-b border-line px-4 py-2">
+              <Search className="h-4 w-4 shrink-0 text-sea" aria-hidden="true" />
               <input
                 ref={inputRef}
                 type="text"
@@ -272,9 +275,9 @@ export function CommandPalette({ locale, items }: { locale: string; items: Comma
                 aria-autocomplete="list"
                 autoComplete="off"
                 spellCheck={false}
-                className="h-12 w-full bg-transparent font-mono text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+                className="h-10 w-full bg-transparent font-mono text-sm text-ink placeholder:text-slate"
               />
-              <kbd className="mono-label shrink-0 rounded-[3px] border border-border px-1.5 py-0.5 text-[10px] text-muted-foreground">
+              <kbd className="mono-label shrink-0 border border-line px-1.5 py-0.5 text-xs text-slate">
                 esc
               </kbd>
             </div>
@@ -284,67 +287,72 @@ export function CommandPalette({ locale, items }: { locale: string; items: Comma
               {results.length === 1 ? '' : t.resultCountPlural}
             </p>
 
-            <ul
+            {/*
+             * ARIA structure: listbox → group (named by its heading) → option.
+             * Plain list markup (`ul`/`li`) inside a listbox is not allowed
+             * (axe `aria-required-children`/`listitem`), so the containers are
+             * role-only `div`s; the empty state lives outside the listbox.
+             */}
+            {grouped.length === 0 && (
+              <p className="mono-label px-3 py-6 text-center text-slate">{t.emptyLabel}</p>
+            )}
+            <div
               ref={listRef}
               id="command-palette-results"
               role="listbox"
               aria-label={t.resultsLabel}
-              className="max-h-[min(60vh,28rem)] overflow-y-auto p-2"
+              className="max-h-[min(60vh,28rem)] overflow-y-auto p-2 empty:hidden"
             >
-              {grouped.length === 0 && (
-                <li className="mono-label px-3 py-6 text-center text-muted-foreground">
-                  {t.emptyLabel}
-                </li>
-              )}
               {grouped.map(([group, groupItems]) => (
-                <li key={group}>
-                  <p className="mono-label px-3 pb-1 pt-3 text-muted-foreground">
+                <div key={group} role="group" aria-labelledby={`command-group-${group}`}>
+                  <p id={`command-group-${group}`} className="mono-label px-3 pb-1 pt-3 text-slate">
                     {group === 'pages' ? t.groupPages : t.groupSections}
                   </p>
-                  <ul>
-                    {groupItems.map((item) => {
-                      const index = flat.indexOf(item);
-                      const active = index === effectiveIndex;
-                      return (
-                        <li key={item.id}>
-                          <button
-                            type="button"
-                            id={`command-option-${item.id}`}
-                            role="option"
-                            aria-selected={active}
-                            data-active={active}
-                            tabIndex={-1}
-                            onClick={() => run(item)}
-                            onMouseMove={() => setActiveIndex(index)}
-                            className={[
-                              // §3.5: active entry gets a 2px emerald indicator
-                              // bar on the left plus a background lift. The bar is
-                              // a box-shadow inset, so toggling it never reflows.
-                              'flex w-full items-center justify-between gap-3 rounded-[4px] px-3 py-2 text-left transition-colors duration-150 ease-out-quart',
-                              active
-                                ? 'bg-[rgba(255,255,255,0.04)] text-foreground shadow-[inset_2px_0_0_0_var(--color-primary)]'
-                                : 'text-muted-foreground hover:bg-surface-raised',
-                            ].join(' ')}
-                          >
-                            <span className="truncate text-sm">{item.label}</span>
-                            {active && (
-                              <CornerDownLeft
-                                className="h-3.5 w-3.5 shrink-0 text-primary"
-                                aria-hidden="true"
-                              />
-                            )}
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </li>
+                  {groupItems.map((item) => {
+                    const index = flat.indexOf(item);
+                    const active = index === effectiveIndex;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        id={`command-option-${item.id}`}
+                        role="option"
+                        aria-selected={active}
+                        data-active={active}
+                        tabIndex={-1}
+                        onClick={() => run(item)}
+                        onMouseMove={() => setActiveIndex(index)}
+                        className={[
+                          // Plankopf: the active option is the one place in
+                          // the palette that may use `signal` — a 2px rail on
+                          // the left (always reserved, transparent when
+                          // inactive, so toggling never reflows) plus the
+                          // non-colour cues `font-semibold`, the `sea-wash`
+                          // tint and the Enter glyph. `aria-selected` is what
+                          // assistive tech reads.
+                          'flex min-h-11 w-full items-center justify-between gap-3 border-l-2 px-3 py-2 text-left transition-colors duration-150 ease-out-quart',
+                          active
+                            ? 'border-signal bg-sea-wash font-semibold text-ink'
+                            : 'border-transparent text-slate',
+                        ].join(' ')}
+                      >
+                        <span className="truncate text-base">{item.label}</span>
+                        {active && (
+                          <CornerDownLeft
+                            className="h-3.5 w-3.5 shrink-0 text-ink"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
               ))}
-            </ul>
+            </div>
 
-            <div className="flex items-center justify-between border-t border-border px-4 py-2">
-              <span className="mono-label text-[10px] text-muted-foreground">{t.hintNavigate}</span>
-              <span className="mono-label text-[10px] text-muted-foreground">{t.hintOpen}</span>
+            <div className="flex items-center justify-between gap-3 border-t border-line px-4 py-2">
+              <span className="mono-label text-xs text-slate">{t.hintNavigate}</span>
+              <span className="mono-label text-xs text-slate">{t.hintOpen}</span>
             </div>
           </div>
         </div>

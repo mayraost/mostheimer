@@ -22,18 +22,17 @@ export type OgLocale = 'en' | 'de';
 /**
  * Brand colours for the card.
  *
- * The card is dark on purpose: the mark is an emerald→cyan neon emblem and the
- * whole identity is dark-first. A light card would either wash the mark out or
- * need a second palette, so the OG surface matches the site's default theme.
+ * The card is always the night edition of the Plankopf palette (paper
+ * `#10161A`, ink `#E7EAE5`, sea `#8DB8AD`, slate `#A7B2AE`): a share image has no
+ * theme, and the mark is painted from `MARK_PALETTE_DARK`. All text colours
+ * measure >= 8:1 against the plate.
  */
 export const OG_BRAND = {
-  background: '#090A0D',
-  surface: '#0B0D12',
-  text: '#F8FAFC',
-  muted: '#94A3B8',
-  emerald: '#10B981',
-  cyan: '#06B6D4',
-  border: '#1E293B',
+  background: MARK_PALETTE_DARK.tileFill,
+  text: MARK_PALETTE_DARK.reticleB,
+  muted: '#A7B2AE',
+  sea: MARK_PALETTE_DARK.reticleA,
+  border: MARK_PALETTE_DARK.tileStroke,
 } as const;
 
 const OG_TITLE_MAX_LENGTH = 200;
@@ -44,9 +43,8 @@ const P = MARK_PALETTE_DARK;
  * The MO monogram as a static <svg> for Satori.
  *
  * Satori has no `<defs>`-gradient support across all versions and ignores
- * `<style>`, so the ribbons are painted as flat fills (the mid stop of each
- * gradient). At 96 px the gradient is a few pixels wide — flat is visually
- * identical and cannot fail to render.
+ * `<style>`, so the ribbons are painted as flat fills (the palette's ribbons are flat anyway,
+ * so the first stop of each gradient is the colour).
  */
 export function OgMark({ size = 96 }: { size?: number }) {
   return (
@@ -91,7 +89,7 @@ export function OgMark({ size = 96 }: { size?: number }) {
       </g>
       <path d={PATHS.oTop} fill={P.oTop[0]} />
       <path d={PATHS.oBottom} fill={P.oBottom[1]} />
-      <polygon points={PATHS.bridgeGap} fill={OG_BRAND.background} />
+      <polygon points={PATHS.bridgeGap} fill={P.bridgeGap} />
       <polygon points={PATHS.bridgeLink} fill={P.oTop[0]} />
     </svg>
   );
@@ -151,7 +149,7 @@ export function splitWordmark(siteName: string): string[] {
 
 /**
  * The card itself: brand row (mark, wordmark, subline) on top, title
- * bottom-left, on the dark brand surface with an emerald→cyan hairline.
+ * bottom-left, on the night paper plate with a sea rule.
  */
 export function OgCard({ title, subtitle, wordmark, tagline }: OgCardProps) {
   return (
@@ -162,7 +160,7 @@ export function OgCard({ title, subtitle, wordmark, tagline }: OgCardProps) {
         width: '100%',
         height: '100%',
         justifyContent: 'space-between',
-        background: `linear-gradient(140deg, ${OG_BRAND.surface} 0%, ${OG_BRAND.background} 55%, #06070A 100%)`,
+        background: OG_BRAND.background,
         padding: '64px 72px',
       }}
     >
@@ -198,7 +196,7 @@ export function OgCard({ title, subtitle, wordmark, tagline }: OgCardProps) {
               marginTop: 10,
               fontSize: 15,
               letterSpacing: 2,
-              color: OG_BRAND.cyan,
+              color: OG_BRAND.sea,
             }}
           >
             {tagline ? `// ${tagline.toUpperCase()}` : ''}
@@ -213,7 +211,7 @@ export function OgCard({ title, subtitle, wordmark, tagline }: OgCardProps) {
             width: 96,
             height: 4,
             marginBottom: 28,
-            background: `linear-gradient(90deg, ${OG_BRAND.emerald} 0%, ${OG_BRAND.cyan} 100%)`,
+            background: OG_BRAND.sea,
           }}
         />
         <div

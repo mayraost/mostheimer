@@ -45,7 +45,7 @@ type Story = StoryObj<typeof meta>;
 export const Home: Story = {
   args: {
     block: heroHome,
-    copy: mockCopy.hero,
+    copy: mockCopy.de.hero,
     variant: 'home',
   },
 };
@@ -54,7 +54,7 @@ export const Home: Story = {
 export const Compact: Story = {
   args: {
     block: heroHome,
-    copy: mockCopy.hero,
+    copy: mockCopy.de.hero,
     variant: 'compact',
     eyebrow: 'Start // Kontakt',
   },
@@ -65,7 +65,7 @@ export const CompactWithoutEyebrow: Story = {
   name: 'Compact — ohne Eyebrow',
   args: {
     block: heroHome,
-    copy: mockCopy.hero,
+    copy: mockCopy.de.hero,
     variant: 'compact',
   },
 };
@@ -75,7 +75,7 @@ export const WithoutCta: Story = {
   name: 'Ohne CTA',
   args: {
     block: heroWithoutCta,
-    copy: mockCopy.hero,
+    copy: mockCopy.de.hero,
     variant: 'home',
   },
 };
@@ -85,7 +85,7 @@ export const LongHeading: Story = {
   name: 'Lange Überschrift',
   args: {
     block: heroLongHeading,
-    copy: mockCopy.hero,
+    copy: mockCopy.de.hero,
     variant: 'home',
   },
 };
@@ -95,7 +95,7 @@ export const WithBackgroundImage: Story = {
   name: 'Mit Hintergrundbild',
   args: {
     block: heroWithBackgroundImage,
-    copy: mockCopy.hero,
+    copy: mockCopy.de.hero,
     variant: 'home',
   },
 };
@@ -105,7 +105,7 @@ export const WithoutStackBadge: Story = {
   name: 'Ohne Stack-Badge',
   args: {
     block: { ...heroHome, showStackBadge: false },
-    copy: mockCopy.hero,
+    copy: mockCopy.de.hero,
     variant: 'home',
   },
 };
@@ -115,7 +115,7 @@ export const AllVariants: Story = {
   name: 'Alle Varianten',
   args: {
     block: heroHome,
-    copy: mockCopy.hero,
+    copy: mockCopy.de.hero,
   },
   render: ({ block, copy }) => (
     <div className="flex flex-col gap-16">

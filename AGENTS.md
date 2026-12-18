@@ -10,9 +10,10 @@
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Framework    | Next.js 16.5.1 (stable) – App Router, Turbopack                                                                                                                                                                |
 | Sprache      | TypeScript 6.0.3 (exakt gepinnt, strict mode) – kanonisch/Build-Autorität; natives TS 7.0.2 als `@typescript/native`-Alias-DevDep für `npm run typecheck` (Go-Compiler, 8–12× schnellerer Advisory-Typecheck)  |
-| CMS          | Payload CMS 4.0.0-beta.14 mit Lexical Rich Text (alle `@payloadcms/*` + `payload` exakt auf `4.0.0-beta.14`; Migration `20261217_164927_beta14_row_ids` ist irreversibel, `down()` wirft bewusst)                                                                                                     |
+| CMS          | Payload CMS 4.0.0-beta.14 mit Lexical Rich Text (alle `@payloadcms/*` + `payload` exakt auf `4.0.0-beta.14`; Migration `20261217_164927_beta14_row_ids` ist irreversibel, `down()` wirft bewusst)              |
 | Datenbank    | PostgreSQL (zentrale geteilte coolify-postgres; SQLite entfernt; lokale Dev ebenfalls zentrale Instanz `~/workspace/coolify-postgres` → `DATABASE_URL=postgresql://mostheimer:<pw>@localhost:5432/mostheimer`) |
 | Styling      | Tailwind CSS v4                                                                                                                                                                                                |
+| Design       | „Plankopf" (Light-first, Ink/Sea/Signal-Palette, Schibsted Grotesk + Atkinson Hyperlegible) – siehe Abschnitt „Redesign Plankopf"                                                                              |
 | Doku         | Storybook 11.0.0-beta.3 (`@storybook/nextjs-vite`, Vite-Builder) – statischer Build unter `/storybook`, siehe Abschnitt „Storybook"                                                                            |
 | Icons        | Lucide React                                                                                                                                                                                                   |
 | Node-Version | >= 26 (engine in `package.json`), npm ^11                                                                                                                                                                      |
@@ -254,6 +255,7 @@ import type { Page } from '@payload-config'; // Payload-Config-Alias
 - `CtaBlock` – Call-to-Action; Button-Pill nur rendern wenn `buttonLabel && buttonLink` gesetzt (kein leerer Pill)
 - `FeatureGridBlock` – Feature-Raster. Die `iconName`-Optionen kommen aus der statischen Liste `src/cms/blocks/featureGridIconNames.ts` (= Werte der beiden Postgres-Enums), **nicht** aus `lucide-react`: ein lucide-Bump ändert so weder Schema noch gespeicherte Inhalte. Liste nur ergänzen, nie kürzen, und nur zusammen mit einer Migration (Test `tests/int/feature-grid-icons.int.spec.ts`)
 - `ImageTextBlock` – Bild + Text
+- **Plankopf-Blöcke (Schema Gate 1, UI Gate 2, Stand 18.12.2026):** `planHero`, `systemMap`, `topicMatrix`, `tradeOffs`, `beyondWork` und `timeline.references` (+ `referencesHeading`). Schema, Renderer in beiden Dispatchern, Stories und Copy-Keys stehen; die echte DE/EN-Copy setzt Gate 3 per Payload-MCP — Details im Abschnitt „Redesign Plankopf".
 
 ### Typen generieren
 
@@ -504,106 +506,358 @@ bzw. lokaler Standalone), weil der Edge-Cache alte API-Antworten nicht kennt —
 
 ## Theming & UI
 
+### Plankopf-Tokens → siehe „Redesign Plankopf"
+
+Palette, Legacy-Mapping, Fokus-Regel, Fonts und Motion stehen konsolidiert im Abschnitt
+**„Redesign Plankopf (Phase 1, Stand 18.12.2026)"** weiter unten. Hier bleibt nur das
+Theme-System (Klassen, Persistenz, Bootstrap).
+
 ### Theme-System
 
 - Light / Dark / System-Theme via CSS Custom Properties (`globals.css`)
-- Font-Size-Einstellung (normal/large) via `html.large-font`
+- Font-Size-Einstellung (normal/large) via `html.large-font`; `FONT_SIZE_BOOTSTRAP` (`DocumentShell`,
+  `<head>` direkt nach `THEME_BOOTSTRAP`) setzt die Klasse vor dem ersten Paint (`localStorage.fontSize === 'large'`)
 - Animations-Toggle (on/off/system) via `body.no-animations`
 - User-Einstellungen werden in `localStorage` gespeichert
 - Theme-Klassen `.dark` / `.light` werden auf `<html>` gesetzt
-- **Default = dark** (Umbau 04.11.2026, „Dark Industrial"): `SettingsProvider`
-  startet mit `DEFAULT_THEME='dark'`; ein Pre-Hydration-`<script>`
-  (`THEME_BOOTSTRAP` im `[locale]/layout.tsx`) setzt die Klasse vor dem
-  ersten Paint (kein Flash). `<html className="dark">` ist der SSR-Default.
-- **`:`root`ist IMMER dunkel** — nur`.light`schaltet hell (auch bei
-light-preferring OS gilt Dark als App-Default). Kein`@media (prefers-color-scheme: …)`-Token-Block mehr.
+- **Default = light („Tag“)** (Plankopf-Umbau, Gate 1): `SettingsProvider`
+  startet mit `DEFAULT_THEME='light'`; ein Pre-Hydration-`<script>`
+  (`THEME_BOOTSTRAP` in `DocumentShell`) setzt die Klasse vor dem
+  ersten Paint (kein Flash) und fällt bei fehlendem/ungültigem
+  `localStorage.theme` auf `light` zurück. `<html className="light">` ist der
+  SSR-Default; `system` löst per `matchMedia` auf.
+- **`:root` ist IMMER hell (Tag)** — nur `.dark` (Nachtausgabe) schaltet dunkel;
+  `.light` ist ein Alias auf die `:root`-Werte (auch bei dark-preferring OS gilt
+  Light als App-Default). Kein `@media (prefers-color-scheme: …)`-Token-Block.
+- **Storybook:** Toolbar-Default `light` („Tag“), Alternative `dark` („Nachtausgabe“)
+  (`.storybook/preview.tsx`, `decorators.tsx`).
 - **Token-Overrides in `.dark`/`.light` NICHT mit `!important`** — sonst
   erben `.dark`-Kinder per Kaskade den falschen Fallback-Wert. Ohne
   `!important` gewinnt die Klassen-Spezifität (0,1,0) korrekt.
 
-### Design Tokens (`src/app/globals.css`)
+### Design Tokens
 
-Alle Tokens sind als Tailwind CSS v4 `@theme`-Variablen definiert und stehen als Utilities zur Verfügung (z. B. `bg-primary`, `text-muted-foreground`).
-
-#### Primary (Rose/Pink)
-
-| Token                | Light     | Dark      | Verwendung                        |
-| -------------------- | --------- | --------- | --------------------------------- |
-| `primary`            | `#C2185B` | `#F06292` | Brand-Farbe, CTAs, Akzente        |
-| `primary-hover`      | `#AD1457` | `#EC407A` | Hover-Zustand auf Primary-Flächen |
-| `primary-foreground` | `#ffffff` | `#ffffff` | Text auf Primary-Hintergrund      |
-| `primary-muted`      | `#FCE4EC` | `#3D1A26` | Subtile Primary-Hintergründe      |
-
-#### Secondary (Violet)
-
-| Token                  | Light     | Dark      | Verwendung                     |
-| ---------------------- | --------- | --------- | ------------------------------ |
-| `secondary`            | `#6D28D9` | `#A78BFA` | Sekundäre Aktionen, Badges     |
-| `secondary-hover`      | `#5B21B6` | `#8B5CF6` | Hover auf Secondary            |
-| `secondary-foreground` | `#ffffff` | `#ffffff` | Text auf Secondary-Hintergrund |
-
-#### Accent (Amber)
-
-| Token               | Light     | Dark      | Verwendung                  |
-| ------------------- | --------- | --------- | --------------------------- |
-| `accent`            | `#F59E0B` | `#FBBF24` | Highlights, Tags, Badges    |
-| `accent-foreground` | `#1A1A1A` | `#1A1A1A` | Text auf Accent-Hintergrund |
-
-#### Backgrounds & Surfaces
-
-| Token            | Light     | Dark      | Verwendung                        |
-| ---------------- | --------- | --------- | --------------------------------- |
-| `background`     | `#FFFFFF` | `#121212` | Seitenhintergrund                 |
-| `surface`        | `#F8F8F8` | `#1E1E1E` | Cards, Panels                     |
-| `surface-raised` | `#F0F0F0` | `#252525` | Elevated Cards, Modals            |
-| `header`         | `#F8F8F8` | `#1E1E1E` | Header-Hintergrund (legacy alias) |
-
-#### Text
-
-| Token                 | Light     | Dark      | Verwendung                   |
-| --------------------- | --------- | --------- | ---------------------------- |
-| `foreground` / `text` | `#1A1A1A` | `#EDEDED` | Primärer Fließtext           |
-| `muted-foreground`    | `#6B6B6B` | `#9E9E9E` | Sekundärer Text, Platzhalter |
-
-#### Border
-
-| Token           | Light     | Dark      | Verwendung           |
-| --------------- | --------- | --------- | -------------------- |
-| `border`        | `#E5E5E5` | `#333333` | Standard-Trennlinien |
-| `border-strong` | `#CCCCCC` | `#444444` | Betonte Rahmen       |
-
-#### Feedback
-
-| Token     | Light     | Dark      |
-| --------- | --------- | --------- |
-| `success` | `#16A34A` | `#4ADE80` |
-| `warning` | `#D97706` | `#FBBF24` |
-| `error`   | `#DC2626` | `#F87171` |
-| `info`    | `#2563EB` | `#60A5FA` |
-
-Jeder Feedback-Token hat einen passenden `*-foreground`-Token für Text auf dem jeweiligen Hintergrund.
-
-### Nutzung in Komponenten
+Die frühere Token-Doku (Rose/Pink, Violet, Amber, Dark-first, Glow-Effekte via `rgba(194,24,91,…)`)
+ist mit dem Plankopf-Redesign **entfernt** — die Werte stimmten nicht mehr. Maßgeblich ist
+`src/app/globals.css` (`@theme`, `:root, .light`, `.dark`); die Tabelle steht im Abschnitt
+„Redesign Plankopf". Neue UI nutzt die Palette-Utilities (`bg-paper`, `bg-sheet`, `text-ink`,
+`text-slate`, `border-line`, `text-sea`, `bg-sea-wash`, `text-signal`), keine Glow-/Shadow-Dekoration,
+keine Radien, keine Tailwind-Standardfarben (`emerald-*`, `cyan-*`, `rose-*` …).
 
 ```tsx
-// Hintergründe
-<div className="bg-surface border border-border rounded-lg">
-<div className="bg-primary text-primary-foreground">
-
-// Text
-<p className="text-foreground">Primärtext</p>
-<p className="text-muted-foreground">Sekundärtext</p>
-
-// Feedback
-<span className="bg-error text-error-foreground">Fehler</span>
-<span className="bg-success text-success-foreground">Erfolg</span>
-
-// Glow-Effekte (Primary-Farbe hardcoded für drop-shadow/text-shadow)
-className="drop-shadow-[0_0_6px_rgba(194,24,91,0.4)]"         // Light
-className="[text-shadow:0_0_10px_rgba(194,24,91,0.25)]"        // Light
+<section className="bg-sheet border border-line">
+  <h2 className="text-ink">Titel</h2>
+  <p className="text-slate">Sekundärtext</p>
+  <a className="text-sea underline">Link</a>
+</section>
 ```
 
-> **Hinweis:** Für `drop-shadow` und `text-shadow` müssen die RGBA-Werte der Primary-Farbe hardcoded werden (`194,24,91` für Light, `240,98,146` für Dark), da Tailwind diese nicht automatisch interpoliert.
+## Redesign Plankopf (Phase 1, Stand 18.12.2026)
+
+Branch `feat/redesign-plankopf` (Draft-PR #152). **Gate 1** (17.12.): Fundament — Tokens, Fonts, Motion, Monogramm,
+Schicht-Konstante, Block-Schema, Storybook-Werkbank. **Gate 2** (18.12.): Block-UIs, Routenmodell + Legacy-301,
+Navigation, Alt-Design-Reste in bleibenden Komponenten, Storybook-Kompositionen. **Gate 3** setzt Copy und Seiten per
+Payload-MCP direkt auf Prod, **Gate 4** räumt die Alt-Blöcke ab (Drop-Migration). Stand 18.12.2026: nichts davon ist auf Prod.
+
+**Gate-2-Überblick (Details in den Unterabschnitten):**
+
+| Block / Fläche        | Komponente(n)                                                       | Client-Insel                     | Ohne JS                                                   |
+| --------------------- | ------------------------------------------------------------------- | -------------------------------- | --------------------------------------------------------- |
+| `planHero`            | `PlanHeroBlock`, `ui/RequestLine`                                   | keine (Linie = CSS-Animation)    | vollständig, Linie statisch sichtbar                      |
+| `systemMap`           | `SystemMapBlock` + `systemMapLogic`, `layerHashStore`               | `SystemMapTabs` (Tablist, Hash)  | `<noscript><style>`: alle Panels untereinander            |
+| `tradeOffs`           | `TradeOffsBlock` + `tradeOffsLogic`                                 | `TradeOffsSwitch` (Radiogruppe)  | `<noscript><style>`: Schalter weg, beide Ebenen gestapelt |
+| `topicMatrix`         | `TopicMatrixBlock`                                                  | keine                            | Server-Markup                                             |
+| `beyondWork`          | `BeyondWorkBlock`                                                   | keine                            | Server-Markup                                             |
+| `timeline.references` | `TimelineBlock` + `timelineLogic`                                   | `TimelineRail` (Alt-Beam bis G4) | Referenzen Server-Markup; Beam fehlt                      |
+| Header/Drawer/Footer  | `Header`, `DesktopNav`, `MobileNavPortal`, `Footer`, `navLinkState` | Header/Drawer/Palette            | Desktop-Nav ab `nav-desktop` als Links; Drawer braucht JS |
+
+Muster, die für alle Blöcke gelten: synchrone Prop-Renderer `({ block, locale, copy })`, Copy nur aus Bundles (nie Literale),
+Zustand mit Wechsel = gestapelte Grid-Zelle mit `invisible` (CLS 0 beim Umschalten), No-JS-Fallback per `<noscript><style>` und
+nicht per `<noscript>`-Markup, Aktiv-Zustand nie nur Farbe, Bedienelemente ≥ 44 px, Fokus `outline-sea` + `offset-3`,
+`signal` nur Anfrage-Linie/Aktiv/Fehler.
+
+**Gate-2-Abnahme (18.12.2026, gebautes Storybook + Standalone, Chromium):** alle sechs Blöcke axe 0 Verstöße in Tag und
+Nachtausgabe, DE und EN (Blöcke einzeln und in den sechs `Compositions/*`); Umschalt-CLS (Tabs, Schalter, Hash) 0; warmer
+Load-CLS 0; kalter Storybook-Rest = Schibsted-`swap`-Emulation (Prod `optional`, Gegenprobe mit blockiertem Schibsted 0);
+Storybook-`large-font`-Load-Shifts sind Decorator-Artefakt (Prod-Bootstrap: 0, Standalone gemessen); reduced-motion/Motion aus →
+Anfrage-Linie statisch. No-JS im Browser geprüft nur für `systemMap`/`tradeOffs` (Fallback-CSS); die reinen Server-Blöcke sind über
+SSR-Markup-Tests abgedeckt, ein Standalone-Lauf mit echten Plankopf-Seiten fehlt bis Gate 3 (lokale DB hat Alt-Content).
+
+### Palette (Quelle: `src/app/globals.css`, Test: `tests/int/theme-tokens.int.spec.ts`)
+
+Light-first: `:root, .light` = **Tag** (Default), `.dark` = **Nachtausgabe**. Radien überall 0.
+
+| Token      | Tag (`:root`) | Nachtausgabe (`.dark`) | Rolle                                                  |
+| ---------- | ------------- | ---------------------- | ------------------------------------------------------ |
+| `paper`    | `#EEEFEA`     | `#10161A`              | Seitenhintergrund                                      |
+| `sheet`    | `#FAFAF7`     | `#182024`              | Karten/Flächen                                         |
+| `ink`      | `#121C22`     | `#E7EAE5`              | Text, starke Linien                                    |
+| `slate`    | `#3F4C54`     | `#A7B2AE`              | Sekundärtext                                           |
+| `sea`      | `#29534C`     | `#8DB8AD`              | Marke, Links, Fokus-Ring                               |
+| `sea-wash` | `#DCE5E1`     | `#1C2A2B`              | Tönung für Flächen                                     |
+| `signal`   | `#C8261C`     | `#FF6A55`              | Tonnenrot: Anfrage-Linie, Aktiv-Zustand, Fehler        |
+| `line`     | `#C5CBC6`     | `#2B353A`              | Haarlinien (Deko, kein Kontrastanspruch)               |
+| `line-2`   | `#7F8A85`     | `#5F6C70`              | Nicht-Text-Linien mit ≥ 3:1 (z. B. Eingabefeld-Rahmen) |
+
+- **Legacy-Namen** (`primary`→`sea`, `primary-hover`→`ink`, `primary-muted`→`sea-wash`, `secondary`→`slate`,
+  `accent`→`sea`, `background`→`paper`, `surface`→`sheet`, `surface-raised`→`sea-wash`, `header`→`sheet`,
+  `foreground`/`text`→`ink`, `muted-foreground`→`slate`, `border`→`line`, `border-strong`→`line-2`,
+  `success`/`info`→`sea`, `warning`→`slate`, `error`→`signal`, alle `*-foreground`→`paper`) bleiben und
+  zeigen per `var()` auf die Palette. Das Mapping steht in `@theme` (Utilities) **und** in
+  `:root, .light, .dark` (löst am eigenen Element auf — Storybook-`.dark`-Wrapper). Aliase
+  (`--color-bg-deep` …) zeigen auf Legacy-Namen. `--color-accent-emerald`/`--color-accent-cyan` sind seit Gate 2 Task 9
+  entfernt (0 Verwendungen); neuer Code nutzt die Palette-Namen direkt, Legacy-Namen nur noch in Gate-4-Altblöcken.
+- **Kein `!important`** in Token-Overrides, **kein** `prefers-color-scheme`-Token-Block. `system` löst per `matchMedia`
+  im `SettingsProvider`/`THEME_BOOTSTRAP` auf; ohne gespeicherte Wahl gilt immer Tag — auch bei dunklem OS.
+- **Fokus:** global `:focus-visible { outline: 2px solid var(--color-sea); outline-offset: 3px; }`, kein Radius.
+  Der Test lässt in `:focus-visible`-Blöcken nur `var(--color-sea)` zu.
+- **`signal` (Tonnenrot) sparsam:** nur Anfrage-Linie (Gate 2), Aktiv-Zustand (aktive Schicht/Menüpunkt) und
+  Fehler — Fehler immer mit Icon **und** Text, nie nur Farbe. Alles andere in `ink`/`slate`/`sea`.
+- Kontraste sind gemessen (ink/slate/sea auf paper/sheet in beiden Modi ≥ 7:1, `signal` ≥ 4,5:1); `line` hat
+  bewusst keinen Anspruch, `line-2` ≥ 3:1. Storybook `Foundations/Colors` rechnet die Werte live nach.
+
+### Fonts (`src/components/layout/fonts.ts`, Stacks in `globals.css`)
+
+| Rolle                | Font                       | Variable               | `display`  | Stack-Token      |
+| -------------------- | -------------------------- | ---------------------- | ---------- | ---------------- |
+| Überschriften, Marke | Schibsted Grotesk          | `--font-schibsted`     | `optional` | `--font-heading` |
+| Fließtext            | Atkinson Hyperlegible Next | `--font-atkinson`      | `swap`     | `--font-body`    |
+| Daten/Metadaten/Code | Atkinson Hyperlegible Mono | `--font-atkinson-mono` | `swap`     | `--font-mono`    |
+
+- Alle drei variabel (keine Gewichtsliste), self-hosted von `next/font`. Die Stack-Tokens liegen bewusst
+  im `body {}`-Scope (gleicher Scope wie die `next/font`-Variablen; in `:root` wären sie „invalid at computed-value time").
+- **`font-heading`/`font-body` sind eigene `@utility`-Einträge** in `globals.css`. Tailwind erzeugt `font-<name>` nur für
+  `@theme`-Tokens, die Rollen liegen aber im `body`-Scope — bis 18.12.2026 war `.font-heading` deshalb ein stiller No-op
+  (CTAs, Band-Lead, Nav-/Index-Labels liefen in Atkinson, nur `h1`–`h6` über die Base-Regel in Schibsted). Test:
+  `fonts.int.spec.ts` kompiliert `globals.css` mit `@tailwindcss/node` und verlangt die drei Utilities.
+- Fallback-Faces in `globals.css`: `Atkinson Hyperlegible Next Fallback` (Arial, `size-adjust: 100%`, Messung im Kommentar) und
+  `Atkinson Mono Fallback` (Courier New, `size-adjust: 105.32%`); Schibsted bekommt seinen Fallback von `next/font`.
+  Dieselben Namen nutzt `scripts/generate-404-critical-css.ts` (404-Chrome). Legacy-Aliase `--font-averia`/`--font-geist-mono` zeigen auf die neuen Stacks.
+- **`size-adjust` des Text-Fallbacks ist ein Trade-off bis Gate 4** (gemessen 18.12.2026, kalt + gedrosselt, Schibsted blockiert):
+
+  | Wert | Alt-Hero live (`/de`,`/en` × 375/768/1280, Standalone) | Plankopf-Fixture (6 Kompositionen × DE/EN × 375–1920, Storybook) |
+  | ---- | ------------------------------------------------------ | ----------------------------------------------------------------- |
+  | 98,75–99,375 % | `/en` 375: non-caret CLS **0,00779** (Hero-Lead bricht um) | 98,75 %: 0 in 48/48; 99,375 %: Architecture EN wie unten |
+  | 99,4375 % | 0 | Architecture EN 768/1280/1920: 0,0174/0,0063/0,0028 |
+  | 99,5 / 100 % | 0 | dieselben 3 Zellen > 0, Rest 0 |
+
+  Die Fenster überschneiden sich nicht. Gewählt: **100 %** (Live-Startseite bei 0, Gate-1-Mitte). Mit Gate 4 fällt der Alt-Hero weg →
+  mit echter Gate-3-Copy neu messen, 98,75 % ist der Kandidat. Eine Umbruchzählung (Fallback vs. Webfont) ersetzt keine CLS-Messung:
+  98,75 % sah dort „besser“ aus (14 statt 43 Abweichungen), brach aber den Alt-Hero.
+- **Body 18 px** (`body { font-size: 1.125rem; line-height: 1.6 }` bei 16-px-Root); `html.large-font` setzt den Root auf 18 px → Body ≈ 20,25 px.
+- **Warum `display: 'optional'` für Schibsted:** Zero-CLS. Mit `swap` brach das Hero-`h1` nach dem Font-Wechsel um
+  (gemessen non-caret CLS 0.011 `/de` 1280, 0.044 `/en` 375). Mit `optional` + Fallback-Faces: 0.0000 (kalter Cache, gedrosselt,
+  3 Läufe je Zelle). Preis: ein langsamer Erstbesuch sieht Überschriften im Fallback (Arial-nah), erst der nächste Load im Webfont.
+- Test: `tests/int/fonts.int.spec.ts` (Familien, Variablen, `display`, Fallback-Faces, keine Alt-Fonts außerhalb `src/public`).
+
+### Motion-Regel
+
+- **Dekorative Animationen sind entfernt** (Gate 1, Task 3): Reveal, Spotlight, Decode-Keyframes, Scroll-Progress,
+  Puls/Glint/Flow. `ScrollProgressBar` rendert `null`; `[data-reveal]`/`[data-decode]`/`[data-scroll-progress]`
+  und `--mouse-x/--mouse-y`-CSS gibt es nicht mehr (die Hooks setzen die Attribute noch, ohne CSS wirkungslos — Rauschen bis Gate 4).
+- **Guardrail unverändert:** `MOTION_BOOTSTRAP` setzt `html.motion-assets` bzw. `no-animations`; `motionEnabled()`
+  (`src/hooks/useScrollReveal.ts`) ist die einzige Motion-Entscheidung; `body.no-animations` und
+  `prefers-reduced-motion` schalten Transitions/Animationen hart ab.
+- **Einzige erlaubte Zeichen-Animation ab Gate 2:** die Anfrage-Linie, einmalig, `stroke-dashoffset`, Dauer
+  `--motion-draw: 900ms` (`:root`). Sonst keine dekorative Motion.
+- **Bleibt bis Gate 4** (bewusst nicht entfernt): `TimelineRail`-Beam (JS-Scroll, `scaleY(var(--rail-progress))`),
+  Theme-Transition (`body` 0.3 s), `Decode`-Count-Up (JS), `TypingHeading` (Hero-Tippen, statischer Caret).
+
+### Monogramm
+
+Eine Geometrie, alle Flächen: `src/components/brand/markGeometry.ts` (Details im Abschnitt „Brand"). Flach in
+**Ink** (M, Code) und **Sea** (O, Reticle A), Falte in `slate`; keine Verläufe mehr (Gradient-Stops identisch).
+`--mark-*` in `globals.css` sind literale Hex-Werte (`:root, .light` Tag, `.dark` Nachtausgabe), der Test prüft
+strikte Parität TS ↔ CSS. Statische Icons (`icon.svg`, `favicon.ico`, `apple-icon.png`, `icon-192/512(-maskable).png`,
+`logo-lockup.svg`) liegen auf einer **`#10161A`-Platte** (helle Nachtausgabe-Tinte, sonst verschwindet sie im hellen Tab);
+Regeneration: `npm run generate:icons`.
+
+### Neue Blöcke (Schema Gate 1, UI Gate 2)
+
+| Slug                  | Zweck                                                                     | Felder (Kern)                                                                                         |
+| --------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `planHero`            | Plankopf-Startblock mit Anfrage-Linie und Schicht-Index                   | `roleLine`, `heading`, `subline`, CTAs, `availability`, `planHeader`, `bandText`, `portrait` (+`alt`) |
+| `systemMap`           | vier Schichten mit Belegen von dieser Site                                | `layers` (`layer` ∈ Schicht-Konstante, `evidence`)                                                    |
+| `tradeOffs`           | Abwägungen Code/Team mit Position und „was mich umstimmt"                 | `pairs`                                                                                               |
+| `beyondWork`          | Ablauf Trigger → Bedingung → Aktion (+ Fallback), Prinzipien              | `flow`, `principles`                                                                                  |
+| `topicMatrix`         | Gesprächs-/Nicht-Themen                                                   | `offered`, `notOffered`                                                                               |
+| `timeline.references` | Referenzen je Timeline-Block (Name, Zeitraum, Beschreibung, Schichten)    | `referencesHeading`, `references[]` (`maxRows: 8`)                                                    |
+
+- **Dispatcher:** `BlockRenderer` (`src/components/blocks.tsx`) und `PreviewBlocks.tsx` rendern alle fünf Plankopf-Blöcke
+  (seit Task 5 gibt keiner mehr `null` zurück; `preview-dispatch.int.spec.ts` prüft, dass jeder Block der Startseite
+  sichtbar rendert). `assertNever` und `block-dispatcher-parity` bleiben aktiv. Neuer Blocktyp = beide Dispatcher.
+- **`planHero` rendert (Gate 2, Task 2):** `src/components/blocks/PlanHeroBlock.tsx` (Props `block`, `locale`, `copy`).
+  Oberhalb der Falz (`data-plan-hero="above-fold"`) hängt NICHT vom Porträt ab (Test vergleicht das Markup); rechts
+  steht die **Schnitt-Zeichnung** (`data-plan-hero="cut"`, `aria-hidden`, keine Links/Tab-Stopps). Der Schicht-Index
+  (`<nav>`, Links `/{locale}/architecture#layer-<key>`) existiert **genau einmal, im Band**: ohne Porträt Text 1–7 +
+  Index 9–12, mit Porträt (4:5, `next/image`, Fokus aus `focalX/Y`, sonst `50% 35%`) Bild 1–5, Text+Index gestapelt
+  7–12. `requestLineLabel` erreicht Hilfstechnik einmal als `aria-label` der Index-Liste.
+  Anfrage-Linie: `src/components/ui/RequestLine.tsx` (`<line y2="100%" pathLength="1">`, kein JS-Messen; in
+  Chromium und Firefox geprüft); die
+  Animation steht nur in `globals.css` unter `@media (prefers-reduced-motion: no-preference)` +
+  `html.motion-assets:not(.no-animations) body:not(.no-animations)`. CTAs in `font-heading`: Schibsted ist `optional`
+  (kein Swap). Achtung: bis 18.12.2026 wirkte `font-heading` nicht (siehe Fonts) — der damals gemessene Rest
+  0.00002–0.00006 war ein Atkinson-Swap. Storybook lädt die Fonts per Google-CSS mit `swap` und ohne metrischen
+  Schibsted-Fallback — kalte Story-Messungen zeigen dort Swap-Reste, warm 0; maßgeblich ist der Standalone-Build.
+- **`systemMap` rendert (Gate 2, Task 3):** `SystemMapBlock.tsx` (Prop-Renderer) + Client-Insel `SystemMapTabs.tsx`,
+  Logik in `systemMapLogic.ts` (`nextLayerIndex`, `toLayerViews` nach `LAYER_ORDER`, `isRepeatedSystemMap`), Hash-Store
+  `layerHashStore.ts`. Der URL-Hash `#layer-<key>` ist die **einzige** Quelle der aktiven Schicht: Klick/Tastatur schreiben
+  ihn per `replaceState` (kein History-Eintrag, kein Scroll); der Store hört auf `hashchange`, `popstate` **und** die
+  Navigation API `currententrychange` — `next/link` auf einen anderen Hash derselben Seite ruft nur `pushState` (kein
+  `hashchange`), ohne diesen Listener blieb im Standalone-Test die alte Schicht stehen. Panels liegen gestapelt in einer
+  Grid-Zelle (inaktiv `invisible`, kein `inert`) → Wechsel ohne CLS. Panel-IDs `layer-<key>` sind Deep-Link-Ziele, deshalb
+  rendert pro Seite nur die **erste** Systemkarte (`isRepeatedSystemMap` in `[[...slug]]/page.tsx`, `PreviewLive`,
+  `PageComposition`). Ohne JS zeigt ein `<noscript><style>` alle Panels untereinander. **Restrisiko:** Lädt JS, scheitert
+  aber die Hydration, greift der `<noscript>`-Fallback nicht und nur die erste Schicht bleibt sichtbar (Tabs ohne Funktion).
+- **`tradeOffs` rendert (Gate 2, Task 4):** `TradeOffsBlock.tsx` (Prop-Renderer) + Client-Insel `TradeOffsSwitch.tsx`, Logik
+  in `tradeOffsLogic.ts` (`TRADE_OFF_LEVELS = ['code','team']`, `nextLevelIndex`, `toTradeOffPairViews`). Wortpaar als `h3`
+  (`poleA`, `aria-hidden`-Maßlinie aus CSS-Haarlinie + zwei Endstrichen in `line-2`, `sr-only` „ — “, `poleB`); passt es
+  nicht in eine Zeile, bricht der zweite Pol um (Flex-Wrap) statt Wörter zu zerhacken. **EIN** Schalter je Block schaltet
+  alle Paare. **Muster = WAI-ARIA Radiogruppe, nicht Tablist:** der Schalter ist eine Einstellung, die viele Stellen
+  zugleich umschaltet, ohne eigenes Panel je Option (Tablist verlangt Tab ↔ Panel 1:1). Roving `tabindex`, Pfeile/Home/End
+  bewegen Fokus **und** Auswahl. Aktiv = `aria-checked` + 2-px-**Tinte**-Linie (gleiches Gewicht in beiden Zuständen) — **nie `signal`** (kein aktiver
+  Menüpunkt). Zustand lebt nur im Client (`useState`, SSR = „Im Code“), keine URL. Beide Ebenen eines Paars gestapelt in
+  einer Grid-Zelle (inaktiv `invisible`) → Wechsel ohne CLS (gemessen 0 Shifts). Jede Ebene trägt ihren Namen (mono,
+  `sea`), damit der No-JS-Stapel lesbar bleibt; `<noscript><style>` (`TRADE_OFFS_NOSCRIPT_CSS`) blendet den Schalter aus.
+- **`topicMatrix` rendert (Gate 2, Task 4):** `TopicMatrixBlock.tsx`, reiner Server-Renderer ohne Client-JS. Zwei `ul`
+  unter je einem `h3` (`aria-labelledby`), ab `lg` Spalten 1–6 / 8–12, mobil gestapelt; leere Spalte entfällt, beide leer →
+  kein Block. „Nicht im Angebot“ nie nur über Farbe: eigene Überschrift, durchgestrichenes Planwerk-Kästchen je Eintrag
+  (`aria-hidden`, `slate`), gestrichelte Linien. CTA (`topicMatrixCta`) nur bei Label **und** `safeHrefOrNull`-Link, als
+  sekundärer `sea`-Unterstrich-Link (44 px).
+- **`beyondWork` rendert (Gate 2, Task 5):** `BeyondWorkBlock.tsx`, reiner Server-Renderer ohne Client-JS. Ablaufschema als
+  `<ol aria-label={flowLabel}>` mit genau vier `<li>` in fester Reihenfolge (`BEYOND_WORK_STEPS` = trigger → condition →
+  action → fallback; `toBeyondWorkFlow` gibt `null`, sobald ein Schritt leer ist — dann kein Schema statt eines lückenhaften).
+  Kästen `border-line-2` auf `bg-sheet`, Label `font-mono`/`slate`, Inhalt `font-heading`/`ink`, beides HTML. Ab `lg` drei
+  Kästen nebeneinander, Rückfall unter „Aktion“ (`lg:col-start-3`); mobil untereinander. Verbindungen (`Connector`,
+  `aria-hidden`) sitzen absolut im Grid-Gap (Länge = Gap in rem, wächst mit `large-font`): Fluss mobil ↓ / ab `lg` →,
+  Rückfall immer ↓ und **gestrichelt** (Kasten ebenfalls) — Linienart statt Farbe. **Genau ein** Passkreuz (`sea`) an der
+  Ecke des ersten Kastens. Kein `signal`, keine Animation. Prinzipien (max 4, `slice`) als `ul` mit `border-t border-line`,
+  ab `lg` eine Zeile (`grid-flow-col auto-cols-fr`), dann optionale Schlusszeile. Kein Schema und keine Prinzipien → kein Block.
+- **`timeline.references` rendert (Gate 2, Task 6):** `TimelineBlock.tsx` (Props `block`, `locale`, `copy`, `referencesAnchor`),
+  Logik in `timelineLogic.ts` (`toReferenceViews`, `hasReferences`, `referencesAnchorIndex`, `layerMarkerHref`,
+  `REFERENCES_ANCHOR_ID`). Unter der Maßkette ein `<section data-timeline="references">` mit `referencesHeading` (Fallback
+  `copy.referencesLabel`) und je Referenz einem Einzeiler: Name (`font-heading`), Zeitraum (`font-mono`), optional Satz und
+  Schicht-Marker (`next/link` auf `/{locale}/architecture#layer-<key>`, Text aus `copy.layerNames`, `min-h-11`,
+  `LAYER_ORDER`-sortiert, Liste per `aria-labelledby` an `layerMarkerLabel`). **NDA-Fallback:** leere Beschreibung/Schichten
+  erzeugen kein Element; Zeilen ohne Namen fallen weg. **`TimelineCopy.layerNames`** (über `loadTimelineCopy` →
+  `loadLayerNames`, wie PlanHero/SystemMap) — keine zweite Layer-Liste.
+  **`#references` (Ziel des 301 von `/case-studies`) gibt es pro Seite genau einmal:** die Layout-Schleifen
+  (`[[...slug]]/page.tsx`, `PreviewLive` — dort nach dem Filtern nicht renderbarer Blöcke —, `PageComposition`) rechnen
+  `referencesAnchorIndex(layout)` (erster Timeline-Block mit mindestens einer renderbaren Referenz) und reichen
+  `referencesAnchor={index === referencesIndex}` durch `BlockRenderer`/`PreviewBlockRenderer`. Neue Layout-Schleife →
+  dasselbe Muster, sonst fehlt der Anker oder er doppelt sich (`timeline-references.int.spec.tsx` prüft die drei Schleifen).
+  Anker-Abstand: `html { scroll-padding-top: 6rem }` (globals.css) **addiert sich** zu `scroll-margin-top` — ein
+  zusätzliches `scroll-mt-24` ergab gemessen 192 px statt 96 px. Deshalb nur `lg:scroll-mt-4` (Header `h-16` = 64 px →
+  96 px Abstand; ab `lg` `lg:h-[88px]` → 112 px). **Ändert sich die Header-Höhe, den Anker-Abstand mitziehen.** (`SystemMapTabs`
+  nutzt seit Task 10 dasselbe `lg:scroll-mt-4`; `ProjectShowcaseBlock` hat noch `scroll-mt-24` → Gate 4.) Timeline/Rail sind auf Plankopf-Tokens umgestellt (quadratische Planmarker, `bg-sheet`-Flächen,
+  Rail `line-2`, Beam flach `sea` und jetzt auch ab `md` auf der Rail-Achse); der JS-Beam bleibt bis Gate 4.
+- **Storybook-`large-font` ist kein Komponenten-CLS:** der Decorator setzt `html.large-font` per `useEffect` nach dem
+  ersten Paint → kalte Load-Shifts bis ~0.19 auch bei Blöcken ohne Client-JS (TopicMatrix), warm schwankend. In Prod setzt
+  der Bootstrap die Klasse vor dem Paint. Umschalt-CLS immer getrennt vom Load messen.
+- **Schicht-Konstante `src/lib/layers.ts`:** `LAYER_KEYS = ['edge','app','core','data']`, `LayerKey`, `isLayerKey`,
+  `LAYER_ORDER`, `LAYER_SELECT_OPTIONS` (Admin-Labels, keine Public-Copy). Client-sicher, **ohne Imports**. `systemMap.layers`,
+  `timeline.references[].layers` und (Phase 2) die `decisions`-Collection importieren dieselbe Konstante — nie eine zweite Liste anlegen.
+- **Copy-Keys-Muster:** alle Labels der Blöcke sind `COPY_KEYS`-Einträge in `src/lib/translations.ts`
+  (`layers.<key>.name`, `blocks.planHero.*`, `blocks.systemMap.*`, `blocks.tradeOffs.*`, `blocks.beyondWork.*`,
+  `blocks.topicMatrix.*`, `blocks.timeline.referencesLabel`/`layerMarkerLabel`), geladen über die Bundles in
+  `src/lib/translationBundles.server.ts` (`loadPlanHeroCopy` …, `LayerNames`). **Kein SQL-Seed** (Seed-Migrationen sind abgeschafft):
+  die Registry-Werte (EN) sind der Fallback; die echten DE/EN-Zeilen setzt Gate 3 per Payload-MCP (`translations.copy`, vollständiges
+  Array lesen → ergänzen → zurückschreiben). **DE fällt bis dahin auf die EN-Registry zurück.**
+- **Migration `20261217_232651_add_plankopf_blocks`:** rein additiv (28 Tabellen, 4 neue Enums `…_layer`/`…_layers`,
+  2× `references_heading`), **kein Enum-Churn** bestehender `*_icon_name`, Drift-Check danach „No schema changes detected".
+  up/down/up auf der Test-DB bewiesen (`down()` verwirft die neuen Daten). Läuft auf Prod mit dem Merge (siehe nächster Punkt).
+- **Merge/Deploy (Freigabe der Userin 18.12.2026):** Gate 3 schreibt Copy und Seiten per Payload-MCP **auf Prod** — dafür müssen
+  Schema (Migration `20261217_232651_add_plankopf_blocks`) und Renderer dort live sein. Deshalb wird Draft-PR #152 nach der
+  Gate-2-Abnahme zum Merge bereitgemacht; Merge und Deploy sind für dieses Projekt freigegeben. `main` deployt per Webhook (Merge =
+  Deploy). Folgen des Deploys vor Gate 3/4, die bewusst in Kauf genommen werden: Bestandsseiten zeigen weiter die Alt-Blöcke (jetzt auf
+  hellem Plankopf-Grund), DE-Labels der neuen Blöcke fallen bis Gate 3 auf die EN-Registry zurück, die Legacy-301 greifen sofort
+  (Gate-4-Prüfliste im Routenmodell gilt dann **direkt nach dem Deploy**: Fragment im Browser, Purge der sechs Alt-URLs, Markdown-301
+  am Edge). Nach dem Deploy die üblichen Checks: `docker history` presence-only, `[cf-purge]`-Bootlog, `/de`/`/en`/`/api/health`.
+  **Weiterhin nur nach ausdrücklicher Bestätigung:** die Drop-Migration der Alt-Blöcke (Gate 4) — sie vernichtet Daten.
+- **Alt-Blöcke bleiben bis Gate 4:** ArchitectureDiagram, Bento, Skillset, TechRadar, FeatureGrid, Status, Testimonial, CaseStudy (und Hero).
+  Die bleibenden Komponenten (Header, Footer, Drawer, Palette, Consent, Projekte, TechSection, CTA, ImageText, 404/Status-Screens …) sind
+  seit Gate 2 Task 9 auf Plankopf-Tokens; Reste stehen nur noch in den Altblöcken (Guard + Allowlist unten). `translations.settings.dark`
+  heißt als CMS-Default noch „Dark" (Schema-Default → Gate 3 per MCP).
+- **Offen bis Gate 4 — Raster 80rem vs. Hülle 72rem:** die Plankopf-Blöcke nutzen `max-w-[80rem]`, die Seitenhüllen
+  (`[[...slug]]/page.tsx`, `PreviewLive.tsx`, `PageComposition.tsx`) bleiben `max-w-6xl` (72rem) → das Raster wird gekappt; der
+  Header ist 80rem breit, linke Kanten fluchten ab ~1344 px nicht. Konsistent falsch, kein CLS. Gate 4 hebt die Hülle zusammen mit
+  dem Abräumen der Alt-Blöcke an (die brauchen heute die 72rem).
+
+### Gate-3-Runbook (direkt nach Merge/Deploy, in dieser Reihenfolge)
+
+Mit dem Deploy greifen die Legacy-301 sofort, `architecture`/`principles` existieren auf Prod aber noch nicht —
+`/leadership` → `/principles` und `/tech-radar` → `/architecture` enden bis zum Write in **404** (nie gecacht: `no-store`).
+Das Fenster klein halten:
+
+1. **Sofort** per `payload-prod`-MCP die Seiten `architecture` und `principles` anlegen — **beide Locales**, `_status: 'published'`,
+   `draft: false`; danach je Locale re-read (`_status` gilt pro Locale).
+2. `career`: `timeline.references` (+ `referencesHeading`) setzen (vollständigen Datensatz lesen → ändern → komplett zurückschreiben).
+3. `navigation`: `headerLinks`/`footerLinks` auf das neue Modell (ganzes Array schreiben, Zeilenzahl per Re-Read prüfen).
+4. **`home`: `hero` im selben Write durch `planHero` ersetzen — nie beide im Layout** (beide tragen eine H1 → zwei H1).
+5. **Einmaliger Purge** (ein Request, Content-Zone): die sechs Alt-URLs (`/de|/en` × `case-studies`, `leadership`, `tech-radar`)
+   plus `/de`, `/en`, auf beiden Content-Hosts.
+6. Messen: `curl -sI https://mostheimer.de/de/leadership` → `301` + `Location: …/de/principles`; Ziel → `200`; dazu `cf-cache-status`
+   (erst `MISS`, dann `HIT`). Locale-los (`/leadership`) → `301` mit `cache-control: private, no-store`. Danach `#references` im Browser.
+
+### Routenmodell Plankopf (Gate 2, Task 7)
+
+Seiten: `home`, `architecture` (Systemkarte), `principles` (Arbeitsweise), `career` (Werdegang, `#references`), `projects`,
+`contact`, Recht `impressum`/`privacy`. `/about` bleibt der `beforeFiles`-Rewrite auf `/:locale/career` (200, kein Redirect,
+nie in der Sitemap).
+
+- **`LEGACY_REDIRECTS`** (`src/lib/legacyRedirects.ts`, client-sicher, **ohne Imports**, die **einzige** Tabelle):
+  `case-studies → career#references`, `leadership → principles`, `tech-radar → architecture`. `resolveLegacyRedirect(path,
+  fallbackLocale?)` behält das Locale-Präfix, ignoriert Trailing-Slashes, hängt Query **vor** das Fragment
+  (`/de/case-studies?a=1` → `/de/career?a=1#references`) und matcht nur den exakten Ein-Segment-Slug. Ein Ziel darf nie
+  wieder ein Key sein (Test). Neuer Alt-Slug = Eintrag hier, sonst nichts.
+- **Proxy-Reihenfolge (`src/proxy.ts`):** (1) Skip `/admin|/api|/_next|/og|/storybook`, (2) **Legacy-301** — vor
+  Locale-Redirect, Dotted-Path-404, Markdown-Rewrite und Slug-Check; locale-lose Pfade (`/case-studies`) gehen mit der
+  Accept-Language-Entscheidung **direkt** auf `/de/career#references` (eine Stufe, kein Umweg über `/de/case-studies`);
+  dieser locale-lose 301 trägt `Cache-Control: private, no-store` + `Vary: Accept-Language` (Cloudflare ignoriert `Vary` —
+  ein gecachter 301 würde die Sprache des ersten Besuchers einfrieren), locale-präfigierte 301 bleiben ohne Zusatz cachebar,
+  (3) Locale-Redirect 307, (4) lokalisierte Behandlung (Markdown-Rewrite, `imprint` 308, Projekt-/Slug-Snapshot). **301,
+  nicht 307/308.** Der Slug-Cache wird für Alt-Slugs nie gefragt — sonst gäbe es 404 (Seite gelöscht) oder 200 (Seite noch da).
+  Trailing-Slash: Next selbst (und am Edge Cloudflare) antwortet `/de/leadership/` vorher mit 308 → `/de/leadership` → 301
+  (Standalone gemessen); die Slash-Toleranz im Resolver ist nur Absicherung.
+- **Markdown-Route** (`/api/agent/markdown/…`) antwortet für Alt-Pfade **selbst** mit demselben 301 (`Location` = öffentliche
+  Seiten-URL, `Vary: Accept`): die Cloudflare-URL-Rewrite-Rule schreibt Markdown-Requests am Edge direkt auf die API-Route um,
+  der Proxy (Skip `/api`) sieht sie dort nie.
+- **Sitemap, Route-/Purge-Registry (`registerPageSlugs`, `edgePurgePathsForTag`, `cms:pages:<alt>` → `[]`), `llms.txt`:**
+  Alt-Slugs erscheinen nirgends als eigene URL, auch solange die CMS-Seite noch existiert (Gate 3/4 räumt sie auf). Der
+  `llms.txt`-Seitenindex ist fest (`LLMS_PAGE_SLUGS`); neue Seiten kommen in Sitemap/Registry automatisch aus dem CMS-Read.
+  Tests: `tests/int/legacy-redirects.int.spec.ts` (Tabelle, Auflösung, echte `NextRequest`s gegen `proxy()` mit gemocktem
+  Slug-Cache) und `tests/int/route-index.int.spec.ts` (Sitemap, `llms.txt`, Registry, Markdown-301).
+- **JSON-LD:** `career` → `ProfilePage`, `architecture`/`principles`/`contact` → schlanke `WebPage` (Default-Zweig).
+  `buildCaseStudiesJsonLd` (`WebPage` + `ItemList` für `case-studies`) ist entfernt — die Route rendert nie mehr.
+- **`StaticNotFoundChrome`** verlinkt das neue Modell (Labels dort sind die dokumentierte Literal-Ausnahme; an die
+  Haupt-Navigation angleichen, wenn die sich ändert).
+- **Nach dem Merge/Deploy prüfen** (Legacy-301 sind dann live; spätestens Gate 4): (a) das Fragment `#references` im **Browser** (Location mit Fragment, Scroll-Ziel), nicht nur per
+  curl; (b) Edge-Verhalten der 301: die Content-Response-Rule cacht `lt 400`, also auch 301 auf `/de|/en/…` (1 d) — gewollt,
+  aber nach dem Deploy messen; (c) **einmaliger Purge** der sechs Alt-URLs (`/de|/en` × `case-studies`, `leadership`,
+  `tech-radar`) direkt nach dem Deploy: der Deploy-Purge leitet seine Liste aus der Sitemap ab und kennt sie nicht mehr, alte
+  200-Objekte blieben sonst bis zu 1 d (plus SWR) am Edge; (d) Markdown-Request auf einen Alt-Pfad durch den Edge (301).
+
+### Alt-Design-Reste: Guard + Gate-4-Allowlist (Gate 2 Task 9)
+
+- `tests/int/legacy-design-residue.int.spec.ts` scannt `src/**/*.{ts,tsx,css}` (ohne `*.stories.tsx`, `*.generated.ts`,
+  `payload-types.ts`, `src/migrations/`, `src/public/`) auf `emerald|cyan|rounded|shadow-|backdrop-blur|animate-pulse|rgba(`.
+  Treffer außerhalb von `GATE4_ALLOWLIST` = rot. Allowlist = die Altblöcke, die Gate 4 löscht (ArchitectureDiagram, BentoGrid,
+  CaseStudy, FeatureGrid, Hero, Skillset, Status, TechRadar, Testimonial) + `src/components/ui/legacyGauge.tsx`. Der Test
+  prüft auch, dass jeder Allowlist-Eintrag existiert **und** noch Treffer hat — nach dem Löschen/Umbau den Eintrag entfernen.
+- `GaugeRing`/`stableGaugeValue` liegen in `legacyGauge.tsx` (nur `StatusBlock`), nicht mehr in `industrial.tsx`.
+- `Chip`-Variante `cyan` heißt `accent` (`border-sea text-sea`).
+- Bedienelemente-Rahmen: `border-line-2` (≥ 3:1), nie `border-line` (Deko, ~1,4:1). Primäraktion = flache `bg-ink text-paper`,
+  Sekundär = `border-line-2` auf `bg-sheet`, Fokus `outline-sea` außen (`outline-offset-3`). Skeletons statisch (`bg-sea-wash`/
+  `border-line`), kein `animate-pulse`.
+- Utilities `dot-grid`/`dot-grid-dense`/`grid-matrix` und `ctaMotionClass`/Arrow-Glide nutzen nur noch Gate-4-Altblöcke.
+- **OpSec Copy-Fallbacks:** `COPY_KEYS` dürfen keine konkreten Orte nennen (nur „vor den Toren Hamburgs“ / „Outside Hamburg“);
+  Test `tests/int/copy-opsec.int.spec.ts`. Die Seed-Migration `20261108_150000_seed_ui_copy_translations` enthält noch
+  Ortsnamen in `chrome.drawerStatus`/`chrome.locationBadge` (Migration bleibt unverändert, append-only) — die CMS-Zeilen
+  korrigiert Gate 3 per Payload-MCP.
+
+### Phase-2-Vorbereitung
+
+`decisions` (Entscheidungs-Collection) importiert `LAYER_KEYS`/`LAYER_SELECT_OPTIONS` aus `src/lib/layers.ts`. Kein Code dafür in Gate 1/2.
 
 ## Deployment (Coolify)
 
@@ -1641,7 +1895,7 @@ Vor jedem Commit wird diese Datei auf Aktualität geprüft und bei Bedarf ergän
 - **[ESLint/FlatConfig Overrides]** Spätere Entries in `eslint.config.mjs` gewinnen per-File: `files: ['src/migrations/**']` → `unused-imports/no-unused-vars: 'off'` für Payload-Codegen-Hook-Signaturen (`payload/req/db` ungebraucht). Override VOR dem globalen Plugin-Block wird stillschweigend von dessen Regel-Definition zugeschlagen (21 Warnings blieben) — Exemption gehört ans Array-Ende.
 - **[Next-16/Metadata-File-Conventions]** `opengraph-image.tsx` (und alle Metadata-Dateikonventionen) sind im optionalen Catch-All `[locale]/[[...slug]]` NICHT colocierbar — Build bricht mit `Optional catch-all must be the last part of the URL` (die interne Metadata-Route `opengraph-image-<hash>` wird als Kind-Segment hinter den optionalen Catch-All gehängt; verifiziert 16.4.5). Per-Page-OG-Images stattdessen: explizite `openGraph.images` in `generateMetadata` → dedizierte Route `/og` (src/app/og/route.tsx; Query-Params t/s/loc, searchParams = on-demand ƒ). Zwei Folge-Constraints: (a) der Proxy (src/proxy.ts) redirectet `/og` sonst ins Locale-Format (307 für OG-Crawler) — exakt `/og` in die Skip-Liste (matcher skipped nur `_next`/`admin`/`api`/dot-Paths); (b) die `/og`-Route legitimiert die API-Route-Ausnahme (PNG-Byte-Response für externe OG-Fetcher, kein Write, daher keine Server Action). Zusätzlich: `src/public` ist im Dev-Server NICHT erreichbar (Docker kopiert es erst in den Runner unter /app/public) — statische Text-Assets wie `llms.txt` gehören als Route-Handler (`src/app/llms.txt/route.ts`, default-cached ○, kein DB-Read, Konstante in `src/cms/aeo/llmsTxt.ts`).
 - **[Turbopack/Stale-Cache]** `Error: Cannot find module '@tailwindcss/turbopack'` beim Build, obwohl das Package installiert ist (npm ls sauber) → Stale-Turbopack-Build-Cache aus der Phase VOR `npm ci`/Node-Modules-Wechsel (Worktree über hart kopiertes node_modules, Concurrent-Prune am Main). Fix: `rm -rf .next` vor Dep-Debugging (verifiziert 03.11.2026).
-- **[AEO/SEO-Schema]** JSON-LD- und Metadata-Layer (04.11.2026, Branch `feat/seo-schema-lighthouse`): `Person` (`src/components/StructuredData.tsx`) trägt `jobTitle` (Senior Fullstack Developer), `description`, `sameAs` (GitHub + LinkedIn), `email`/`telephone` (plain — NICHT `mailto:` in `contactPoint.email`, schema.org erwartet die nackte Adresse), `address`, `worksFor` (valantic DXA), `knowsLanguage`; bewusst KEIN `image`, `seeks` oder Verfügbarkeits-Claim. Per-Page-Aufbau: home → `WebSite` + `Person`-Graph; career → `ProfilePage` mit `Person.hasOccupation` aus den Timeline-Einträgen (`parsePeriod` versteht `09/2024`, `Seit 09/2024 – Heute`, `2012 – 2014`; offene Enden liefern nur `startDate`, unklare Strings gar nichts); case-studies → `WebPage` + `ItemList` aus den `caseStudy`-Blöcken; tech-radar/leadership/contact → schlanke `WebPage` (contact zusätzlich mit `Person`-Kontaktknoten); alle übrigen (privacy/imprint) neutraler `WebPage`. Metadaten: `pages` hat KEIN description-Feld → `derivePageDescription` (`src/cms/aeo/pageMetadata.ts`) leitet pro Seite aus dem ersten Block mit ≥ 40 Zeichen ab (hero.subheading → statusBlock.description → techSection.body → caseStudy → lexical richText), kürzt auf ~155 Zeichen an einer Wortgrenze; Seiten ohne verwertbaren Text erben die Layout-Default-Description (kein leeres Tag). `title: { absolute }` verhindert doppelte Brand-Suffixe; `alternates.languages` enthält `x-default` → `/de` (Primäraudienz) — `x-default` IST in Next 16 als `UnmatchedLang` im Metadata-Typ verifiziert (`node_modules/next/dist/lib/metadata/types/alternative-urls-types.d.ts`), die frühere held-back-Notiz war ein false negative. `llms.txt` listet die acht aktuellen Slugs statt der gelöschten (skills/tech-stack/engineering/ai-projects/off-screen/track-record).
+- **[AEO/SEO-Schema]** JSON-LD- und Metadata-Layer (04.11.2026, Branch `feat/seo-schema-lighthouse`): `Person` (`src/components/StructuredData.tsx`) trägt `jobTitle` (Senior Fullstack Developer), `description`, `sameAs` (GitHub + LinkedIn), `email`/`telephone` (plain — NICHT `mailto:` in `contactPoint.email`, schema.org erwartet die nackte Adresse), `address`, `worksFor` (valantic DXA), `knowsLanguage`; bewusst KEIN `image`, `seeks` oder Verfügbarkeits-Claim. Per-Page-Aufbau: home → `WebSite` + `Person`-Graph; career → `ProfilePage` mit `Person.hasOccupation` aus den Timeline-Einträgen (`parsePeriod` versteht `09/2024`, `Seit 09/2024 – Heute`, `2012 – 2014`; offene Enden liefern nur `startDate`, unklare Strings gar nichts); case-studies → `WebPage` + `ItemList` aus den `caseStudy`-Blöcken (**entfernt** Gate 2 Task 7: Route ist ein 301); tech-radar/leadership/contact → schlanke `WebPage` (heute: architecture/principles/contact, siehe „Routenmodell Plankopf“) (contact zusätzlich mit `Person`-Kontaktknoten); alle übrigen (privacy/imprint) neutraler `WebPage`. Metadaten: `pages` hat KEIN description-Feld → `derivePageDescription` (`src/cms/aeo/pageMetadata.ts`) leitet pro Seite aus dem ersten Block mit ≥ 40 Zeichen ab (hero.subheading → statusBlock.description → techSection.body → caseStudy → lexical richText), kürzt auf ~155 Zeichen an einer Wortgrenze; Seiten ohne verwertbaren Text erben die Layout-Default-Description (kein leeres Tag). `title: { absolute }` verhindert doppelte Brand-Suffixe; `alternates.languages` enthält `x-default` → `/de` (Primäraudienz) — `x-default` IST in Next 16 als `UnmatchedLang` im Metadata-Typ verifiziert (`node_modules/next/dist/lib/metadata/types/alternative-urls-types.d.ts`), die frühere held-back-Notiz war ein false negative. `llms.txt` listet die acht aktuellen Slugs statt der gelöschten (skills/tech-stack/engineering/ai-projects/off-screen/track-record) — seit Gate 2 Task 7 `LLMS_PAGE_SLUGS` (home, architecture, principles, career, projects, contact, impressum, privacy).
 - **[Perf/CLS] Hero-Typing-Animation = CLS-Treiber** (04.11.2026, Lighthouse-Snapshot: Performance 85, alle anderen Metriken 100): `TypingHeading` tippte den LCP-Text zeichenweise und ließ die `h1` zeilenweise wachsen — der komplette Content darunter wurde mitgeschoben (gemessen 0.257 Layout-Shift bei 1280×900, ~1/3 Viewport). Fix: Der Wrapper reserviert die **Endhöhe** des Textes an einer unsichtbaren Volltext-Kopie (`ResizeObserver` + `document.fonts.ready` für Resize/Font-Swap) und die Animation läuft darin als reiner Paint-Effekt ohne Reflow; bis zur Messung `min-height: 1em`. Verifiziert im Kontrollharness: 0.115 → 0.000, identische Endhöhe. Merke: Tipp-/Reveal-Animationen auf mehrzeiligen Headings immer gegen die finale Geometrie klemmen.
 
 - **[Perf/CLS] Verbleibender CLS auf `/de` + `/en` = Font-Swap der Hero-Subheadline, NICHT die Typing-Animation** (05.11.2026, Lighthouse mobil). Die H1-Höhenreservierung funktioniert (verifiziert: H1-Höhe konstant 166 px, während der Text von 205 → 297 Zeichen wächst — **keine** Reflow-Bewegung). Der Shift kommt eine Ebene tiefer: `p.mb-8` (Hero-Subheadline, `text-base`) wird zunächst mit `"Space Grotesk Fallback"` gemessen und bricht nach dem Laden der Web-Font auf eine Zeile mehr um.
@@ -1702,6 +1956,29 @@ Vor jedem Commit wird diese Datei auf Aktualität geprüft und bei Bedarf ergän
 - **[Dev-Server] Stale `next-server` überlebt `rm -rf .next` als Deleted-CWD** (05.11.2026, kostete eine Fehlmessung). Nach `pkill -f "next dev"` lief ein `next-server`-Kindprozess weiter, dessen CWD auf ein **gelöschtes** `.next/standalone` zeigte (`/proc/<pid>/cwd -> … (deleted)`). Der Server antwortete weiter mit **altem** HTML, während die Quelle schon geändert war — es sah aus wie „mein Fix wird nicht übernommen". Diagnose: `lsof -i :3000 -sTCP:LISTEN` → PID → `readlink /proc/<pid>/cwd`. Behebung: `pkill -9 -f next-server` **plus** `pkill -9 -f "next dev"`, warten bis der Port frei ist (`ss -ltnp | grep :3000`), dann neu starten. Merke: „Server liefert alten Stand" niemals am Code debuggen, bevor die **PID und ihr CWD** geprüft sind.
 
 - **[Beiwerk statt Verifikation] `ReleaseGuard` + `sessionStorage` erzeugte beim Messen eine Navigationsschleife** (05.11.2026). Nach mehreren Server-Neustarts mit unterschiedlichen Build-IDs hielt der Tab eine alte Release-ID; der Guard lädt bei Mismatch hart neu, was in der Messsitzung wie ein Endlos-Redirect aussah (`Execution context was destroyed` / „interrupted by another navigation"). Vor Browser-Verifikation daher `sessionStorage.clear()` + `localStorage.clear()` im Tab (oder frischer Context). Kein Produktbug — aber es kostet Messzeit, wenn man ihn nicht kennt.
+
+- **[Brand/Mark] `MarkArtwork.paint()` emittierte `var(--mark-m-left)` für Gradient-Stop 0, CSS deklariert aber `--mark-m-left-0`** (Gate 1, Task 4, vorbestehend auf `main`). Eine nicht deklarierte Custom Property ist „invalid at computed-value time" → Stop 0 ungesetzt = schwarz → sichtbarer Schwarz→Farbe-Verlauf auf M/O. Fix: Array-Slots bekommen den Index-Suffix. `brand.int.spec.ts` prüft jetzt, dass **jede** im gerenderten Mark referenzierte `var(--mark-*)` in `globals.css` deklariert ist (rot ohne Fix).
+- **[Fonts/CLS] Schibsted mit `display: 'swap'` ließ das Hero-`h1` beim Font-Wechsel umbrechen** (Gate 1, Task 2). Gemessen non-caret CLS 0.011 (`/de` 1280) und 0.044 (`/en` 375). Fix: `display: 'optional'` + metrische Fallback-Faces (`Atkinson … Fallback`) und `TypingHeading` wartet per `document.fonts.load(...)` statt `check()`. `size-adjust` des Text-Fallbacks war empfindlich: 98.7 % ergab 0.0054 (Umbruch der Hero-Lead), 99.5–101.5 % jeweils 0 — nach Änderungen an Copy/Breite neu messen. **Nachmessung 18.12.2026:** die Hero-Lead (Alt-`HeroBlock`, reiner Atkinson-Body) kippt zwischen 99,375 % (`/en` 375: 0,00779) und 99,4375 % (0); die Plankopf-Fixture bräuchte ≤ 99,375 % → Trade-off, Wert bleibt 100 % (Tabelle unter „Fonts“). Ergebnis kalt/gedrosselt: non-caret CLS 0.0000 auf `/de` + `/en` bei 375/768/1280.
+- **[Storybook/Farbmathe] `ctx.fillStyle = css` schluckt ungültige Farben still** (Gate 1, Task 8): ein Tippfehler im Token blieb auf dem Vorwert (`#000`), `rgba(0,0,0,0)` wurde zu `{0,0,0}` und die Kontrastzeile sah plausibel aus. `parseColorWith(ctx, css)` prüft jetzt mit zwei Sentinel-Farben (`#ffffff`/`#000000`) und gibt bei ungültig **oder** Alpha ≠ 255 `null` zurück; die Colors-Story zeigt dann „⚠ nicht auflösbar" (Icon + Text). Absichtlich nicht gegen `paper` komponiert: ein transparenter Token heißt fast immer „Token fehlt", und eine berechnete Farbe würde das als plausiblen Wert tarnen. Chromium normalisiert `oklch()`/`color(srgb …)` über denselben Weg korrekt. Der CSS-Build minifiziert `900ms` zu `.9s` — die Motion-Story rechnet zurück.
+- **[Migration] `add_plankopf_blocks` kam churn-frei aus `migrate:create`** (Gate 1, Task 7: nur neue Tabellen/Enums, keine `*_icon_name`-Drops) — die Prüfung bleibt trotzdem Pflicht (Snapshot-Diff gegen den Vorgänger, Enum-Zählung vor/nach up/down/up, Drift-Check mit `< /dev/null`). Auf der Test-DB wurden 12 286 `*_icon_name`-Werte nie berührt; Prod-Daten beweist das nicht. Die Migration läuft mit dem Merge/Deploy (Freigabe 18.12.2026, siehe „Merge/Deploy“) — danach das up-Ergebnis in Prod prüfen: `payload_migrations`-Zeile vorhanden, `pg_enum`-Zählung der `*_icon_name`-Enums unverändert, Drift-Check „No schema changes detected".
+- **[Tailwind/Fonts] `font-heading` war seit dem Rebrand ein stiller No-op** (gefunden 18.12.2026, Gate 2 Task 10). Tailwind v4 erzeugt
+  `font-<name>` nur für Tokens im `@theme`-Namespace; `--font-heading`/`--font-body` liegen absichtlich im `body`-Scope. Folge: weder im
+  Storybook- noch im Next-Build gab es eine `.font-heading`-Regel, alles außer `h1`–`h6` lief in Atkinson. Erkannt an
+  `getComputedStyle(<p class="font-heading">).fontFamily` = Atkinson. Fix: `@utility font-heading`/`font-body` in `globals.css` + Kompilier-Test.
+  **Merke:** eine Klasse im Markup beweist nichts — im gebauten CSS nach der Regel suchen bzw. computed style messen.
+- **[Page/H1] Seitentitel-H1 neben `planHero` wäre ein zweites H1 gewesen.** `[[...slug]]/page.tsx` rendert den Seitentitel als `<h1>`, sobald
+  kein `hero`-Block da ist — die Plankopf-Startseite (planHero, kein hero) hätte „Home“ + Headline als zwei H1 gezeigt. Regel jetzt zentral:
+  `needsPageTitleHeading(layout)` (`hero`/`planHero` tragen ihre H1 selbst); Seite und Storybook-Kompositionen nutzen `PageTitleHeader`.
+- **[Anker] `scroll-mt-*` addiert sich zu `html { scroll-padding-top: 6rem }`.** `SystemMapTabs` hatte `scroll-mt-24` → `#layer-<key>` landete
+  bei 192 px. Ziele bekommen höchstens `lg:scroll-mt-4` (88-px-Header) wie `#references`; Test in `system-map.int.spec.tsx`.
+- **[Fonts/Folgen] Ein Font-Fix verschiebt Breiten in ~40 Dateien — jede Zeile mit knapper Reserve neu messen** (18.12.2026).
+  Nach `@utility font-heading` lief die Desktop-Nav in Schibsted und brach bei 1280 px + large-font um (→ `nav-desktop`-Variante,
+  siehe Header-Abschnitt). Der Komponenten-Check (Standalone, 320–1440 px × normal/large, kalt gedrosselt + warm) fand außerdem
+  drei vorbestehende, font-unabhängige Fehler: Burger 25 px außerhalb (320 px + large-font), Drawer-Label auf 14 px gekürzt,
+  Alt-`StatusBlock` ab `lg` mit 170-px-Beschreibungsstreifen (lange Badge-Zeile, jetzt `lg:max-w-[40%]`). **Offen, vorbestehend:**
+  Atkinson-Swap-CLS 0,0177 auf `/de/projects/<slug>` 768 px und 0,0172 auf `/de/projects` 768 px + large-font (Lead `text-lg`
+  bricht im Fallback eine Zeile mehr; kein `size-adjust`-Wert 98,75–102 % hält beide Zellen bei 0) — braucht Höhenreservierung, nicht Kalibrierung.
+- **[Lint] Generierte Payload-Dateien sind in `eslint.config.mjs` ignoriert** (18.12.2026) — `src/app/(payload)/admin/importMap.js` und `src/migrations/20261211_235026_payload_beta13_api_key_indexes.ts` trugen 82 Prettier-Fehler (Generator formatiert ohne Semikolons) und hielten CI (`verify`, Step Lint) seit dem 17.12. rot. Das Format gehört dem Generator, nicht uns: **nie** umformatieren, nie per `lint:fix` anfassen lassen; neue generierte Dateien mit abweichendem Format ebenfalls in `globalIgnores` aufnehmen. `npm run lint` ist damit lokal und in CI grün. Ein einmaliger `Segmentation fault` (Exit 139) am 18.12.2026 war kein Befund — Exit 139 ist kein „Lint grün“, im Zweifel mit `NODE_OPTIONS=--max-old-space-size=8192` wiederholen.
 
 ## CMS-Linkfelder: Scheme-Allowlist (10.11.2026)
 
@@ -1800,22 +2077,36 @@ kommen.**
 
 ### Aktive Seite im Menü — `isActiveNavLink()` ist die einzige Regel
 
-- `src/components/navLinkState.ts` entscheidet für Drawer **und** Footer:
+- `src/components/navLinkState.ts` entscheidet für Desktop-Leiste, Drawer **und** Footer:
   Locale-Root (`/de`) matcht **exakt** (sonst leuchtet „Startseite" auf jeder
   Unterseite), Unterseiten matchen exakt oder als Pfad-Präfix
-  (`/de/leadership/2025` → Leadership bleibt aktiv), Trailing-Slash/Query/Hash
+  (`/de/principles/2025` → Arbeitsweise bleibt aktiv), Trailing-Slash/Query/Hash
   werden ignoriert, `#anchor` und `http(s)://`/`mailto:` sind **nie** aktiv.
-- Der sichtbare Zustand (Rail + `bg-primary-muted` + `// now` im Drawer,
-  Emerald-Text + Punkt im Footer) ist reine Deko; die Information für
-  Screenreader ist `aria-current="page"`. **Beides setzen** — nur Farbe ist buggy.
+- **Aktivzustand = Tonnenrot (`signal`), nie nur Farbe** (Plankopf Gate 2, Task 8):
+  Desktop-Leiste und Footer 2 px `signal`-Unterstreichung (`border-b-2`, inaktiv
+  `border-transparent` → Slot reserviert) **plus** `font-semibold`; Drawer 2 px
+  `signal`-Leiste links (`border-l-2`) plus Halbfett plus Marker `// {chrome.currentPage}`
+  (Copy, kein Literal — das frühere hartkodierte `// now` ist weg); Palette `signal`-Leiste +
+  `sea-wash`-Tönung + Halbfett + Enter-Glyph. Die Information für Screenreader ist
+  `aria-current="page"` (Palette: `aria-selected`). **Beides setzen** — nur Farbe ist buggy.
+  Die Desktop-Leiste reserviert die Halbfett-Breite über eine unsichtbare Kopie des Labels
+  (kein Wackeln beim Seitenwechsel).
+- **„Austausch“ wird am Ziel erkannt, nicht an der Position:** `splitHeaderNavLinks()`
+  (`navLinkState.ts`) trennt die `headerLinks` in Themen und den Link auf
+  `/<locale>/contact` (abgesetzte Gruppe rechts, Haarlinie `border-l border-line`, kein
+  Pill). Locale-Root (`/de`) fällt in der Desktop-Leiste weg (das Lockup ist der Home-Link),
+  unsichere Ziele fallen weg, nur der erste Kontakt-Link zählt. Alte/fehlende CMS-Zeilen
+  ergeben weniger Einträge, nie ein leeres Element; ganz ohne Links rendert `DesktopNav`
+  gar kein `<nav>`. Test: `tests/int/navigation.int.spec.tsx`.
 - Der **Footer ist eine Server Component**: kein `usePathname()`. Er nutzt
   `getPathname()` (`src/components/serverPathname.ts` → `x-pathname` aus dem
   Proxy, dieselbe Quelle wie die not-found-Boundaries). Der Footer nicht in
   eine Client-Component umwandeln, nur um einen aktiven Zustand zu bekommen —
   das zieht `ConsentSettingsLink` mit ins Browser-Bundle.
-- Es gibt **keine** Desktop-Nav in der Kopfzeile (nur Logo, Suche, Sprache,
-  Theme, Settings, Burger) — die Punkte in der Kopfzeile sind bewusst keine
-  Seitenlinks und dürfen nicht als Navigation markiert werden.
+- **Desktop-Navigation ab `xl`** (`src/components/DesktopNav.tsx`, reiner
+  Prop-Renderer, Pfad kommt aus `usePathname()` des Headers — wird im SSR aufgelöst,
+  kein Client-Sprung). Landmark-Name = `translations.common.menu` (wie der Drawer;
+  beide sind nie gleichzeitig sichtbar).
 
 ### Bento-„Säulen sehen komisch aus, wenn inaktiv" — zwei unabhängige Ursachen
 
@@ -1863,7 +2154,8 @@ vorherigen Build. Tests: `tests/int/nav-state.int.spec.ts` (10 Fälle, ohne DB).
 - **Anchor-IDs sind locale-abhängig:** die Architektur-Sektion (`BentoGridBlock`) rendert
   `id="architektur"` (de) bzw. `id="architecture"` (en). Der Hero-CTA muss dazu passen —
   im CMS ist `en/home → hero.ctaLink = "#architecture"`, `de/home = "#architektur"`. Die
-  Command-Palette zieht per `EN_LABELS[...].href` nach. **Nie einen deutschen Anchor in
+  Command-Palette zieht über `anchor: { de, en }` in `commandItems.ts` nach (`EN_LABELS` gibt es
+  nicht mehr). **Nie einen deutschen Anchor in
   EN-Content schreiben**: erloescht still (kein Scroll, kein Fehler).
 - **„Schön Klinik" ist vorerst aus allen Inhalten entfernt** (Case Study + Career-Timeline,
   beide Locales). BORA, Allianz und hoerzu.de bleiben. Bei Textänderungen an den
@@ -1874,15 +2166,16 @@ vorherigen Build. Tests: `tests/int/nav-state.int.spec.ts` (10 Fälle, ohne DB).
   `locale` als Prop — der
   Card-Header (`Säule 0X` / `Pillar 0X`) wurde vorher hart deutsch gerendert.
 
-## Header: Theme + Settings — Desktop inline, mobil im Burger-Menü (07.11.2026)
+## Header: Navigation, Theme + Settings — Desktop inline ab `xl`, darunter im Burger-Menü (07.11.2026, Grenze `xl` seit 18.12.2026)
 
-Der Header hat rechts fünf Bedienelemente (Suche, Sprache, Theme, Settings, Menü). Unterhalb
-`lg` gibt es die **Theme-Umschaltung und den Settings-Link nicht** — beide sitzen als eigene
-Zeilen am Ende des Burger-Drawers (`MobileNavPortal`), direkt unter der Nav-Liste, abgetrennt
-mit `border-t`.
+Der Header zeigt ab `xl` (1280 px): Lockup · vier Themen · Haarlinie · „Austausch“ · Suche ·
+Sprache · Theme · Settings. Unterhalb `xl` gibt es **Navigation, Theme-Umschaltung und
+Settings-Link nicht in der Leiste** — sie sitzen im Burger-Drawer (`MobileNavPortal`), Theme
+und Settings als eigene Zeilen unter der Nav-Liste, abgetrennt mit `border-t`.
 
-- **Sichtbarkeit über `hidden lg:flex`, nicht über CSS-Order.** Der Desktop-Block in
-  `Header.tsx` ist ein `<div className="hidden items-center gap-2 lg:flex">`; der Drawer
+- **Sichtbarkeit über `hidden xl:flex`/`hidden xl:block`/`xl:hidden`, nicht über CSS-Order.**
+  Der Desktop-Block in `Header.tsx` ist ein `<div className="hidden items-center gap-2 xl:flex">`,
+  die Leiste `DesktopNav … className="ml-auto hidden xl:block"`, der Burger `xl:hidden`; der Drawer
   rendert die beiden Zeilen unabhängig davon. Dadurch ist immer nur **eine** der beiden
   Kopien fokussierbar (kein doppelter Tab-Stop, kein doppelter Accessible Name).
 - **Der Drawer bekommt die Werte als Props** (`themeIcon`, `themeLabel`, `onThemeToggle`,
@@ -1893,13 +2186,57 @@ mit `border-t`.
   Label links, Icon rechts), damit das 44px-Touch-Target hält und „Theme"/„Settings" auch bei
   `large-font` verständlich bleibt. Verifiziert mit `large-font` + `light`: einzeilig, kein
   Umbruch, Drawer scrollt.
-- **`lg` (1024px) ist die Grenze, weil dort die Header-Zeile sonst bricht.** Bei 390 px
-  gemessen: Header-Zeile `scrollWidth === clientWidth`, keine Überläufe, fokussierbar sind
+- **`xl` (1280 px) ist die Grenze, nicht mehr `lg`** (Gate 2, Task 8, gemessen): die Zeile mit
+  Navigation braucht DE 1072 px (normal) bzw. 1167 px (`large-font`), EN 996/1081 px — bei
+  1024 px stehen nur 960 px Inhalt zur Verfügung, bei 1280 px 1216 px. Dafür wurden schon
+  gestrichen: das `// dev`-Label neben dem Lockup und das Wort „Suche“ im Paletten-Trigger
+  (erst ab `2xl`, `aria-label` unverändert). Die Header- und Footer-Breite ist jetzt
+  `max-w-[84rem]` (= 80rem Inhalt wie die Plankopf-Blöcke + 2 × 2rem Padding). Längere
+  CMS-Labels (Gate 3) → neu messen, bevor Gaps verkleinert werden. Bei 390 px: fokussierbar
   nur Suche, Sprache und Menü.
+- **Seit `.font-heading` wirkt (18.12.2026), ist die Grenze die Variante `nav-desktop`** (`globals.css`):
+  `xl`, mit `html.large-font` erst ab `90rem` (1440 px). Media-Queries rechnen rem mit 16 px, nicht mit
+  der 18-px-Root — deshalb eine eigene Schwelle statt `xl`. Gemessen im Standalone mit der lokalen
+  (Alt-)Navigation in Schibsted: 1280 px normal Zeile DE 1158 / EN 1136 px von 1216 px (Reserve
+  Lockup→Nav 71 / 93 px); 1280 px + large-font DE 1264 / EN 1239 px von 1208 px → „Tech-Radar“,
+  „Case Studies“ brachen zweizeilig (vorher in Atkinson 1167 px, passte). 1440 px + large-font:
+  1368 px Platz, Reserve 118 / 143 px. `large-font` setzt `FONT_SIZE_BOOTSTRAP` vor dem ersten Paint,
+  der Wechsel springt also nicht. Klassen: `hidden nav-desktop:block|flex`, Burger `nav-desktop:hidden`;
+  Test kompiliert die Variante (`navigation.int.spec.tsx`).
+- **Schmal + large-font (320 px):** Lockup-Link `min-w-0`, SVG `max-w-full` (statt `max-w-[46vw]`),
+  Controls `shrink-0` — vorher endete der Burger bei 345 px (25 px außerhalb). Drawer: der
+  „// aktuelle Seite“-Marker bricht per `flex-wrap` um, statt das Label per `truncate` auf 14 px
+  („H…“) zu kürzen.
+- **Alle Header-Bedienelemente sind 44 px** (`h-11 w-11`, auch ab `xl`; früher `lg:h-9`).
+- **Scroll-Kompression entfernt (Gate 2 Task 9):** sie schaltete die sticky Zeile beim Scrollen
+  von `h-16`/`lg:h-[88px]` auf `h-14` → der Inhalt im Normalfluss rutschte mit (gemessen
+  Scroll-CLS 0.0089 @375, 0.0250 @1280; Header 89 → 57 px). Jetzt feste Höhe `h-16 lg:h-[88px]`,
+  kein Scroll-Listener, kein `data-header-compact`; Scroll-CLS danach 0.0000. Nicht wieder
+  einbauen — eine schrumpfende Leiste bräuchte einen `position: fixed`-Header mit Platzhalter.
 - Der **MobileNavPortal-Prop-Vertrag ist erweitert** — wer den Drawer je von woanders
   rendert, muss die fünf neuen Props mitgeben (TypeScript erzwingt das).
+- **Drawer-Fokus fiel beim Öffnen auf `<body>`** (gemessen, Gate 2 Task 8): der Container
+  transitionierte `visibility` auch beim Öffnen, Chromium meldete das Ziel im ersten Frame noch
+  als `hidden` und verwarf `focus()`. Jetzt läuft die `visibility`-Transition nur im
+  geschlossenen Zustand (`open ? 'visible' : 'invisible … transition-[visibility]'`).
+- **Sprachumschalter:** sichtbarer Code (`de`/`en`) steht **am Anfang** des Accessible Name
+  (`sr-only`-Satz dahinter), kein `aria-label`. axe 4.14 (`label-content-name-mismatch`) verlangt
+  den sichtbaren Text am Namensanfang.
+- **Command-Palette-ARIA:** `listbox` → `group` (`aria-labelledby` Gruppentitel) → `option`;
+  keine `ul`/`li` im `listbox`, Leer-Zustand **außerhalb** des `listbox` (axe
+  `aria-required-children/parent`).
+- **CLS `large-font` (behoben Gate 2 Task 9):** vorher setzte erst der `SettingsProvider` die Klasse
+  nach der Hydration → ganzseitiger Shift (gemessen non-caret 0.28 `/de` 375, 0.07 `/de` 1280,
+  0.24/0.08 `/en`). Jetzt `FONT_SIZE_BOOTSTRAP` vor dem ersten Paint (gleicher Key/Wert wie der
+  Provider, `<html suppressHydrationWarning>`); danach non-caret 0.0000 auf `/de`+`/en` bei 375/1280.
+  Test: `theme-tokens.int.spec.ts` (`FONT_SIZE_BOOTSTRAP`).
 
-## Scroll-Animationen & Micro-Interactions (07.11.2026)
+## Scroll-Animationen & Micro-Interactions (07.11.2026) — größtenteils abgelöst
+
+> **Stand 17.12.2026 (Plankopf Gate 1):** Die dekorative Schicht (Reveal, Spotlight, Decode-Keyframes,
+> Scroll-Progress, Puls, Glint) ist **entfernt**; maßgeblich ist „Redesign Plankopf → Motion-Regel". Gültig
+> bleiben hier der Motion-Guardrail (`motionEnabled()`, `motion-assets`/`no-animations`), `tabular-nums`
+> bei Zahlen und die CLS-Regeln. Die Datei-Tabelle unten beschreibt den Stand VOR Gate 1.
 
 Umsetzung der Spec „High-Performance Scroll Animations". Leitregel: **nur
 `transform`/`opacity`**, kein Scroll-Jacking, CLS = 0.
@@ -1913,8 +2250,8 @@ Umsetzung der Spec „High-Performance Scroll Animations". Leitregel: **nur
 | `src/hooks/useTimelineProgress.ts`        | Scroll-Fortschritt → `--rail-progress` + `data-active` auf der aktiven Station                                                                         |
 | `src/components/ui/MotionWrappers.tsx`    | `RevealGrid` / `SpotlightGrid`: Client-Wrapper, nehmen Server-`children` (Seiten bleiben RSC)                                                          |
 | `src/components/ui/Decode.tsx`            | Mono-Decode (280ms) + Count-Up (350ms) für numerische Metriken                                                                                         |
-| `src/components/ui/ScrollProgressBar.tsx` | Top-Bar, primär `animation-timeline: scroll(root)`, Fallback `--scroll-progress`                                                                       |
-| `src/components/ui/LiveDot.tsx`           | Telemetrie-Puls (3.5s, Ring `scale(1)→2.2`, `opacity .5→0`)                                                                                            |
+| `src/components/ui/ScrollProgressBar.tsx` | **rendert `null`** (Gate 1); frühere Top-Bar mit `animation-timeline`/`--scroll-progress` entfernt                                                     |
+| `src/components/ui/LiveDot.tsx`           | statischer Punkt (Puls/Ring in Gate 1 entfernt)                                                                                                        |
 | `src/components/blocks/TimelineRail.tsx`  | Client-Island für die Timeline-Rails (Beam `scaleY`)                                                                                                   |
 
 ### Dual Motion-Guardrail — EINE Quelle, `<html>`
@@ -1927,11 +2264,11 @@ Umsetzung der Spec „High-Performance Scroll Animations". Leitregel: **nur
 - **Gotcha:** `SettingsProvider` toggelt historisch `root.classList`
   (= `<html>`), meine CSS-Regeln zielten zuerst nur auf `body`. Beides muss
   abgedeckt bleiben — sonst greift der Guardrail je nach Schreibweg nur halb.
-- **Gotcha:** Der bestehende `@media (prefers-reduced-motion)`-Block setzt nur
-  `animation-duration: 0.001ms`; das **kann einen per Klasse gesetzten
-  Startzustand (`opacity:0`) NIE aufheben.** Deshalb der eigene Block, der
-  `[data-reveal]`/`[data-decode]`/`[data-scroll-progress]` hart auf
-  `opacity:1; transform:none` zwingt.
+- **Gotcha:** Der `@media (prefers-reduced-motion)`-Block setzt nur Dauern auf
+  `0.001ms`; er **kann einen per Klasse gesetzten Startzustand (`opacity:0`) NIE
+  aufheben.** Der frühere Sonderblock für `[data-reveal]`/`[data-decode]`/
+  `[data-scroll-progress]` ist mit den Selektoren in Gate 1 entfallen — wer je wieder
+  einen versteckten Startzustand einführt, braucht dafür einen eigenen Override.
 
 ### Startzustand ist per Default SICHTBAR
 
@@ -1942,9 +2279,8 @@ Nie `opacity:0` als CSS-Default auf Reveal-Ziele schreiben.
 
 ### CLS-Regeln, die hier gelten
 
-- Header-Kompression ändert `h-16 → h-14`: **nicht** animieren (Layout-Property),
-  nur Backdrop/Border transitionen. Der Inhalt liegt im Normalfluss unter dem
-  sticky Header → kein Shift.
+- ~~Header-Kompression `h-16 → h-14`~~ — **entfernt** (Gate 2 Task 9): die sticky Leiste liegt im
+  Normalfluss, jede Höhenänderung schiebt den Inhalt (gemessen bis 0.025). Header-Höhe bleibt fest.
 - `Decode` bei Zahlen: `font-variant-numeric: tabular-nums` ist Pflicht, sonst
   zittert die Breite beim Hochzählen.
 - Spotlight/Glint färben nur `border-color`/`background` — keine Boxänderung.
@@ -1987,8 +2323,9 @@ Die Subline ist eine **dritte** Zeile. In einer 64-px-Bar landet sie rechnerisch
 bei **2 px** (gemessen: Subline 2.02 px, Wortmark 6.75 px) — das ist kein „etwas
 klein", sondern unlesbar. Deshalb:
 
-- **`lg`-Header ist `lg:h-20` (80 px)** statt `h-16`; der Lockup bekommt
-  `lg:h-[72px]`. Ergebnis bei 1280 px: Wortmark **16 px**, Subline **8.5 px**.
+- **`lg`-Header ist `lg:h-[88px]`** statt `h-16`; der Lockup bekommt
+  `lg:h-[84px]`. Ergebnis: Wortmark ~22 px, Subline ~9 px (Kommentar in `Header.tsx`).
+  Die Komposition wechselt weiter bei `lg`; die Desktop-**Navigation** erst bei `xl`.
 - Unter `lg`: nur Mark + Wortmark (`compact`-Komposition), keine Subline.
 - **Warum zwei SVGs statt CSS-Hide:** die Subline braucht eine _höhere_ Box. Ein
   `viewBox` ist ein Attribut, kein Style — keine Media-Query kann ihn tauschen,
@@ -1999,16 +2336,17 @@ klein", sondern unlesbar. Deshalb:
 ### Farben: Theme über CSS-Custom-Properties
 
 Ein Inline-SVG kann keine Tailwind-Klassen auf `fill` anwenden. Brücke sind die
-`--mark-*`-Properties in `globals.css` (`:root` = dunkel, `.light` = hell);
+`--mark-*`-Properties in `globals.css` (`:root, .light` = Tag, `.dark` = Nachtausgabe);
 `MarkArtwork.paint()` referenziert sie. **Die Werte spiegeln
-`MARK_PALETTE_DARK` / `MARK_PALETTE_LIGHT` — nicht ein drittes Mal duplizieren.**
+`MARK_PALETTE_LIGHT` / `MARK_PALETTE_DARK` — nicht ein drittes Mal duplizieren** (der Test erzwingt Parität).
 
-- Dark = Neon-Paar `#10B981` → `#06B6D4` (identisch zu den `.dark`-Tokens).
-- Light = dunkleres Token-Paar `#059669` / `#0891b2`. **Gemessen:** Neon auf
-  `#f8fafc` hat nur **2.42:1** (Schmier), das Light-Paar **3.4+:1** — der Test
-  nagelt beide Werte fest.
+- Tag: M/Code **ink** `#121C22`, O/Reticle A **sea** `#29534C`, Falte `#3F4C54`, Brücken-Lücke = paper `#EEEFEA`.
+- Nachtausgabe: ink `#E7EAE5`, sea `#8DB8AD`, Falte `#A7B2AE`, Lücke `#10161A`. Flach, keine Verläufe
+  (Gradient-Stops identisch, die Slots `-0/-1/-2` bleiben für das Renderer-Schema).
+- Gemessene Kontraste jeder Mark-Farbe ≥ 4,5:1 gegen ihren Grund (Tag ink 14,96 / sea 7,46; Nachtausgabe ink 15,02 / sea 8,33).
 - Wortmarke nutzt `currentColor` → folgt der Textfarbe in beiden Themes.
-- **Statische Icons nutzen IMMER die Dark-Palette.** Ein Favicon kennt kein Theme.
+- **Statische Icons nutzen IMMER die Nachtausgabe-Palette auf einer `#10161A`-Platte.** Ein Favicon kennt kein Theme,
+  und helle Tinte auf hellem Tab verschwindet.
 
 ### Icon-Set: Fallstricke
 
@@ -2026,9 +2364,10 @@ Ein Inline-SVG kann keine Tailwind-Klassen auf `fill` anwenden. Brücke sind die
 
 ### Boxmaße messen, nicht raten
 
-Die Subline (JetBrains Mono 700 @34 Units) ist **676 Units** breit und endet bei
-x≈1238 — weit rechts der 440-Unit-Marke. Eine hartkodierte 1000er-Box schnitt sie
-zu `"WEB & APPLICATION A"` ab. `LOCKUP_BOX` leitet Breite/Höhe aus `SUBLINE_INK`
+Die Subline (Atkinson Hyperlegible Mono 600, `SUBLINE_WEIGHT`) ist im Header-Lockup **796 Units**
+(`SUBLINE_INK.header`), im Display-Lockup 530 breit; die Wortmarke (Schibsted Grotesk) misst
+`WORDMARK_INK = 625`. Eine hartkodierte Box schnitt die Subline früher ab (`"WEB & APPLICATION A"`).
+`LOCKUP_BOX` leitet Breite/Höhe aus diesen gemessenen Konstanten (max aus Wortmarke und Subline)
 
 - Padding ab, `MARK_TOP_PAD` (12) gibt dem Reticle Luft, und
   `tests/int/brand.int.spec.ts` prüft, dass Text in jeder Box Platz hat.
@@ -2039,7 +2378,7 @@ zu `"WEB & APPLICATION A"` ab. `LOCKUP_BOX` leitet Breite/Höhe aus `SUBLINE_INK
   reicht, State gibt es keinen. Der 404-Chrome (Server) rendert denselben Lockup.
 - Der **Statische-404-Chrome** zeigt jetzt das echte Mark; das alte „MO"-Textbadge
   ist entfernt.
-- Die **OG-Card** ist immer dunkel und malt flache Fills (`MARK_PALETTE_DARK`):
+- Die **OG-Card** ist immer dunkel (Platte `#10161A`, sea-Linie) und malt flache Fills (`MARK_PALETTE_DARK`):
   Satori löst weder `var()` noch `currentColor` verlässlich auf.
 - `src/public/logo-lockup.svg` wird mitgeneriert und nutzt einen
   `font-family`-Stack (kein eingebettetes woff2 mehr).
@@ -2304,8 +2643,18 @@ wieder her, zweiter `up()` ist ein No-op.
 
 ### Vierte Navigationsfläche: Command-Palette (09.11.2026)
 
-Das Listing erscheint in ⌘K als Eintrag **`projects`** (`href: '/projects'`, Gruppe `pages`,
-Position direkt nach `case-studies`). Das war die letzte Fläche ohne den Eintrag — Drawer und
+> **Stand 18.12.2026 (Plankopf Gate 2, Task 8):** `COMMAND_ITEM_DEFINITIONS` in
+> `commandItems.ts` steht in Menü-Reihenfolge `home`, `architecture` (`/architecture`),
+> `principles` (`/principles`), `career`, `projects`, `contact`, `impressum`, `settings`, danach
+> die Startseiten-Abschnitte. `case-studies`, `tech-radar`, `leadership` sind **entfernt** (301 in
+> `LEGACY_REDIRECTS`; nie auf Legacy-Pfade verlinken — Soft-Navigation kann das Fragment
+> verlieren). **Neu:** `commandItemCopy` fällt auf einen `COPY_KEYS`-Seed zurück, wenn es einen
+> gibt (`commandItems.architecture.*`, `commandItems.principles.*`, EN) — die Einträge
+> verschwinden also nicht mehr still, solange Gate 3 die DE-Zeilen nicht geschrieben hat (DE
+> zeigt bis dahin EN). Alle anderen `commandItems.<id>.*` haben weiterhin keinen Seed. Der
+> Absatz unten zur „Seed-Migration“ ist Historie: neue Zeilen nur per Payload-MCP.
+
+Das Listing erscheint in ⌘K als Eintrag **`projects`** (`href: '/projects'`, Gruppe `pages`). Das war die letzte Fläche ohne den Eintrag — Drawer und
 Footer lesen das `navigation`-Global, die Palette dagegen `src/components/ui/commandItems.ts`
 (Struktur) + `translations.copy` (Label/Keywords).
 
@@ -2397,8 +2746,8 @@ Build liegt im Next-Projekt und wird unter `/storybook` ausgeliefert.
 ### Konventionen für Stories
 
 1. Datei **neben** der Komponente: `src/components/…/X.stories.tsx`, Titel `'<Gruppe>/<Name>'`
-   mit fester Sortierung `UI`, `Blocks`, `Chrome`, `Features`, `Brand`, `Projects`, `Layout`
-   (`storySorts` in `.storybook/main.ts`).
+   mit fester Sortierung `Foundations`, `UI`, `Blocks`, `Compositions`, `Chrome`, `Features`,
+   `Brand`, `Projects`, `Layout` (`storySorts` in `.storybook/main.ts`, Test `storybook-foundations.int.spec.ts`).
 2. `tags: ['autodocs']` ist global gesetzt — jede Story-Datei bekommt eine Docs-Seite.
 3. **Kein eigener Provider-/Theme-Wrapper in Stories.** Global laufen `withTheme`
    (SettingsProvider + `.dark`/`.light` auf `<html>`), `withTranslations` (Fixture) und
@@ -2407,7 +2756,7 @@ Build liegt im Next-Projekt und wird unter `/storybook` ausgeliefert.
 4. **States sind eigene Exports** (`Default`, `Compact`, `Empty`, `LongContent`, `De`, `En`,
    `AllVariants` …), kein Sammel-Canvas — nur so prüft der a11y-Addon sie einzeln.
 5. Copy kommt aus `src/stories/mockTranslations.ts` (`mockTranslations` für den Context,
-   `mockCopy.<bundle>` für Block-Props) — **nie** hartkodierte Labels.
+   `mockCopy.<de|en>.<bundle>` für Block-Props) — **nie** hartkodierte Labels.
 6. Block-Fixtures liegen in `src/stories/fixtures/*.ts`, typisiert über
    `Extract<NonNullable<Page['layout']>[number], { blockType: '…' }>` (kein `any`).
 7. **Async Server Components** (z. B. `Footer`) nicht direkt rendern: `Suspense` +
@@ -2420,6 +2769,37 @@ Build liegt im Next-Projekt und wird unter `/storybook` ausgeliefert.
 8. Storybook 11 nutzt **serverseitiges Docgen** (TypeScript-Compiler-API) — es braucht das
    Projekt-`typescript` (6.x), **nicht** `@typescript/native` (TS 7 hat keine Compiler-API).
    `typescript.reactDocgen` ist deshalb bewusst nicht konfiguriert.
+
+### Werkbank: Foundations + Compositions (Gate 1, 17.12.2026)
+
+**Toolbar-Globals** (`.storybook/preview.tsx`, `initialGlobals`: `light`/`de`/`normal`/`on`): `theme` (Tag · Nachtausgabe · System;
+setzt `html.light|dark`, `system` folgt dem OS live), `locale` (`de`/`en`; Translations-Fixture + `<html lang>`), `fontSize`
+(normal / `html.large-font`), `motion` (an = `html.motion-assets`, aus = `no-animations` auf `<html>` und `<body>`).
+Backgrounds-Addon ist abgeschaltet (`backgrounds: { disable: true }`) — der Grund kommt aus dem Theme.
+
+- **`Foundations/*`** (`src/stories/foundations/`): `Colors` (Werte **nur zur Laufzeit** per `getComputedStyle` der `bg-<token>`-Swatches,
+  keine Hex-Liste; Kontrast-Badges mit Icon + Text, nie nur Farbe), `Typography` (nur Klassen, die Blöcke heute nutzen, Pixel gemessen),
+  `Layout` (12-Spalten-Overlay, max 1280 px, gap 24 px, Radius 0), `Focus` (spiegelt die echte `:focus-visible`-Regel aus den geladenen
+  Stylesheets), `Motion` (zeigt `motionEnabled()` und `--motion-draw` live).
+- **`Compositions/*`** (`src/stories/compositions/`, Gate 2 Task 10): ganze Seiten aus `PreviewBlockRenderer` je Block über `PageComposition.tsx`
+  (kein `SiteChrome` — Server-Reads). Stories `Compositions/Plankopf Start` (`Ohne Porträt`, `Mit Porträt`; `variant` `home`), `Architecture`,
+  `Principles`, `Career` (genau ein `#references`), `Contact` (`variant` `compact`). **Sprache nur über das Toolbar-Global `locale`**
+  (`compositionLocale(globals)` wählt die DE/EN-Fixture) — keine `De`/`En`-Duplikate. Unterseiten bekommen den CMS-Seitentitel als `title`;
+  `PageComposition` rendert ihn wie die öffentliche Seite über `PageTitleHeader` (`src/components/layout/PageTitleHeader.tsx`) nur, wenn kein
+  Block selbst eine H1 trägt (`needsPageTitleHeading`: `hero`, `planHero`). Alle Seiten aus **einer** Fixture-Quelle
+  `src/stories/fixtures/plankopf.ts` (`plankopfStartPage`, `plankopfStartPageWithPortrait`, `architecturePage`, `principlesPage`, `careerPage`,
+  `contactPage`, je `{ de, en }`; Titel `plankopfPageTitles`; Block-Fixtures `planHeroNoPortrait` … `careerTimelineBlock`,
+  `contactChannelsBlock` (`techSection` mit Attrappen `mail@example.com`/`+49 000 0000000`/Musteradresse — nie echte Kontaktdaten);
+  Porträt = neutrale `sea-wash`-Fläche als Data-URI, kein Foto). `Compositions/Bestandsseite Start (Alt)` zeigt die heutige Prod-Startseite
+  aus Alt-Blöcken als Vergleich und **entfällt mit Gate 4** zusammen mit den Blöcken. Test: `tests/int/page-compositions.int.spec.ts`. `PreviewBlockRenderer`/`PreviewLive`/`PageComposition` haben seit Gate 2 Task 1 **getrennte**
+  Props `locale` (`de`/`en`, Sprachvarianten wie Bento-Anker) und `variant` (`home`/`compact`, Hero-Look); `variant` wird nie mehr als `locale` durchgereicht.
+  `tests/int/preview-dispatch.int.spec.ts` hält das fest.
+- **`mockCopy` ist je Locale gegliedert** (`mockCopy.de.<bundle>` / `mockCopy.en.<bundle>`, Typ `MockBlockCopy` = `PreviewCopy` ohne `status`/`imageText`);
+  `previewCopyByLocale` (`fixtures/features.ts`) ergänzt diese zwei Gruppen aus der Registry, `previewCopy` ist der DE-Default. `PreviewCopy` führt die
+  Plankopf-Bundles (`planHero`, `systemMap`, `tradeOffs`, `beyondWork`, `topicMatrix`; Typen `PlanHeroCopy` … aus `translationBundles.server.ts`, Komponenten
+  re-exportieren sie, deklarieren keine zweite Form); die Timeline-Copy trägt `referencesLabel`/`layerMarkerLabel`. Server-Dispatcher laden ein Bundle
+  erst, wenn die Komponente existiert (kein verworfener Cache-Read).
+- Farbmathe: `src/stories/foundations/colorMath.ts` (`parseColorWith` — siehe „Gelernte Fehler"). Alle Foundations-Stories sind axe-sauber (0 Verstöße, Tag + Nachtausgabe).
 
 ### Projekte: `storybookUrl`
 
@@ -2486,6 +2866,9 @@ und `/openapi.json`. Der Status bleibt 404, der Body erklärt den Fehler.
 gleicher Inhalt, Career bleibt canonical). Kein Redirect, damit Trust-Anchor-
 Prüfungen eine echte Seite sehen.
 
+**Alt-Slugs** (`case-studies`, `leadership`, `tech-radar`): 301 im Proxy **und** in der
+Markdown-Route (Edge-Rewrite umgeht den Proxy) — siehe „Routenmodell Plankopf“.
+
 **Wichtig:** Die Payload-REST-Endpunkte (`/api/pages`, `/api/projects`,
 `/api/projectTags`, `/api/media`, `/api/globals/*`) sind anonym lesbar; Writes und
 MCP brauchen `Authorization: users API-Key <key>`. Das OpenAPI-Spec dokumentiert
@@ -2527,17 +2910,17 @@ Vier parallele Reviews (Security, UI/UX, Prod-Content, Code) — hier nur, was C
   (Sitemap + Purge); `/de|en/imprint` → 308 → `/impressum`.
 - **Admin-ImportMap:** nur `(payload)/admin/importMap.js` (generiert, per `payload generate:importmap`).
   Die frühere leere `(payload)/importMap.js` war die tatsächlich importierte → entfernt, Imports zeigen auf die generierte.
-- **Projekte:** `liveUrl`/`githubUrl`/`storybookUrl` mit `validateExternalUrl` (nur `http(s)`); die Projekt-Live-Preview
-  (zeigte auf nicht existierende Route `/preview/project`) ist entfernt — erst mit echter Preview-Route wieder einbauen.
+- **Projekte:** `liveUrl`/`githubUrl`/`storybookUrl` mit `validateExternalUrl` (nur `http(s)`). Die Projekt-Live-Preview
+  zeigte damals auf eine nicht existierende Route und wurde kurz entfernt; inzwischen gibt es die echte Route
+  `/[locale]/preview/project` — siehe „Projekt-Live-Preview + Compose-Härtung“.
 - **A11y-Fixes:** Consent-Fokus triggert auf `visible` (nicht `open`) + `max-h`/`overflow-y-auto`; Burger-Drawer setzt
   Hintergrund `inert` und fokussiert per `requestAnimationFrame`; Light-Theme-Tokens abgedunkelt
-  (primary `#047857`, secondary `#0e7490`, ≥ 4.5:1 auf `#f8fafc`); Footer-Links `min-h-11`; Logo im Header
-  skaliert (`max-w-[46vw]`) → kein Burger-Abschnitt bei `large-font`; `/docs` + `/mcp` tragen `lang="en"` + hreflang.
+  (primary `#047857`, secondary `#0e7490`, ≥ 4.5:1 auf `#f8fafc` — **historisch**, abgelöst durch die Plankopf-Palette); Footer-Links `min-h-11`; Logo im Header
+  skaliert (`max-w-[46vw]`, seit 18.12.2026 `min-w-0` + `max-w-full`, siehe Header-Abschnitt) → kein Burger-Abschnitt bei `large-font`; `/docs` + `/mcp` tragen `lang="en"` + hreflang.
 - **DE-Palette war leer:** die `commandItems.*`-Zeilen lagen in `values` statt `text` (Reader liest `text`). Nur
   die Listen-Keys `blocks.hero.stackItems`/`metrics` nutzen `values`.
 - **CI:** `.github/workflows/ci.yml` (lint, tsc, migrate auf Wegwerf-Postgres, vitest).
-- **Weiterhin offen:** `/og`-Rate-Limit (Cloudflare-Regel), Compose-Härtung (`cap_drop`, `no-new-privileges`;
-  braucht Startfähigkeitsbeweis mit dem Docker-Sidecar), Purge-Queue wird erst beim nächsten Layout-Render geleert
+- **Weiterhin offen:** `/og`-Rate-Limit (Cloudflare-Regel), Purge-Queue wird erst beim nächsten Layout-Render geleert
   (Design-Frage), Case-Study-/Page-Block-Texte (Rollenformel, Zeugnis-Zitat, Cloudflare im Datenschutz) per MCP.
 
 ## Content-Backups (`backup/`)

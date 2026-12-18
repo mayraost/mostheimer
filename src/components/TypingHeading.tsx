@@ -22,7 +22,7 @@ const subscribeNoop = () => () => undefined;
  *
  * - hydration itself cannot shift anything (same text, same box);
  * - the animation cannot shift anything (the box height never changes);
- * - the Space Grotesk swap cannot shift anything that is below the heading
+ * - the Schibsted Grotesk swap cannot shift anything that is below the heading
  *   (the box is measured from the same text it animates, and the overlay is
  *   clipped to it).
  *
@@ -34,33 +34,44 @@ const subscribeNoop = () => () => undefined;
 const TYPING_STEP_MS = 18; // per character
 const TYPING_FALLBACK_DELAY_MS = 1500; // never wait forever on a slow face
 
-/** True once the heading's own weight face is usable (or after a safety delay). */
+/**
+ * True once the heading's own weight face has finished loading (or is known
+ * not to exist), or after a safety delay.
+ *
+ * Uses `document.fonts.load()` — NOT `document.fonts.check()`: `check()`
+ * returns `true` whenever nothing is loading, which is also the case before
+ * the browser has even started the request. With `display: 'optional'` the
+ * face may miss the block period and never be applied to this page load; the
+ * box geometry is then the (metric-adjusted) fallback's and stays that way,
+ * so starting the typing at any time cannot lock a wrong geometry. The
+ * timeout keeps the animation from waiting on a face that never arrives.
+ */
 function useHeadingFontReady(element: HTMLElement | null): boolean {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     if (!element || ready) return;
     let cancelled = false;
-    const timer = setTimeout(() => setReady(true), TYPING_FALLBACK_DELAY_MS);
-
-    const check = () => {
-      if (cancelled || !document.fonts) return;
-      const weight = getComputedStyle(element).fontWeight;
-      const numeric = weight && weight !== 'normal' && weight !== 'bold' ? weight : '700';
-      if (document.fonts.check(`${numeric} 1em "Space Grotesk"`)) {
-        clearTimeout(timer);
-        setReady(true);
-      }
+    const finish = () => {
+      if (cancelled) return;
+      clearTimeout(timer);
+      setReady(true);
     };
+    const timer = setTimeout(finish, TYPING_FALLBACK_DELAY_MS);
 
-    check();
-    document.fonts?.ready.then(check).catch(() => undefined);
-    document.fonts?.addEventListener?.('loadingdone', check);
+    const weight = getComputedStyle(element).fontWeight;
+    const numeric = weight && weight !== 'normal' && weight !== 'bold' ? weight : '700';
+    // Resolves with the matching faces once loaded; an empty list means no
+    // face is declared for this family (nothing to wait for). Always async,
+    // also when `document.fonts` is missing.
+    Promise.resolve(document.fonts?.load?.(`${numeric} 1em "Schibsted Grotesk"`)).then(
+      finish,
+      finish,
+    );
 
     return () => {
       cancelled = true;
       clearTimeout(timer);
-      document.fonts?.removeEventListener?.('loadingdone', check);
     };
   }, [element, ready]);
 
@@ -84,7 +95,6 @@ export function TypingHeading({ text }: { text: string }) {
   const fontReady = useHeadingFontReady(overlay);
 
   const animationsOn = currentAnimations !== 'off';
-  const isTyping = progress < text.length;
 
   // Lock the box to the height the server-rendered text occupied BEFORE the
   // overlay replaces it, so swapping in the animation is geometry-neutral.
@@ -156,9 +166,7 @@ export function TypingHeading({ text }: { text: string }) {
             {text.slice(0, progress)}
             <span
               aria-hidden="true"
-              className={`ml-1 inline-block h-[0.8em] w-[0.5ch] bg-primary align-baseline ${
-                isTyping ? '' : 'animate-blink'
-              }`}
+              className="ml-1 inline-block h-[0.8em] w-[0.5ch] bg-primary align-baseline"
             />
           </span>
         </span>

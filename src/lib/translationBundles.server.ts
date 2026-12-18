@@ -4,6 +4,7 @@ import {
   getCachedTranslation,
   getCachedTranslationList,
 } from './translations.server';
+import type { LayerNames } from './layers';
 import type { HeroCopy } from '@/components/blocks/HeroBlock';
 import type { BentoCopy } from '@/components/blocks/BentoGridBlock';
 import type { SkillsetCopy } from '@/components/blocks/SkillsetBlock';
@@ -253,14 +254,139 @@ export async function loadCaseStudyCopy(locale: FrontendLocale): Promise<CaseStu
   };
 }
 
-/** Timeline shell copy (`blocks.timeline.*`). */
+/** Timeline shell copy (`blocks.timeline.*` + layer names for the markers). */
 export async function loadTimelineCopy(locale: FrontendLocale): Promise<TimelineCopy> {
-  const [stationSingular, stationPlural, emptyPeriod] = await Promise.all([
+  const [
+    stationSingular,
+    stationPlural,
+    emptyPeriod,
+    referencesLabel,
+    layerMarkerLabel,
+    layerNames,
+  ] = await Promise.all([
     getCachedTranslation(locale, 'blocks.timeline.stationSingular'),
     getCachedTranslation(locale, 'blocks.timeline.stationPlural'),
     getCachedTranslation(locale, 'blocks.timeline.emptyPeriod'),
+    getCachedTranslation(locale, 'blocks.timeline.referencesLabel'),
+    getCachedTranslation(locale, 'blocks.timeline.layerMarkerLabel'),
+    loadLayerNames(locale),
   ]);
-  return { stationSingular, stationPlural, emptyPeriod };
+  return {
+    stationSingular,
+    stationPlural,
+    emptyPeriod,
+    referencesLabel,
+    layerMarkerLabel,
+    layerNames,
+  };
+}
+
+async function loadLayerNames(locale: FrontendLocale): Promise<LayerNames> {
+  const [edge, app, core, data] = await Promise.all([
+    getCachedTranslation(locale, 'layers.edge.name'),
+    getCachedTranslation(locale, 'layers.app.name'),
+    getCachedTranslation(locale, 'layers.core.name'),
+    getCachedTranslation(locale, 'layers.data.name'),
+  ]);
+  return { edge, app, core, data };
+}
+
+/** Plan-hero shell copy (`blocks.planHero.*` + layer names). */
+export type PlanHeroCopy = {
+  layerNames: LayerNames;
+  layerIndexLabel: string;
+  layerIndexHint: string;
+  planHeaderLabel: string;
+  requestLineLabel: string;
+};
+
+export async function loadPlanHeroCopy(locale: FrontendLocale): Promise<PlanHeroCopy> {
+  const [layerNames, layerIndexLabel, layerIndexHint, planHeaderLabel, requestLineLabel] =
+    await Promise.all([
+      loadLayerNames(locale),
+      getCachedTranslation(locale, 'blocks.planHero.layerIndexLabel'),
+      getCachedTranslation(locale, 'blocks.planHero.layerIndexHint'),
+      getCachedTranslation(locale, 'blocks.planHero.planHeaderLabel'),
+      getCachedTranslation(locale, 'blocks.planHero.requestLineLabel'),
+    ]);
+  return { layerNames, layerIndexLabel, layerIndexHint, planHeaderLabel, requestLineLabel };
+}
+
+/** System-map shell copy (`blocks.systemMap.*` + layer names). */
+export type SystemMapCopy = {
+  layerNames: LayerNames;
+  layerLabel: string;
+  evidenceLabel: string;
+  keyboardHint: string;
+  listLabel: string;
+};
+
+export async function loadSystemMapCopy(locale: FrontendLocale): Promise<SystemMapCopy> {
+  const [layerNames, layerLabel, evidenceLabel, keyboardHint, listLabel] = await Promise.all([
+    loadLayerNames(locale),
+    getCachedTranslation(locale, 'blocks.systemMap.layerLabel'),
+    getCachedTranslation(locale, 'blocks.systemMap.evidenceLabel'),
+    getCachedTranslation(locale, 'blocks.systemMap.keyboardHint'),
+    getCachedTranslation(locale, 'blocks.systemMap.listLabel'),
+  ]);
+  return { layerNames, layerLabel, evidenceLabel, keyboardHint, listLabel };
+}
+
+/** Trade-offs shell copy (`blocks.tradeOffs.*`). */
+export type TradeOffsCopy = {
+  levelGroupLabel: string;
+  levelCode: string;
+  levelTeam: string;
+  stanceLabel: string;
+  changeMindLabel: string;
+  pairLabel: string;
+};
+
+export async function loadTradeOffsCopy(locale: FrontendLocale): Promise<TradeOffsCopy> {
+  const [levelGroupLabel, levelCode, levelTeam, stanceLabel, changeMindLabel, pairLabel] =
+    await Promise.all([
+      getCachedTranslation(locale, 'blocks.tradeOffs.levelGroupLabel'),
+      getCachedTranslation(locale, 'blocks.tradeOffs.levelCode'),
+      getCachedTranslation(locale, 'blocks.tradeOffs.levelTeam'),
+      getCachedTranslation(locale, 'blocks.tradeOffs.stanceLabel'),
+      getCachedTranslation(locale, 'blocks.tradeOffs.changeMindLabel'),
+      getCachedTranslation(locale, 'blocks.tradeOffs.pairLabel'),
+    ]);
+  return { levelGroupLabel, levelCode, levelTeam, stanceLabel, changeMindLabel, pairLabel };
+}
+
+/** Beyond-work shell copy (`blocks.beyondWork.*`). */
+export type BeyondWorkCopy = {
+  triggerLabel: string;
+  conditionLabel: string;
+  actionLabel: string;
+  fallbackLabel: string;
+  flowLabel: string;
+};
+
+export async function loadBeyondWorkCopy(locale: FrontendLocale): Promise<BeyondWorkCopy> {
+  const [triggerLabel, conditionLabel, actionLabel, fallbackLabel, flowLabel] = await Promise.all([
+    getCachedTranslation(locale, 'blocks.beyondWork.triggerLabel'),
+    getCachedTranslation(locale, 'blocks.beyondWork.conditionLabel'),
+    getCachedTranslation(locale, 'blocks.beyondWork.actionLabel'),
+    getCachedTranslation(locale, 'blocks.beyondWork.fallbackLabel'),
+    getCachedTranslation(locale, 'blocks.beyondWork.flowLabel'),
+  ]);
+  return { triggerLabel, conditionLabel, actionLabel, fallbackLabel, flowLabel };
+}
+
+/** Topic-matrix shell copy (`blocks.topicMatrix.*`). */
+export type TopicMatrixCopy = {
+  offeredLabel: string;
+  notOfferedLabel: string;
+};
+
+export async function loadTopicMatrixCopy(locale: FrontendLocale): Promise<TopicMatrixCopy> {
+  const [offeredLabel, notOfferedLabel] = await Promise.all([
+    getCachedTranslation(locale, 'blocks.topicMatrix.offeredLabel'),
+    getCachedTranslation(locale, 'blocks.topicMatrix.notOfferedLabel'),
+  ]);
+  return { offeredLabel, notOfferedLabel };
 }
 
 /** Tech-radar shell copy (`blocks.techRadar.*`). */
@@ -482,6 +608,11 @@ export async function loadPreviewCopy(
     // `projectShowcase` block) or a project document, so both bundles ship.
     projectShowcase: await loadProjectShowcaseCopy(locale),
     projectDetail: await loadProjectDetailCopy(locale),
+    planHero: await loadPlanHeroCopy(locale),
+    systemMap: await loadSystemMapCopy(locale),
+    tradeOffs: await loadTradeOffsCopy(locale),
+    beyondWork: await loadBeyondWorkCopy(locale),
+    topicMatrix: await loadTopicMatrixCopy(locale),
   };
 }
 

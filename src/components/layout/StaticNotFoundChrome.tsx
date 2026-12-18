@@ -29,12 +29,14 @@ import { LogoLockupMark } from '@/components/brand/LogoLockupMark';
  * Links are <Link> only to satisfy the ESLint rule; the markup stays plain
  * anchors (`<a href>`), so they also work without client JS.
  */
+// Plankopf route model. The retired slugs (`LEGACY_REDIRECTS`) are 301s and
+// must not be linked from here; final labels follow the main navigation.
 const NAV = [
   { key: 'home', href: '' },
+  { key: 'architecture', href: '/architecture' },
+  { key: 'principles', href: '/principles' },
   { key: 'career', href: '/career' },
-  { key: 'caseStudies', href: '/case-studies' },
-  { key: 'techRadar', href: '/tech-radar' },
-  { key: 'leadership', href: '/leadership' },
+  { key: 'projects', href: '/projects' },
   { key: 'contact', href: '/contact' },
 ] as const;
 
@@ -47,10 +49,10 @@ const COPY = {
   en: {
     nav: {
       home: 'Home',
+      architecture: 'System map',
+      principles: 'Principles',
       career: 'Career',
-      caseStudies: 'Case Studies',
-      techRadar: 'Tech Radar',
-      leadership: 'Leadership',
+      projects: 'Projects',
       contact: 'Contact',
     },
     legal: { imprint: 'Imprint', privacy: 'Privacy' },
@@ -65,11 +67,11 @@ const COPY = {
   de: {
     nav: {
       home: 'Start',
+      architecture: 'Systemkarte',
+      principles: 'Arbeitsweise',
       career: 'Werdegang',
-      caseStudies: 'Case Studies',
-      techRadar: 'Tech Radar',
-      leadership: 'Leadership',
-      contact: 'Kontakt',
+      projects: 'Projekte',
+      contact: 'Austausch',
     },
     legal: { imprint: 'Impressum', privacy: 'Datenschutz' },
     navLabel: 'Hauptnavigation',
@@ -88,20 +90,20 @@ type ChromeLocale = keyof typeof COPY;
 export function StaticHeader({ locale = 'en' }: { locale?: ChromeLocale }) {
   const copy = COPY[locale];
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 md:px-8">
+    <header className="sticky top-0 z-50 border-b border-line bg-paper">
+      <div className="mx-auto flex min-h-16 w-full max-w-6xl flex-wrap items-center justify-between gap-x-3 px-4 md:px-8">
         <Link href={`/${locale}`} className="flex items-center gap-3">
-          <LogoLockupMark title="" className="h-7 w-auto shrink-0 text-foreground sm:h-8" />
-          <span className="mono-label hidden text-primary lg:inline">{'//'} dev</span>
+          <LogoLockupMark title="" className="h-7 w-auto shrink-0 text-ink sm:h-8" />
+          <span className="mono-label hidden text-sea lg:inline">{'//'} dev</span>
           <span className="sr-only">mayra ostheimer</span>
         </Link>
         <nav aria-label={copy.navLabel}>
-          <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <ul className="flex flex-wrap items-center gap-x-5">
             {NAV.map((item) => (
               <li key={item.key}>
                 <Link
                   href={`/${locale}${item.href}`}
-                  className="mono-label text-muted-foreground hover:text-primary"
+                  className="mono-label inline-flex min-h-11 items-center text-slate hover:text-ink"
                 >
                   {copy.nav[item.key]}
                 </Link>
@@ -111,7 +113,7 @@ export function StaticHeader({ locale = 'en' }: { locale?: ChromeLocale }) {
               <Link
                 href={copy.switchHref}
                 hrefLang={copy.switchLang}
-                className="mono-label text-muted-foreground hover:text-primary"
+                className="mono-label inline-flex min-h-11 items-center text-slate hover:text-ink"
               >
                 {copy.switchTo}
               </Link>
@@ -128,18 +130,18 @@ export function StaticFooter({ locale = 'en' }: { locale?: ChromeLocale }) {
   const copy = COPY[locale];
 
   return (
-    <footer className="mt-auto w-full border-t border-border bg-surface/40">
+    <footer className="mt-auto w-full border-t border-line bg-sheet">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 md:flex-row md:items-center md:justify-between md:px-8">
-        <p className="mono-label text-muted-foreground">
-          Mayra Ostheimer <span className="text-primary">/</span> {copy.claim}
+        <p className="mono-label text-slate">
+          Mayra Ostheimer <span className="text-sea">/</span> {copy.claim}
         </p>
         <nav aria-label={copy.legalLabel}>
-          <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <ul className="flex flex-wrap items-center gap-x-5">
             {LEGAL.map((item) => (
               <li key={item.key}>
                 <Link
                   href={`/${locale}${item.href}`}
-                  className="mono-label text-muted-foreground hover:text-primary"
+                  className="mono-label inline-flex min-h-11 items-center text-slate hover:text-ink"
                 >
                   {copy.legal[item.key]}
                 </Link>
@@ -148,12 +150,12 @@ export function StaticFooter({ locale = 'en' }: { locale?: ChromeLocale }) {
           </ul>
         </nav>
       </div>
-      <div className="border-t border-border">
+      <div className="border-t border-line">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-1 px-4 py-4 md:flex-row md:items-center md:justify-between md:px-8">
-          <p className="mono-label text-muted-foreground">{copy.rights}</p>
-          <p className="mono-label text-muted-foreground">
-            Next.js 16 <span className="text-primary">/</span> Payload 4{' '}
-            <span className="text-primary">/</span> Postgres
+          <p className="mono-label text-slate">{copy.rights}</p>
+          <p className="mono-label text-slate">
+            Next.js 16 <span className="text-sea">/</span> Payload 4{' '}
+            <span className="text-sea">/</span> Postgres
           </p>
         </div>
       </div>

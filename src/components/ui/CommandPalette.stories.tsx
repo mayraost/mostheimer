@@ -4,32 +4,17 @@ import { mockTranslations } from '@/stories/mockTranslations';
 import { getLegacyCopy } from '@/lib/translations';
 import { CommandPalette } from './CommandPalette';
 import type { CommandItem } from './CommandPalette';
+import { commandItemsFixture, commandItemsFixtureEn } from '@/stories/fixtures/chrome';
 
 const emptyLabel = getLegacyCopy(mockTranslations, 'commandPalette.emptyLabel');
 
 /**
- * Demo-Einträge: die Palette bekommt ihre Items als Prop (Struktur + Labels aus
- * dem `translations`-Global). Hier stehen sie als Fixture, damit die Story ohne
- * CMS auskommt.
+ * Demo-Einträge: die Palette bekommt ihre Items als Prop (Struktur aus
+ * `commandItems.ts`, Labels aus dem `translations`-Global). Die Fixture steht
+ * in Menü-Reihenfolge (Start, Systemkarte, Arbeitsweise, Werdegang, Projekte,
+ * Austausch, dann Rechtliches) — keine Legacy-Slugs.
  */
-const items: CommandItem[] = [
-  { id: 'home', label: 'Startseite', href: '', group: 'pages', keywords: ['home', 'start'] },
-  {
-    id: 'architektur',
-    label: 'Architektur',
-    href: '#architektur',
-    group: 'sections',
-    keywords: ['architecture', 'aufbau'],
-  },
-  { id: 'case-studies', label: 'Case Studies', href: '/case-studies', group: 'pages' },
-  { id: 'projects', label: 'Projects', href: '/projects', group: 'pages', keywords: ['projekte'] },
-  { id: 'tech-radar', label: 'Tech Radar', href: '/tech-radar', group: 'pages' },
-  { id: 'leadership', label: 'Leadership', href: '/leadership', group: 'pages' },
-  { id: 'career', label: 'Werdegang', href: '/career', group: 'pages', keywords: ['career'] },
-  { id: 'contact', label: 'Kontakt', href: '/contact', group: 'pages', keywords: ['contact'] },
-  { id: 'impressum', label: 'Impressum', href: '/impressum', group: 'pages' },
-  { id: 'settings', label: 'Einstellungen', href: '/settings', group: 'pages' },
-];
+const items: CommandItem[] = commandItemsFixture;
 
 const manyItems: CommandItem[] = [
   ...items,
@@ -42,7 +27,7 @@ const manyItems: CommandItem[] = [
 ];
 
 const meta = {
-  title: 'UI/CommandPalette',
+  title: 'Chrome/CommandPalette',
   component: CommandPalette,
   tags: ['autodocs'],
   args: { locale: 'de', items },
@@ -94,8 +79,8 @@ export const Filtered: StoryObj<typeof meta> = {
     const canvas = within(canvasElement);
     await openPalette();
     const input = await canvas.findByRole('combobox');
-    await userEvent.type(input, 'kont');
-    await expect(canvas.getByRole('option', { name: 'Kontakt' })).toBeVisible();
+    await userEvent.type(input, 'aust');
+    await expect(canvas.getByRole('option', { name: 'Austausch' })).toBeVisible();
   },
 };
 
@@ -126,11 +111,31 @@ export const ManyResults: StoryObj<typeof meta> = {
 
 export const EnglishLocale: StoryObj<typeof meta> = {
   name: 'Locale — en',
-  args: { locale: 'en' },
+  args: { locale: 'en', items: commandItemsFixtureEn },
   render: (args) => <CommandPalette {...args} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await openPalette();
     await expect(await canvas.findByRole('dialog')).toBeVisible();
+  },
+};
+
+/**
+ * Aktive Option nach ↓↓: `signal`-Leiste links, `sea-wash`-Tönung,
+ * Halbfett und das Enter-Glyph — nie nur Farbe; `aria-selected` trägt den
+ * Zustand für Hilfstechnik.
+ */
+export const ActiveOption: StoryObj<typeof meta> = {
+  name: 'Zustand — aktive Option',
+  render: (args) => <CommandPalette {...args} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await openPalette();
+    await waitFor(() => expect(canvas.getByRole('combobox')).toHaveFocus());
+    await userEvent.keyboard('{ArrowDown}{ArrowDown}');
+    await expect(canvas.getByRole('option', { name: 'Arbeitsweise' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
   },
 };

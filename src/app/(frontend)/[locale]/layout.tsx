@@ -66,19 +66,21 @@ export const instant = false;
 
 /**
  * Static skeleton fallback: layout chrome only, no Payload reads and no dynamic
- * APIs — so it stays statically prerenderable.
+ * APIs — so it stays statically prerenderable. Flat Plankopf surfaces
+ * (`sea-wash`/`sheet`, `line` hairlines), no pulse: the only allowed motion is
+ * the request line.
  */
 function LayoutSkeleton() {
   return (
     <div className="flex min-h-page flex-col" aria-hidden="true">
-      <div className="h-16 animate-pulse border-b border-border bg-surface" />
+      <div className="h-16 border-b border-line bg-paper" />
       <main className="flex-1 px-4 md:px-8">
-        <div className="mx-auto w-full max-w-6xl animate-pulse space-y-2">
-          <div className="h-8 w-2/3 rounded-[6px] bg-surface" />
-          <div className="h-40 rounded-[6px] bg-surface/60" />
+        <div className="mx-auto w-full max-w-6xl space-y-2">
+          <div className="h-8 w-2/3 bg-sea-wash" />
+          <div className="h-40 border border-line bg-sheet" />
         </div>
       </main>
-      <div className="h-24 animate-pulse border-t border-border bg-surface" />
+      <div className="h-24 border-t border-line bg-paper" />
     </div>
   );
 }

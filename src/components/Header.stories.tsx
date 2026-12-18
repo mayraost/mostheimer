@@ -6,13 +6,15 @@ import {
   chromeCopyDe,
   chromeCopyEn,
   commandItemsFixture,
+  commandItemsFixtureEn,
   navFixture,
   navFixtureEn,
 } from '@/stories/fixtures/chrome';
 
 /**
- * Site-Header (Client-Komponente): Lockup, Command-Palette, Sprachwechsel,
- * Theme/Settings (nur ab `lg`) und Burger.
+ * Site-Header (Client-Komponente): Lockup, Desktop-Navigation (vier Themen +
+ * abgesetzter „Austausch“), Command-Palette, Sprachwechsel, Theme/Settings und
+ * — unterhalb der Desktop-Grenze — der Burger.
  *
  * Drei Dinge, die die Story-Umgebung liefern muss:
  *
@@ -33,12 +35,14 @@ const meta = {
   component: Header,
   tags: ['autodocs'],
   parameters: {
-    appShell: { maxWidth: '6xl' },
+    // Volle Breite (kein `appShell.maxWidth`): die Leiste selbst begrenzt auf
+    // 80rem Inhalt, wie die Plankopf-Blöcke — so misst die Story den echten
+    // Platz der Desktop-Navigation ab `xl`.
     nextjs: { appDirectory: true, navigation: { pathname: '/de' } },
     docs: {
       description: {
         component:
-          'Sticky Site-Header mit Brand-Lockup, ⌘K-Palette, Sprachwechsel und Burger. Theme und Settings liegen ab `lg` inline in der Leiste, darunter im Burger-Drawer (`MobileNavPortal`). Der Header komprimiert ab 24px Scroll (`data-header-compact`) — das ist Scroll-Verhalten, kein Story-Arg.',
+          'Sticky Site-Header mit Brand-Lockup, Desktop-Navigation, ⌘K-Palette und Sprachwechsel. Ab `xl` stehen die vier Themen und — hinter einer Haarlinie abgesetzt — „Austausch“ (erkannt am Ziel `/<locale>/contact`, nicht an der Position) in der Leiste, dazu Theme und Settings inline; darunter liegt alles im Burger-Drawer (`MobileNavPortal`). Aktiver Menüpunkt: `aria-current="page"`, 2px `signal`-Unterstreichung und Halbfett. Feste Höhe je Breakpoint (64px / ab `lg` 88px), kein Scroll-Kompaktmodus (verursachte CLS).',
       },
     },
   },
@@ -62,22 +66,47 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Desktop-Breite, deutsch, keine aktive Seite. */
+/** Desktop-Breite, deutsch, Startseite (kein Menüpunkt aktiv — „Start“ ist das Lockup). */
 export const Default: Story = {};
 
-/** Aktive Seite: `isActiveNavLink` markiert Leadership im Drawer (`aria-current`). */
+/** Aktiver Menüpunkt: `/de/architecture` → „Systemkarte“ mit `signal`-Linie + Halbfett. */
 export const ActiveLink: Story = {
   parameters: {
-    nextjs: { appDirectory: true, navigation: { pathname: '/de/leadership' } },
+    nextjs: { appDirectory: true, navigation: { pathname: '/de/architecture' } },
   },
 };
 
-/** Unter `lg`: Theme und Settings wandern in den Drawer, die Leiste bleibt einzeilig. */
+/** Unterseite einer Rubrik: `/de/projects/<slug>` hält „Projekte“ aktiv (Präfix-Regel). */
+export const ActiveNested: Story = {
+  parameters: {
+    nextjs: { appDirectory: true, navigation: { pathname: '/de/projects/plankopf' } },
+  },
+};
+
+/** „Austausch“ aktiv: der abgesetzte Link trägt denselben Aktivzustand. */
+export const ActiveExchange: Story = {
+  parameters: {
+    nextjs: { appDirectory: true, navigation: { pathname: '/de/contact' } },
+  },
+};
+
+/** Nachtausgabe mit aktivem Menüpunkt (`signal` = `#FF6A55`). */
+export const Nachtausgabe: Story = {
+  globals: { theme: 'dark' },
+  parameters: {
+    nextjs: { appDirectory: true, navigation: { pathname: '/de/principles' } },
+  },
+};
+
+/** Unter `xl`: Navigation, Theme und Settings wandern in den Drawer, die Leiste bleibt einzeilig. */
 export const Mobile: Story = {
   globals: { viewport: { value: 'mobile2' } },
 };
 
-/** Kein `navigation`-Content: die Leiste bleibt vollständig, nur der Drawer ist leer. */
+/**
+ * Kein `navigation`-Content: die Leiste bleibt vollständig, ohne leere
+ * Navigation (kein `<nav>`-Landmark ohne Einträge), der Drawer ist leer.
+ */
 export const EmptyNav: Story = {
   args: { navLinks: [] },
 };
@@ -85,28 +114,24 @@ export const EmptyNav: Story = {
 /** Englische Locale: Labels, Copy und Sprachwechsel-Ziel drehen mit. */
 export const En: Story = {
   parameters: {
-    nextjs: { appDirectory: true, navigation: { pathname: '/en' } },
+    nextjs: { appDirectory: true, navigation: { pathname: '/en/career' } },
   },
   args: {
     locale: 'en',
     navLinks: navFixtureEn,
+    commandItems: commandItemsFixtureEn,
     copy: chromeCopyEn,
   },
 };
 
 /**
- * `html.large-font` (Einstellungsseite, 18px Wurzelgröße).
- *
- * Die Klasse liegt bewusst auf `<html>`; ein Wrapper-`div` würde die
- * `html.large-font`-Regel nicht treffen. `play` statt `beforeEach`, weil der
- * `SettingsProvider` beim Mount selbst über `fontSize` entscheidet und eine
- * vor dem Mount gesetzte Klasse wieder entfernen würde.
+ * `html.large-font` (Einstellungsseite, 18px Wurzelgröße) über den
+ * Toolbar-Global: die Desktop-Leiste darf bei `xl` (1280px) nicht umbrechen
+ * oder überlaufen.
  */
 export const LargeFont: Story = {
-  play: () => {
-    document.documentElement.classList.add('large-font');
-  },
-  afterEach: () => {
-    document.documentElement.classList.remove('large-font');
+  globals: { fontSize: 'large' },
+  parameters: {
+    nextjs: { appDirectory: true, navigation: { pathname: '/de/career' } },
   },
 };

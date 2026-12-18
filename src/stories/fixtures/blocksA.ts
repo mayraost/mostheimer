@@ -194,7 +194,7 @@ export const heroLongHeading = {
   backgroundImage: null,
   showStackBadge: true,
   ctaLabel: 'Weiterlesen',
-  ctaLink: '/de/case-studies',
+  ctaLink: '/de/career#references',
 } satisfies HeroBlockData;
 
 export const heroWithBackgroundImage = {
@@ -222,7 +222,7 @@ export const bentoGridFull = {
       description:
         'Cache-Verträge, Purge-Ketten und Failover: der Edge trägt die Seite auch dann, wenn der Ursprung fehlt.',
       ctaLabel: 'Architektur ansehen',
-      ctaLink: '/de/case-studies',
+      ctaLink: '/de/architecture',
       iconName: 'Globe',
       featured: true,
     },
@@ -346,7 +346,7 @@ export const callToActionSecondary = {
   id: 'cta-secondary',
   blockType: 'callToAction',
   heading: 'Erst ein Gespräch, dann ein Angebot',
-  text: 'Sekundärer Stil: cyanfarbene Kante, Outline-Button.',
+  text: 'Sekundärer Stil: Haarlinie statt Akzentkante, Outline-Button.',
   buttonLabel: 'Termin vorschlagen',
   buttonLink: '/de/contact',
   style: 'secondary',

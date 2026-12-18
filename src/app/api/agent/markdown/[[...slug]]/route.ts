@@ -7,6 +7,7 @@ import { pageToMarkdown, projectToMarkdown } from '@/cms/aeo/markdown';
 import { docsMarkdown, mcpMarkdown } from '@/cms/aeo/developerDocs';
 import { toProjectView } from '@/components/projects/projectView';
 import { markdownNotFound, markdownResponse } from '@/lib/agentNegotiation';
+import { resolveLegacyRedirect } from '@/lib/legacyRedirects';
 
 /**
  * Markdown representation of a public content URL.
@@ -25,7 +26,7 @@ import { markdownNotFound, markdownResponse } from '@/lib/agentNegotiation';
  * status still 404.
  */
 export async function GET(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ slug?: string[] }> },
 ): Promise<Response> {
   // Aborts the build-time prerender: the route reads the CMS cache.
@@ -40,6 +41,19 @@ export async function GET(
 
   if (!locale) {
     return markdownResponse(markdownNotFound(pathname), 404);
+  }
+
+  // Retired pages answer with the same 301 as the Proxy. Needed HERE because
+  // the edge rewrites Markdown requests straight to this route (the Proxy skips
+  // `/api`), so `/de/case-studies` with `Accept: text/markdown` would otherwise
+  // serve the old CMS page. The Location is the public page URL: the client
+  // follows it with the same Accept header and is negotiated again.
+  const legacy = resolveLegacyRedirect(`${pathname}${new URL(request.url).search}`);
+  if (legacy) {
+    return new Response(null, {
+      status: 301,
+      headers: { Location: legacy.destination, Vary: 'Accept' },
+    });
   }
 
   const slug = pathnameToSlug(locale, pathname);

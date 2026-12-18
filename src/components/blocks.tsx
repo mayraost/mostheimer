@@ -15,6 +15,11 @@ import { TestimonialBlock } from './blocks/TestimonialBlock';
 import { TechRadarBlock } from './blocks/TechRadarBlock';
 import { ArchitectureDiagramBlock } from './blocks/ArchitectureDiagramBlock';
 import { ProjectShowcaseBlock } from './blocks/ProjectShowcaseBlock';
+import { PlanHeroBlock } from './blocks/PlanHeroBlock';
+import { SystemMapBlock } from './blocks/SystemMapBlock';
+import { TopicMatrixBlock } from './blocks/TopicMatrixBlock';
+import { TradeOffsBlock } from './blocks/TradeOffsBlock';
+import { BeyondWorkBlock } from './blocks/BeyondWorkBlock';
 import type { ProjectShowcaseView } from './blocks/ProjectShowcaseBlock';
 import { getCachedSiteSettings } from '@/cms/cache/frontend/queries';
 import {
@@ -27,11 +32,17 @@ import {
   loadTechRadarCopy,
   loadTimelineCopy,
   loadProjectShowcaseCopy,
+  loadPlanHeroCopy,
+  loadBeyondWorkCopy,
+  loadSystemMapCopy,
+  loadTopicMatrixCopy,
+  loadTradeOffsCopy,
 } from '@/lib/translationBundles.server';
 import { getCachedTranslation } from '@/lib/translations.server';
 import type { FrontendLocale } from '@/cms/cache/frontend/routes';
 import { PROJECT_SHOWCASE_SLUG } from '@/cms/cache/frontend/routes';
 import type { HeroCopy } from './blocks/HeroBlock';
+import { assertNever } from '@/lib/assertNever';
 
 export type PageBlock = NonNullable<Page['layout']>[number];
 
@@ -65,6 +76,7 @@ export async function BlockRenderer({
   locale,
   heroCopy,
   request,
+  referencesAnchor = false,
 }: {
   block: PageBlock;
   locale: FrontendLocale;
@@ -76,6 +88,12 @@ export async function BlockRenderer({
    * listing (first page, no filter) — the live preview uses that path.
    */
   request?: BlockRequestData;
+  /**
+   * Trägt dieser Block den Seitenanker `#references`? Nur für `timeline`;
+   * die Seiten-Schleife entscheidet per `referencesAnchorIndex` (pro Seite
+   * genau ein Block).
+   */
+  referencesAnchor?: boolean;
 }) {
   switch (block.blockType) {
     case 'hero':
@@ -93,7 +111,14 @@ export async function BlockRenderer({
       return <CaseStudyBlock block={block} copy={await loadCaseStudyCopy(locale)} />;
 
     case 'timeline':
-      return <TimelineBlock block={block} copy={await loadTimelineCopy(locale)} />;
+      return (
+        <TimelineBlock
+          block={block}
+          locale={locale}
+          copy={await loadTimelineCopy(locale)}
+          referencesAnchor={referencesAnchor}
+        />
+      );
 
     case 'techRadar':
       return <TechRadarBlock block={block} copy={await loadTechRadarCopy(locale)} />;
@@ -153,18 +178,31 @@ export async function BlockRenderer({
     case 'techSection':
       return <TechSectionBlock block={block} />;
 
+    // Plankopf blocks (Gate 2): each loads only the copy bundle its component
+    // needs. A new Plankopf block = component + case here AND in
+    // `preview/PreviewBlocks.tsx` (parity test + `assertNever`).
+    case 'planHero':
+      return <PlanHeroBlock block={block} locale={locale} copy={await loadPlanHeroCopy(locale)} />;
+    case 'systemMap':
+      return (
+        <SystemMapBlock block={block} locale={locale} copy={await loadSystemMapCopy(locale)} />
+      );
+    case 'tradeOffs':
+      return (
+        <TradeOffsBlock block={block} locale={locale} copy={await loadTradeOffsCopy(locale)} />
+      );
+    case 'beyondWork':
+      return (
+        <BeyondWorkBlock block={block} locale={locale} copy={await loadBeyondWorkCopy(locale)} />
+      );
+    case 'topicMatrix':
+      return (
+        <TopicMatrixBlock block={block} locale={locale} copy={await loadTopicMatrixCopy(locale)} />
+      );
+
     default:
       return assertNever(block);
   }
-}
-
-/**
- * Compile-time exhaustiveness: a new block type that is not handled above
- * fails the type check. At runtime an unknown block (stale stored data) is
- * skipped rather than crashing the page.
- */
-function assertNever(_block: never): null {
-  return null;
 }
 
 /**

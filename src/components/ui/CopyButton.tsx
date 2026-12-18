@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import { useTranslationsOrNull } from '@/components/TranslationsProvider';
 import { getLegacyCopy } from '@/lib/translations';
-import { actionButtonClass } from './ActionLinkButton';
+import { actionButtonBaseClass, actionButtonToneClass } from './ActionLinkButton';
 
 /**
  * Copy-to-clipboard button.
@@ -14,7 +14,7 @@ import { actionButtonClass } from './ActionLinkButton';
  * - Where both fail (insecure context) the button is a silent no-op: no throw
  *   and no false "copied" state — only the localized failure message is shown.
  * - Confirmation: the visible label swaps INLINE to the terminal line
- *   (`[ COPIED // 200 OK ]`, spec §3.4) for 2s while the button turns emerald.
+ *   (`[ COPIED // 200 OK ]`, spec §3.4) for 2s while the button switches to its `sea` state.
  *   The accessible name is pinned via `aria-label` to the stable copy label, so
  *   it does not change under the user's focus; the full sentence is announced
  *   through a separate `role="status"` + `aria-live="polite"` region.
@@ -109,16 +109,18 @@ export function CopyButton({
         // not change under the user's focus while the confirmation runs.
         aria-label={text.copyLabel}
         className={[
-          actionButtonClass,
+          actionButtonBaseClass,
+          // Confirmation state REPLACES the idle tone (no competing bg/border
+          // utilities): `sea` border/text on `sea-wash` plus the check icon and
+          // the inline terminal line — never colour alone (no layout).
+          copied ? 'border-sea bg-sea-wash text-sea' : actionButtonToneClass,
           className,
-          // Emerald confirmation state: border, text and fill (no layout).
-          copied ? 'border-primary bg-primary/10 text-primary' : '',
         ]
           .filter(Boolean)
           .join(' ')}
       >
         {copied ? (
-          <Check className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
+          <Check className="h-3.5 w-3.5 shrink-0 text-sea" aria-hidden="true" />
         ) : (
           <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         )}

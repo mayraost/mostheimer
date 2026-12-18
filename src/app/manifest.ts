@@ -26,10 +26,10 @@ export default function manifest(): MetadataRoute.Manifest {
     description: COPY_KEYS['seo.manifestDescription'],
     start_url: '/',
     display: 'standalone',
-    // Matches the design system's dark default (`--color-background`), so the
-    // splash/status bar does not flash white before the first paint.
-    background_color: '#121212',
-    theme_color: '#121212',
+    // Matches the design system's light default (`--color-paper`, #EEEFEA), so
+    // the splash/status bar does not flash a foreign colour before first paint.
+    background_color: '#EEEFEA',
+    theme_color: '#EEEFEA',
     lang: 'de',
     icons: [
       { src: '/icon.svg', sizes: 'any', type: 'image/svg+xml' },

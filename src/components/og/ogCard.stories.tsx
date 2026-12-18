@@ -109,11 +109,11 @@ export const WordmarkSingleLine: Story = {
 export const Marks: StoryObj = {
   name: 'OgMark — Größen',
   render: () => (
-    <div className="flex flex-wrap items-end gap-8 rounded-[6px] bg-[#090A0D] p-8">
+    <div className="flex flex-wrap items-end gap-8 rounded-[6px] bg-[#10161A] p-8">
       {[48, 72, 96, 160, 240].map((size) => (
         <div key={size} className="flex flex-col items-center gap-3">
           <OgMark size={size} />
-          <span className="mono-label text-[#94A3B8]">{size} px</span>
+          <span className="mono-label text-[#A7B2AE]">{size} px</span>
         </div>
       ))}
     </div>

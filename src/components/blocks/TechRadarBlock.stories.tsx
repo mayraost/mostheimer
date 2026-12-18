@@ -30,7 +30,7 @@ const meta = {
       },
     },
   },
-  args: { block: techRadarDefault, copy: mockCopy.techRadar },
+  args: { block: techRadarDefault, copy: mockCopy.de.techRadar },
   argTypes: {
     block: { control: false },
     copy: { control: false },
@@ -81,6 +81,6 @@ export const SingleTier: StoryObj<{ tier: 'core' | 'proven' | 'focus' }> = {
       heading: techRadarDefault.heading,
       quadrants,
     };
-    return <TechRadarBlock block={block} copy={mockCopy.techRadar} />;
+    return <TechRadarBlock block={block} copy={mockCopy.de.techRadar} />;
   },
 };

@@ -30,7 +30,7 @@ const meta = {
       },
     },
   },
-  args: { block: architectureDefault, copy: mockCopy.architecture },
+  args: { block: architectureDefault, copy: mockCopy.de.architecture },
   argTypes: {
     block: { control: false },
     copy: { control: false },

@@ -40,7 +40,7 @@ type Story = StoryObj<typeof meta>;
 export const Primary: Story = {
   args: {
     block: callToActionPrimary,
-    copy: mockCopy.callToAction,
+    copy: mockCopy.de.callToAction,
   },
 };
 
@@ -48,7 +48,7 @@ export const Primary: Story = {
 export const Secondary: Story = {
   args: {
     block: callToActionSecondary,
-    copy: mockCopy.callToAction,
+    copy: mockCopy.de.callToAction,
   },
 };
 
@@ -57,7 +57,7 @@ export const WithoutButton: Story = {
   name: 'Ohne Button',
   args: {
     block: callToActionWithoutButton,
-    copy: mockCopy.callToAction,
+    copy: mockCopy.de.callToAction,
   },
 };
 
@@ -66,7 +66,7 @@ export const WithoutButtonLink: Story = {
   name: 'Ohne Button-Link',
   args: {
     block: { ...callToActionPrimary, buttonLink: null },
-    copy: mockCopy.callToAction,
+    copy: mockCopy.de.callToAction,
   },
 };
 
@@ -75,7 +75,7 @@ export const WithoutText: Story = {
   name: 'Ohne Text',
   args: {
     block: callToActionWithoutText,
-    copy: mockCopy.callToAction,
+    copy: mockCopy.de.callToAction,
   },
 };
 
@@ -84,7 +84,7 @@ export const LongHeading: Story = {
   name: 'Lange Überschrift',
   args: {
     block: callToActionLongHeading,
-    copy: mockCopy.callToAction,
+    copy: mockCopy.de.callToAction,
   },
 };
 
@@ -93,7 +93,7 @@ export const AllVariants: Story = {
   name: 'Alle Varianten',
   args: {
     block: callToActionPrimary,
-    copy: mockCopy.callToAction,
+    copy: mockCopy.de.callToAction,
   },
   render: ({ copy }) => (
     <div className="flex flex-col gap-2">

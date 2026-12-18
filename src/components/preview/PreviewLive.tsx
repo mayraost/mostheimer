@@ -47,8 +47,12 @@
 import { useLivePreview } from '@payloadcms/live-preview-react';
 import type { Page } from '@/payload-types';
 import { PREVIEW_DEPTH } from '@/cms/preview/constants';
+import type { FrontendLocale } from '@/cms/cache/frontend/routes';
 import { PreviewBlockRenderer } from './PreviewBlocks';
-import type { PreviewCopy } from './PreviewBlocks';
+import { isRepeatedSystemMap } from '@/components/blocks/systemMapLogic';
+import { referencesAnchorIndex } from '@/components/blocks/timelineLogic';
+import { PageTitleHeader, needsPageTitleHeading } from '@/components/layout/PageTitleHeader';
+import type { PreviewCopy, PreviewVariant } from './PreviewBlocks';
 
 /**
  * A page without a layout has nothing to preview (fresh draft, all blocks
@@ -65,14 +69,17 @@ export function PreviewLive({
   initialPage,
   serverURL,
   copy,
-  /** Cosmetic only (deadlines, count chips): the preview mimics the public route. */
+  locale,
+  /** Page look: the preview mimics the public route (`home` only on the homepage). */
   variant = 'compact',
 }: {
   initialPage: Page;
   serverURL: string;
   /** Shell copy for every block type, resolved server-side from the cache. */
   copy: PreviewCopy;
-  variant?: 'home' | 'compact';
+  /** Content language of the previewed draft — separate from `variant`. */
+  locale: FrontendLocale;
+  variant?: PreviewVariant;
 }) {
   const { data } = useLivePreview<Page>({
     initialData: initialPage,
@@ -80,18 +87,28 @@ export function PreviewLive({
     depth: PREVIEW_DEPTH,
   });
 
+  // Merged form data can carry half-added blocks without `blockType`: filter
+  // them out BEFORE choosing the `#references` block, so the anchor index and
+  // the rendered list refer to the same blocks.
+  const layout = (data.layout ?? []).filter(isRenderableBlock);
+  const referencesIndex = referencesAnchorIndex(layout);
+
   return (
     <article className="max-w-6xl mx-auto w-full">
-      {data.layout?.map((block, index) => {
-        // Merged documents are form data: a block that is still being added can
-        // arrive without `blockType`. Skip it instead of crashing the frame.
-        if (!isRenderableBlock(block)) return null;
+      {/* Same rule as the public route: the page title is the H1 only when no
+          block carries its own (`hero`, `planHero`). */}
+      {data.title && needsPageTitleHeading(layout) && <PageTitleHeader title={data.title} />}
+      {layout.map((block, index) => {
+        // Only the first systemMap renders (unique `layer-<key>` deep-link IDs).
+        if (isRepeatedSystemMap(layout, index)) return null;
         return (
           <PreviewBlockRenderer
             key={block.id ?? index}
             block={block}
-            locale={variant}
+            locale={locale}
+            variant={variant}
             copy={copy}
+            referencesAnchor={index === referencesIndex}
           />
         );
       })}

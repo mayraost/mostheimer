@@ -24,7 +24,21 @@ const config: StorybookConfig = {
    * `parameters.options.storySort` im Preview ist veraltet (`story-sort-to-main`
    * Automigration) und wird nicht mehr ausgewertet.
    */
-  storySorts: [{ order: ['UI', 'Blocks', 'Chrome', 'Features', 'Brand', 'Projects', 'Layout'] }],
+  storySorts: [
+    {
+      order: [
+        'Foundations',
+        'UI',
+        'Blocks',
+        'Compositions',
+        'Chrome',
+        'Features',
+        'Brand',
+        'Projects',
+        'Layout',
+      ],
+    },
+  ],
   // KEIN `typescript.reactDocgen`: In Storybook 11 ist serverseitiges Docgen
   // (`features.docgenServer`) für `@storybook/nextjs-vite` der Default und
   // ERSETZT das Builder-Docgen. Es nutzt die TypeScript-Compiler-API, also das

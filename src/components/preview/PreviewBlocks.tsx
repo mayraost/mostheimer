@@ -50,12 +50,29 @@ import type { TechRadarCopy } from '@/components/blocks/TechRadarBlock';
 import { ArchitectureDiagramBlock } from '@/components/blocks/ArchitectureDiagramBlock';
 import type { ArchitectureCopy } from '@/components/blocks/ArchitectureDiagramBlock';
 import { ProjectShowcaseBlock } from '@/components/blocks/ProjectShowcaseBlock';
+import { PlanHeroBlock } from '@/components/blocks/PlanHeroBlock';
+import { SystemMapBlock } from '@/components/blocks/SystemMapBlock';
+import { TopicMatrixBlock } from '@/components/blocks/TopicMatrixBlock';
+import { TradeOffsBlock } from '@/components/blocks/TradeOffsBlock';
+import { BeyondWorkBlock } from '@/components/blocks/BeyondWorkBlock';
 import type {
   ProjectShowcaseCopy,
   ProjectShowcaseView,
 } from '@/components/blocks/ProjectShowcaseBlock';
 import type { ProjectDetailCopy } from '@/components/projects/ProjectDetail';
 import { PROJECT_SHOWCASE_SLUG } from '@/cms/cache/frontend/routes';
+import type { FrontendLocale } from '@/cms/cache/frontend/routes';
+import { assertNever } from '@/lib/assertNever';
+// Types only (erased at build time): the Plankopf copy types live next to their
+// loaders; the block components re-export them instead of declaring a second
+// shape.
+import type {
+  BeyondWorkCopy,
+  PlanHeroCopy,
+  SystemMapCopy,
+  TopicMatrixCopy,
+  TradeOffsCopy,
+} from '@/lib/translationBundles.server';
 
 export type PreviewBlock = NonNullable<Page['layout']>[number];
 
@@ -73,16 +90,38 @@ export type PreviewCopy = {
   imageText: { eyebrow: string; imagePlaceholder: string };
   projectShowcase: ProjectShowcaseCopy;
   projectDetail: ProjectDetailCopy;
+  // Plankopf blocks (Gate 2). The timeline's `referencesLabel`,
+  // `layerMarkerLabel` and `layerNames` travel inside `timeline` (`TimelineCopy`).
+  planHero: PlanHeroCopy;
+  systemMap: SystemMapCopy;
+  tradeOffs: TradeOffsCopy;
+  beyondWork: BeyondWorkCopy;
+  topicMatrix: TopicMatrixCopy;
 };
+
+/** Page-level look of the hero: full homepage hero or compact page header. */
+export type PreviewVariant = 'home' | 'compact';
 
 export function PreviewBlockRenderer({
   block,
   locale,
+  variant,
   copy,
   projectListing,
+  referencesAnchor = false,
 }: {
   block: PreviewBlock;
-  locale?: string;
+  /**
+   * Content language (`de`/`en`). Drives language-dependent output only
+   * (Bento anchor id `architektur`/`architecture`, listing base path).
+   */
+  locale: FrontendLocale;
+  /**
+   * Page look (`home` only on the homepage). Independent of `locale`: the two
+   * used to share one prop, which turned the Bento anchor into the English
+   * variant on every page.
+   */
+  variant: PreviewVariant;
   /** Resolved shell copy (`PreviewCopy`), from the server page. */
   copy: PreviewCopy;
   /**
@@ -95,17 +134,16 @@ export function PreviewBlockRenderer({
    * renders nothing at all (never an invented page).
    */
   projectListing?: ProjectShowcaseView;
+  /**
+   * Trägt dieser Block den Seitenanker `#references`? Nur für `timeline`;
+   * die Layout-Schleife entscheidet per `referencesAnchorIndex`.
+   */
+  referencesAnchor?: boolean;
 }) {
   switch (block.blockType) {
     case 'hero':
       // The preview mirrors the public route: full hero only on the homepage.
-      return (
-        <HeroBlock
-          block={block}
-          variant={locale === 'home' ? 'home' : 'compact'}
-          copy={copy.hero}
-        />
-      );
+      return <HeroBlock block={block} variant={variant} copy={copy.hero} />;
     case 'callToAction':
       return <CallToActionBlock block={block} copy={copy.callToAction} />;
     case 'featureGrid':
@@ -125,7 +163,14 @@ export function PreviewBlockRenderer({
     case 'caseStudy':
       return <CaseStudyBlock block={block} copy={copy.caseStudy} />;
     case 'timeline':
-      return <TimelineBlock block={block} copy={copy.timeline} />;
+      return (
+        <TimelineBlock
+          block={block}
+          locale={locale}
+          copy={copy.timeline}
+          referencesAnchor={referencesAnchor}
+        />
+      );
     case 'testimonial':
       return <TestimonialBlock block={block} />;
     case 'techRadar':
@@ -138,11 +183,23 @@ export function PreviewBlockRenderer({
         <ProjectShowcaseBlock
           block={block}
           view={projectListing}
-          basePath={`/${locale === 'de' ? 'de' : 'en'}/${PROJECT_SHOWCASE_SLUG}`}
+          basePath={`/${locale}/${PROJECT_SHOWCASE_SLUG}`}
           copy={copy.projectShowcase}
         />
       ) : null;
+    // Plankopf blocks (Gate 2): same components as `components/blocks.tsx`,
+    // copy from the preloaded `PreviewCopy`.
+    case 'planHero':
+      return <PlanHeroBlock block={block} locale={locale} copy={copy.planHero} />;
+    case 'systemMap':
+      return <SystemMapBlock block={block} locale={locale} copy={copy.systemMap} />;
+    case 'tradeOffs':
+      return <TradeOffsBlock block={block} locale={locale} copy={copy.tradeOffs} />;
+    case 'beyondWork':
+      return <BeyondWorkBlock block={block} locale={locale} copy={copy.beyondWork} />;
+    case 'topicMatrix':
+      return <TopicMatrixBlock block={block} locale={locale} copy={copy.topicMatrix} />;
     default:
-      return null;
+      return assertNever(block);
   }
 }

@@ -128,51 +128,46 @@ function ShowcaseTile({ item, copy }: { item: ProjectShowcaseItem; copy: Project
       className={[
         'spotlight-card bento-reveal group h-full transition-colors duration-200',
         item.featured
-          ? 'border-primary/50 bg-surface hover:border-primary'
-          : 'border-border-strong/70 bg-surface/70 hover:border-secondary/60 hover:bg-surface',
+          ? 'border-line-2 bg-sheet hover:border-ink'
+          : 'border-line bg-sheet hover:border-line-2',
         'sm:col-span-1',
         item.featured ? 'lg:col-span-2' : '',
       ].join(' ')}
     >
-      <CornerTicks className={item.featured ? 'text-primary/40' : undefined} />
+      <CornerTicks className={item.featured ? 'text-sea' : undefined} />
 
       {item.cover ? (
-        <div className="relative overflow-hidden border-b border-border">
+        <div className="relative overflow-hidden border-b border-line">
           <TileCover cover={item.cover} featured={item.featured} alt={item.cover.alt} />
         </div>
       ) : (
         // No renderable upload → the tile keeps its 16:9 box and simply has no
         // image band. Nothing is announced here; the title link below is the
         // tile's content.
-        <div
-          className="aspect-video border-b border-border bg-surface-raised/60"
-          aria-hidden="true"
-        />
+        <div className="aspect-video border-b border-line bg-sea-wash" aria-hidden="true" />
       )}
 
       <div className="relative flex flex-1 flex-col p-5">
         <div className="mb-3 flex flex-wrap items-center gap-2">
-          <span className="mono-label text-muted-foreground">{copy.kindLabels[item.kind]}</span>
+          <span className="mono-label text-slate">{copy.kindLabels[item.kind]}</span>
           {item.featured && (
-            <span className="mono-label flex items-center gap-1.5 text-primary">
+            <span className="mono-label flex items-center gap-1.5 text-sea">
               <StatusDot tone="primary" />
               {copy.featuredLabel}
             </span>
           )}
         </div>
 
-        <h3 className="mb-2 font-heading text-lg font-semibold leading-snug tracking-tight text-foreground">
+        <h3 className="mb-2 font-heading text-lg font-semibold leading-snug tracking-tight text-ink">
           <Link
             href={item.href}
-            className="rounded-[2px] outline-none after:absolute after:inset-0 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary group-hover:text-primary"
+            className="outline-none after:absolute after:inset-0 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-sea group-hover:text-sea"
           >
             {item.title}
           </Link>
         </h3>
 
-        {item.teaser && (
-          <p className="text-sm leading-relaxed text-muted-foreground">{item.teaser}</p>
-        )}
+        {item.teaser && <p className="text-sm leading-relaxed text-slate">{item.teaser}</p>}
 
         {item.stack.length > 0 && (
           <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={copy.stackLabel}>
@@ -184,13 +179,13 @@ function ShowcaseTile({ item, copy }: { item: ProjectShowcaseItem; copy: Project
           </ul>
         )}
 
-        <div className="mt-auto flex flex-wrap items-center gap-3 border-t border-border pt-4">
+        <div className="mt-auto flex flex-wrap items-center gap-3 border-t border-line pt-4">
           {/* Sibling links, NOT children of the stretched anchor above. */}
           <div className="relative z-10 flex flex-wrap gap-2 empty:hidden">
             <TileExternal href={item.liveUrl} label={copy.liveLabel} hint={copy.newTabHint} />
             <TileExternal href={item.githubUrl} label={copy.githubLabel} hint={copy.newTabHint} />
           </div>
-          <span className="mono-label ml-auto text-primary" aria-hidden="true">
+          <span className="mono-label ml-auto text-sea" aria-hidden="true">
             {copy.detailLabel} →
           </span>
         </div>
@@ -207,7 +202,7 @@ function TileExternal({ href, label, hint }: { href: string | null; label: strin
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="mono-label inline-flex min-h-8 items-center gap-1 rounded-[4px] border border-border px-2 text-muted-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      className="mono-label inline-flex min-h-11 items-center gap-1 border border-line-2 px-2 text-slate transition-colors hover:border-ink hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-sea"
     >
       {label}
       <span aria-hidden="true">↗</span>
@@ -218,10 +213,9 @@ function TileExternal({ href, label, hint }: { href: string | null; label: strin
 
 /** Filter chip state: the active chip is a `<span>`, never a link to itself. */
 const CHIP_BASE =
-  'mono-label inline-flex min-h-11 items-center gap-2 rounded-[4px] border px-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
-const CHIP_ACTIVE = 'border-primary bg-primary-muted text-primary';
-const CHIP_IDLE =
-  'border-border-strong bg-transparent text-foreground hover:border-secondary hover:text-secondary';
+  'mono-label inline-flex min-h-11 items-center gap-2 border px-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-sea';
+const CHIP_ACTIVE = 'border-ink bg-ink font-semibold text-paper';
+const CHIP_IDLE = 'border-line-2 bg-transparent text-ink hover:border-ink';
 
 /** One chip of the tag row: `<a>` when inactive, `<span aria-current>` when active. */
 function FilterChip({
@@ -237,10 +231,12 @@ function FilterChip({
 }) {
   const content = (
     <>
-      {active && <StatusDot tone="primary" />}
+      {active && <span aria-hidden="true" className="inline-block h-1.5 w-1.5 shrink-0 bg-paper" />}
       <span>{label}</span>
       {typeof count === 'number' && count > 0 && (
-        <span className="tabular-nums text-muted-foreground">{count}</span>
+        <span className={['tabular-nums', active ? 'text-paper' : 'text-slate'].join(' ')}>
+          {count}
+        </span>
       )}
     </>
   );
@@ -309,7 +305,7 @@ function ResultCount({ view, copy }: { view: ProjectShowcaseView; copy: ProjectS
   const template =
     view.items.length === 1 ? copy.filterResultCountSingular : copy.filterResultCountPlural;
   return (
-    <p className="mono-label mb-4 text-muted-foreground" aria-live="polite" aria-atomic="true">
+    <p className="mono-label mb-4 text-slate" aria-live="polite" aria-atomic="true">
       {fillCount(template, view.items.length)}
     </p>
   );
@@ -353,7 +349,7 @@ function Pagination({
   const showLastEllipsis = last < totalPages;
 
   return (
-    <nav aria-label={copy.paginationAria} className="mt-8 border-t border-border pt-6">
+    <nav aria-label={copy.paginationAria} className="mt-8 border-t border-line pt-6">
       <ul className="flex flex-wrap items-center justify-center gap-1">
         <li>
           {currentPage > 1 ? (
@@ -361,15 +357,12 @@ function Pagination({
               href={href(currentPage - 1)}
               rel="prev"
               aria-label={copy.prevLabel}
-              className={`${stepClass} rounded-[4px] border border-border-strong text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
+              className={`${stepClass} border border-line-2 text-ink transition-colors hover:border-ink hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-sea`}
             >
               <span aria-hidden="true">←</span>
             </Link>
           ) : (
-            <span
-              aria-hidden="true"
-              className={`${stepClass} rounded-[4px] border border-border text-muted-foreground/50`}
-            >
+            <span aria-hidden="true" className={`${stepClass} border border-line text-line-2`}>
               ←
             </span>
           )}
@@ -380,13 +373,13 @@ function Pagination({
             <li>
               <Link
                 href={href(1)}
-                className={`${stepClass} rounded-[4px] border border-border-strong tabular-nums text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
+                className={`${stepClass} border border-line-2 tabular-nums text-ink transition-colors hover:border-ink hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-sea`}
               >
                 1
               </Link>
             </li>
             <li>
-              <span aria-hidden="true" className="mono-label px-1 text-muted-foreground">
+              <span aria-hidden="true" className="mono-label px-1 text-slate">
                 …
               </span>
               <span className="sr-only">
@@ -401,7 +394,7 @@ function Pagination({
             <li key={page}>
               <span
                 aria-current="page"
-                className={`${stepClass} rounded-[4px] border border-primary bg-primary-muted tabular-nums font-semibold text-primary`}
+                className={`${stepClass} border border-ink bg-ink tabular-nums font-semibold text-paper`}
               >
                 {page}
               </span>
@@ -410,7 +403,7 @@ function Pagination({
             <li key={page}>
               <Link
                 href={href(page)}
-                className={`${stepClass} rounded-[4px] border border-border-strong tabular-nums text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
+                className={`${stepClass} border border-line-2 tabular-nums text-ink transition-colors hover:border-ink hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-sea`}
               >
                 {page}
               </Link>
@@ -421,7 +414,7 @@ function Pagination({
         {showLastEllipsis && (
           <>
             <li>
-              <span aria-hidden="true" className="mono-label px-1 text-muted-foreground">
+              <span aria-hidden="true" className="mono-label px-1 text-slate">
                 …
               </span>
               <span className="sr-only">
@@ -431,7 +424,7 @@ function Pagination({
             <li>
               <Link
                 href={href(totalPages)}
-                className={`${stepClass} rounded-[4px] border border-border-strong tabular-nums text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
+                className={`${stepClass} border border-line-2 tabular-nums text-ink transition-colors hover:border-ink hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-sea`}
               >
                 {totalPages}
               </Link>
@@ -445,15 +438,12 @@ function Pagination({
               href={href(currentPage + 1)}
               rel="next"
               aria-label={copy.nextLabel}
-              className={`${stepClass} rounded-[4px] border border-border-strong text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
+              className={`${stepClass} border border-line-2 text-ink transition-colors hover:border-ink hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-sea`}
             >
               <span aria-hidden="true">→</span>
             </Link>
           ) : (
-            <span
-              aria-hidden="true"
-              className={`${stepClass} rounded-[4px] border border-border text-muted-foreground/50`}
-            >
+            <span aria-hidden="true" className={`${stepClass} border border-line text-line-2`}>
               →
             </span>
           )}
@@ -499,17 +489,15 @@ export function ProjectShowcaseBlock({
   return (
     <section className="w-full scroll-mt-24 pt-6 pb-16 lg:py-16">
       <div className="mx-auto w-full max-w-6xl">
-        <div className="mb-6 border-b border-border pb-6">
+        <div className="mb-6 border-b border-line pb-6">
           <Eyebrow>{block.eyebrow?.trim() || copy.eyebrow}</Eyebrow>
           {block.heading && (
-            <h2 className="mt-3 font-heading text-3xl font-bold tracking-[-0.02em] text-foreground lg:text-4xl">
+            <h2 className="mt-3 font-heading text-3xl font-bold tracking-[-0.02em] text-ink lg:text-4xl">
               {block.heading}
             </h2>
           )}
           {block.intro && (
-            <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground">
-              {block.intro}
-            </p>
+            <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate">{block.intro}</p>
           )}
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <Chip variant="fill">{countLabel(view, copy)}</Chip>
@@ -525,11 +513,11 @@ export function ProjectShowcaseBlock({
         {view.items.length === 0 ? (
           <BentoTile className="p-6">
             {isFiltered ? (
-              <p className="text-base leading-relaxed text-foreground" aria-live="polite">
+              <p className="text-base leading-relaxed text-ink" aria-live="polite">
                 {copy.filterEmpty}
               </p>
             ) : (
-              <p className="text-base leading-relaxed text-foreground">{emptyText}</p>
+              <p className="text-base leading-relaxed text-ink">{emptyText}</p>
             )}
           </BentoTile>
         ) : (

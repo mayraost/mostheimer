@@ -31,7 +31,7 @@ const meta = {
       },
     },
   },
-  args: { block: caseStudyFull, copy: mockCopy.caseStudy },
+  args: { block: caseStudyFull, copy: mockCopy.de.caseStudy },
   argTypes: {
     block: { control: false },
     copy: { control: false },

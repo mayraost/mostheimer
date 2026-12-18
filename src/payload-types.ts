@@ -409,6 +409,11 @@ export interface Page {
   layout?:
     | (
         | Hero
+        | PlanHero
+        | SystemMap
+        | TradeOffs
+        | BeyondWork
+        | TopicMatrix
         | StatusBlock
         | BentoGrid
         | ArchitectureDiagram
@@ -459,6 +464,163 @@ export interface Hero {
   id?: string | null;
   blockName?: string | null;
   blockType: 'hero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PlanHero".
+ */
+export interface PlanHero {
+  /**
+   * Short role line above the heading
+   */
+  roleLine: string;
+  heading: string;
+  subline: string;
+  /**
+   * Primary pill button; rendered only when label and link are set
+   */
+  primaryLabel?: string | null;
+  primaryLink?: string | null;
+  /**
+   * Secondary pill button; rendered only when label and link are set
+   */
+  secondaryLabel?: string | null;
+  secondaryLink?: string | null;
+  /**
+   * Optional availability note
+   */
+  availability?: string | null;
+  /**
+   * Title-block cells of the plan header (max. 4)
+   */
+  planHeader?:
+    | {
+        label: string;
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Transition band below the fold
+   */
+  bandText?: string | null;
+  portrait?: {
+    image?: (number | null) | Media;
+    /**
+     * Required when an image is set
+     */
+    alt?: string | null;
+    caption?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'planHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SystemMap".
+ */
+export interface SystemMap {
+  heading: string;
+  intro?: string | null;
+  /**
+   * Exactly one row per layer: edge, app, core, data
+   */
+  layers?:
+    | {
+        layer: 'edge' | 'app' | 'core' | 'data';
+        title: string;
+        summary: string;
+        evidence?:
+          | {
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'systemMap';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TradeOffs".
+ */
+export interface TradeOffs {
+  heading: string;
+  intro?: string | null;
+  pairs?:
+    | {
+        poleA: string;
+        poleB: string;
+        code: {
+          stance: string;
+          changeMind?: string | null;
+        };
+        team: {
+          stance: string;
+          changeMind?: string | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'tradeOffs';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BeyondWork".
+ */
+export interface BeyondWork {
+  heading: string;
+  intro?: string | null;
+  flow: {
+    trigger: string;
+    condition: string;
+    action: string;
+    fallback: string;
+  };
+  principles?:
+    | {
+        title: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  closing?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'beyondWork';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TopicMatrix".
+ */
+export interface TopicMatrix {
+  heading: string;
+  intro?: string | null;
+  offered?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  notOffered?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  ctaLabel?: string | null;
+  ctaLink?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'topicMatrix';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -780,6 +942,25 @@ export interface Timeline {
         company: string;
         role?: string | null;
         highlights?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Optional heading above the references list
+   */
+  referencesHeading?: string | null;
+  references?:
+    | {
+        name: string;
+        period: string;
+        /**
+         * Optional on purpose: fill only when agreed with the employer/client.
+         */
+        description?: string | null;
+        /**
+         * Optional on purpose: fill only when agreed with the employer/client.
+         */
+        layers?: ('edge' | 'app' | 'core' | 'data')[] | null;
         id?: string | null;
       }[]
     | null;
@@ -3378,6 +3559,132 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        planHero?:
+          | T
+          | {
+              roleLine?: T;
+              heading?: T;
+              subline?: T;
+              primaryLabel?: T;
+              primaryLink?: T;
+              secondaryLabel?: T;
+              secondaryLink?: T;
+              availability?: T;
+              planHeader?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    id?: T;
+                  };
+              bandText?: T;
+              portrait?:
+                | T
+                | {
+                    image?: T;
+                    alt?: T;
+                    caption?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        systemMap?:
+          | T
+          | {
+              heading?: T;
+              intro?: T;
+              layers?:
+                | T
+                | {
+                    layer?: T;
+                    title?: T;
+                    summary?: T;
+                    evidence?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        tradeOffs?:
+          | T
+          | {
+              heading?: T;
+              intro?: T;
+              pairs?:
+                | T
+                | {
+                    poleA?: T;
+                    poleB?: T;
+                    code?:
+                      | T
+                      | {
+                          stance?: T;
+                          changeMind?: T;
+                        };
+                    team?:
+                      | T
+                      | {
+                          stance?: T;
+                          changeMind?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        beyondWork?:
+          | T
+          | {
+              heading?: T;
+              intro?: T;
+              flow?:
+                | T
+                | {
+                    trigger?: T;
+                    condition?: T;
+                    action?: T;
+                    fallback?: T;
+                  };
+              principles?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    id?: T;
+                  };
+              closing?: T;
+              id?: T;
+              blockName?: T;
+            };
+        topicMatrix?:
+          | T
+          | {
+              heading?: T;
+              intro?: T;
+              offered?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    id?: T;
+                  };
+              notOffered?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    id?: T;
+                  };
+              ctaLabel?: T;
+              ctaLink?: T;
+              id?: T;
+              blockName?: T;
+            };
         statusBlock?:
           | T
           | {
@@ -3522,6 +3829,16 @@ export interface PagesSelect<T extends boolean = true> {
                     company?: T;
                     role?: T;
                     highlights?: T;
+                    id?: T;
+                  };
+              referencesHeading?: T;
+              references?:
+                | T
+                | {
+                    name?: T;
+                    period?: T;
+                    description?: T;
+                    layers?: T;
                     id?: T;
                   };
               id?: T;

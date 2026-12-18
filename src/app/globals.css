@@ -1,21 +1,49 @@
 @import 'tailwindcss';
 
-/**
- * ─── Design System: Dark Industrial / High-Performance Edge ───────────────
- *
- * Dark-first, dense, data-driven. Minimalist bento grid (8px gaps),
- * hairline 1px translucent borders, 6px card / 8px container radii,
- * emerald primary + cyan secondary accents, dot-grid texture.
- *
- * Token-Parität: Identische Vokabeln in allen vier Deklarationsorten
- * (@theme, prefers-color-scheme:dark :root, .dark, .light). Nur die WERTE
- * unterscheiden sich pro Modus. .dark/.light überschreiben ohne
- * !important — die Klassen-Spezifität (0,1,0) gewinnt gegen @theme ohne
- * !important, weil @theme-Variablen den Default-Modus repräsentieren.
- * !important auf Token-Variablen hat zuvor die Dark-Fallback-Kette
- * zerstört (jedes .dark-Kind überschrieb per Kaskade den System-Modus).
- */
+/* Tailwind-`dark:`-Utilities folgen der App-Klasse (.dark = Nachtausgabe) statt
+   dem OS-`prefers-color-scheme`; die Seite ist Light-first. */
+@custom-variant dark (&:where(.dark, .dark *));
 
+/* Header-Desktopzeile (Navigation inline, kein Burger): ab `xl`, mit
+   `html.large-font` erst ab 90rem. Media-Queries rechnen rem mit 16 px, nicht mit
+   der 18-px-Root von large-font — deshalb eine eigene Schwelle. Gemessen
+   18.12.2026 (Nav in Schibsted): 1280 px + large-font braucht die Zeile DE 1264 /
+   EN 1239 px bei 1208 px Platz, Labels brachen zweizeilig; 1440 px: 1368 px Platz.
+   `large-font` setzt FONT_SIZE_BOOTSTRAP vor dem ersten Paint → kein Sprung. */
+@custom-variant nav-desktop {
+  @media (width >= 80rem) {
+    html:not(.large-font) & {
+      @slot;
+    }
+  }
+  @media (width >= 90rem) {
+    html.large-font & {
+      @slot;
+    }
+  }
+}
+
+/**
+ * ─── Design System: Plankopf (Light-first, „Tag“ / „Nachtausgabe“) ──────────
+ *
+ * Papier, Haarlinien, Nordsee-Grün. Radien 0, keine Schatten, keine Glows.
+ *
+ * Token-Vokabeln (Konzept v2, verbindlich):
+ *   paper · sheet · ink · slate · sea · sea-wash · signal · line · line-2
+ *
+ * Orientierung (Umkehrung gegenüber „Dark Industrial“):
+ *   :root / .light = Tag (Light-Default)    .dark = Nachtausgabe
+ * `.light` ist nur ein harmloser Alias, damit Bootstrap, SettingsProvider und
+ * Storybook die Klasse weiter setzen dürfen. Overrides ohne !important — die
+ * Klassen-Spezifität (0,1,0) reicht, weil .dark im Quelltext NACH :root steht.
+ * Kein @media-Block für das OS-Farbschema: „system“ löst SettingsProvider /
+ * THEME_BOOTSTRAP per matchMedia auf und setzt dann die Klasse.
+ *
+ * Legacy-Namen (primary, surface, border, …) bleiben bestehen und zeigen per
+ * var() auf die neue Palette, bis Gate 2 die Blöcke ersetzt. Das Mapping steht
+ * in JEDEM Modus-Scope (:root, .light, .dark), damit auch ein .dark-Wrapper
+ * ohne <html>-Klasse (Storybook) die Referenzen am eigenen Element auflöst.
+ */
 @theme {
   /* Font-Familien werden NICHT über diese Namespace-Variablen aufgelöst —
      siehe den :root-Block direkt unter @theme (Runtime-Bugfix
@@ -23,20 +51,16 @@
      *Invalid-on-theme-namespace*; `var(--font-body)` evaluiert dann leer
      und der Browser fällt auf die Preflight-Systemschrift zurück). */
 
-  /* ─── Radii (Industrial: strict 6/8) ─────────────────── */
-  --radius-card: 6px;
-  --radius-container: 8px;
-
-  /* ─── Motion ─────────────────────────────────────────── */
-  --animate-blink: blink 1s step-end infinite;
-  --animate-status-pulse: status-pulse 2.4s ease-in-out infinite;
+  /* ─── Radii (Plankopf: eckig, Haarlinien statt Rundung) ─── */
+  --radius-card: 0;
+  --radius-container: 0;
 }
 
 /* ─── Font-Stack ──────────────────────────────────────────────────────────
  * KRITISCH (Fix 04.11.2026): `next/font` injiziert die Variablen
- * (`--font-space-grotesk`, `--font-jetbrains-mono`) als Klassen auf dem
- * <body>, NICHT auf <html>. Ein Token in `:root`, das `var(--font-space-
- * grotesk)` referenziert, ist dort *invalid at computed-value time* — der
+ * (`--font-schibsted`, `--font-atkinson`, `--font-atkinson-mono`) als Klassen auf dem
+ * <body>, NICHT auf <html>. Ein Token in `:root`, das `var(--font-schibsted)`
+ * referenziert, ist dort *invalid at computed-value time* — der
  * Wert wird leer vererbt und die GESAMTE Site fällt auf Systemfonts zurück
  * (gemessen live: `getComputedStyle(h1).fontFamily` = -apple-system,
  * `document.fonts.check` false, kein einziger Font 'loaded').
@@ -44,23 +68,67 @@
  * next/font gesetzten Variablen).
  */
 body {
-  --font-space-grotesk-stack: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-jetbrains-mono-stack:
-    var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-schibsted-stack: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --font-atkinson-stack:
+    var(--font-atkinson), 'Atkinson Hyperlegible Next Fallback', ui-sans-serif, system-ui,
+    sans-serif;
+  --font-atkinson-mono-stack:
+    var(--font-atkinson-mono), 'Atkinson Mono Fallback', ui-monospace, SFMono-Regular, Menlo,
+    monospace;
 
-  --font-sans: var(--font-space-grotesk-stack);
-  --font-heading: var(--font-space-grotesk-stack);
-  --font-body: var(--font-space-grotesk-stack);
-  --font-mono: var(--font-jetbrains-mono-stack);
+  --font-sans: var(--font-atkinson-stack);
+  --font-heading: var(--font-schibsted-stack);
+  --font-body: var(--font-atkinson-stack);
+  --font-mono: var(--font-atkinson-mono-stack);
   /* Legacy-Aliase (Migration): ältere Klassenreferenzen zeigen auf dieselben
      Stacks, damit kein Browser-Serif-Fallback greift. */
-  --font-averia: var(--font-space-grotesk-stack);
-  --font-geist-mono: var(--font-jetbrains-mono-stack);
+  --font-averia: var(--font-schibsted-stack);
+  --font-geist-mono: var(--font-atkinson-mono-stack);
 
   /* Preflight-Defaults aus demselben Stack speisen: html/body erben
      --default-font-family, code/kbd/pre --default-mono-font-family. */
   --default-font-family: var(--font-body);
   --default-mono-font-family: var(--font-mono);
+}
+
+/* ─── Metrik-angepasste Fallback-Faces ───────────────────────────────────
+ * next/font erzeugt nur für Schibsted Grotesk einen angepassten Fallback; für
+ * die Atkinson-Familien fehlen Metrikdaten. Diese beiden Faces verhindern den
+ * Reflow beim Font-Wechsel (gemessen: Hero-h1 CLS). Die Namen werden in
+ * `scripts/generate-404-critical-css.ts` (404-Chrome) mitverwendet.
+ * Atkinson Hyperlegible Next (Text) ≈ Arial, Atkinson Hyperlegible Mono ≈
+ * Courier New. */
+/* size-adjust des Text-Fallbacks: 100 % (Gate-1-Wert, Fenster 99,5–101,5 %).
+   Nachgemessen 18.12.2026 (Gate 2, Task 10), Standalone, kalt + gedrosselt
+   (150 ms, 200 KB/s, CPU ×4), 3 Läufe je Zelle, lokale Alt-Inhalte:
+   Die Alt-Hero-Lead (`HeroBlock`, reiner Body-Text in Atkinson, kein
+   font-heading) bricht `/en` 375 px bei ≤ 99,375 % um → non-caret CLS
+   0,00779 (CTA- und Stack-Zeile verschoben); ab 99,4375 % überall 0
+   (`/de`,`/en` × 375/768/1280).
+   Gegenläufig die Plankopf-Fixture (Storybook, Schibsted blockiert =
+   `optional`-Erstbesuch, gedrosselt): `Compositions/Architecture` EN, Intro
+   der Systemkarte (`text-lg`, max. 42rem) bricht ab ≥ 99,375 % eine Zeile
+   später um → CLS 0,0174 (768) / 0,0063 (1280) / 0,0028 (1920); bei
+   98,75 % alle 48 Zellen 0. Die Fenster überschneiden sich nicht.
+   Entscheidung: 100 % hält die LIVE-Startseite bei 0; Plankopf geht erst
+   mit Gate 4 live (dann ohne Alt-Hero) → dort mit echter Gate-3-Copy neu
+   kalibrieren (98,75 % ist der Kandidat). */
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Liberation Sans');
+  size-adjust: 100%; /* Messung siehe Kommentar oberhalb */
+  ascent-override: 99.29%;
+  descent-override: 32.42%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Atkinson Mono Fallback';
+  src: local('Courier New'), local('CourierNewPSMT'), local('Liberation Mono');
+  size-adjust: 105.32%;
+  ascent-override: 93.05%;
+  descent-override: 30.38%;
+  line-gap-override: 0%;
 }
 
 /* Fallback ohne next/font-Variable (Admin, Error-Shell, bevor die
@@ -71,169 +139,121 @@ body {
 }
 
 @theme {
-  /* ─── Primary (Emerald-500) ──────────────────────────── */
-  --color-primary: #10b981;
-  --color-primary-hover: #34d399;
-  --color-primary-foreground: #04120b;
-  --color-primary-muted: rgba(16, 185, 129, 0.12);
+  /* ─── Plankopf-Palette (Tag; Nachtausgabe überschreibt unter .dark) ─── */
+  --color-paper: #eeefea;
+  --color-sheet: #fafaf7;
+  --color-ink: #121c22;
+  --color-slate: #3f4c54;
+  --color-sea: #29534c;
+  --color-sea-wash: #dce5e1;
+  --color-signal: #c8261c;
+  --color-line: #c5cbc6;
+  --color-line-2: #7f8a85;
 
-  /* ─── Secondary (Cyan-500) ───────────────────────────── */
-  --color-secondary: #06b6d4;
-  --color-secondary-hover: #22d3ee;
-  --color-secondary-foreground: #04171c;
+  /* ─── Legacy-Namen → Palette (Gate 2 ersetzt die Blöcke) ─────────────── */
+  --color-primary: var(--color-sea);
+  --color-primary-hover: var(--color-ink);
+  --color-primary-foreground: var(--color-paper);
+  --color-primary-muted: var(--color-sea-wash);
 
-  /* ─── Accent (Cyan-500) ──────────────────────────────── */
-  --color-accent: #06b6d4;
-  --color-accent-foreground: #04171c;
+  --color-secondary: var(--color-slate);
+  --color-secondary-hover: var(--color-ink);
+  --color-secondary-foreground: var(--color-paper);
 
-  /* ─── Backgrounds & Surfaces ─────────────────────────── */
-  --color-background: #090a0d;
-  --color-surface: #16181d;
-  --color-surface-raised: #1c1f26;
-  --color-header: #16181d;
+  --color-accent: var(--color-sea);
+  --color-accent-foreground: var(--color-paper);
 
-  /* ─── Text ───────────────────────────────────────────── */
-  --color-foreground: #f8fafc;
-  --color-text: #f8fafc;
-  --color-muted-foreground: #94a3b8;
+  --color-background: var(--color-paper);
+  --color-surface: var(--color-sheet);
+  --color-surface-raised: var(--color-sea-wash);
+  --color-header: var(--color-sheet);
 
-  /* ─── Border ─────────────────────────────────────────── */
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-strong: rgba(255, 255, 255, 0.14);
+  --color-foreground: var(--color-ink);
+  --color-text: var(--color-ink);
+  --color-muted-foreground: var(--color-slate);
 
-  /* ─── Feedback ───────────────────────────────────────── */
-  --color-success: #10b981;
-  --color-success-foreground: #04120b;
-  --color-warning: #f59e0b;
-  --color-warning-foreground: #04120b;
-  --color-error: #ef4444;
-  --color-error-foreground: #04120b;
-  --color-info: #06b6d4;
-  --color-info-foreground: #04120b;
+  --color-border: var(--color-line);
+  --color-border-strong: var(--color-line-2);
 
-  /* ─── Radii (Industrial: strict 6/8) ─────────────────── */
-  --radius-card: 6px;
-  --radius-container: 8px;
-
-  /* ─── Motion ─────────────────────────────────────────── */
-  --animate-blink: blink 1s step-end infinite;
-  --animate-status-pulse: status-pulse 2.4s ease-in-out infinite;
+  --color-success: var(--color-sea);
+  --color-success-foreground: var(--color-paper);
+  --color-warning: var(--color-slate);
+  --color-warning-foreground: var(--color-paper);
+  --color-error: var(--color-signal);
+  --color-error-foreground: var(--color-paper);
+  --color-info: var(--color-sea);
+  --color-info-foreground: var(--color-paper);
 }
 
 /* ─── Theme-Varianten ────────────────────────────────────────────────────
-   Dark ist der App-Default (auch bei light-preferring OS): :root ist immer
-   dunkel, nur .light (SettingsProvider-Toggle) schaltet hell. */
+   :root ist der Tag (Light-Default); .dark ist die Nachtausgabe. .light
+   zeigt auf dieselben Werte wie :root (Alias). */
 @layer base {
-  :root {
-    color-scheme: dark;
-
-    --color-primary: #10b981;
-    --color-primary-hover: #34d399;
-    --color-primary-foreground: #04120b;
-    --color-primary-muted: rgba(16, 185, 129, 0.12);
-
-    --color-secondary: #06b6d4;
-    --color-secondary-hover: #22d3ee;
-    --color-secondary-foreground: #04171c;
-
-    --color-accent: #06b6d4;
-    --color-accent-foreground: #04171c;
-
-    --color-background: #090a0d;
-    --color-surface: #16181d;
-    --color-surface-raised: #1c1f26;
-    --color-header: #16181d;
-
-    --color-foreground: #f8fafc;
-    --color-text: #f8fafc;
-    --color-muted-foreground: #94a3b8;
-
-    --color-border: rgba(255, 255, 255, 0.08);
-    --color-border-strong: rgba(255, 255, 255, 0.14);
-
-    --color-success: #10b981;
-    --color-success-foreground: #04120b;
-    --color-warning: #f59e0b;
-    --color-warning-foreground: #04120b;
-    --color-error: #ef4444;
-    --color-error-foreground: #04120b;
-    --color-info: #06b6d4;
-    --color-info-foreground: #04120b;
-  }
-
+  :root,
   .light {
     color-scheme: light;
 
-    --color-primary: #047857;
-    --color-primary-hover: #065f46;
-    --color-primary-foreground: #f8fafc;
-    --color-primary-muted: rgba(4, 120, 87, 0.1);
-
-    --color-secondary: #0e7490;
-    --color-secondary-hover: #155e75;
-    --color-secondary-foreground: #f8fafc;
-
-    --color-accent: #0e7490;
-    --color-accent-foreground: #f8fafc;
-
-    --color-background: #f8fafc;
-    --color-surface: #ffffff;
-    --color-surface-raised: #f1f5f9;
-    --color-header: #ffffff;
-
-    --color-foreground: #0f172a;
-    --color-text: #0f172a;
-    --color-muted-foreground: #475569;
-
-    --color-border: #e2e8f0;
-    --color-border-strong: #cbd5e1;
-
-    --color-success: #047857;
-    --color-success-foreground: #f8fafc;
-    --color-warning: #d97706;
-    --color-warning-foreground: #f8fafc;
-    --color-error: #dc2626;
-    --color-error-foreground: #f8fafc;
-    --color-info: #0e7490;
-    --color-info-foreground: #f8fafc;
+    --color-paper: #eeefea;
+    --color-sheet: #fafaf7;
+    --color-ink: #121c22;
+    --color-slate: #3f4c54;
+    --color-sea: #29534c;
+    --color-sea-wash: #dce5e1;
+    --color-signal: #c8261c;
+    --color-line: #c5cbc6;
+    --color-line-2: #7f8a85;
   }
 
-  /* ─── Explicit dark class (manual toggle) ────────────── */
   .dark {
     color-scheme: dark;
 
-    --color-primary: #10b981;
-    --color-primary-hover: #34d399;
-    --color-primary-foreground: #04120b;
-    --color-primary-muted: rgba(16, 185, 129, 0.12);
+    --color-paper: #10161a;
+    --color-sheet: #182024;
+    --color-ink: #e7eae5;
+    --color-slate: #a7b2ae;
+    --color-sea: #8db8ad;
+    --color-sea-wash: #1c2a2b;
+    --color-signal: #ff6a55;
+    --color-line: #2b353a;
+    --color-line-2: #5f6c70;
+  }
 
-    --color-secondary: #06b6d4;
-    --color-secondary-hover: #22d3ee;
-    --color-secondary-foreground: #04171c;
+  /* Legacy-Mapping je Modus-Scope (siehe Kopfkommentar). */
+  :root,
+  .light,
+  .dark {
+    --color-primary: var(--color-sea);
+    --color-primary-hover: var(--color-ink);
+    --color-primary-foreground: var(--color-paper);
+    --color-primary-muted: var(--color-sea-wash);
 
-    --color-accent: #06b6d4;
-    --color-accent-foreground: #04171c;
+    --color-secondary: var(--color-slate);
+    --color-secondary-hover: var(--color-ink);
+    --color-secondary-foreground: var(--color-paper);
 
-    --color-background: #090a0d;
-    --color-surface: #16181d;
-    --color-surface-raised: #1c1f26;
-    --color-header: #16181d;
+    --color-accent: var(--color-sea);
+    --color-accent-foreground: var(--color-paper);
 
-    --color-foreground: #f8fafc;
-    --color-text: #f8fafc;
-    --color-muted-foreground: #94a3b8;
+    --color-background: var(--color-paper);
+    --color-surface: var(--color-sheet);
+    --color-surface-raised: var(--color-sea-wash);
+    --color-header: var(--color-sheet);
 
-    --color-border: rgba(255, 255, 255, 0.08);
-    --color-border-strong: rgba(255, 255, 255, 0.14);
+    --color-foreground: var(--color-ink);
+    --color-text: var(--color-ink);
+    --color-muted-foreground: var(--color-slate);
 
-    --color-success: #10b981;
-    --color-success-foreground: #04120b;
-    --color-warning: #f59e0b;
-    --color-warning-foreground: #04120b;
-    --color-error: #ef4444;
-    --color-error-foreground: #04120b;
-    --color-info: #06b6d4;
-    --color-info-foreground: #04120b;
+    --color-border: var(--color-line);
+    --color-border-strong: var(--color-line-2);
+
+    --color-success: var(--color-sea);
+    --color-success-foreground: var(--color-paper);
+    --color-warning: var(--color-slate);
+    --color-warning-foreground: var(--color-paper);
+    --color-error: var(--color-signal);
+    --color-error-foreground: var(--color-paper);
+    --color-info: var(--color-sea);
+    --color-info-foreground: var(--color-paper);
   }
 
   html.large-font {
@@ -245,9 +265,8 @@ body {
  * Easing + Durations for the scroll reveal / micro-interaction layer.
  *
  * These are ALIASES over the existing palette, never a second colour system:
- * `--color-accent-emerald` IS `--color-primary`, `--color-bg-deep` IS
- * `--color-background`. Re-declaring the raw values would fork the palette and
- * break the light theme (a hardcoded `#090A0D` stays dark in `.light`).
+ * `--color-bg-deep` IS `--color-background`. Re-declaring the raw values would fork the palette and
+ * break the theme switch (a hardcoded raw hex would not follow `.dark`).
  * `--border-subtle` is the resting card border the spec asks for, defined as
  * the hairline the design system already uses.
  *
@@ -266,75 +285,97 @@ body {
 }
 
 :root {
-  /* Alias tokens (spec vocabulary → existing palette). */
+  /* Einzige erlaubte Zeichen-Animation (Anfrage-Linie, Gate 2): einmalig,
+     `stroke-dashoffset`. Sonst gibt es keine dekorative Motion. */
+  --motion-draw: 900ms;
+}
+
+/* Anfrage-Linie (`components/ui/RequestLine.tsx`): einmalige Zeichen-Animation
+   über `stroke-dashoffset` (pathLength="1" → keine JS-Messung). Gilt NUR unter
+   html.motion-assets, nie unter no-animations (html oder body) und nie bei
+   prefers-reduced-motion. Ohne diese Regel ist die Linie voll sichtbar
+   (kein Dash-Muster). Animiert keine Box → kein CLS. */
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-assets:not(.no-animations) body:not(.no-animations) .request-line-draw {
+    stroke-dasharray: 1;
+    animation: request-line-draw var(--motion-draw) cubic-bezier(0.3, 0, 0.2, 1) 200ms both;
+  }
+}
+
+@keyframes request-line-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+:root,
+.light,
+.dark {
+  /* Alias tokens (spec vocabulary → existing palette). Je Modus-Scope, damit
+     var() am eigenen Element aufgelöst wird (siehe Kopfkommentar). */
   --color-bg-deep: var(--color-background);
   --color-surface-onyx: var(--color-surface);
-  --color-accent-emerald: var(--color-primary);
-  --color-accent-cyan: var(--color-secondary);
   --color-text-primary: var(--color-foreground);
   --color-text-muted: var(--color-muted-foreground);
   --border-subtle: var(--color-border);
 
-  /* Scroll telemetry, written by the rAF fallback (0 → 1). */
-  --scroll-progress: 0;
-
-  /* ─── Brand mark palette ────────────────────────────────────────────────
-   * The MO monogram is inline SVG, so its fills cannot use Tailwind classes.
-   * These custom properties are the bridge: `MarkArtwork.tsx` references
-   * `var(--mark-*)`, and the theme picks the values.
-   *
-   * `:root` carries the DARK palette (dark is the app default), `.light`
-   * overrides it. Values are mirrored verbatim in
-   * `src/components/brand/markGeometry.ts` (MARK_PALETTE_DARK / _LIGHT) —
-   * that pair is what the icon rasteriser uses, and a test keeps them in
-   * sync. Do not introduce a third copy.
-   */
-  --mark-m-left-0: #34d399;
-  --mark-m-left-1: #10b981;
-  --mark-m-left-2: #0d9488;
-  --mark-m-right-0: #10b981;
-  --mark-m-right-1: #0ea5e9;
-  --mark-m-right-2: #06b6d4;
-  --mark-o-top-0: #10b981;
-  --mark-o-top-1: #06b6d4;
-  --mark-o-top-2: #22d3ee;
-  --mark-o-bottom-0: #22d3ee;
-  --mark-o-bottom-1: #06b6d4;
-  --mark-o-bottom-2: #0284c7;
-  --mark-code-left: #10b981;
-  --mark-code-slash: #22d3ee;
-  --mark-code-right: #06b6d4;
-  --mark-reticle-a: #10b981;
-  --mark-reticle-b: #06b6d4;
-  --mark-fold: #071f29;
-  --mark-bridge-gap: #090a0d;
-  --mark-divider: #1e293b;
+  /* Trennlinie des Lockups: Haarlinie, folgt dem Modus-Scope. */
+  --mark-divider: var(--color-line);
 }
 
+/* ─── Brand mark palette (MO-Monogramm: Tinte und Nordsee) ───────────────
+ * `MarkArtwork.tsx` referenziert `var(--mark-*)`. `:root` = Tag, `.dark` =
+ * Nachtausgabe. Literale Hex-Werte (kein var()), weil sie die TS-Paletten
+ * `MARK_PALETTE_LIGHT`/`MARK_PALETTE_DARK` (`markGeometry.ts`) spiegeln;
+ * `tests/int/brand.int.spec.ts` prüft Slot für Slot. `.dark` steht nach
+ * `:root` (gleiche Spezifität) und gewinnt.
+ */
+:root,
 .light {
-  /* Light theme: the darker `.light` token pair. The neon set sits ~1.9:1 on
-     white — a smear, not a logo. These stay near 3.4:1 and keep the
-     ribbon seam readable. See MARK_PALETTE_LIGHT for the rationale. */
-  --mark-m-left-0: #34d399;
-  --mark-m-left-1: #059669;
-  --mark-m-left-2: #047857;
-  --mark-m-right-0: #0891b2;
-  --mark-m-right-1: #0e7490;
-  --mark-m-right-2: #0369a1;
-  --mark-o-top-0: #059669;
-  --mark-o-top-1: #0891b2;
-  --mark-o-top-2: #22a3b8;
-  --mark-o-bottom-0: #22a3b8;
-  --mark-o-bottom-1: #0e7490;
-  --mark-o-bottom-2: #0369a1;
-  --mark-code-left: #059669;
-  --mark-code-slash: #0e7490;
-  --mark-code-right: #0891b2;
-  --mark-reticle-a: #059669;
-  --mark-reticle-b: #0891b2;
-  --mark-fold: #062b24;
-  --mark-bridge-gap: #f8fafc;
-  --mark-divider: #cbd5e1;
+  --mark-m-left-0: #121c22;
+  --mark-m-left-1: #121c22;
+  --mark-m-left-2: #121c22;
+  --mark-m-right-0: #121c22;
+  --mark-m-right-1: #121c22;
+  --mark-m-right-2: #121c22;
+  --mark-o-top-0: #29534c;
+  --mark-o-top-1: #29534c;
+  --mark-o-top-2: #29534c;
+  --mark-o-bottom-0: #29534c;
+  --mark-o-bottom-1: #29534c;
+  --mark-o-bottom-2: #29534c;
+  --mark-code-left: #121c22;
+  --mark-code-slash: #121c22;
+  --mark-code-right: #121c22;
+  --mark-reticle-a: #29534c;
+  --mark-reticle-b: #121c22;
+  --mark-fold: #3f4c54;
+  --mark-bridge-gap: #eeefea;
+}
+
+.dark {
+  --mark-m-left-0: #e7eae5;
+  --mark-m-left-1: #e7eae5;
+  --mark-m-left-2: #e7eae5;
+  --mark-m-right-0: #e7eae5;
+  --mark-m-right-1: #e7eae5;
+  --mark-m-right-2: #e7eae5;
+  --mark-o-top-0: #8db8ad;
+  --mark-o-top-1: #8db8ad;
+  --mark-o-top-2: #8db8ad;
+  --mark-o-bottom-0: #8db8ad;
+  --mark-o-bottom-1: #8db8ad;
+  --mark-o-bottom-2: #8db8ad;
+  --mark-code-left: #e7eae5;
+  --mark-code-slash: #e7eae5;
+  --mark-code-right: #e7eae5;
+  --mark-reticle-a: #8db8ad;
+  --mark-reticle-b: #e7eae5;
+  --mark-fold: #a7b2ae;
+  --mark-bridge-gap: #10161a;
 }
 
 @layer base {
@@ -356,7 +397,7 @@ body {
     background-color: var(--color-background);
     color: var(--color-text);
     font-family: var(--font-body);
-    font-size: 1rem; /* ~16px einzige Body-Größe (Spec: 16px / 1.6) */
+    font-size: 1.125rem; /* 18px Body-Basis (Atkinson Hyperlegible, Plankopf); html.large-font (18px) macht daraus ≈ 20.25px (18 × 1.125) */
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -397,12 +438,16 @@ body {
     color: var(--color-text);
   }
 
+  /* Fokus-Ring (Plankopf): 2 px sea, immer 3 px Abstand außen — nie innen,
+     nie rot. Kein border-radius: Radien sind 0. */
   :focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
-    border-radius: 2px;
+    outline: 2px solid var(--color-sea);
+    outline-offset: 3px;
   }
 
+  /* Nur noch generische Kürzung für Fremd-/Library-Code; eigene dekorative
+     Motion gibt es nicht mehr. Die einmalige Anfrage-Linie (Gate 2, Token
+     --motion-draw) prüft motionEnabled() selbst. */
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -411,51 +456,6 @@ body {
       animation-iteration-count: 1 !important;
       transition-duration: 0.001ms !important;
       scroll-behavior: auto !important;
-    }
-  }
-
-  /*
-   * Dual motion guardrail (spec §1.1). The base block above only shortens the
-   * DURATION of a running animation; it cannot undo a start state applied by a
-   * class. Every reveal / decode / spotlight asset therefore lives behind
-   * `.motion-assets` (html only gets that class when animations run — see
-   * MOTION_BOOTSTRAP in DocumentShell) and the two selectors below are the
-   * complete off-switch for BOTH triggers:
-   *   - user setting `animations: off` (SettingsProvider → body.no-animations)
-   *   - OS `prefers-reduced-motion: reduce`
-   * Anything hidden for an animation is forced visible and untransformed; no
-   * element waits for a timer.
-   */
-  body.no-animations [data-reveal],
-  body.no-animations [data-decode],
-  html.no-animations [data-reveal],
-  html.no-animations [data-decode] {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    [data-reveal],
-    [data-decode] {
-      opacity: 1 !important;
-      transform: none !important;
-      transition: none !important;
-    }
-  }
-
-  /* Scroll-progress bar: frozen visible bar instead of a moving meter. */
-  body.no-animations [data-scroll-progress],
-  html.no-animations [data-scroll-progress] {
-    transform: scaleX(1) !important;
-    transition: none !important;
-    animation: none !important;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    [data-scroll-progress] {
-      transform: scaleX(1) !important;
-      transition: none !important;
     }
   }
 }
@@ -481,8 +481,11 @@ body {
   min-height: max(100dvh, 1400px);
 }
 
+/* dot-grid / dot-grid-dense / grid-matrix: Alt-Design-Muster, nur noch von den
+   Gate-4-Löschkandidaten (Hero, BentoGrid, ArchitectureDiagram) genutzt. Bleibende
+   Komponenten verwenden sie nicht mehr; Gate 4 entfernt die Utilities mit den Blöcken. */
 @utility dot-grid {
-  /* Radial-Gradient-Punktmatrix, sehr niedrige Opazität (Spec) */
+  /* Radial-Gradient-Punktmatrix, sehr niedrige Opazität */
   background-image: radial-gradient(
     color-mix(in srgb, var(--color-foreground) 14%, transparent) 1px,
     transparent 1px
@@ -515,6 +518,21 @@ body {
   background-size: 48px 48px;
 }
 
+/* Font-Rollen als Utilities. Tailwind erzeugt `font-<name>` nur für Tokens im
+   `@theme`-Namespace; `--font-heading`/`--font-body` liegen bewusst im
+   `body`-Scope (siehe Font-Stack oben) und fehlen dort. Ohne diese zwei
+   Utilities war `.font-heading` ein stiller No-op: CTAs, Band-Lead, Nav-Labels
+   u. a. liefen in Atkinson statt Schibsted (gemessen 18.12.2026, Gate 2 Task 10).
+   `font-mono` kommt aus Tailwinds Default-Theme und löst ebenfalls auf den
+   `body`-Stack auf. */
+@utility font-heading {
+  font-family: var(--font-heading);
+}
+
+@utility font-body {
+  font-family: var(--font-body);
+}
+
 /* Mono label (Badges, Metadaten, Timestamps, Metrics) */
 @utility mono-label {
   font-family: var(--font-mono);
@@ -530,28 +548,6 @@ body {
   font-size: 0.8125rem; /* 13px */
   line-height: 1.4;
   letter-spacing: 0.02em;
-}
-
-@keyframes blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
-}
-
-@keyframes status-pulse {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.55;
-    transform: scale(0.86);
-  }
 }
 
 /* ─── Lexical Rich-Text Typography (RichTextBlock / ImageTextBlock) ──────── */
@@ -622,7 +618,7 @@ body {
     top: 0.65em;
     width: 4px;
     height: 4px;
-    border-radius: 999px;
+    border-radius: 0;
     background: var(--color-primary);
   }
 
@@ -645,7 +641,7 @@ body {
     font-family: var(--font-mono);
     font-size: 0.875em;
     padding: 0.1rem 0.35rem;
-    border-radius: 4px;
+    border-radius: 0;
     border: 1px solid var(--color-border);
     background: var(--color-surface-raised);
     color: var(--color-secondary);
@@ -674,160 +670,7 @@ body {
   }
 }
 
-/* Architektur-Diagramm: Fluss-Indikator (nur transform/opacity) */
-@keyframes flow-pulse {
-  0% {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-  40% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(100%);
-    opacity: 0;
-  }
-}
-
-/* ─── Scroll Animations & Micro-Interactions (spec 2026-11-07) ─────────────
- * House rules for everything in this section:
- * - ONLY `transform` and `opacity` animate. No height/width/top/margin
- *   transitions → CLS stays 0.
- * - The default (server-rendered, no JS) state is ALWAYS visible. Hidden start
- *   states are applied by a class only after the client hook decided that the
- *   element really is below the fold — so a visitor without JS, a crawler or a
- *   broken bundle never sees a blank section.
- * - Every rule here is inert under `body.no-animations` /
- *   `prefers-reduced-motion` (see the guardrail block in @layer base).
- */
-
-/* Reveal: cards enter once, staggered, 12px rise. */
-.motion-assets [data-reveal='pending'] {
-  opacity: 0;
-  transform: translate3d(0, 12px, 0);
-}
-
-.motion-assets [data-reveal='shown'] {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-  transition:
-    opacity var(--duration-reveal) var(--ease-out-expo),
-    transform var(--duration-reveal) var(--ease-out-expo),
-    border-color var(--duration-fast) var(--ease-out-quart);
-  /* Capped at 225ms so a fast scroller never waits. */
-  transition-delay: min(calc(var(--stagger-index, 0) * 45ms), 225ms);
-}
-
-/* Border glint: the 1px frame flashes emerald for 280ms on entry. */
-.motion-assets .bento-reveal[data-reveal='shown'] {
-  animation: border-glint 280ms var(--ease-out-quart) both;
-}
-
-@keyframes border-glint {
-  from {
-    border-color: rgba(16, 185, 129, 0.3);
-  }
-  to {
-    border-color: var(--border-subtle);
-  }
-}
-
-/* Cursor spotlight (Linear-style): one pointermove listener on the grid writes
-   --mouse-x/--mouse-y per card. Pure CSS, zero React re-renders. */
-@media (hover: hover) and (pointer: fine) {
-  .spotlight-grid .spotlight-card::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: radial-gradient(
-      320px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
-      rgba(16, 185, 129, 0.05),
-      transparent 70%
-    );
-    opacity: 0;
-    transition: opacity var(--duration-fast) var(--ease-out-quart);
-  }
-
-  .spotlight-grid .spotlight-card:hover::after {
-    opacity: 1;
-  }
-}
-
-/* Decode: the mono label re-types itself once (technical charset). */
-.motion-assets [data-decode='pending'] {
-  opacity: 0.001;
-}
-
-@keyframes decode-in {
-  from {
-    opacity: 0.35;
-    transform: translate3d(0, 2px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-.motion-assets [data-decode='running'] {
-  animation: decode-in 280ms var(--ease-out-expo) both;
-}
-
-/* Tabular numerals: count-up must never jitter horizontally. */
+/* Tabular numerals: Zahlen springen nie horizontal. */
 [data-count-up] {
   font-variant-numeric: tabular-nums;
-}
-
-/* Scroll-progress telemetry bar (top edge of the sticky header). */
-[data-scroll-progress] {
-  transform: scaleX(var(--scroll-progress, 0));
-  transform-origin: 0% 50%;
-  will-change: transform;
-}
-
-/* Native scroll-driven timeline when the browser supports it (§2.1 primary
-   path). Progressive enhancement — the CSS variable above stays the fallback. */
-@supports (animation-timeline: scroll()) {
-  .motion-assets [data-scroll-progress] {
-    animation: scroll-progress-grow linear both;
-    animation-timeline: scroll(root block);
-  }
-
-  @keyframes scroll-progress-grow {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
-}
-
-/* Header compression: the padding change is instant (no layout transition);
-   only the backdrop and the rule sharpen. */
-[data-header-compact='true'] {
-  background-color: color-mix(in srgb, var(--color-background) 84%, transparent);
-  backdrop-filter: blur(12px);
-}
-
-[data-header-compact='true'] .header-rule {
-  border-bottom-color: rgba(255, 255, 255, 0.1);
-}
-
-/* Live status dot: outer ring expands and fades, core stays solid (§3.5). */
-@keyframes live-dot-pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.5;
-  }
-  50% {
-    transform: scale(2.2);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1);
-    opacity: 0;
-  }
 }

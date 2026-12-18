@@ -16,17 +16,56 @@ const preview: Preview = {
   // Theme außen (Tokens + SettingsProvider), Layout innen.
   decorators: [withTheme, withTranslations, withAppShell],
 
-  initialGlobals: { theme: 'dark' },
+  initialGlobals: { theme: 'light', locale: 'de', fontSize: 'normal', motion: 'on' },
 
   globalTypes: {
     theme: {
-      description: 'Design-Tokens: .dark (Default) oder .light auf <html>',
+      description:
+        'Design-Tokens: Tag (:root/.light, Default), Nachtausgabe (.dark) oder System auf <html>',
       toolbar: {
         title: 'Theme',
         icon: 'circlehollow',
         items: [
-          { value: 'dark', title: 'Dark', icon: 'moon' },
-          { value: 'light', title: 'Light', icon: 'sun' },
+          { value: 'light', title: 'Tag', icon: 'sun' },
+          { value: 'dark', title: 'Nachtausgabe', icon: 'moon' },
+          { value: 'system', title: 'System', icon: 'browser' },
+        ],
+        dynamicTitle: true,
+      },
+    },
+    locale: {
+      description: 'Sprache: Translations-Context (withTranslations) und <html lang>',
+      toolbar: {
+        title: 'Locale',
+        icon: 'globe',
+        items: [
+          { value: 'de', title: 'de' },
+          { value: 'en', title: 'en' },
+        ],
+        dynamicTitle: true,
+      },
+    },
+    fontSize: {
+      description: 'Schriftgröße: normal oder html.large-font',
+      toolbar: {
+        title: 'Schrift',
+        icon: 'paragraph',
+        items: [
+          { value: 'normal', title: 'normal' },
+          { value: 'large', title: 'large-font' },
+        ],
+        dynamicTitle: true,
+      },
+    },
+    motion: {
+      description:
+        'Motion-Guardrail: an = html.motion-assets, aus = no-animations auf <html> und <body>',
+      toolbar: {
+        title: 'Motion',
+        icon: 'play',
+        items: [
+          { value: 'on', title: 'Motion an' },
+          { value: 'off', title: 'Motion aus' },
         ],
         dynamicTitle: true,
       },
@@ -36,13 +75,10 @@ const preview: Preview = {
   parameters: {
     // Der Decorator padded selbst — Storybook soll keinen zweiten Rahmen legen.
     layout: 'fullscreen',
-    backgrounds: {
-      default: 'dark',
-      options: {
-        dark: { name: 'Dark (App-Default)', value: '#121212' },
-        light: { name: 'Light', value: '#ffffff' },
-      },
-    },
+    // Hintergrund kommt aus den Tokens (`withTheme` → `bg-background`) und
+    // schaltet mit dem Theme. Das Backgrounds-Tool wäre eine zweite Quelle mit
+    // festen Hex-Werten, die beim Theme-Wechsel nicht mitzieht.
+    backgrounds: { disable: true },
     controls: { expanded: true },
   },
 };

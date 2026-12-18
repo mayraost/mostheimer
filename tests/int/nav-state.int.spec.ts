@@ -42,7 +42,7 @@ describe('isActiveNavLink', () => {
   it('never marks in-page anchors or external targets', () => {
     expect(isActiveNavLink('#architektur', '/de')).toBe(false);
     expect(isActiveNavLink('https://example.com/de', '/de')).toBe(false);
-    expect(isActiveNavLink('mailto:mail@mostheimer.de', '/de')).toBe(false);
+    expect(isActiveNavLink('mailto:mail@example.com', '/de')).toBe(false);
   });
 
   it('is inert without a pathname', () => {

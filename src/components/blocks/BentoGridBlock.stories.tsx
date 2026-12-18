@@ -38,7 +38,7 @@ type Story = StoryObj<typeof meta>;
 export const De: Story = {
   args: {
     block: bentoGridFull,
-    copy: mockCopy.bento,
+    copy: mockCopy.de.bento,
     locale: 'de',
   },
 };
@@ -47,7 +47,7 @@ export const De: Story = {
 export const En: Story = {
   args: {
     block: bentoGridFull,
-    copy: mockCopy.bento,
+    copy: mockCopy.en.bento,
     locale: 'en',
   },
 };
@@ -57,7 +57,7 @@ export const SingleItem: Story = {
   name: 'Eine Säule',
   args: {
     block: bentoGridSingle,
-    copy: mockCopy.bento,
+    copy: mockCopy.de.bento,
     locale: 'de',
   },
 };
@@ -67,7 +67,7 @@ export const Empty: Story = {
   name: 'Leer',
   args: {
     block: bentoGridEmpty,
-    copy: mockCopy.bento,
+    copy: mockCopy.de.bento,
     locale: 'de',
   },
 };
@@ -80,7 +80,7 @@ export const WithoutFeatured: Story = {
       ...bentoGridFull,
       items: bentoGridFull.items.map((item) => ({ ...item, featured: false })),
     },
-    copy: mockCopy.bento,
+    copy: mockCopy.de.bento,
     locale: 'de',
   },
 };
@@ -90,17 +90,17 @@ export const AllVariants: Story = {
   name: 'Alle Varianten',
   args: {
     block: bentoGridFull,
-    copy: mockCopy.bento,
+    copy: mockCopy.de.bento,
   },
-  render: ({ block, copy }) => (
+  render: ({ block }) => (
     <div className="flex flex-col gap-12">
       <div>
         <p className="mono-label mb-3 text-muted-foreground">locale = de (#architektur)</p>
-        <BentoGridBlock block={block} copy={copy} locale="de" />
+        <BentoGridBlock block={block} copy={mockCopy.de.bento} locale="de" />
       </div>
       <div>
         <p className="mono-label mb-3 text-muted-foreground">locale = en (#architecture)</p>
-        <BentoGridBlock block={block} copy={copy} locale="en" />
+        <BentoGridBlock block={block} copy={mockCopy.en.bento} locale="en" />
       </div>
     </div>
   ),

@@ -25,7 +25,7 @@ export default meta;
 
 function KeyFact({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex flex-col gap-2 rounded-[6px] border border-border bg-surface p-4">
+    <div className="flex flex-col gap-2 border border-line bg-sheet p-4">
       <span className="mono-label text-muted-foreground">{label}</span>
       <span className="font-mono text-sm text-foreground">{value}</span>
       <KeyFactActionButton value={value} />
@@ -40,7 +40,7 @@ export const Email: StoryObj<typeof meta> = {
 
 export const Phone: StoryObj<typeof meta> = {
   name: 'Telefon → anrufen',
-  args: { value: '(+49) 176 63 78 79 51' },
+  args: { value: '(+49) 000 0000000' },
   render: (args) => <KeyFactActionButton {...args} />,
 };
 
@@ -64,10 +64,10 @@ export const UnknownHost: StoryObj<typeof meta> = {
 
 export const PlainText: StoryObj<typeof meta> = {
   name: 'Reiner Text → keine Aktion',
-  args: { value: 'Kiebitzreihe · Schleswig-Holstein' },
+  args: { value: 'Vor den Toren Hamburgs' },
   render: (args) => (
     <div className="flex flex-col gap-3">
-      <div className="rounded-[6px] border border-dashed border-border-strong p-4">
+      <div className="border border-dashed border-line-2 p-4">
         <KeyFactActionButton {...args} />
       </div>
       <p className="text-sm text-muted-foreground">
@@ -83,11 +83,11 @@ export const AllVariants: StoryObj = {
   render: () => (
     <div className="grid gap-3 sm:grid-cols-2">
       <KeyFact label="E-Mail" value="mail@example.com" />
-      <KeyFact label="Telefon" value="(+49) 176 63 78 79 51" />
+      <KeyFact label="Telefon" value="(+49) 000 0000000" />
       <KeyFact label="GitHub" value="github.com/mayraost" />
       <KeyFact label="LinkedIn" value="linkedin.com/in/mayra-ostheimer" />
       <KeyFact label="Host" value="example.dev/@mayra" />
-      <KeyFact label="Ort" value="Kiebitzreihe · Schleswig-Holstein" />
+      <KeyFact label="Ort" value="Vor den Toren Hamburgs" />
     </div>
   ),
 };
@@ -98,7 +98,7 @@ export const LightTheme: StoryObj = {
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
       <KeyFactActionButton value="mail@example.com" />
-      <KeyFactActionButton value="(+49) 176 63 78 79 51" />
+      <KeyFactActionButton value="(+49) 000 0000000" />
       <KeyFactActionButton value="github.com/mayraost" />
     </div>
   ),

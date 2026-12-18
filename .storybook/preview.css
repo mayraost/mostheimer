@@ -1,16 +1,17 @@
 /**
  * Storybook-Brücke zu den Design-Tokens aus `src/app/globals.css`.
  *
- * `globals.css` erwartet zwei Variablen, die im App-Betrieb `next/font` als
- * Klassen auf `<body>` setzt (`--font-space-grotesk`, `--font-jetbrains-mono`).
+ * `globals.css` erwartet drei Variablen, die im App-Betrieb `next/font` als
+ * Klassen auf `<body>` setzt (`--font-schibsted`, `--font-atkinson`, `--font-atkinson-mono`).
  * In Storybook gibt es diese Klassen nicht — ohne Ersatz würde der komplette
  * Stack (`--font-body`) leer evaluieren und alles fiele auf Systemfonts zurück.
  * Die Fonts selbst lädt `.storybook/preview-head.html` (Google Fonts); fehlt
  * das Netz, greift der Fallback im Stack und nichts bricht.
  */
 :root {
-  --font-space-grotesk: 'Space Grotesk';
-  --font-jetbrains-mono: 'JetBrains Mono';
+  --font-schibsted: 'Schibsted Grotesk';
+  --font-atkinson: 'Atkinson Hyperlegible Next';
+  --font-atkinson-mono: 'Atkinson Hyperlegible Mono';
 }
 
 /* Neutraler Story-Rahmen. Padding/Layout macht der Preview-Decorator, damit

@@ -14,7 +14,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Client-Wrapper, die SERVER-gerenderte Kinder animieren. Sie besitzen nur ein Ref und einen Observer, bekommen keine Daten und rendern ihre Kinder nicht neu — die Seiten bleiben Server Components, kein Block-Markup wandert ins Client-Bundle. Die Kacheln tragen `data-reveal` selbst, dadurch staffelt es pro Karte (Deckel bei 5 → 225 ms). `SpotlightGrid` kombiniert den Reveal mit EINEM rAF-gedrosselten `pointermove`-Listener (CSS-Variablen `--mouse-x/--mouse-y`, kein React-State).',
+          'Client-Wrapper, die SERVER-gerenderte Kinder animieren. Sie besitzen nur ein Ref und einen Observer, bekommen keine Daten und rendern ihre Kinder nicht neu — die Seiten bleiben Server Components, kein Block-Markup wandert ins Client-Bundle. Seit dem Plankopf-Redesign gibt es kein CSS mehr für Reveal, Staffelung oder Spotlight: die Wrapper setzen weiterhin Attribute (`data-reveal`) und CSS-Variablen (`--mouse-x/--mouse-y`), die Kacheln bleiben aber statisch sichtbar. Die Wrapper entfallen mit den alten Blöcken in Gate 4.',
       },
     },
   },

@@ -57,14 +57,12 @@ export function generateStaticParams() {
 export default function DeveloperDocsPage() {
   return (
     <article lang="en" className="mx-auto w-full max-w-6xl pb-16 pt-8 lg:pt-12">
-      <header className="mb-10 border-b border-border pb-8">
+      <header className="mb-10 border-b border-line pb-8">
         <Eyebrow>developer resources</Eyebrow>
-        <h1 className="mt-3 font-heading text-4xl font-bold tracking-[-0.03em] text-foreground lg:text-5xl">
+        <h1 className="mt-3 font-heading text-4xl font-bold tracking-[-0.03em] text-ink lg:text-5xl">
           {DEVELOPER_DOCS_TITLE}
         </h1>
-        <p className="mt-4 max-w-3xl text-base text-muted-foreground">
-          {DEVELOPER_DOCS_DESCRIPTION}
-        </p>
+        <p className="mt-4 max-w-3xl text-base text-slate">{DEVELOPER_DOCS_DESCRIPTION}</p>
         <div className="mt-5 flex flex-wrap gap-2">
           <Chip variant="solid">REST</Chip>
           <Chip variant="outline">OpenAPI 3.1</Chip>
@@ -75,52 +73,52 @@ export default function DeveloperDocsPage() {
 
       <section className="mb-10 grid gap-3 md:grid-cols-3">
         <BentoTile className="p-5">
-          <p className="mono-label text-primary">base url</p>
-          <p className="mt-2 break-all font-mono text-sm text-foreground">{SITE_BASE}</p>
-          <p className="mt-3 text-sm text-muted-foreground">
+          <p className="mono-label text-sea">base url</p>
+          <p className="mt-2 break-all font-mono text-sm text-ink">{SITE_BASE}</p>
+          <p className="mt-3 text-sm text-slate">
             Anonymous <code>GET</code> requests need no API key.
           </p>
         </BentoTile>
         <BentoTile className="p-5">
-          <p className="mono-label text-primary">openapi</p>
+          <p className="mono-label text-sea">openapi</p>
           <Link
             href={OPENAPI_PATH}
-            className="mt-2 block font-mono text-sm text-foreground underline decoration-primary/50 underline-offset-4 hover:text-primary"
+            className="mt-2 block font-mono text-sm text-ink underline decoration-sea underline-offset-4 hover:text-sea"
           >
             {OPENAPI_PATH}
           </Link>
-          <p className="mt-3 text-sm text-muted-foreground">
+          <p className="mt-3 text-sm text-slate">
             Typed operations, parameters and response schemas for tool loaders.
           </p>
         </BentoTile>
         <BentoTile className="p-5">
-          <p className="mono-label text-primary">mcp server</p>
+          <p className="mono-label text-sea">mcp server</p>
           <Link
             href={MCP_PAGE_PATH}
-            className="mt-2 block font-mono text-sm text-foreground underline decoration-primary/50 underline-offset-4 hover:text-primary"
+            className="mt-2 block font-mono text-sm text-ink underline decoration-sea underline-offset-4 hover:text-sea"
           >
             {MCP_PAGE_PATH}
           </Link>
-          <p className="mt-3 text-sm text-muted-foreground">
+          <p className="mt-3 text-sm text-slate">
             Streamable HTTP at <code>{API_BASE}/mcp</code>.
           </p>
         </BentoTile>
       </section>
 
       <section className="mb-12">
-        <h2 className="font-heading text-2xl font-semibold text-foreground">Authentication</h2>
+        <h2 className="font-heading text-2xl font-semibold text-ink">Authentication</h2>
         <RuleAccent className="my-4" />
-        <div className="space-y-3 text-sm text-muted-foreground">
+        <div className="space-y-3 text-sm text-slate">
           <p>
             The endpoints below are public and read-only. Send no credentials and respect the
             pagination parameters.
           </p>
           <p>
             Writes and the MCP server require a Payload user API key. Create it in the Payload admin
-            under <strong className="text-foreground">Users → API Key</strong>; the key inherits the
+            under <strong className="text-ink">Users → API Key</strong>; the key inherits the
             permissions of its owner.
           </p>
-          <pre className="overflow-x-auto rounded-[6px] border border-border bg-surface p-4 font-mono text-xs text-foreground">
+          <pre className="overflow-x-auto border border-line bg-sheet p-4 font-mono text-xs text-ink">
             <code>Authorization: users API-Key &lt;your-api-key&gt;</code>
           </pre>
           <p>
@@ -132,17 +130,17 @@ export default function DeveloperDocsPage() {
       </section>
 
       <section className="mb-12">
-        <h2 className="font-heading text-2xl font-semibold text-foreground">Endpoints</h2>
+        <h2 className="font-heading text-2xl font-semibold text-ink">Endpoints</h2>
         <RuleAccent className="my-4" />
         <div className="space-y-3">
           {PUBLIC_API_ENDPOINTS.map((endpoint) => (
             <BentoTile key={`${endpoint.method}-${endpoint.path}`} className="p-5">
               <div className="flex flex-wrap items-center gap-3">
                 <Chip variant="fill">{endpoint.method}</Chip>
-                <code className="font-mono text-sm text-foreground">{endpoint.path}</code>
+                <code className="font-mono text-sm text-ink">{endpoint.path}</code>
               </div>
-              <p className="mt-3 text-sm text-muted-foreground">{endpoint.description}</p>
-              <pre className="mt-3 overflow-x-auto rounded-[6px] border border-border bg-background/60 p-3 font-mono text-xs text-foreground">
+              <p className="mt-3 text-sm text-slate">{endpoint.description}</p>
+              <pre className="mt-3 overflow-x-auto border border-line bg-paper p-3 font-mono text-xs text-ink">
                 <code>curl -sS &apos;{endpoint.example}&apos;</code>
               </pre>
             </BentoTile>
@@ -151,59 +149,57 @@ export default function DeveloperDocsPage() {
       </section>
 
       <section className="mb-12">
-        <h2 className="font-heading text-2xl font-semibold text-foreground">
+        <h2 className="font-heading text-2xl font-semibold text-ink">
           Machine-readable entry points
         </h2>
         <RuleAccent className="my-4" />
         <ul className="space-y-2 text-sm">
           <li>
-            <Link className="text-primary underline underline-offset-4" href={OPENAPI_PATH}>
+            <Link className="text-sea underline underline-offset-4" href={OPENAPI_PATH}>
               OpenAPI 3.1 specification
             </Link>{' '}
-            <span className="text-muted-foreground">— operations, schemas, function calling.</span>
+            <span className="text-slate">— operations, schemas, function calling.</span>
           </li>
           <li>
-            <Link className="text-primary underline underline-offset-4" href="/api">
+            <Link className="text-sea underline underline-offset-4" href="/api">
               API index (JSON)
             </Link>{' '}
-            <span className="text-muted-foreground">— endpoint list and discovery links.</span>
+            <span className="text-slate">— endpoint list and discovery links.</span>
           </li>
           <li>
-            <Link className="text-primary underline underline-offset-4" href={LLMS_PATH}>
+            <Link className="text-sea underline underline-offset-4" href={LLMS_PATH}>
               llms.txt
             </Link>{' '}
-            <span className="text-muted-foreground">— site overview and when-to-use guidance.</span>
+            <span className="text-slate">— site overview and when-to-use guidance.</span>
           </li>
           <li>
             <Link
-              className="text-primary underline underline-offset-4"
+              className="text-sea underline underline-offset-4"
               href="/.well-known/mcp/manifest.json"
             >
               MCP manifest
             </Link>{' '}
-            <span className="text-muted-foreground">— transport, auth and tool list.</span>
+            <span className="text-slate">— transport, auth and tool list.</span>
           </li>
           <li>
-            <Link className="text-primary underline underline-offset-4" href="/sitemap.xml">
+            <Link className="text-sea underline underline-offset-4" href="/sitemap.xml">
               Sitemap
             </Link>{' '}
-            <span className="text-muted-foreground">— every public page in both locales.</span>
+            <span className="text-slate">— every public page in both locales.</span>
           </li>
         </ul>
       </section>
 
       <section>
-        <h2 className="font-heading text-2xl font-semibold text-foreground">
-          Markdown negotiation
-        </h2>
+        <h2 className="font-heading text-2xl font-semibold text-ink">Markdown negotiation</h2>
         <RuleAccent className="my-4" />
-        <p className="max-w-3xl text-sm text-muted-foreground">
+        <p className="max-w-3xl text-sm text-slate">
           Every public page is also available as Markdown. Send{' '}
-          <code className="text-foreground">Accept: text/markdown</code> to the page URL and the
-          response is <code className="text-foreground">text/markdown</code> with{' '}
-          <code className="text-foreground">Vary: Accept</code>. Browsers keep receiving HTML.
+          <code className="text-ink">Accept: text/markdown</code> to the page URL and the response
+          is <code className="text-ink">text/markdown</code> with{' '}
+          <code className="text-ink">Vary: Accept</code>. Browsers keep receiving HTML.
         </p>
-        <pre className="mt-4 overflow-x-auto rounded-[6px] border border-border bg-surface p-4 font-mono text-xs text-foreground">
+        <pre className="mt-4 overflow-x-auto border border-line bg-sheet p-4 font-mono text-xs text-ink">
           <code>{`curl -sS -H 'Accept: text/markdown' ${SITE_BASE}/en/career`}</code>
         </pre>
       </section>

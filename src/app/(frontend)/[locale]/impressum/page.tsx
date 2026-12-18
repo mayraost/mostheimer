@@ -89,19 +89,19 @@ export default async function ImpressumPage({ params }: PageProps<'/[locale]/imp
 
   return (
     <article className="mx-auto w-full max-w-3xl">
-      <header className="mb-8 border-b border-border pb-6 pt-2">
-        <p className="mono-label flex items-center gap-2 text-muted-foreground">
-          <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+      <header className="mb-8 border-b border-line pb-6 pt-2">
+        <p className="mono-label flex items-center gap-2 text-slate">
+          <span className="inline-block h-1.5 w-1.5 bg-sea" aria-hidden="true" />
           {frame.eyebrow}
         </p>
-        <h1 className="mb-0 mt-3 font-heading text-3xl font-bold tracking-[-0.02em] text-foreground">
+        <h1 className="mb-0 mt-3 font-heading text-3xl font-bold tracking-[-0.02em] text-ink">
           {page?.title || frame.title}
         </h1>
       </header>
 
       {sections.length === 0 ? (
         <BentoTile className="p-5 lg:p-8">
-          <p className="text-base leading-relaxed text-foreground">{frame.empty}</p>
+          <p className="text-base leading-relaxed text-ink">{frame.empty}</p>
         </BentoTile>
       ) : (
         <div className="flex flex-col gap-2">
@@ -109,7 +109,7 @@ export default async function ImpressumPage({ params }: PageProps<'/[locale]/imp
             <BentoTile key={section.id ?? index} as="section" className="p-5 lg:p-8">
               <CardHeader label={section.sectionLabel} />
 
-              <h2 className="mb-4 font-heading text-xl font-bold leading-tight tracking-[-0.02em] text-foreground lg:text-2xl">
+              <h2 className="mb-4 font-heading text-xl font-bold leading-tight tracking-[-0.02em] text-ink lg:text-2xl">
                 {section.heading}
               </h2>
 
@@ -117,7 +117,7 @@ export default async function ImpressumPage({ params }: PageProps<'/[locale]/imp
                 {splitParagraphs(section.body).map((para, i) => (
                   <p
                     key={i}
-                    className="whitespace-pre-line break-words text-base leading-relaxed text-foreground"
+                    className="whitespace-pre-line break-words text-base leading-relaxed text-ink"
                   >
                     {para}
                   </p>
@@ -125,21 +125,27 @@ export default async function ImpressumPage({ params }: PageProps<'/[locale]/imp
               </div>
 
               {section.keyFacts && section.keyFacts.length > 0 && (
-                <dl className="mt-6 grid grid-cols-1 gap-2 border-t border-border pt-5 sm:grid-cols-2">
+                <dl className="mt-6 grid grid-cols-1 gap-2 border-t border-line pt-5 sm:grid-cols-2">
                   {section.keyFacts.map((fact) => (
+                    // `bg-paper`, not `sea-wash`: the action button's `line-2`
+                    // border needs >= 3:1 against the card. dt/dd sit directly
+                    // in the div (valid dl grouping); the button lives in the dd.
                     <div
                       key={fact.id ?? fact.label}
-                      className="flex flex-col justify-between gap-2 rounded-[6px] border border-border bg-surface-raised/50 p-3"
+                      className="flex flex-col gap-1 border border-line bg-paper p-3"
                     >
-                      <div>
-                        <dt className="mono-label mb-1 text-muted-foreground">{fact.label}</dt>
-                        <dd className="break-words font-mono text-sm font-semibold text-primary">
+                      <dt className="mono-label text-slate">{fact.label}</dt>
+                      <dd className="flex flex-1 flex-col justify-between gap-2">
+                        <span className="break-words font-mono text-sm font-semibold text-sea">
                           {fact.value}
-                        </dd>
-                      </div>
-                      <div className="flex flex-wrap gap-2 empty:hidden">
-                        <KeyFactActionButton value={fact.value} className="w-full justify-center" />
-                      </div>
+                        </span>
+                        <span className="flex flex-wrap gap-2 empty:hidden">
+                          <KeyFactActionButton
+                            value={fact.value}
+                            className="w-full justify-center"
+                          />
+                        </span>
+                      </dd>
                     </div>
                   ))}
                 </dl>
