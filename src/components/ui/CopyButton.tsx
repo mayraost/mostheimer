@@ -15,9 +15,10 @@ import { actionButtonBaseClass, actionButtonToneClass } from './ActionLinkButton
  *   and no false "copied" state — only the localized failure message is shown.
  * - Confirmation: the visible label swaps INLINE to the terminal line
  *   (`[ COPIED // 200 OK ]`, spec §3.4) for 2s while the button switches to its `sea` state.
- *   The accessible name is pinned via `aria-label` to the stable copy label, so
- *   it does not change under the user's focus; the full sentence is announced
- *   through a separate `role="status"` + `aria-live="polite"` region.
+ *   No `aria-label` (WCAG 2.5.3 Label in Name): the name is the visible text. While
+ *   the inline confirmation shows, it is hidden from assistive tech and a `sr-only`
+ *   copy label keeps the name stable; the full sentence is announced through a
+ *   separate `role="status"` + `aria-live="polite"` region.
  * - This is an ADDITION next to a real link (e.g. a visible `mailto:` anchor);
  *   it never replaces it.
  *
@@ -104,10 +105,6 @@ export function CopyButton({
       <button
         type="button"
         onClick={handleCopy}
-        // The visible label swaps to the terminal confirmation (spec §3.4),
-        // so the accessible name is pinned to the stable copy label — it must
-        // not change under the user's focus while the confirmation runs.
-        aria-label={text.copyLabel}
         className={[
           actionButtonBaseClass,
           // Confirmation state REPLACES the idle tone (no competing bg/border
@@ -124,9 +121,14 @@ export function CopyButton({
         ) : (
           <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         )}
+        {/* Der Name kommt aus dem Inhalt (WCAG 2.5.3 „Label in Name“): im Ruhezustand
+            ist er der sichtbare Text. Während der Bestätigung ersetzt das Terminal-Label
+            (spec §3.4) die sichtbare Zeile; ein `sr-only`-Span hält den Namen stabil,
+            damit er unter dem Fokus nicht wechselt. */}
         <span aria-hidden={copied ? 'true' : undefined}>
           {copied ? text.copiedInline : text.copyLabel}
         </span>
+        {copied ? <span className="sr-only">{text.copyLabel}</span> : null}
       </button>
       {/* Result announcement only — the visible label changes, so the stable
           spoken confirmation stays available to screen readers here. */}

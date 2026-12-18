@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1334 372.8" width="1334" height="372.8" role="img" aria-label="Mayra Ostheimer — Web &amp; Application Architect">
-  <title>Mayra Ostheimer — Web &amp; Application Architect</title>
-  <rect width="1334" height="372.8" fill="#10161A"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1282 372.8" width="1282" height="372.8" role="img" aria-label="Mayra Ostheimer — Senior FullStack Engineer">
+  <title>Mayra Ostheimer — Senior FullStack Engineer</title>
+  <rect width="1282" height="372.8" fill="#10161A"/>
   <g transform="translate(0, 12)">
     <g fill="none" stroke-width="2">
       <polyline points="12,52 12,20 44,20" stroke="#8DB8AD" stroke-opacity="0.55"/><polyline points="12,256 12,288 44,288" stroke="#8DB8AD" stroke-opacity="0.55"/><polyline points="376,20 408,20 408,52" stroke="#E7EAE5" stroke-opacity="0.55"/><polyline points="376,288 408,288 408,256" stroke="#E7EAE5" stroke-opacity="0.55"/>
@@ -23,5 +23,5 @@
   <rect x="467" y="139" width="4" height="46" fill="#8DB8AD"/>
   <text x="496" y="164" font-family="'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif" font-weight="700" font-size="96" letter-spacing="4" fill="#E7EAE5">MAYRA</text>
   <text x="496" y="264" font-family="'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif" font-weight="700" font-size="96" letter-spacing="4" fill="#E7EAE5">OSTHEIMER</text>
-  <text x="498" y="312" font-family="'Atkinson Hyperlegible Mono',ui-monospace,SFMono-Regular,Menlo,monospace" font-weight="600" font-size="38" letter-spacing="2.5"><tspan fill="#8DB8AD">// </tspan><tspan fill="#E7EAE5">WEB &amp; APPLICATION ARCHITECT</tspan></text>
+  <text x="498" y="312" font-family="'Atkinson Hyperlegible Mono',ui-monospace,SFMono-Regular,Menlo,monospace" font-weight="600" font-size="38" letter-spacing="2.5"><tspan fill="#8DB8AD">// </tspan><tspan fill="#E7EAE5">SENIOR FULLSTACK ENGINEER</tspan></text>
 </svg>

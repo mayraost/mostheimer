@@ -87,6 +87,12 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // Is a supported locale already in the path? (Single source for the legacy
+  // 301 below and the localized handling after it.)
+  const locale = FRONTEND_LOCALES.find(
+    (candidate) => pathname.startsWith(`/${candidate}/`) || pathname === `/${candidate}`,
+  );
+
   // Retired pages (`LEGACY_REDIRECTS`): ONE permanent hop, before anything else
   // can answer — otherwise the slug check would 404 a deleted page, a still
   // existing CMS page would render with 200, or the Markdown rewrite would serve
@@ -106,20 +112,12 @@ export async function proxy(request: NextRequest) {
     // so a cached 301 would freeze the first visitor's language for everyone —
     // never cacheable. Locale-prefixed hops are language-independent and stay
     // cacheable (no extra header).
-    const hasLocalePrefix = FRONTEND_LOCALES.some(
-      (candidate) => pathname === `/${candidate}` || pathname.startsWith(`/${candidate}/`),
-    );
-    if (!hasLocalePrefix) {
+    if (!locale) {
       response.headers.set('Cache-Control', 'private, no-store');
       response.headers.append('Vary', 'Accept-Language');
     }
     return response;
   }
-
-  // Is a supported locale already in the path?
-  const locale = FRONTEND_LOCALES.find(
-    (candidate) => pathname.startsWith(`/${candidate}/`) || pathname === `/${candidate}`,
-  );
 
   // File requests (`.json`, `.js`, `.png`) at the ROOT are not ours. Under a
   // locale prefix a dot never names a real file — `/de/foo.bar` used to be

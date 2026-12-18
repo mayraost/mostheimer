@@ -63,7 +63,7 @@ export const LongContent: Story = {
       ...planHeroWithPortrait.de,
       id: 'ph-long-de',
       roleLine:
-        'Specialist FullStack TypeScript · Teammanagerin · Plattform-Architektur und Engineering-Enablement',
+        'Senior FullStack Engineer · Teammanagerin · Plattform-Architektur und Engineering-Enablement',
       heading:
         'Gute Architektur merkt man im dritten Jahr, und gute Teamarbeit merkt man daran, dass niemand sie erwähnen muss.',
       subline: `${planHeroNoPortrait.de.subline} ${planHeroNoPortrait.de.subline}`,

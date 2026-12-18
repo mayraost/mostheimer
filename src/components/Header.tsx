@@ -8,7 +8,6 @@ import { Moon, Sun, SunMoon, Settings, Menu } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { LogoLockupMark } from './brand/LogoLockupMark';
 import { CommandPalette } from './ui/CommandPalette';
-import { ScrollProgressBar } from './ui/ScrollProgressBar';
 import { MobileNavPortal } from './MobileNavPortal';
 import { DesktopNav } from './DesktopNav';
 import type { CommandItem } from './ui/CommandPalette';
@@ -93,7 +92,6 @@ export function Header({
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-paper">
-      <ScrollProgressBar />
       <div
         className={[
           // Same content width as the Plankopf blocks (`max-w-[80rem]` inside

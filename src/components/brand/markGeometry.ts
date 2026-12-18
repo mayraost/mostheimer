@@ -227,7 +227,7 @@ export const LOCKUP_SUBLINE_Y = LOCKUP_BASELINE_2 + LOCKUP.subGap;
  * `tests/int/brand.int.spec.ts` fails if the ink no longer fits the viewBox.
  * The boxes add a small right margin so a font fallback cannot clip either.
  */
-export const SUBLINE_INK = { header: 796, display: 530 } as const;
+export const SUBLINE_INK = { header: 744, display: 496 } as const;
 const BOX_RIGHT_PAD = 40;
 
 /**
@@ -268,4 +268,4 @@ export const LOCKUP_BOX = {
 } as const;
 
 /** Copy of the subline, split so the `//` can carry its own colour. */
-export const SUBLINE = { slash: '// ', text: 'WEB & APPLICATION ARCHITECT' } as const;
+export const SUBLINE = { slash: '// ', text: 'SENIOR FULLSTACK ENGINEER' } as const;

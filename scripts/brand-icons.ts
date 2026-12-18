@@ -32,6 +32,7 @@ import {
   MARK_TOP_PAD,
   PATHS,
   RETICLE,
+  SUBLINE,
   SUBLINE_SIZE,
   SUBLINE_WEIGHT,
 } from '../src/components/brand/markGeometry';
@@ -163,8 +164,8 @@ function buildStandaloneLockup(): string {
   const mono = `'Atkinson Hyperlegible Mono',ui-monospace,SFMono-Regular,Menlo,monospace`;
   const midY = MARK_TOP_PAD + MARK.height / 2;
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="Mayra Ostheimer — Web &amp; Application Architect">
-  <title>Mayra Ostheimer — Web &amp; Application Architect</title>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="Mayra Ostheimer — Senior FullStack Engineer">
+  <title>Mayra Ostheimer — Senior FullStack Engineer</title>
   <rect width="${width}" height="${height}" fill="${P.tileFill}"/>
   <g transform="translate(0, ${MARK_TOP_PAD})">${markMarkup()}
   </g>
@@ -172,7 +173,7 @@ function buildStandaloneLockup(): string {
   <rect x="${dividerX - divider.width + 1}" y="${midY - 23}" width="${divider.width + 2}" height="46" fill="${P.oTop[0]}"/>
   <text x="${textX}" y="${LOCKUP_BASELINE_1}" font-family="${fonts}" font-weight="700" font-size="${wordSize}" letter-spacing="${tracking}" fill="${P.reticleB}">MAYRA</text>
   <text x="${textX}" y="${LOCKUP_BASELINE_2}" font-family="${fonts}" font-weight="700" font-size="${wordSize}" letter-spacing="${tracking}" fill="${P.reticleB}">OSTHEIMER</text>
-  <text x="${textX + 2}" y="${LOCKUP_SUBLINE_Y}" font-family="${mono}" font-weight="${SUBLINE_WEIGHT}" font-size="${subSize}" letter-spacing="${subTracking}"><tspan fill="${P.reticleA}">// </tspan><tspan fill="${P.reticleB}">WEB &amp; APPLICATION ARCHITECT</tspan></text>
+  <text x="${textX + 2}" y="${LOCKUP_SUBLINE_Y}" font-family="${mono}" font-weight="${SUBLINE_WEIGHT}" font-size="${subSize}" letter-spacing="${subTracking}"><tspan fill="${P.reticleA}">// </tspan><tspan fill="${P.reticleB}">${SUBLINE.text}</tspan></text>
 </svg>
 `;
 }

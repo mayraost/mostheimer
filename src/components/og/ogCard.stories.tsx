@@ -32,7 +32,7 @@ const meta = {
     title: 'Systeme, die tragen',
     subtitle: 'Mayra Ostheimer',
     wordmark: ['MAYRA', 'OSTHEIMER'],
-    tagline: 'Web & Application Architect',
+    tagline: 'Senior FullStack Engineer',
   },
   argTypes: {
     title: { control: 'text' },
@@ -60,7 +60,7 @@ export const De: Story = {
     title: 'Systeme, die tragen: Architektur für Web und Produkt',
     subtitle: 'Mayra Ostheimer',
     wordmark: ['MAYRA', 'OSTHEIMER'],
-    tagline: 'Web & Application Architect',
+    tagline: 'Senior FullStack Engineer',
   },
 };
 
@@ -71,7 +71,7 @@ export const En: Story = {
     title: 'Systems that carry: architecture for web and product',
     subtitle: 'Mayra Ostheimer',
     wordmark: ['MAYRA', 'OSTHEIMER'],
-    tagline: 'Web & Application Architect',
+    tagline: 'Senior FullStack Engineer',
   },
 };
 
@@ -83,7 +83,7 @@ export const LongTitle: Story = {
       'Wenn die Anforderung größer ist als die Seite: komponierbare Architektur, gemessene Performance und ein Betrieb, der auch ohne den einen Container weiterläuft',
     subtitle: 'Projekte',
     wordmark: ['MAYRA', 'OSTHEIMER'],
-    tagline: 'Web & Application Architect',
+    tagline: 'Senior FullStack Engineer',
   },
 };
 

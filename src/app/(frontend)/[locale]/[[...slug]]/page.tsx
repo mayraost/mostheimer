@@ -420,10 +420,10 @@ function buildPageMetadata(
   // A malformed or overreaching `?page=` is a duplicate of the clamped page.
   const isMalformedPage = listing !== null && !listing.isCanonicalPage;
 
-  // Homepage: the BRAND title (`seo.title`, e.g. "Mayra Ostheimer — Web &
-  // Application Architect"). The CMS page title there is a short label
-  // ("Startseite"); appending the site name to it produced the duplicated
-  // "… Architect - Mayra Ostheimer", and using it alone dropped the brand.
+  // Homepage: the BRAND title (`seo.title`, e.g. "Mayra Ostheimer — Senior
+  // FullStack Engineer"). The CMS page title there is a short label
+  // ("Startseite"); appending the site name to it produced a duplicated
+  // brand ("… - Mayra Ostheimer"), and using it alone dropped the brand.
   // Every other page gets "<Page title> - <site name>".
   const isHomePage = slug === 'home';
   const title = isHomePage

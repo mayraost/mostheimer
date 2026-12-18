@@ -59,7 +59,7 @@ export const chromeCopyEn: ChromeCopy = {
 /** Brand aus `site-settings` (Anzeigename + Claim unter dem Namen). */
 export const brandFixture = {
   name: 'Mayra Ostheimer',
-  claim: 'Web & Application Architect',
+  claim: 'Senior FullStack Engineer',
 } as const;
 
 /**

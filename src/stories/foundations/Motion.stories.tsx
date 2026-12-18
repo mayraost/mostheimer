@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { motionEnabled } from '@/hooks/useScrollReveal';
+import { motionEnabled } from '@/lib/motion';
 import { useState } from 'react';
 import { RequestLine, RequestNode } from '@/components/ui/RequestLine';
 import { useRootClassSnapshot } from './useRootClassSnapshot';
@@ -9,7 +9,7 @@ import { useRootClassSnapshot } from './useRootClassSnapshot';
  * Anfrage-Linie (Gate 2), einmalig über `stroke-dashoffset`, Dauer
  * `--motion-draw` (900 ms). Keine weitere dekorative Bewegung.
  *
- * Guardrail: `motionEnabled()` (`src/hooks/useScrollReveal.ts`) ist die einzige
+ * Guardrail: `motionEnabled()` (`src/lib/motion.ts`) ist die einzige
  * Entscheidung. Aus bei `html.no-animations`, `body.no-animations`, fehlendem
  * `html.motion-assets` oder `prefers-reduced-motion: reduce` — dann gilt
  * sofort der statische Endzustand. Die Toolbar „Motion“ schaltet genau diese

@@ -99,7 +99,7 @@ export const mockTranslations: Translation = {
     newTabHint: 'öffnet in neuem Tab',
   },
   copy: [
-    { key: 'chrome.brandClaim', text: 'Web & Application Architect' },
+    { key: 'chrome.brandClaim', text: 'Senior FullStack Engineer' },
     { key: 'chrome.footerCredits', text: 'Next.js 16 / Payload 4 / Postgres' },
   ],
 };
@@ -183,7 +183,7 @@ export const mockTranslationsEn: Translation = {
     newTabHint: 'opens in a new tab',
   },
   copy: [
-    { key: 'chrome.brandClaim', text: 'Web & Application Architect' },
+    { key: 'chrome.brandClaim', text: 'Senior FullStack Engineer' },
     { key: 'chrome.footerCredits', text: 'Next.js 16 / Payload 4 / Postgres' },
   ],
 };
@@ -221,7 +221,7 @@ const kindLabelsEn: Record<ProjectKind, string> = {
 const mockCopyDe: MockBlockCopy = {
   hero: {
     roleBadge: 'web & application architect',
-    levelBadge: 'Senior-Level FullStack',
+    levelBadge: 'Teammanagerin',
     modeBadge: 'remote · DE',
     locationBadge: 'Vor den Toren Hamburgs',
     portraitName: 'Mayra Ostheimer',
@@ -326,7 +326,7 @@ const mockCopyDe: MockBlockCopy = {
 const mockCopyEn: MockBlockCopy = {
   hero: {
     roleBadge: 'web & application architect',
-    levelBadge: 'Senior-Level FullStack',
+    levelBadge: 'Team Manager',
     modeBadge: 'remote · DE',
     locationBadge: 'Outside Hamburg',
     portraitName: 'Mayra Ostheimer',

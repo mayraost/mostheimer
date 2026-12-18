@@ -3,7 +3,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { Page } from '@/payload-types';
 import { BentoTile, Chip, CornerTicks, Eyebrow, StatusDot } from '../ui/industrial';
-import { RevealGrid } from '../ui/MotionWrappers';
 import { buildListingHref, pageWindow } from '@/cms/cache/frontend/routes';
 import type { ProjectImage, ProjectImageSlot } from '../projects/pickImage';
 import type {
@@ -124,9 +123,8 @@ function ShowcaseTile({ item, copy }: { item: ProjectShowcaseItem; copy: Project
   return (
     <BentoTile
       as="li"
-      data-reveal=""
       className={[
-        'spotlight-card bento-reveal group h-full transition-colors duration-200',
+        'group h-full transition-colors duration-200',
         item.featured
           ? 'border-line-2 bg-sheet hover:border-ink'
           : 'border-line bg-sheet hover:border-line-2',
@@ -521,11 +519,11 @@ export function ProjectShowcaseBlock({
             )}
           </BentoTile>
         ) : (
-          <RevealGrid as="ul" className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {view.items.map((item) => (
               <ShowcaseTile key={item.id ?? item.slug} item={item} copy={copy} />
             ))}
-          </RevealGrid>
+          </ul>
         )}
 
         <Pagination view={view} basePath={basePath} copy={copy} />

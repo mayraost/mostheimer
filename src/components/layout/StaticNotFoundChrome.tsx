@@ -61,7 +61,7 @@ const COPY = {
     switchTo: 'DE',
     switchHref: '/de',
     switchLang: 'de',
-    claim: 'Web & Application Architect',
+    claim: 'Senior FullStack Engineer',
     rights: '© Mayra Ostheimer · All rights reserved',
   },
   de: {
@@ -79,7 +79,7 @@ const COPY = {
     switchTo: 'EN',
     switchHref: '/en',
     switchLang: 'en',
-    claim: 'Web & Application Architect',
+    claim: 'Senior FullStack Engineer',
     rights: '© Mayra Ostheimer · Alle Rechte vorbehalten',
   },
 } as const;

@@ -76,10 +76,10 @@ export const planHeroNoPortrait = {
   de: {
     blockType: 'planHero',
     id: 'ph-de',
-    roleLine: 'Specialist FullStack TypeScript · Teammanagerin',
+    roleLine: 'Senior FullStack Engineer · Teammanagerin',
     heading: 'Gute Architektur merkt man im dritten Jahr.',
     subline:
-      'Ich baue Web-Plattformen mit TypeScript, von der Edge bis zur Datenbank – so, dass Teams langfristig gern daran weiterbauen. Bei valantic DXA als Specialist und als Teammanagerin.',
+      'Ich baue Web-Plattformen mit TypeScript, von der Edge bis zur Datenbank – so, dass Teams langfristig gern daran weiterbauen. Bei valantic DXA als Senior FullStack Engineer und als Teammanagerin.',
     primaryLabel: 'Zur Systemkarte',
     primaryLink: '/de/architecture',
     secondaryLabel: 'Worüber wir reden können',
@@ -92,15 +92,15 @@ export const planHeroNoPortrait = {
       { id: 'ph-de-4', label: 'Basis', value: 'vor den Toren Hamburgs' },
     ],
     bandText:
-      'Ich mag Systeme, die man auch später noch erklären kann. Und Teams, die das nicht mir überlassen müssen.\n\nAls Specialist entscheide ich, wo welche Logik wohnt. Als Teammanagerin sorge ich dafür, dass das Team dafür Zeit, Werkzeuge und klare Regeln hat. Beides ist Architektur, nur mit anderem Material.',
+      'Ich mag Systeme, die man auch später noch erklären kann. Und Teams, die das nicht mir überlassen müssen.\n\nAls Senior Engineer entscheide ich, wo welche Logik wohnt. Als Teammanagerin sorge ich dafür, dass das Team dafür Zeit, Werkzeuge und klare Regeln hat. Beides ist Architektur, nur mit anderem Material.',
   },
   en: {
     blockType: 'planHero',
     id: 'ph-en',
-    roleLine: 'Specialist FullStack TypeScript · Team Manager',
+    roleLine: 'Senior FullStack Engineer · Team Manager',
     heading: 'Good architecture shows in year three.',
     subline:
-      'I build web platforms in TypeScript, edge to database—so teams still enjoy working on them long after launch. At valantic DXA as a Specialist and Team Manager, I set up the conditions engineers work in: standards, tooling, time to think.',
+      'I build web platforms in TypeScript, edge to database—so teams still enjoy working on them long after launch. At valantic DXA as a Senior FullStack Engineer and Team Manager, I set up the conditions engineers work in: standards, tooling, time to think.',
     primaryLabel: 'To the system map',
     primaryLink: '/en/architecture',
     secondaryLabel: 'What we can talk about',
@@ -113,7 +113,7 @@ export const planHeroNoPortrait = {
       { id: 'ph-en-4', label: 'Based', value: 'just outside Hamburg' },
     ],
     bandText:
-      'I like systems you can still explain later. And teams who do not have to leave that to me.\n\nAs a specialist I decide where which logic lives. As team manager I make sure the team has the time, the tools and the rules to do it. Both are architecture, just in different material.',
+      'I like systems you can still explain later. And teams who do not have to leave that to me.\n\nAs a senior engineer I decide where which logic lives. As team manager I make sure the team has the time, the tools and the rules to do it. Both are architecture, just in different material.',
   },
 } satisfies ByLocale<PlanHeroBlockData>;
 
@@ -564,17 +564,17 @@ const careerEntry = {
     id: 'tl-de-1',
     period: 'Seit 09/2024 – Heute',
     company: 'valantic DXA',
-    role: 'Specialist FullStack TypeScript · Teammanagerin',
+    role: 'Senior FullStack Engineer · Teammanagerin',
     highlights:
-      'Als Specialist entscheide ich, wo welche Logik wohnt.\n\nAls Teammanagerin sorge ich für Zeit, Werkzeuge und klare Regeln im Team.',
+      'Als Senior Engineer entscheide ich, wo welche Logik wohnt.\n\nAls Teammanagerin sorge ich für Zeit, Werkzeuge und klare Regeln im Team.',
   },
   en: {
     id: 'tl-en-1',
     period: 'Since 09/2024 – today',
     company: 'valantic DXA',
-    role: 'Specialist FullStack TypeScript · Team Manager',
+    role: 'Senior FullStack Engineer · Team Manager',
     highlights:
-      'As a specialist I decide where which logic lives.\n\nAs team manager I make sure the team has time, tooling and clear rules.',
+      'As a senior engineer I decide where which logic lives.\n\nAs team manager I make sure the team has time, tooling and clear rules.',
   },
 } satisfies ByLocale<NonNullable<TimelineBlockData['entries']>[number]>;
 
@@ -658,14 +658,14 @@ function pageOf(build: (locale: FrontendLocale) => PlankopfPage): ByLocale<Plank
 
 /**
  * `/de`, `/en` im Launch-Zustand (ohne Foto): Einstieg mit Übergangsband,
- * Systemkarte, drei Abwägungen, Jenseits der Arbeit, Gesprächsthemen.
+ * Systemkarte (Teaser), Abwägungen, Jenseits der Arbeit. Gesprächsthemen stehen
+ * nur auf `/contact`: kein Duplicate Content zwischen Start- und Unterseiten.
  */
 export const plankopfStartPage = pageOf((l) => [
   planHeroNoPortrait[l],
   systemMapBlock[l],
   tradeOffsBlock[l],
   beyondWorkBlock[l],
-  topicMatrixBlock[l],
 ]);
 
 /** Dieselbe Startseite mit Porträt im Band. */
@@ -674,7 +674,6 @@ export const plankopfStartPageWithPortrait = pageOf((l) => [
   systemMapBlock[l],
   tradeOffsBlock[l],
   beyondWorkBlock[l],
-  topicMatrixBlock[l],
 ]);
 
 /** `/architecture`: die Systemkarte voll. */
