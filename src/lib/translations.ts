@@ -67,13 +67,16 @@ export const COPY_KEYS = {
   'chrome.languageName': 'English (EN)',
   'chrome.closeMenu': 'Close menu',
   'chrome.currentPage': 'Current page',
-  'chrome.drawerStatus': 'Kiebitzreihe · DE',
+  // OpSec: no concrete place name in fallbacks — only "outside Hamburg" (DE
+  // „vor den Toren Hamburgs“). These two deliberately differ from the 2026-11-08
+  // seed migration; Gate 3 replaces the CMS rows via MCP.
+  'chrome.drawerStatus': 'Outside Hamburg · DE',
   'chrome.footerNavAria': 'Footer',
   'chrome.footerCredits': 'Next.js 16 / Payload 4 / Postgres',
   'chrome.roleBadge': 'web & application architect',
   'chrome.levelBadge': 'Senior-Level FullStack',
   'chrome.modeBadge': 'remote · DE',
-  'chrome.locationBadge': 'Kiebitzreihe · Hamburg area',
+  'chrome.locationBadge': 'Outside Hamburg',
   'chrome.portraitMonogram': 'MO',
   'chrome.breadcrumbHome': 'Home',
   'chrome.notFoundCode': 'HTTP 404 · Not Found',
