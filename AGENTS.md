@@ -605,10 +605,20 @@ Light-first: `:root, .light` = **Tag** (Default), `.dark` = **Nachtausgabe**. Ra
   `@theme`-Tokens, die Rollen liegen aber im `body`-Scope — bis 18.12.2026 war `.font-heading` deshalb ein stiller No-op
   (CTAs, Band-Lead, Nav-/Index-Labels liefen in Atkinson, nur `h1`–`h6` über die Base-Regel in Schibsted). Test:
   `fonts.int.spec.ts` kompiliert `globals.css` mit `@tailwindcss/node` und verlangt die drei Utilities.
-- Fallback-Faces in `globals.css`: `Atkinson Hyperlegible Next Fallback` (Arial, `size-adjust: 98.75%`, Messung im Kommentar:
-  2000 Textelemente der Kompositionen, Umbruch-Abweichungen 100 % → 43, 98,5–99 % → 14 = Minimum) und
+- Fallback-Faces in `globals.css`: `Atkinson Hyperlegible Next Fallback` (Arial, `size-adjust: 100%`, Messung im Kommentar) und
   `Atkinson Mono Fallback` (Courier New, `size-adjust: 105.32%`); Schibsted bekommt seinen Fallback von `next/font`.
   Dieselben Namen nutzt `scripts/generate-404-critical-css.ts` (404-Chrome). Legacy-Aliase `--font-averia`/`--font-geist-mono` zeigen auf die neuen Stacks.
+- **`size-adjust` des Text-Fallbacks ist ein Trade-off bis Gate 4** (gemessen 18.12.2026, kalt + gedrosselt, Schibsted blockiert):
+
+  | Wert | Alt-Hero live (`/de`,`/en` × 375/768/1280, Standalone) | Plankopf-Fixture (6 Kompositionen × DE/EN × 375–1920, Storybook) |
+  | ---- | ------------------------------------------------------ | ----------------------------------------------------------------- |
+  | 98,75–99,375 % | `/en` 375: non-caret CLS **0,00779** (Hero-Lead bricht um) | 98,75 %: 0 in 48/48; 99,375 %: Architecture EN wie unten |
+  | 99,4375 % | 0 | Architecture EN 768/1280/1920: 0,0174/0,0063/0,0028 |
+  | 99,5 / 100 % | 0 | dieselben 3 Zellen > 0, Rest 0 |
+
+  Die Fenster überschneiden sich nicht. Gewählt: **100 %** (Live-Startseite bei 0, Gate-1-Mitte). Mit Gate 4 fällt der Alt-Hero weg →
+  mit echter Gate-3-Copy neu messen, 98,75 % ist der Kandidat. Eine Umbruchzählung (Fallback vs. Webfont) ersetzt keine CLS-Messung:
+  98,75 % sah dort „besser“ aus (14 statt 43 Abweichungen), brach aber den Alt-Hero.
 - **Body 18 px** (`body { font-size: 1.125rem; line-height: 1.6 }` bei 16-px-Root); `html.large-font` setzt den Root auf 18 px → Body ≈ 20,25 px.
 - **Warum `display: 'optional'` für Schibsted:** Zero-CLS. Mit `swap` brach das Hero-`h1` nach dem Font-Wechsel um
   (gemessen non-caret CLS 0.011 `/de` 1280, 0.044 `/en` 375). Mit `optional` + Fallback-Faces: 0.0000 (kalter Cache, gedrosselt,
@@ -1897,7 +1907,7 @@ Vor jedem Commit wird diese Datei auf Aktualität geprüft und bei Bedarf ergän
 - **[Beiwerk statt Verifikation] `ReleaseGuard` + `sessionStorage` erzeugte beim Messen eine Navigationsschleife** (05.11.2026). Nach mehreren Server-Neustarts mit unterschiedlichen Build-IDs hielt der Tab eine alte Release-ID; der Guard lädt bei Mismatch hart neu, was in der Messsitzung wie ein Endlos-Redirect aussah (`Execution context was destroyed` / „interrupted by another navigation"). Vor Browser-Verifikation daher `sessionStorage.clear()` + `localStorage.clear()` im Tab (oder frischer Context). Kein Produktbug — aber es kostet Messzeit, wenn man ihn nicht kennt.
 
 - **[Brand/Mark] `MarkArtwork.paint()` emittierte `var(--mark-m-left)` für Gradient-Stop 0, CSS deklariert aber `--mark-m-left-0`** (Gate 1, Task 4, vorbestehend auf `main`). Eine nicht deklarierte Custom Property ist „invalid at computed-value time" → Stop 0 ungesetzt = schwarz → sichtbarer Schwarz→Farbe-Verlauf auf M/O. Fix: Array-Slots bekommen den Index-Suffix. `brand.int.spec.ts` prüft jetzt, dass **jede** im gerenderten Mark referenzierte `var(--mark-*)` in `globals.css` deklariert ist (rot ohne Fix).
-- **[Fonts/CLS] Schibsted mit `display: 'swap'` ließ das Hero-`h1` beim Font-Wechsel umbrechen** (Gate 1, Task 2). Gemessen non-caret CLS 0.011 (`/de` 1280) und 0.044 (`/en` 375). Fix: `display: 'optional'` + metrische Fallback-Faces (`Atkinson … Fallback`) und `TypingHeading` wartet per `document.fonts.load(...)` statt `check()`. `size-adjust` des Text-Fallbacks war empfindlich: 98.7 % ergab 0.0054 (Umbruch der Hero-Lead), 99.5–101.5 % jeweils 0 — nach Änderungen an Copy/Breite neu messen. Ergebnis kalt/gedrosselt: non-caret CLS 0.0000 auf `/de` + `/en` bei 375/768/1280.
+- **[Fonts/CLS] Schibsted mit `display: 'swap'` ließ das Hero-`h1` beim Font-Wechsel umbrechen** (Gate 1, Task 2). Gemessen non-caret CLS 0.011 (`/de` 1280) und 0.044 (`/en` 375). Fix: `display: 'optional'` + metrische Fallback-Faces (`Atkinson … Fallback`) und `TypingHeading` wartet per `document.fonts.load(...)` statt `check()`. `size-adjust` des Text-Fallbacks war empfindlich: 98.7 % ergab 0.0054 (Umbruch der Hero-Lead), 99.5–101.5 % jeweils 0 — nach Änderungen an Copy/Breite neu messen. **Nachmessung 18.12.2026:** die Hero-Lead (Alt-`HeroBlock`, reiner Atkinson-Body) kippt zwischen 99,375 % (`/en` 375: 0,00779) und 99,4375 % (0); die Plankopf-Fixture bräuchte ≤ 99,375 % → Trade-off, Wert bleibt 100 % (Tabelle unter „Fonts“). Ergebnis kalt/gedrosselt: non-caret CLS 0.0000 auf `/de` + `/en` bei 375/768/1280.
 - **[Storybook/Farbmathe] `ctx.fillStyle = css` schluckt ungültige Farben still** (Gate 1, Task 8): ein Tippfehler im Token blieb auf dem Vorwert (`#000`), `rgba(0,0,0,0)` wurde zu `{0,0,0}` und die Kontrastzeile sah plausibel aus. `parseColorWith(ctx, css)` prüft jetzt mit zwei Sentinel-Farben (`#ffffff`/`#000000`) und gibt bei ungültig **oder** Alpha ≠ 255 `null` zurück; die Colors-Story zeigt dann „⚠ nicht auflösbar" (Icon + Text). Absichtlich nicht gegen `paper` komponiert: ein transparenter Token heißt fast immer „Token fehlt", und eine berechnete Farbe würde das als plausiblen Wert tarnen. Chromium normalisiert `oklch()`/`color(srgb …)` über denselben Weg korrekt. Der CSS-Build minifiziert `900ms` zu `.9s` — die Motion-Story rechnet zurück.
 - **[Migration] `add_plankopf_blocks` kam churn-frei aus `migrate:create`** (Gate 1, Task 7: nur neue Tabellen/Enums, keine `*_icon_name`-Drops) — die Prüfung bleibt trotzdem Pflicht (Snapshot-Diff gegen den Vorgänger, Enum-Zählung vor/nach up/down/up, Drift-Check mit `< /dev/null`). Auf der Test-DB wurden 12 286 `*_icon_name`-Werte nie berührt; Prod-Daten beweist das nicht, deshalb Deploy erst nach Gate 4.
 - **[Tailwind/Fonts] `font-heading` war seit dem Rebrand ein stiller No-op** (gefunden 18.12.2026, Gate 2 Task 10). Tailwind v4 erzeugt
@@ -1910,6 +1920,13 @@ Vor jedem Commit wird diese Datei auf Aktualität geprüft und bei Bedarf ergän
   `needsPageTitleHeading(layout)` (`hero`/`planHero` tragen ihre H1 selbst); Seite und Storybook-Kompositionen nutzen `PageTitleHeader`.
 - **[Anker] `scroll-mt-*` addiert sich zu `html { scroll-padding-top: 6rem }`.** `SystemMapTabs` hatte `scroll-mt-24` → `#layer-<key>` landete
   bei 192 px. Ziele bekommen höchstens `lg:scroll-mt-4` (88-px-Header) wie `#references`; Test in `system-map.int.spec.tsx`.
+- **[Fonts/Folgen] Ein Font-Fix verschiebt Breiten in ~40 Dateien — jede Zeile mit knapper Reserve neu messen** (18.12.2026).
+  Nach `@utility font-heading` lief die Desktop-Nav in Schibsted und brach bei 1280 px + large-font um (→ `nav-desktop`-Variante,
+  siehe Header-Abschnitt). Der Komponenten-Check (Standalone, 320–1440 px × normal/large, kalt gedrosselt + warm) fand außerdem
+  drei vorbestehende, font-unabhängige Fehler: Burger 25 px außerhalb (320 px + large-font), Drawer-Label auf 14 px gekürzt,
+  Alt-`StatusBlock` ab `lg` mit 170-px-Beschreibungsstreifen (lange Badge-Zeile, jetzt `lg:max-w-[40%]`). **Offen, vorbestehend:**
+  Atkinson-Swap-CLS 0,0177 auf `/de/projects/<slug>` 768 px und 0,0172 auf `/de/projects` 768 px + large-font (Lead `text-lg`
+  bricht im Fallback eine Zeile mehr; kein `size-adjust`-Wert 98,75–102 % hält beide Zellen bei 0) — braucht Höhenreservierung, nicht Kalibrierung.
 - **[Lint] `npm run lint:fix` formatiert zwei Fremddateien um** — `src/migrations/20261211_235026_payload_beta13_api_key_indexes.ts` und `src/app/(payload)/admin/importMap.js` (82 vorbestehende Prettier-Fehler auf `main`, generierter Payload-Code, nicht Teil des Redesign-Branches). Nach **jedem** `lint:fix` per `git checkout -- <dateien>` zurücksetzen und nie mitcommitten; `npm run lint` meldet dann genau diese 82 Fehler in genau diesen 2 Dateien (`git diff origin/main` auf beide: leer). Nicht durch Umformatieren „lösen" — der Generator überschreibt sie beim nächsten Lauf ohnehin.
 
 ## CMS-Linkfelder: Scheme-Allowlist (10.11.2026)
@@ -2126,6 +2143,19 @@ und Settings als eigene Zeilen unter der Nav-Liste, abgetrennt mit `border-t`.
   `max-w-[84rem]` (= 80rem Inhalt wie die Plankopf-Blöcke + 2 × 2rem Padding). Längere
   CMS-Labels (Gate 3) → neu messen, bevor Gaps verkleinert werden. Bei 390 px: fokussierbar
   nur Suche, Sprache und Menü.
+- **Seit `.font-heading` wirkt (18.12.2026), ist die Grenze die Variante `nav-desktop`** (`globals.css`):
+  `xl`, mit `html.large-font` erst ab `90rem` (1440 px). Media-Queries rechnen rem mit 16 px, nicht mit
+  der 18-px-Root — deshalb eine eigene Schwelle statt `xl`. Gemessen im Standalone mit der lokalen
+  (Alt-)Navigation in Schibsted: 1280 px normal Zeile DE 1158 / EN 1136 px von 1216 px (Reserve
+  Lockup→Nav 71 / 93 px); 1280 px + large-font DE 1264 / EN 1239 px von 1208 px → „Tech-Radar“,
+  „Case Studies“ brachen zweizeilig (vorher in Atkinson 1167 px, passte). 1440 px + large-font:
+  1368 px Platz, Reserve 118 / 143 px. `large-font` setzt `FONT_SIZE_BOOTSTRAP` vor dem ersten Paint,
+  der Wechsel springt also nicht. Klassen: `hidden nav-desktop:block|flex`, Burger `nav-desktop:hidden`;
+  Test kompiliert die Variante (`navigation.int.spec.tsx`).
+- **Schmal + large-font (320 px):** Lockup-Link `min-w-0`, SVG `max-w-full` (statt `max-w-[46vw]`),
+  Controls `shrink-0` — vorher endete der Burger bei 345 px (25 px außerhalb). Drawer: der
+  „// aktuelle Seite“-Marker bricht per `flex-wrap` um, statt das Label per `truncate` auf 14 px
+  („H…“) zu kürzen.
 - **Alle Header-Bedienelemente sind 44 px** (`h-11 w-11`, auch ab `xl`; früher `lg:h-9`).
 - **Scroll-Kompression entfernt (Gate 2 Task 9):** sie schaltete die sticky Zeile beim Scrollen
   von `h-16`/`lg:h-[88px]` auf `h-14` → der Inhalt im Normalfluss rutschte mit (gemessen
@@ -2834,7 +2864,7 @@ Vier parallele Reviews (Security, UI/UX, Prod-Content, Code) — hier nur, was C
 - **A11y-Fixes:** Consent-Fokus triggert auf `visible` (nicht `open`) + `max-h`/`overflow-y-auto`; Burger-Drawer setzt
   Hintergrund `inert` und fokussiert per `requestAnimationFrame`; Light-Theme-Tokens abgedunkelt
   (primary `#047857`, secondary `#0e7490`, ≥ 4.5:1 auf `#f8fafc` — **historisch**, abgelöst durch die Plankopf-Palette); Footer-Links `min-h-11`; Logo im Header
-  skaliert (`max-w-[46vw]`) → kein Burger-Abschnitt bei `large-font`; `/docs` + `/mcp` tragen `lang="en"` + hreflang.
+  skaliert (`max-w-[46vw]`, seit 18.12.2026 `min-w-0` + `max-w-full`, siehe Header-Abschnitt) → kein Burger-Abschnitt bei `large-font`; `/docs` + `/mcp` tragen `lang="en"` + hreflang.
 - **DE-Palette war leer:** die `commandItems.*`-Zeilen lagen in `values` statt `text` (Reader liest `text`). Nur
   die Listen-Keys `blocks.hero.stackItems`/`metrics` nutzen `values`.
 - **CI:** `.github/workflows/ci.yml` (lint, tsc, migrate auf Wegwerf-Postgres, vitest).
