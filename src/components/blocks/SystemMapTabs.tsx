@@ -169,7 +169,12 @@ export function SystemMapTabs({ layers, copy, labelledBy, idBase }: SystemMapTab
               aria-labelledby={`${layerPanelId(layer.key)}-tab`}
               tabIndex={active ? 0 : -1}
               data-sm-panel={active ? 'active' : 'idle'}
-              className={`[grid-area:1/1] scroll-mt-24 border-t-2 border-ink pt-4 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-sea ${
+              // Anker-Ziel `#layer-<key>`: `html` hat global
+              // `scroll-padding-top: 6rem` (96 px), das sich zu
+              // `scroll-margin-top` ADDIERT. Ein zusätzliches `scroll-mt-24`
+              // legte das Ziel auf 192 px. Wie die Referenzen im Werdegang nur
+              // ab `lg` 16 px drauf (88-px-Header → 24 px Luft).
+              className={`[grid-area:1/1] lg:scroll-mt-4 border-t-2 border-ink pt-4 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-sea ${
                 active ? '' : 'invisible'
               }`}
             >

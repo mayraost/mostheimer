@@ -178,6 +178,15 @@ describe('SystemMapBlock: SSR-Struktur', () => {
     expect(doc.querySelectorAll('ul').length).toBe(0);
     expect(renderToStaticMarkup(element({ ...systemMapBlock.de, layers: [] }))).toBe('');
   });
+
+  it('Anker-Ziel: kein scroll-mt-24 zusätzlich zum globalen scroll-padding-top', () => {
+    // `html { scroll-padding-top: 6rem }` addiert sich zu `scroll-margin-top`;
+    // `scroll-mt-24` legte `#layer-<key>` auf 192 px statt ~96–112 px.
+    for (const panel of render(systemMapBlock.de).querySelectorAll('[role="tabpanel"]')) {
+      expect(panel.className).not.toMatch(/(^|\s)scroll-mt-/);
+      expect(panel.className.split(/\s+/)).toContain('lg:scroll-mt-4');
+    }
+  });
 });
 
 describe('SystemMapBlock: No-JS-Fallback', () => {
