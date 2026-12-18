@@ -338,7 +338,7 @@ export default async function Page({ params, searchParams }: PageProps<'/[locale
   return (
     <>
       <JsonLdScript data={jsonLd} />
-      <article className="mx-auto w-full max-w-6xl">
+      <article className="mx-auto w-full max-w-[80rem]">
         {/* Seitentitel nur ohne eigenen Einstiegsblock: `planHero` trägt die
             H1 der Startseite selbst (sonst zwei H1). */}
         {needsPageTitleHeading(layout) && <PageTitleHeader title={page.title} />}

@@ -481,9 +481,8 @@ body {
   min-height: max(100dvh, 1400px);
 }
 
-/* dot-grid / dot-grid-dense / grid-matrix: Alt-Design-Muster, nur noch von den
-   Gate-4-Löschkandidaten (Hero, BentoGrid, ArchitectureDiagram) genutzt. Bleibende
-   Komponenten verwenden sie nicht mehr; Gate 4 entfernt die Utilities mit den Blöcken. */
+/* dot-grid / grid-matrix: Alt-Design-Muster, nur noch vom Alt-`HeroBlock` genutzt
+   (Seitenkopf auf privacy/imprint/projects). Fallen mit dem Hero weg. */
 @utility dot-grid {
   /* Radial-Gradient-Punktmatrix, sehr niedrige Opazität */
   background-image: radial-gradient(
@@ -491,15 +490,6 @@ body {
     transparent 1px
   );
   background-size: 24px 24px;
-  background-position: center;
-}
-
-@utility dot-grid-dense {
-  background-image: radial-gradient(
-    color-mix(in srgb, var(--color-foreground) 10%, transparent) 1px,
-    transparent 1px
-  );
-  background-size: 16px 16px;
   background-position: center;
 }
 

@@ -1,8 +1,7 @@
 import type { LexicalNodes_A61051A9, LexicalRichText, Media, Page } from '@/payload-types';
 
 /**
- * Block-Fixtures für Storybook (Satz A: Hero, Bento, Status, CTA, FeatureGrid,
- * ImageText, RichText, Skillset).
+ * Block-Fixtures für Storybook (Satz A: Hero, CTA, ImageText, RichText).
  *
  * Alle Objekte sind mit `satisfies` gegen den GENERIERTEN Payload-Typ geprüft —
  * die Form ist also exakt das, was die Local API liefert, nicht „ungefähr so".
@@ -12,13 +11,9 @@ import type { LexicalNodes_A61051A9, LexicalRichText, Media, Page } from '@/payl
 type LayoutBlock = NonNullable<Page['layout']>[number];
 
 export type HeroBlockData = Extract<LayoutBlock, { blockType: 'hero' }>;
-export type BentoGridBlockData = Extract<LayoutBlock, { blockType: 'bentoGrid' }>;
-export type StatusBlockData = Extract<LayoutBlock, { blockType: 'statusBlock' }>;
 export type CallToActionBlockData = Extract<LayoutBlock, { blockType: 'callToAction' }>;
-export type FeatureGridBlockData = Extract<LayoutBlock, { blockType: 'featureGrid' }>;
 export type ImageTextBlockData = Extract<LayoutBlock, { blockType: 'imageText' }>;
 export type RichTextBlockData = Extract<LayoutBlock, { blockType: 'richText' }>;
-export type SkillsetBlockData = Extract<LayoutBlock, { blockType: 'skillset' }>;
 
 /**
  * Media-Platzhalter. Die URL ist absichtlich ein relativer Pfad unter
@@ -208,128 +203,6 @@ export const heroWithBackgroundImage = {
   ctaLink: '/de/projects',
 } satisfies HeroBlockData;
 
-/* ── Bento-Grid ────────────────────────────────────────────────────────── */
-
-export const bentoGridFull = {
-  id: 'bento-full',
-  blockType: 'bentoGrid',
-  heading: 'Vier Säulen, ein Raster',
-  items: [
-    {
-      id: 'bento-1',
-      highlight: 'Milliarden Requests pro Jahr',
-      title: 'Edge & Delivery',
-      description:
-        'Cache-Verträge, Purge-Ketten und Failover: der Edge trägt die Seite auch dann, wenn der Ursprung fehlt.',
-      ctaLabel: 'Architektur ansehen',
-      ctaLink: '/de/architecture',
-      iconName: 'Globe',
-      featured: true,
-    },
-    {
-      id: 'bento-2',
-      highlight: 'Typsicher bis in die Query',
-      title: 'Application Layer',
-      description: 'Server Components, Server Actions, keine Client-Rundreisen ohne Grund.',
-      ctaLabel: null,
-      ctaLink: null,
-      iconName: 'Layers',
-      featured: false,
-    },
-    {
-      id: 'bento-3',
-      highlight: 'Schema als Vertrag',
-      title: 'Content & CMS',
-      description:
-        'Payload mit Migrationen, Drafts und Live Preview — Inhalte sind Daten, nicht Markup.',
-      iconName: 'Database',
-      featured: false,
-    },
-    {
-      id: 'bento-4',
-      highlight: 'Ein Volume, ein Vertrag',
-      title: 'Daten & State',
-      description: 'Postgres als einzige Wahrheit, Indizes dort, wo die Query sie braucht.',
-      iconName: 'Server',
-      featured: false,
-    },
-    {
-      id: 'bento-5',
-      highlight: null,
-      title: 'Ohne Icon',
-      description: 'Ein leerer iconName rendert bewusst KEINEN Rahmen — kein Platzhalterring.',
-      iconName: '',
-      featured: false,
-    },
-  ],
-} satisfies BentoGridBlockData;
-
-export const bentoGridSingle = {
-  id: 'bento-single',
-  blockType: 'bentoGrid',
-  heading: null,
-  items: [
-    {
-      id: 'bento-solo',
-      highlight: 'Einzelne Säule',
-      title: 'Nur eine Karte',
-      description: 'Zählwerk und Singular-Chip folgen der Anzahl der Einträge.',
-      iconName: 'Box',
-      featured: true,
-    },
-  ],
-} satisfies BentoGridBlockData;
-
-export const bentoGridEmpty = {
-  id: 'bento-empty',
-  blockType: 'bentoGrid',
-  heading: 'Leeres Raster',
-  items: [],
-} satisfies BentoGridBlockData;
-
-/* ── Status ────────────────────────────────────────────────────────────── */
-
-export const statusBlockDefault = {
-  id: 'status-default',
-  blockType: 'statusBlock',
-  badgeLabel: 'Aktuell',
-  title: 'Offen für Architektur- und Plattformthemen',
-  description:
-    'Schwerpunkt auf komponierbaren Systemen: Edge-Caching, Content-Modellierung und Betrieb ohne Handarbeit.',
-  networkTopics: [
-    { id: 'topic-1', topic: 'Modern JS-Architekturen' },
-    { id: 'topic-2', topic: 'Next.js & React Server Components' },
-    { id: 'topic-3', topic: 'Postgres & Datenmodellierung' },
-    { id: 'topic-4', topic: 'Observability & Deploy-Gates' },
-  ],
-} satisfies StatusBlockData;
-
-export const statusBlockMinimal = {
-  id: 'status-minimal',
-  blockType: 'statusBlock',
-  badgeLabel: null,
-  title: 'Status ohne Badge',
-  description: 'Ohne Badge-Zeile und ohne Themenliste bleibt die Leiste einzeilig.',
-  networkTopics: [],
-} satisfies StatusBlockData;
-
-export const statusBlockLong = {
-  id: 'status-long',
-  blockType: 'statusBlock',
-  badgeLabel: 'Verfügbar',
-  title: 'Lange Beschreibung, viele Themen',
-  description:
-    'Diese Beschreibung ist deutlich länger als im Normalfall, damit der Umbruch im zweispaltigen Themen-Raster und die Ausrichtung des Gauge-Rings geprüft werden können. Sie läuft über mehrere Zeilen und endet erst hier.',
-  networkTopics: [
-    { id: 'topic-long-1', topic: 'Architektur-Reviews' },
-    { id: 'topic-long-2', topic: 'Performance-Budgets' },
-    { id: 'topic-long-3', topic: 'Cache-Invalidierung' },
-    { id: 'topic-long-4', topic: 'Migrationen ohne Downtime' },
-    { id: 'topic-long-5', topic: 'Accessibility' },
-    { id: 'topic-long-6', topic: 'Security-Header & CSP' },
-  ],
-} satisfies StatusBlockData;
-
 /* ── Call to Action ────────────────────────────────────────────────────── */
 
 export const callToActionPrimary = {
@@ -382,62 +255,6 @@ export const callToActionLongHeading = {
   buttonLink: '/de/contact',
   style: 'primary',
 } satisfies CallToActionBlockData;
-
-/* ── Feature-Grid ──────────────────────────────────────────────────────── */
-
-export const featureGridDefault = {
-  id: 'features-default',
-  blockType: 'featureGrid',
-  heading: 'Was den Unterschied macht',
-  features: [
-    {
-      id: 'feature-1',
-      title: 'Architektur vor Code',
-      description: 'Schnitte, Grenzen und Datenflüsse zuerst — der Code folgt der Entscheidung.',
-      iconName: 'Layers',
-    },
-    {
-      id: 'feature-2',
-      title: 'Messbare Performance',
-      description: 'Budgets pro Route, Lighthouse als Gate, keine Optimierung nach Gefühl.',
-      iconName: 'Gauge',
-    },
-    {
-      id: 'feature-3',
-      title: 'Betrieb ohne Handarbeit',
-      description:
-        'Health-Checks, Migrate-on-Connect und Cache-Purge hängen am Deploy, nicht am Kalender.',
-      iconName: 'Workflow',
-    },
-  ],
-} satisfies FeatureGridBlockData;
-
-export const featureGridWithoutHeading = {
-  id: 'features-no-heading',
-  blockType: 'featureGrid',
-  heading: null,
-  features: [
-    {
-      id: 'feature-a',
-      title: 'Ohne Abschnittsüberschrift',
-      description: 'Das Raster startet direkt — der Kopfbereich entfällt samt Trennlinie.',
-      iconName: 'Zap',
-    },
-    {
-      id: 'feature-b',
-      title: 'Zweite Karte',
-      description: 'Der CardHeader wechselt den Ton pro Index (primary/secondary).',
-      iconName: 'ShieldCheck',
-    },
-  ],
-} satisfies FeatureGridBlockData;
-
-export const featureGridEmpty = {
-  id: 'features-empty',
-  blockType: 'featureGrid',
-  heading: 'Leeres Raster',
-  features: [],
-} satisfies FeatureGridBlockData;
 
 /* ── Image + Text ──────────────────────────────────────────────────────── */
 
@@ -500,105 +317,3 @@ export const richTextBlockEmpty = {
   blockType: 'richText',
   content: richTextEmpty,
 } satisfies RichTextBlockData;
-
-/* ── Skillset ──────────────────────────────────────────────────────────── */
-
-export const skillsetDefault = {
-  id: 'skillset-default',
-  blockType: 'skillset',
-  heading: 'Werkzeugkasten mit Begründung',
-  description:
-    'Nicht die längste Liste gewinnt, sondern die, die im Betrieb trägt. Level sind Freitext-Badges, keine Balken.',
-  ctaLabel: 'Alle Projekte ansehen',
-  ctaLink: '/de/projects',
-  items: [
-    {
-      id: 'skill-1',
-      name: 'TypeScript',
-      level: 'Experte',
-      description: 'Strict mode, generierte Typen aus dem Schema, keine `any`-Fluchtwege.',
-      iconName: 'Code',
-      highlight: true,
-    },
-    {
-      id: 'skill-2',
-      name: 'Next.js',
-      level: 'Experte',
-      description: 'App Router, Cache Components, Server Actions statt API-Routen.',
-      iconName: 'Rocket',
-      highlight: false,
-    },
-    {
-      id: 'skill-3',
-      name: 'Postgres',
-      level: 'Solide',
-      description: 'Schema-Migrationen als Snapshot-Diff, Indizes nach Query, nicht nach Gefühl.',
-      iconName: 'Database',
-      highlight: false,
-    },
-    {
-      id: 'skill-4',
-      name: 'Payload CMS',
-      level: 'Solide',
-      description: 'Blöcke, Drafts, Live Preview, Access Control bis auf Feld-Ebene.',
-      iconName: 'Layers',
-      highlight: false,
-    },
-    {
-      id: 'skill-5',
-      name: 'Cloudflare',
-      level: 'Solide',
-      description: 'Cache-Rules, Purge-Ketten, Failover über `stale-if-error`.',
-      iconName: 'Cloud',
-      highlight: false,
-    },
-    {
-      id: 'skill-6',
-      name: 'Accessibility',
-      level: 'Grundlage',
-      description: 'Fokusführung, `aria-current`, 44-px-Targets — geprüft, nicht behauptet.',
-      iconName: 'Accessibility',
-      highlight: false,
-    },
-  ],
-} satisfies SkillsetBlockData;
-
-export const skillsetWithoutIcons = {
-  id: 'skillset-no-icons',
-  blockType: 'skillset',
-  heading: 'Ohne Icons',
-  description: 'Leerer iconName lässt den Rahmen weg, statt einen leeren Kreis zu zeigen.',
-  items: [
-    { id: 'skill-a', name: 'Ohne Icon', level: 'Freitext', description: null, iconName: '' },
-    { id: 'skill-b', name: 'Zweiter Eintrag', level: 'ohne Icon', iconName: '' },
-  ],
-} satisfies SkillsetBlockData;
-
-export const skillsetWithoutCta = {
-  id: 'skillset-no-cta',
-  blockType: 'skillset',
-  heading: 'Ohne Block-CTA',
-  description: 'Der CTA rendert nur, wenn Label UND Link gesetzt sind.',
-  ctaLabel: 'Nur ein Label, kein Link',
-  ctaLink: null,
-  items: [
-    {
-      id: 'skill-solo',
-      name: 'Einzelner Skill',
-      level: 'Solide',
-      description: 'Die Karte bleibt eine Karte, unabhängig von der Anzahl.',
-      iconName: 'Terminal',
-      highlight: true,
-    },
-  ],
-} satisfies SkillsetBlockData;
-
-export const skillsetEmpty = {
-  id: 'skillset-empty',
-  blockType: 'skillset',
-  heading: 'Leeres Skillset',
-  description: null,
-  ctaLabel: null,
-  ctaLink: null,
-  items: [],
-} satisfies SkillsetBlockData;

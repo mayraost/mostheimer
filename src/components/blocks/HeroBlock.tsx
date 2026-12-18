@@ -92,7 +92,7 @@ export function HeroBlock({
 
       <div
         className={[
-          'relative mx-auto grid w-full max-w-6xl gap-8 px-4 md:px-8',
+          'relative mx-auto grid w-full max-w-[80rem] gap-8 px-4 md:px-8',
           variant === 'compact'
             ? 'pt-5 pb-6 lg:grid-cols-[minmax(0,1fr)_180px] lg:pt-8 lg:pb-10'
             : 'pt-6 pb-12 lg:grid-cols-[minmax(0,1fr)_260px] lg:pt-16 lg:pb-20',
@@ -252,7 +252,7 @@ export function HeroBlock({
           carry the same numbers inline (`compact`) so nobody scrolls past two
           screens of boilerplate before reaching the actual content. */}
       {variant === 'home' && (
-        <dl className="relative mx-auto grid w-full max-w-6xl grid-cols-2 gap-px border-t border-border bg-border px-0 md:grid-cols-4">
+        <dl className="relative mx-auto grid w-full max-w-[80rem] grid-cols-2 gap-px border-t border-border bg-border px-0 md:grid-cols-4">
           {copy.metrics.map((metric) => (
             <div key={metric.label} className="bg-background px-4 py-3 md:px-8">
               <dt className="mono-label text-muted-foreground">{metric.label}</dt>

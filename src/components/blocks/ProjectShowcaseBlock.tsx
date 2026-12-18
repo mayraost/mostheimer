@@ -487,8 +487,8 @@ export function ProjectShowcaseBlock({
   const emptyText = block.emptyState?.trim() || copy.emptyLabel;
 
   return (
-    <section className="w-full scroll-mt-24 pt-6 pb-16 lg:py-16">
-      <div className="mx-auto w-full max-w-6xl">
+    <section className="w-full lg:scroll-mt-4 pt-6 pb-16 lg:py-16">
+      <div className="mx-auto w-full max-w-[80rem]">
         <div className="mb-6 border-b border-line pb-6">
           <Eyebrow>{block.eyebrow?.trim() || copy.eyebrow}</Eyebrow>
           {block.heading && (

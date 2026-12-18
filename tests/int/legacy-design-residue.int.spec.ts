@@ -22,19 +22,7 @@ const FORBIDDEN = /emerald|cyan|rounded|shadow-|backdrop-blur|animate-pulse|rgba
  * Nur Alt-Blöcke (und ihre ausschließlich von ihnen genutzten Helfer) stehen
  * hier. Alles, was bleibt, muss ohne Treffer auskommen.
  */
-const GATE4_ALLOWLIST = [
-  'src/components/blocks/ArchitectureDiagramBlock.tsx',
-  'src/components/blocks/BentoGridBlock.tsx',
-  'src/components/blocks/CaseStudyBlock.tsx',
-  'src/components/blocks/FeatureGridBlock.tsx',
-  'src/components/blocks/HeroBlock.tsx',
-  'src/components/blocks/SkillsetBlock.tsx',
-  'src/components/blocks/StatusBlock.tsx',
-  'src/components/blocks/TechRadarBlock.tsx',
-  'src/components/blocks/TestimonialBlock.tsx',
-  // Helfer nur für StatusBlock (Gauge-Ring mit Verlauf + rounded-full).
-  'src/components/ui/legacyGauge.tsx',
-] as const;
+const GATE4_ALLOWLIST = ['src/components/blocks/HeroBlock.tsx'] as const;
 
 const isExcluded = (rel: string): boolean =>
   rel.endsWith('.stories.tsx') ||

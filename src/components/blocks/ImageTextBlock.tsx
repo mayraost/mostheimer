@@ -24,7 +24,7 @@ export function ImageTextBlock({
 
   return (
     <section className="w-full pt-6 pb-12 lg:py-12">
-      <div className="mx-auto w-full max-w-6xl">
+      <div className="mx-auto w-full max-w-[80rem]">
         <div className="grid grid-cols-1 gap-2 md:grid-cols-2 md:items-stretch">
           <div
             className={[

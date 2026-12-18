@@ -248,12 +248,8 @@ import type { Page } from '@payload-config'; // Payload-Config-Alias
 
 - `HeroBlock` – Hero-Bereich mit Tipp-Animation; Felder `showStackBadge` (Stack-Badge-Zeile über dem Heading), `ctaLabel/ctaLink` (Primary-Pill) und `ctaLabel2/ctaLink2` (Ghost-Pill) – Pillen nur bei Label+Link
 - `RichTextBlock` – echter Lexical-Renderer via `RichText` aus `@payloadcms/richtext-lexical/react` (kein raw-JSON mehr)
-- `SkillsetBlock` – Skill-Karten (Items: name, level als **Freitext-Badge** — bewusst kein Skill-Balken, description, iconName-Select mit leerer „Kein Icon"-Option, highlight); Block-CTA nur Label+Link; Featured-Sektion auf Home + Wiederverwendung je Kategorie auf `/skills`. Lucide-Gotcha: `Figma` (Trademark-Removal) und `FileCode2` existieren 2026 nicht mehr → `PenTool`/`FileCode`; iconName leer → gar kein Icon, kein CircleHelp-Fallback im SkillsetBlock.
-- `BentoGridBlock` – Bento-Raster (4-Spalten, `featured` = 2 Spalten); Items: highlight/title/description/iconName/ctaLabel/ctaLink/featured (aktive Tile CTA nur mit Link, Label `… →`). **`isEmphasis` ist rein inhaltsgetrieben (`featured || highlight`)** — niemals per `index % n` ableiten (siehe „Gelernte Fehler"); Icons rendert nur `ICON_CATALOG`, kein Icon heißt **kein** Frame.
-- `StatusBlock` – Status-Karte (badgeLabel/title/description) mit `networkTopics`-Array als Tag-Pillen
 - `TechSectionBlock` – Deep-Dive-Sektion (sectionLabel/heading/body, Absätze via `\n\n`) mit `keyFacts`-dl (label/value)
 - `CtaBlock` – Call-to-Action; Button-Pill nur rendern wenn `buttonLabel && buttonLink` gesetzt (kein leerer Pill)
-- `FeatureGridBlock` – Feature-Raster. Die `iconName`-Optionen kommen aus der statischen Liste `src/cms/blocks/featureGridIconNames.ts` (= Werte der beiden Postgres-Enums), **nicht** aus `lucide-react`: ein lucide-Bump ändert so weder Schema noch gespeicherte Inhalte. Liste nur ergänzen, nie kürzen, und nur zusammen mit einer Migration (Test `tests/int/feature-grid-icons.int.spec.ts`)
 - `ImageTextBlock` – Bild + Text
 - **Plankopf-Blöcke (Schema Gate 1, UI Gate 2, Stand 18.12.2026):** `planHero`, `systemMap`, `topicMatrix`, `tradeOffs`, `beyondWork` und `timeline.references` (+ `referencesHeading`). Schema, Renderer in beiden Dispatchern, Stories und Copy-Keys stehen; die echte DE/EN-Copy setzt Gate 3 per Payload-MCP — Details im Abschnitt „Redesign Plankopf".
 
@@ -557,7 +553,7 @@ keine Radien, keine Tailwind-Standardfarben (`emerald-*`, `cyan-*`, `rose-*` …
 Branch `feat/redesign-plankopf` (Draft-PR #152). **Gate 1** (17.12.): Fundament — Tokens, Fonts, Motion, Monogramm,
 Schicht-Konstante, Block-Schema, Storybook-Werkbank. **Gate 2** (18.12.): Block-UIs, Routenmodell + Legacy-301,
 Navigation, Alt-Design-Reste in bleibenden Komponenten, Storybook-Kompositionen. **Gate 3** setzt Copy und Seiten per
-Payload-MCP direkt auf Prod, **Gate 4** räumt die Alt-Blöcke ab (Drop-Migration). Stand 18.12.2026: nichts davon ist auf Prod.
+Payload-MCP direkt auf Prod, **Gate 4** räumt die Alt-Blöcke ab (Drop-Migration). Stand 18.12.2026: Gate 1+2 gemergt/deployt (`13ed101`), Gate 3 (Content) auf Prod geschrieben und verifiziert, Gate 4 (Branch `feat/gate4-alt-blocks`) siehe unten.
 
 **Gate-2-Überblick (Details in den Unterabschnitten):**
 
@@ -660,7 +656,7 @@ Light-first: `:root, .light` = **Tag** (Default), `.dark` = **Nachtausgabe**. Ra
   `prefers-reduced-motion` schalten Transitions/Animationen hart ab.
 - **Einzige erlaubte Zeichen-Animation ab Gate 2:** die Anfrage-Linie, einmalig, `stroke-dashoffset`, Dauer
   `--motion-draw: 900ms` (`:root`). Sonst keine dekorative Motion.
-- **Bleibt bis Gate 4** (bewusst nicht entfernt): `TimelineRail`-Beam (JS-Scroll, `scaleY(var(--rail-progress))`),
+- **Bleibt bis zu einer eigenen Aufräum-Runde** (bewusst nicht entfernt): `TimelineRail`-Beam (JS-Scroll, `scaleY(var(--rail-progress))`),
   Theme-Transition (`body` 0.3 s), `Decode`-Count-Up (JS), `TypingHeading` (Hero-Tippen, statischer Caret).
 
 ### Monogramm
@@ -749,7 +745,7 @@ Regeneration: `npm run generate:icons`.
   Anker-Abstand: `html { scroll-padding-top: 6rem }` (globals.css) **addiert sich** zu `scroll-margin-top` — ein
   zusätzliches `scroll-mt-24` ergab gemessen 192 px statt 96 px. Deshalb nur `lg:scroll-mt-4` (Header `h-16` = 64 px →
   96 px Abstand; ab `lg` `lg:h-[88px]` → 112 px). **Ändert sich die Header-Höhe, den Anker-Abstand mitziehen.** (`SystemMapTabs`
-  nutzt seit Task 10 dasselbe `lg:scroll-mt-4`; `ProjectShowcaseBlock` hat noch `scroll-mt-24` → Gate 4.) Timeline/Rail sind auf Plankopf-Tokens umgestellt (quadratische Planmarker, `bg-sheet`-Flächen,
+  nutzt seit Task 10 dasselbe `lg:scroll-mt-4`; `ProjectShowcaseBlock` seit Gate 4 ebenfalls.) Timeline/Rail sind auf Plankopf-Tokens umgestellt (quadratische Planmarker, `bg-sheet`-Flächen,
   Rail `line-2`, Beam flach `sea` und jetzt auch ab `md` auf der Rail-Achse); der JS-Beam bleibt bis Gate 4.
 - **Storybook-`large-font` ist kein Komponenten-CLS:** der Decorator setzt `html.large-font` per `useEffect` nach dem
   ersten Paint → kalte Load-Shifts bis ~0.19 auch bei Blöcken ohne Client-JS (TopicMatrix), warm schwankend. In Prod setzt
@@ -774,16 +770,26 @@ Regeneration: `npm run generate:icons`.
   (Gate-4-Prüfliste im Routenmodell gilt dann **direkt nach dem Deploy**: Fragment im Browser, Purge der sechs Alt-URLs, Markdown-301
   am Edge). Nach dem Deploy die üblichen Checks: `docker history` presence-only, `[cf-purge]`-Bootlog, `/de`/`/en`/`/api/health`.
   **Weiterhin nur nach ausdrücklicher Bestätigung:** die Drop-Migration der Alt-Blöcke (Gate 4) — sie vernichtet Daten.
-- **Alt-Blöcke bleiben bis Gate 4:** ArchitectureDiagram, Bento, Skillset, TechRadar, FeatureGrid, Status, Testimonial, CaseStudy (und Hero).
-  Die bleibenden Komponenten (Header, Footer, Drawer, Palette, Consent, Projekte, TechSection, CTA, ImageText, 404/Status-Screens …) sind
-  seit Gate 2 Task 9 auf Plankopf-Tokens; Reste stehen nur noch in den Altblöcken (Guard + Allowlist unten). `translations.settings.dark`
-  heißt als CMS-Default noch „Dark" (Schema-Default → Gate 3 per MCP).
-- **Offen bis Gate 4 — Raster 80rem vs. Hülle 72rem:** die Plankopf-Blöcke nutzen `max-w-[80rem]`, die Seitenhüllen
-  (`[[...slug]]/page.tsx`, `PreviewLive.tsx`, `PageComposition.tsx`) bleiben `max-w-6xl` (72rem) → das Raster wird gekappt; der
-  Header ist 80rem breit, linke Kanten fluchten ab ~1344 px nicht. Konsistent falsch, kein CLS. Gate 4 hebt die Hülle zusammen mit
-  dem Abräumen der Alt-Blöcke an (die brauchen heute die 72rem).
+- **Alt-Blöcke entfernt (Gate 4, 18.12.2026):** ArchitectureDiagram, BentoGrid, Skillset, TechRadar, FeatureGrid, Status, Testimonial, CaseStudy sind samt
+  Config, Renderer, Stories, Tests, Copy-Keys und Block-Typen gelöscht; Migration `20261218_203746_gate4_drop_alt_blocks` droppt ihre Tabellen/Enums
+  (`IF EXISTS`, **destruktiv**, Freigabe der Userin; `down()` stellt nur leere Struktur wieder her, Daten: `backup/2026-12-17/`). Bewiesen auf der Test-DB
+  (up → down → up, danach Drift-Check ohne neue Datei). **`hero` bleibt** — Seitenkopf auf `privacy`/`imprint`/`projects`; die `GATE4_ALLOWLIST`
+  enthält nur noch `HeroBlock.tsx`. `translations.settings.dark` bleibt CMS-seitig gepflegt („Nachtausgabe“, Gate 3).
+- **Raster = Hülle = 80rem (Gate 4):** Seitenhüllen (`[[...slug]]/page.tsx`, `PreviewLive`, `PageComposition`, `ProjectShowcaseBlock`, `HeroBlock`,
+  `ImageTextBlock`, `ProjectDetail`, Skeletons/`loading.tsx`) nutzen `max-w-[80rem]`; Header/Footer/`StaticNotFoundChrome` `max-w-[84rem]` (80rem Inhalt + Padding),
+  linke Kanten fluchten. Prosa-Seiten `/docs`, `/mcp` bleiben `max-w-6xl` (Lesebreite).
 
-### Gate-3-Runbook (direkt nach Merge/Deploy, in dieser Reihenfolge)
+### Gate 3 (erledigt 18.12.2026, per `payload-prod`-MCP)
+
+Seiten `architecture` (id 17), `principles` (id 18) angelegt; `career` (Timeline + `references`, Testimonial entfernt), `contact` (topicMatrix + techSection),
+`home` (planHero + systemMap + tradeOffs + beyondWork + topicMatrix), `navigation`, `translations` (DE+EN komplett, Alt-Copy entfernt), `site-settings`
+(`identity`-Adresse geleert = OpSec). Alt-Seiten `case-studies`/`tech-radar`/`leadership` gelöscht (Backup `backup/2026-12-17/pages/`). Einmaliger Edge-Purge lief;
+Legacy-301 verifiziert (inkl. `#references` im Browser). **MCP-Fallen (gemessen):** `updateGlobal` mit `select` → TypeError „reading 'title'“ (ohne `select`);
+`translations`-Write braucht je Locale die Pflichtgruppen (`common` + `copy` genügten, Rest blieb erhalten); `copy` ist ein Array **pro Locale**, kein `{de,en}`-Objekt;
+`findDocuments` adressiert die Collection über `slug`. Bewusst offen: Lockup-Subline/`chrome.brandClaim`/`ogCard`/`llms.txt` tragen noch „Web & Application Architect“
+(Entscheidung der Userin), Ortsnamen in `backup/2026-12-17/` und der Seed-Migration `20261108_150000` (append-only).
+
+### Gate-3-Runbook (Historie — am 18.12.2026 ausgeführt, siehe „Gate 3 (erledigt)“)
 
 Mit dem Deploy greifen die Legacy-301 sofort, `architecture`/`principles` existieren auf Prod aber noch nicht —
 `/leadership` → `/principles` und `/tech-radar` → `/architecture` enden bis zum Write in **404** (nie gecacht: `no-store`).
@@ -841,15 +847,13 @@ nie in der Sitemap).
 
 - `tests/int/legacy-design-residue.int.spec.ts` scannt `src/**/*.{ts,tsx,css}` (ohne `*.stories.tsx`, `*.generated.ts`,
   `payload-types.ts`, `src/migrations/`, `src/public/`) auf `emerald|cyan|rounded|shadow-|backdrop-blur|animate-pulse|rgba(`.
-  Treffer außerhalb von `GATE4_ALLOWLIST` = rot. Allowlist = die Altblöcke, die Gate 4 löscht (ArchitectureDiagram, BentoGrid,
-  CaseStudy, FeatureGrid, Hero, Skillset, Status, TechRadar, Testimonial) + `src/components/ui/legacyGauge.tsx`. Der Test
-  prüft auch, dass jeder Allowlist-Eintrag existiert **und** noch Treffer hat — nach dem Löschen/Umbau den Eintrag entfernen.
-- `GaugeRing`/`stableGaugeValue` liegen in `legacyGauge.tsx` (nur `StatusBlock`), nicht mehr in `industrial.tsx`.
+  Treffer außerhalb von `GATE4_ALLOWLIST` = rot. Seit Gate 4 enthält die Allowlist nur noch `HeroBlock.tsx` (Hero bleibt als Seitenkopf).
+  Der Test prüft auch, dass jeder Allowlist-Eintrag existiert **und** noch Treffer hat — nach dem Umbau den Eintrag entfernen.
 - `Chip`-Variante `cyan` heißt `accent` (`border-sea text-sea`).
 - Bedienelemente-Rahmen: `border-line-2` (≥ 3:1), nie `border-line` (Deko, ~1,4:1). Primäraktion = flache `bg-ink text-paper`,
   Sekundär = `border-line-2` auf `bg-sheet`, Fokus `outline-sea` außen (`outline-offset-3`). Skeletons statisch (`bg-sea-wash`/
   `border-line`), kein `animate-pulse`.
-- Utilities `dot-grid`/`dot-grid-dense`/`grid-matrix` und `ctaMotionClass`/Arrow-Glide nutzen nur noch Gate-4-Altblöcke.
+- Utilities `dot-grid`/`grid-matrix` und `ctaMotionClass`/Arrow-Glide nutzt nur noch `HeroBlock` (`dot-grid-dense` entfernt).
 - **OpSec Copy-Fallbacks:** `COPY_KEYS` dürfen keine konkreten Orte nennen (nur „vor den Toren Hamburgs“ / „Outside Hamburg“);
   Test `tests/int/copy-opsec.int.spec.ts`. Die Seed-Migration `20261108_150000_seed_ui_copy_translations` enthält noch
   Ortsnamen in `chrome.drawerStatus`/`chrome.locationBadge` (Migration bleibt unverändert, append-only) — die CMS-Zeilen
@@ -2790,8 +2794,7 @@ Backgrounds-Addon ist abgeschaltet (`backgrounds: { disable: true }`) — der Gr
   `src/stories/fixtures/plankopf.ts` (`plankopfStartPage`, `plankopfStartPageWithPortrait`, `architecturePage`, `principlesPage`, `careerPage`,
   `contactPage`, je `{ de, en }`; Titel `plankopfPageTitles`; Block-Fixtures `planHeroNoPortrait` … `careerTimelineBlock`,
   `contactChannelsBlock` (`techSection` mit Attrappen `mail@example.com`/`+49 000 0000000`/Musteradresse — nie echte Kontaktdaten);
-  Porträt = neutrale `sea-wash`-Fläche als Data-URI, kein Foto). `Compositions/Bestandsseite Start (Alt)` zeigt die heutige Prod-Startseite
-  aus Alt-Blöcken als Vergleich und **entfällt mit Gate 4** zusammen mit den Blöcken. Test: `tests/int/page-compositions.int.spec.ts`. `PreviewBlockRenderer`/`PreviewLive`/`PageComposition` haben seit Gate 2 Task 1 **getrennte**
+  Porträt = neutrale `sea-wash`-Fläche als Data-URI, kein Foto). (Die Vergleichs-Story „Bestandsseite Start (Alt)“ ist mit Gate 4 entfernt.) Test: `tests/int/page-compositions.int.spec.ts`. `PreviewBlockRenderer`/`PreviewLive`/`PageComposition` haben seit Gate 2 Task 1 **getrennte**
   Props `locale` (`de`/`en`, Sprachvarianten wie Bento-Anker) und `variant` (`home`/`compact`, Hero-Look); `variant` wird nie mehr als `locale` durchgereicht.
   `tests/int/preview-dispatch.int.spec.ts` hält das fest.
 - **`mockCopy` ist je Locale gegliedert** (`mockCopy.de.<bundle>` / `mockCopy.en.<bundle>`, Typ `MockBlockCopy` = `PreviewCopy` ohne `status`/`imageText`);

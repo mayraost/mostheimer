@@ -101,18 +101,6 @@ export const COPY_KEYS = {
   // -- Hero ------------------------------------------------------------------
   'blocks.hero.stackLabel': 'stack',
 
-  // -- Case study ------------------------------------------------------------
-  'blocks.caseStudy.eyebrow': 'case study',
-  'blocks.caseStudy.periodLabel': 'period',
-  'blocks.caseStudy.roleLabel': 'role',
-  'blocks.caseStudy.contextLabel': 'Context',
-  'blocks.caseStudy.solutionLabel': 'Architecture',
-  'blocks.caseStudy.impactLabel': 'Impact',
-  'blocks.caseStudy.tagsLabel': 'context',
-  'blocks.caseStudy.linkSrLabel': 'Reference link',
-  'blocks.caseStudy.linkFallbackLabel': 'Link',
-  'blocks.caseStudy.impactEyebrow': 'impact',
-
   // -- Timeline --------------------------------------------------------------
   'blocks.timeline.stationSingular': 'station',
   'blocks.timeline.stationPlural': 'stations',
@@ -157,41 +145,10 @@ export const COPY_KEYS = {
   'blocks.topicMatrix.offeredLabel': 'Happy to talk about',
   'blocks.topicMatrix.notOfferedLabel': 'Not on offer',
 
-  // -- Tech radar ------------------------------------------------------------
-  'blocks.techRadar.tierCore': 'core',
-  'blocks.techRadar.tierProven': 'proven',
-  'blocks.techRadar.tierFocus': 'focus',
-  'blocks.techRadar.entriesSingular': 'entry',
-  'blocks.techRadar.entriesPlural': 'entries',
-  'blocks.techRadar.quadrantPrefix': 'q',
-
   // -- Call to action --------------------------------------------------------
   'blocks.callToAction.eyebrowPrimary': 'call to action',
   'blocks.callToAction.eyebrowSecondary': 'next step',
   'blocks.callToAction.responseNote': 'Usually answered within 24 hours',
-
-  // -- Architecture diagram --------------------------------------------------
-  'blocks.architecture.defaultSectionLabel': 'Architecture',
-  'blocks.architecture.layerSingular': 'layer',
-  'blocks.architecture.layerPlural': 'layers',
-  'blocks.architecture.tablistAria': 'Architecture layers',
-  'blocks.architecture.stackLabel': 'stack',
-
-  // -- Status strip ----------------------------------------------------------
-  'blocks.status.gaugeLabel': 'signal',
-
-  // -- Bento grid ------------------------------------------------------------
-  'blocks.bento.pillarPrefix': 'Pillar',
-  'blocks.bento.featuredLabel': 'Featured',
-  'blocks.bento.eyebrow': 'Architecture approach',
-  'blocks.bento.pillarSingular': 'pillar',
-  'blocks.bento.pillarPlural': 'pillars',
-  'blocks.bento.architectureChip': 'System architecture',
-  'blocks.bento.composableChip': 'composable',
-
-  // -- Skillset --------------------------------------------------------------
-  'blocks.skillset.eyebrow': 'skillset',
-  'blocks.skillset.itemPrefix': 'skill',
 
   // -- Image/text ------------------------------------------------------------
   'blocks.imageText.eyebrow': 'content',

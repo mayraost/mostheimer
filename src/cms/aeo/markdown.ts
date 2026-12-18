@@ -113,15 +113,6 @@ function blockToMarkdown(block: PageBlock): string[] {
           .map((entry) => `- ${entry}`),
       ].filter((line) => line !== undefined);
 
-    case 'statusBlock':
-      return section(block.title, [
-        block.badgeLabel ? `**${block.badgeLabel}**` : null,
-        block.description,
-        block.networkTopics?.length
-          ? `Topics: ${block.networkTopics.map((topic) => topic.topic).join(', ')}`
-          : null,
-      ]);
-
     case 'techSection':
       return section(block.heading, [
         block.sectionLabel ? `*${block.sectionLabel}*` : null,
@@ -131,60 +122,6 @@ function blockToMarkdown(block: PageBlock): string[] {
           : null,
       ]);
 
-    case 'caseStudy':
-      return section(block.client, [
-        joinParts([block.period, block.role], ' · ') || null,
-        block.context,
-        block.solution,
-        block.contribution,
-        block.tags?.length ? `Tags: ${block.tags.join(', ')}` : null,
-        link(block.linkLabel || 'Reference', block.link),
-      ]);
-
-    case 'bentoGrid':
-      return section(block.heading || 'Architecture approach', [
-        ...(block.items ?? []).flatMap((item) => [
-          `### ${item.title}`,
-          item.highlight ? `**${item.highlight}**` : null,
-          item.description,
-          link(item.ctaLabel, item.ctaLink),
-        ]),
-      ]);
-
-    case 'architectureDiagram':
-      return section(block.heading, [
-        block.description,
-        ...(block.layers ?? []).flatMap((layer) => [
-          `### ${layer.title}`,
-          joinParts([layer.subtitle, layer.stack], ' · ') || null,
-          layer.summary,
-          ...(layer.principles ?? []).map(
-            (principle) => `- ${principle.title}${principle.text ? `: ${principle.text}` : ''}`,
-          ),
-        ]),
-      ]);
-
-    case 'techRadar':
-      return section(block.heading || 'Technology radar', [
-        ...(block.quadrants ?? []).flatMap((quadrant) => [
-          `### ${quadrant.title}`,
-          ...(quadrant.items ?? []).map(
-            (item) =>
-              `- **${item.name}** (${item.tier})${item.description ? `: ${item.description}` : ''}`,
-          ),
-        ]),
-      ]);
-
-    case 'skillset':
-      return section(block.heading, [
-        block.description,
-        ...(block.items ?? []).map(
-          (item) =>
-            `- **${item.name}**${item.level ? ` (${item.level})` : ''}${item.description ? `: ${item.description}` : ''}`,
-        ),
-        link(block.ctaLabel, block.ctaLink),
-      ]);
-
     case 'timeline':
       return section(block.heading || 'Career timeline', [
         ...(block.entries ?? []).flatMap((entry) => [
@@ -192,21 +129,6 @@ function blockToMarkdown(block: PageBlock): string[] {
           entry.period ? `*${entry.period}*` : null,
           entry.highlights,
         ]),
-      ]);
-
-    case 'testimonial':
-      return section(block.heading || 'Testimonials', [
-        ...(block.items ?? []).map(
-          (item) => `> ${item.quote}\n>\n> — ${item.author}${item.role ? `, ${item.role}` : ''}`,
-        ),
-      ]);
-
-    case 'featureGrid':
-      return section(block.heading || 'Features', [
-        ...(block.features ?? []).map(
-          (feature) =>
-            `- **${feature.title}**${feature.description ? `: ${feature.description}` : ''}`,
-        ),
       ]);
 
     case 'imageText': {

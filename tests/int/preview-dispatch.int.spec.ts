@@ -8,7 +8,6 @@ import type { PreviewVariant } from '@/components/preview/PreviewBlocks';
 import type { FrontendLocale } from '@/cms/cache/frontend/routes';
 import { LAYER_KEYS } from '@/lib/layers';
 import { COPY_KEYS } from '@/lib/translations';
-import { bentoGridFull } from '@/stories/fixtures/blocksA';
 import { previewCopyByLocale } from '@/stories/fixtures/features';
 import {
   plankopfPages,
@@ -21,8 +20,8 @@ import { containsForbiddenPlace } from './forbiddenPlaces';
 
 /**
  * `variant` (Hero-Look) und `locale` (Sprache) sind getrennte Props des
- * Preview-Dispatchers. Früher ging `variant` als `locale` durch und verbog die
- * Bento-Anker-ID auf die englische Variante — auf jeder Seite.
+ * Preview-Dispatchers. Früher ging `variant` als `locale` durch und verbog
+ * sprachabhängige Ausgaben auf die englische Variante — auf jeder Seite.
  *
  * Kein DB, kein Netz: reines Server-Rendering der Client-Komponente.
  */
@@ -30,10 +29,12 @@ import { containsForbiddenPlace } from './forbiddenPlaces';
 const LOCALES: FrontendLocale[] = ['de', 'en'];
 const VARIANTS: PreviewVariant[] = ['home', 'compact'];
 
-function renderBento(locale: FrontendLocale, variant: PreviewVariant): string {
+function renderPlanHero(locale: FrontendLocale, variant: PreviewVariant): string {
+  const [block] = plankopfPages.start[locale];
+  if (!block) throw new Error('Startseite ohne Block');
   return renderToStaticMarkup(
     createElement(PreviewBlockRenderer, {
-      block: bentoGridFull,
+      block,
       locale,
       variant,
       copy: previewCopyByLocale[locale],
@@ -42,16 +43,16 @@ function renderBento(locale: FrontendLocale, variant: PreviewVariant): string {
 }
 
 describe('PreviewBlockRenderer: variant und locale sind unabhängig', () => {
-  it.each(VARIANTS)('locale en → Anker #architecture (variant %s)', (variant) => {
-    const html = renderBento('en', variant);
-    expect(html).toContain('id="architecture"');
-    expect(html).not.toContain('id="architektur"');
+  it.each(VARIANTS)('locale en → Schicht-Links unter /en (variant %s)', (variant) => {
+    const html = renderPlanHero('en', variant);
+    expect(html).toContain('href="/en/architecture#layer-');
+    expect(html).not.toContain('href="/de/architecture#layer-');
   });
 
-  it.each(VARIANTS)('locale de → Anker #architektur (variant %s)', (variant) => {
-    const html = renderBento('de', variant);
-    expect(html).toContain('id="architektur"');
-    expect(html).not.toContain('id="architecture"');
+  it.each(VARIANTS)('locale de → Schicht-Links unter /de (variant %s)', (variant) => {
+    const html = renderPlanHero('de', variant);
+    expect(html).toContain('href="/de/architecture#layer-');
+    expect(html).not.toContain('href="/en/architecture#layer-');
   });
 
   /** Seit Gate 2 hat jeder Plankopf-Block eine Komponente: kein Block rendert leer. */
@@ -109,22 +110,16 @@ describe('Preview-Copy', () => {
 
   it('DE und EN unterscheiden sich in den Block-Labels (kein Durchreichen)', () => {
     expect(mockCopy.de.tradeOffs.levelCode).not.toBe(mockCopy.en.tradeOffs.levelCode);
-    expect(mockCopy.de.bento.pillarPrefix).not.toBe(mockCopy.en.bento.pillarPrefix);
+    expect(mockCopy.de.timeline.stationPlural).not.toBe(mockCopy.en.timeline.stationPlural);
   });
 });
 
 describe('Plankopf-Fixtures', () => {
   const slugs = new Set<string>(allBlocks.map((block) => block.slug));
+  // Die übrigen Alt-Blöcke (bentoGrid, skillset, …) sind seit Gate 4 nicht mehr
+  // registriert und fallen schon am `slugs.has`-Check durch.
   const legacy = new Set([
     'hero',
-    'bentoGrid',
-    'skillset',
-    'techRadar',
-    'featureGrid',
-    'statusBlock',
-    'testimonial',
-    'caseStudy',
-    'architectureDiagram',
     // `techSection` bleibt über Gate 4 hinaus (Task 9) und trägt auf „Austausch“
     // die Kanäle — erlaubt. `richText`/`imageText`/`callToAction` bleiben zwar
     // auch, gehören aber nicht in die Plankopf-Seiten.

@@ -2,18 +2,10 @@ import React from 'react';
 import type { Page } from '../payload-types';
 import { HeroBlock } from './blocks/HeroBlock';
 import { CallToActionBlock } from './blocks/CallToActionBlock';
-import { FeatureGridBlock } from './blocks/FeatureGridBlock';
 import { ImageTextBlock } from './blocks/ImageTextBlock';
 import { RichTextBlock } from './blocks/RichTextBlock';
-import { BentoGridBlock } from './blocks/BentoGridBlock';
-import { StatusBlock } from './blocks/StatusBlock';
 import { TechSectionBlock } from './blocks/TechSectionBlock';
-import { SkillsetBlock } from './blocks/SkillsetBlock';
-import { CaseStudyBlock } from './blocks/CaseStudyBlock';
 import { TimelineBlock } from './blocks/TimelineBlock';
-import { TestimonialBlock } from './blocks/TestimonialBlock';
-import { TechRadarBlock } from './blocks/TechRadarBlock';
-import { ArchitectureDiagramBlock } from './blocks/ArchitectureDiagramBlock';
 import { ProjectShowcaseBlock } from './blocks/ProjectShowcaseBlock';
 import { PlanHeroBlock } from './blocks/PlanHeroBlock';
 import { SystemMapBlock } from './blocks/SystemMapBlock';
@@ -23,13 +15,8 @@ import { BeyondWorkBlock } from './blocks/BeyondWorkBlock';
 import type { ProjectShowcaseView } from './blocks/ProjectShowcaseBlock';
 import { getCachedSiteSettings } from '@/cms/cache/frontend/queries';
 import {
-  loadArchitectureCopy,
-  loadBentoCopy,
-  loadCaseStudyCopy,
   loadCtaCopy,
-  loadSkillsetCopy,
   loadHeroCopy,
-  loadTechRadarCopy,
   loadTimelineCopy,
   loadProjectShowcaseCopy,
   loadPlanHeroCopy,
@@ -101,15 +88,6 @@ export async function BlockRenderer({
       // the header). A standalone render falls back to its own cached read.
       return <HeroBlock block={block} copy={heroCopy ?? (await resolveHeroCopy(locale))} />;
 
-    case 'bentoGrid':
-      return <BentoGridBlock block={block} locale={locale} copy={await loadBentoCopy(locale)} />;
-
-    case 'skillset':
-      return <SkillsetBlock block={block} copy={await loadSkillsetCopy(locale)} />;
-
-    case 'caseStudy':
-      return <CaseStudyBlock block={block} copy={await loadCaseStudyCopy(locale)} />;
-
     case 'timeline':
       return (
         <TimelineBlock
@@ -120,22 +98,8 @@ export async function BlockRenderer({
         />
       );
 
-    case 'techRadar':
-      return <TechRadarBlock block={block} copy={await loadTechRadarCopy(locale)} />;
-
     case 'callToAction':
       return <CallToActionBlock block={block} copy={await loadCtaCopy(locale)} />;
-
-    case 'architectureDiagram':
-      return <ArchitectureDiagramBlock block={block} copy={await loadArchitectureCopy(locale)} />;
-
-    case 'statusBlock':
-      return (
-        <StatusBlock
-          block={block}
-          copy={{ gaugeLabel: await getCachedTranslation(locale, 'blocks.status.gaugeLabel') }}
-        />
-      );
 
     case 'imageText':
       return (
@@ -166,12 +130,8 @@ export async function BlockRenderer({
 
     // Pure content blocks: everything they render is a CMS field of the block
     // itself, so no shell copy is involved.
-    case 'featureGrid':
-      return <FeatureGridBlock block={block} />;
     case 'richText':
       return <RichTextBlock block={block} />;
-    case 'testimonial':
-      return <TestimonialBlock block={block} />;
     // Regression 09.11.2026 (#86) → 17.12.2026: this case was dropped, so the
     // privacy/contact/leadership/imprint bodies rendered nothing publicly while
     // the preview (own dispatcher) still showed them.
@@ -217,17 +177,9 @@ export async function resolveHeroCopy(locale: FrontendLocale): Promise<HeroCopy>
 export {
   HeroBlock,
   CallToActionBlock,
-  FeatureGridBlock,
   ImageTextBlock,
   RichTextBlock,
-  BentoGridBlock,
-  StatusBlock,
   TechSectionBlock,
-  SkillsetBlock,
-  CaseStudyBlock,
   TimelineBlock,
-  TestimonialBlock,
-  TechRadarBlock,
-  ArchitectureDiagramBlock,
   ProjectShowcaseBlock,
 };
